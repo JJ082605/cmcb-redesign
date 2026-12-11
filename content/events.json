@@ -1,0 +1,422 @@
+{
+ "series": [
+  {
+   "slug": "kleshinski-concert-series",
+   "title": "John Kleshinski Concert Series",
+   "summary": "CMCB's flagship concert series, named for John Kleshinski."
+  },
+  {
+   "slug": "community-conversations",
+   "title": "Community Conversations",
+   "summary": "A speaker series on arts education, community building, equity and health. The 2023-24 series ended in June 2024."
+  },
+  {
+   "slug": "performathon",
+   "title": "Performathon",
+   "summary": "A festival of continuous performances where students showcase their talents and help fundraise for CMCB."
+  },
+  {
+   "slug": "lapin-competition",
+   "title": "Lapin Competition",
+   "summary": "A solo competition where students of all instruments and genres perform for a panel of judges and get feedback."
+  },
+  {
+   "slug": "studio-recitals",
+   "title": "Studio and department recitals",
+   "summary": "End-of-semester recitals by teacher studios and departments, held at Allen Hall."
+  },
+  {
+   "slug": "adult-salon",
+   "title": "Adult Salon",
+   "summary": "A recurring informal performance evening for adult students."
+  },
+  {
+   "slug": "ech-elem-culminating-events",
+   "title": "Early Childhood and Elementary culminating events",
+   "summary": "End-of-semester performances by early childhood and elementary group classes."
+  }
+ ],
+ "events": [
+  {
+   "slug": "william-shipley-winter-2026-showcase",
+   "title": "William Shipley Winter 2026 Showcase",
+   "series": "studio-recitals",
+   "start": "2026-12-02T18:30",
+   "end": "2026-12-02T20:30",
+   "all_day": false,
+   "category": "recital",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "An evening dedicated to showcasing the talents and hard work of young violinists and violists. Bring your family and friends!",
+   "register_url": "",
+   "image": "assets/img/event-william-shipley-winter-2026-showcase.jpg",
+   "image_alt": "Promotional image for William Shipley Winter 2026 Showcase",
+   "old_url": "https://cmcb.org/event/william-shipley-winter-2026-showcase/"
+  },
+  {
+   "slug": "music-therapy-department-concert",
+   "title": "Music Therapy Department Showcase",
+   "series": "",
+   "start": "2026-12-03T18:30",
+   "end": "2026-12-03T20:00",
+   "all_day": false,
+   "category": "recital",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "The Music Therapy Department will be holding an adaptive recital/showcase for and by the clients of our various studios, with special appearances from our music therapy team!",
+   "register_url": "",
+   "image": "assets/img/event-music-therapy-department-concert.jpg",
+   "image_alt": "Promotional image for Music Therapy Department Showcase",
+   "old_url": "https://cmcb.org/event/music-therapy-department-concert/"
+  },
+  {
+   "slug": "kavita-shankar-studio-recital-6",
+   "title": "Kavita Shankar Studio Recital",
+   "series": "studio-recitals",
+   "start": "2026-12-04T18:30",
+   "end": "2026-12-04T20:00",
+   "all_day": false,
+   "category": "recital",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "Join Kavita Shankar’s violin studio for a winter celebration! Violinists of all ages and levels will share what they’ve been working on this semester, from holiday tunes to classical favorites!",
+   "register_url": "",
+   "image": "assets/img/event-kavita-shankar-studio-recital-6.jpg",
+   "image_alt": "Promotional image for Kavita Shankar Studio Recital",
+   "old_url": "https://cmcb.org/event/kavita-shankar-studio-recital-6/"
+  },
+  {
+   "slug": "musical-explorers-concert",
+   "title": "Musical Explorers Concert & Instrument Petting Zoo",
+   "series": "",
+   "start": "2026-12-05T11:00",
+   "end": "2026-12-05T12:30",
+   "all_day": false,
+   "category": "concert",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "Have you dreamed of trying saxophone and never gotten the chance? Are you wondering what class to sign up for in the spring? The Musical Explorers Concert and Instrument Petting Zoo is the event for…",
+   "register_url": "",
+   "image": "assets/img/event-musical-explorers-concert.jpg",
+   "image_alt": "Promotional image for Musical Explorers Concert & Instrument Petting Zoo",
+   "old_url": "https://cmcb.org/event/musical-explorers-concert/"
+  },
+  {
+   "slug": "paulius-studio-recital",
+   "title": "Paulius Pancekauskas Studio Recital",
+   "series": "studio-recitals",
+   "start": "2026-12-07T18:30",
+   "end": "2026-12-07T20:30",
+   "all_day": false,
+   "category": "recital",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "Join us for an inspiring evening of music celebrating the hard work, artistry, and growth of our studio pianists!",
+   "register_url": "",
+   "image": "assets/img/event-paulius-studio-recital.jpg",
+   "image_alt": "Promotional image for Paulius Pancekauskas Studio Recital",
+   "old_url": "https://cmcb.org/event/paulius-studio-recital/"
+  },
+  {
+   "slug": "voice-department-recital-3",
+   "title": "Voice Department Recital",
+   "series": "studio-recitals",
+   "start": "2026-12-08T18:30",
+   "end": "2026-12-08T20:00",
+   "all_day": false,
+   "category": "recital",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "Join the students of the Voice Department for an evening of song!",
+   "register_url": "",
+   "image": "assets/img/event-voice-department-recital-3.jpg",
+   "image_alt": "Promotional image for Voice Department Recital",
+   "old_url": "https://cmcb.org/event/voice-department-recital-3/"
+  },
+  {
+   "slug": "cmcb-gala",
+   "title": "All Together Now: CMCB’s 2026 Annual Benefit!",
+   "series": "",
+   "start": "2026-12-09T19:00",
+   "end": "2026-12-09T21:30",
+   "all_day": false,
+   "category": "benefit",
+   "venue": {
+    "name": "Big Night Live",
+    "address": "110 Causeway St, Boston, MA 02114",
+    "online": false
+   },
+   "cost": "",
+   "summary": "We welcome the pleasure of your company as we toast the success of our Valuing All Voices Capital Campaign and the soon-to-be opening of our new campus in Roxbury—a celebration of all we’ve…",
+   "register_url": "https://givebutter.com/c/cmcb-annual-benefit-2026",
+   "image": "assets/img/event-cmcb-gala.jpg",
+   "image_alt": "Promotional image for All Together Now: CMCB’s 2026 Annual Benefit!",
+   "old_url": "https://cmcb.org/event/cmcb-gala/"
+  },
+  {
+   "slug": "a-winter-celebration-by-vinh-phams-studio",
+   "title": "A Winter Celebration by Vinh Pham’s Studio",
+   "series": "studio-recitals",
+   "start": "2026-12-10T18:30",
+   "end": "2026-12-10T20:00",
+   "all_day": false,
+   "category": "recital",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "Join Vinh Pham’s piano studio for an end-of-semester musical celebration!",
+   "register_url": "",
+   "image": "assets/img/event-a-winter-celebration-by-vinh-phams-studio.jpg",
+   "image_alt": "Promotional image for A Winter Celebration by Vinh Pham’s Studio",
+   "old_url": "https://cmcb.org/event/a-winter-celebration-by-vinh-phams-studio/"
+  },
+  {
+   "slug": "piano-department-recital-4",
+   "title": "Piano Department Recital",
+   "series": "studio-recitals",
+   "start": "2026-12-11T18:00",
+   "end": "2026-12-11T19:30",
+   "all_day": false,
+   "category": "recital",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "This recital will bring together students and families across the piano department to celebrate the fall semester!",
+   "register_url": "",
+   "image": "assets/img/event-piano-department-recital-4.jpg",
+   "image_alt": "Promotional image for Piano Department Recital",
+   "old_url": "https://cmcb.org/event/piano-department-recital-4/"
+  },
+  {
+   "slug": "ensembles-event",
+   "title": "Ensembles Event",
+   "series": "",
+   "start": "2026-12-12T15:30",
+   "end": "2026-12-12T17:00",
+   "all_day": false,
+   "category": "concert",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "Join Ayersmith for a short program of classic rock tunes!",
+   "register_url": "",
+   "image": "assets/img/event-ensembles-event.jpg",
+   "image_alt": "Promotional image for Ensembles Event",
+   "old_url": "https://cmcb.org/event/ensembles-event/"
+  },
+  {
+   "slug": "yj-jeon-studio-recital-2",
+   "title": "YJ Jeon Studio Recital",
+   "series": "studio-recitals",
+   "start": "2026-12-14T18:30",
+   "end": "2026-12-14T20:00",
+   "all_day": false,
+   "category": "recital",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "Join Yu-Jung Jeon’s Studio Piano Recital to celebrate our students’ progress and love of music!",
+   "register_url": "",
+   "image": "assets/img/event-yj-jeon-studio-recital-2.jpg",
+   "image_alt": "Promotional image for YJ Jeon Studio Recital",
+   "old_url": "https://cmcb.org/event/yj-jeon-studio-recital-2/"
+  },
+  {
+   "slug": "ech-elem-culminating-event-1-2",
+   "title": "ECH/ELEM Culminating Event 1",
+   "series": "ech-elem-culminating-events",
+   "start": "2026-12-15T17:00",
+   "end": "2026-12-15T18:30",
+   "all_day": false,
+   "category": "concert",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "Join the Early Childhood and Elementary Department for their Winter Culminating Events!",
+   "register_url": "",
+   "image": "assets/img/event-ech-elem-culminating-event-1-2.jpg",
+   "image_alt": "Promotional image for ECH/ELEM Culminating Event 1",
+   "old_url": "https://cmcb.org/event/ech-elem-culminating-event-1-2/"
+  },
+  {
+   "slug": "adult-salon-3",
+   "title": "Adult Salon",
+   "series": "adult-salon",
+   "start": "2026-12-16T18:30",
+   "end": "2026-12-16T20:00",
+   "all_day": false,
+   "category": "recital",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "It’s never too late to become a star! Join us for our bi-annual adult salon, showcasing the talents of our students aged 18+. Come for the music and stay for the wine and cheese!",
+   "register_url": "",
+   "image": "assets/img/event-adult-salon-3.jpg",
+   "image_alt": "Promotional image for Adult Salon",
+   "old_url": "https://cmcb.org/event/adult-salon-3/"
+  },
+  {
+   "slug": "ech-elem-culminating-event-2-2",
+   "title": "ECH/ELEM Culminating Event 2",
+   "series": "ech-elem-culminating-events",
+   "start": "2026-12-17T17:00",
+   "end": "2026-12-17T18:30",
+   "all_day": false,
+   "category": "concert",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "Join the Early Childhood and Elementary Department for their Winter Culminating Events!",
+   "register_url": "",
+   "image": "assets/img/event-ech-elem-culminating-event-2-2.jpg",
+   "image_alt": "Promotional image for ECH/ELEM Culminating Event 2",
+   "old_url": "https://cmcb.org/event/ech-elem-culminating-event-2-2/"
+  },
+  {
+   "slug": "alexander-morollo-studio-recital-3",
+   "title": "Alexander Morollo Studio Recital",
+   "series": "studio-recitals",
+   "start": "2026-12-18T18:00",
+   "end": "2026-12-18T19:30",
+   "all_day": false,
+   "category": "recital",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "Please join us for an evening of music that showcases the great work our students have done throughout this semester!",
+   "register_url": "",
+   "image": "assets/img/event-alexander-morollo-studio-recital-3.jpg",
+   "image_alt": "Promotional image for Alexander Morollo Studio Recital",
+   "old_url": "https://cmcb.org/event/alexander-morollo-studio-recital-3/"
+  },
+  {
+   "slug": "janet-underhill-studio-recital",
+   "title": "Janet Underhill Studio Recital",
+   "series": "studio-recitals",
+   "start": "2026-12-19T15:30",
+   "end": "2026-12-19T17:00",
+   "all_day": false,
+   "category": "recital",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false,
+    "unknown": true
+   },
+   "cost": "",
+   "summary": "Join the students of Janet Underhill as they present what they have been working on in the fall semester!",
+   "register_url": "",
+   "image": "assets/img/event-janet-underhill-studio-recital.jpg",
+   "image_alt": "Promotional image for Janet Underhill Studio Recital",
+   "old_url": "https://cmcb.org/event/janet-underhill-studio-recital/"
+  },
+  {
+   "slug": "performathon-2027-01-29",
+   "title": "Performathon",
+   "series": "performathon",
+   "start": "2027-01-29T00:00",
+   "end": "2027-02-01T23:59",
+   "all_day": true,
+   "category": "special",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "What is Performathon? Performathon is a festival of continuous performances where students showcase their talents and help fundraise for the organization.",
+   "register_url": "",
+   "image": "assets/img/event-performathon-2027-01-29.jpg",
+   "image_alt": "Promotional image for Performathon",
+   "old_url": "https://cmcb.org/event/performathon/2027-01-29/"
+  },
+  {
+   "slug": "lapin-competition-preliminary-round-2",
+   "title": "Lapin Competition Preliminary Round",
+   "series": "lapin-competition",
+   "start": "2027-02-27T09:00",
+   "end": "2027-02-27T18:00",
+   "all_day": false,
+   "category": "special",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "Our signature Performing Musician event , the Lapin Competition gives students of all instruments and genres the opportunity to present solo works (with or without accompaniment) to a panel of…",
+   "register_url": "",
+   "image": "assets/img/event-lapin-competition-preliminary-round-2.jpg",
+   "image_alt": "Promotional image for Lapin Competition Preliminary Round",
+   "old_url": "https://cmcb.org/event/lapin-competition-preliminary-round-2/"
+  },
+  {
+   "slug": "performathon-2028-01-28",
+   "title": "Performathon",
+   "series": "performathon",
+   "start": "2028-01-28T00:00",
+   "end": "2028-01-31T23:59",
+   "all_day": true,
+   "category": "special",
+   "venue": {
+    "name": "Allen Hall",
+    "address": "34 Warren Ave, Boston, MA 02116",
+    "online": false
+   },
+   "cost": "",
+   "summary": "What is Performathon? Performathon is a festival of continuous performances where students showcase their talents and help fundraise for the organization.",
+   "register_url": "",
+   "image": "assets/img/event-performathon-2027-01-29.jpg",
+   "image_alt": "Promotional image for Performathon",
+   "old_url": "https://cmcb.org/event/performathon/2028-01-28/"
+  }
+ ]
+}

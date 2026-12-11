@@ -1,0 +1,571 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T01:27:58-05:00",
+  "title": "Design System: CMCB Concept Site",
+  "extensions": {
+    "colorMeta": {
+      "cmcb-yellow": {
+        "role": "primary",
+        "displayName": "CMCB Yellow",
+        "canonical": "#ffcd00",
+        "tonalRamp": [
+          "#190600",
+          "#391f00",
+          "#5d3b00",
+          "#845900",
+          "#a77b00",
+          "#c6a122",
+          "#e5c66f",
+          "#ffedab"
+        ]
+      },
+      "lamp-yellow": {
+        "role": "primary",
+        "displayName": "Lamp Yellow",
+        "canonical": "#ffe27a",
+        "tonalRamp": [
+          "#140900",
+          "#322300",
+          "#544000",
+          "#775e00",
+          "#9a8015",
+          "#b9a458",
+          "#dac98c",
+          "#fcefbf"
+        ]
+      },
+      "iron": {
+        "role": "neutral",
+        "displayName": "Iron",
+        "canonical": "#1b1a17",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423f",
+          "#62615e",
+          "#83827f",
+          "#a6a5a2",
+          "#cac9c6",
+          "#efeeec"
+        ]
+      },
+      "iron-2": {
+        "role": "neutral",
+        "displayName": "Iron 2",
+        "canonical": "#34312b",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#44423d",
+          "#64615b",
+          "#85827b",
+          "#a7a59f",
+          "#cbc9c4",
+          "#f0eeea"
+        ]
+      },
+      "brick": {
+        "role": "secondary",
+        "displayName": "Brick",
+        "canonical": "#8a3a2b",
+        "tonalRamp": [
+          "#1d0100",
+          "#41150c",
+          "#692d22",
+          "#934839",
+          "#b86959",
+          "#d69182",
+          "#f4b9ac",
+          "#ffe2d7"
+        ]
+      },
+      "brick-2": {
+        "role": "secondary",
+        "displayName": "Brick Light",
+        "canonical": "#a14834",
+        "tonalRamp": [
+          "#1e0000",
+          "#431208",
+          "#6c2b1d",
+          "#974533",
+          "#bc6753",
+          "#da8f7d",
+          "#f8b7a8",
+          "#ffe1d4"
+        ]
+      },
+      "brick-ink": {
+        "role": "secondary",
+        "displayName": "Brick Ink",
+        "canonical": "#fff4e2",
+        "tonalRamp": [
+          "#0e0b06",
+          "#29241c",
+          "#484136",
+          "#696052",
+          "#8a8172",
+          "#aca497",
+          "#cfc8bd",
+          "#f3eee5"
+        ]
+      },
+      "window-brick": {
+        "role": "secondary",
+        "displayName": "Window Brick",
+        "canonical": "#5a281d",
+        "tonalRamp": [
+          "#180503",
+          "#391c15",
+          "#5e362d",
+          "#855246",
+          "#a87366",
+          "#c8988d",
+          "#e7beb5",
+          "#ffe6de"
+        ]
+      },
+      "cornice": {
+        "role": "secondary",
+        "displayName": "Cornice",
+        "canonical": "#3a1a12",
+        "tonalRamp": [
+          "#150705",
+          "#341f1a",
+          "#563a33",
+          "#7a574e",
+          "#9d786f",
+          "#bd9c94",
+          "#dec2bb",
+          "#ffe9e3"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "canonical": "#f3ede2",
+        "tonalRamp": [
+          "#0d0b08",
+          "#272520",
+          "#45413b",
+          "#656158",
+          "#878279",
+          "#a9a49c",
+          "#ccc9c2",
+          "#f1eee9"
+        ]
+      },
+      "stone-2": {
+        "role": "neutral",
+        "displayName": "Stone 2",
+        "canonical": "#e6ddcc",
+        "tonalRamp": [
+          "#0e0b06",
+          "#29241c",
+          "#474136",
+          "#686053",
+          "#898173",
+          "#aba498",
+          "#cec8be",
+          "#f2eee6"
+        ]
+      },
+      "limestone-edge": {
+        "role": "neutral",
+        "displayName": "Limestone Edge",
+        "canonical": "#c7b48c",
+        "tonalRamp": [
+          "#110a01",
+          "#2d240f",
+          "#4d4025",
+          "#6f5f3d",
+          "#91805d",
+          "#b2a385",
+          "#d4c8ae",
+          "#f7eed9"
+        ]
+      },
+      "mortar": {
+        "role": "neutral",
+        "displayName": "Mortar",
+        "canonical": "#efe3cb",
+        "tonalRamp": [
+          "#0e0b04",
+          "#2a2419",
+          "#494132",
+          "#6a604d",
+          "#8b816d",
+          "#ada492",
+          "#d0c8b9",
+          "#f4eee2"
+        ]
+      },
+      "pavement": {
+        "role": "neutral",
+        "displayName": "Pavement",
+        "canonical": "#cfc6b4",
+        "tonalRamp": [
+          "#0e0b06",
+          "#29251c",
+          "#474136",
+          "#686052",
+          "#898172",
+          "#aba497",
+          "#cec8bd",
+          "#f2eee5"
+        ]
+      },
+      "brass": {
+        "role": "neutral",
+        "displayName": "Brass",
+        "canonical": "#c9a35a",
+        "tonalRamp": [
+          "#150800",
+          "#342100",
+          "#573d00",
+          "#7c5b11",
+          "#9e7d3a",
+          "#bea16a",
+          "#dec699",
+          "#ffecc9"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#55524b",
+        "tonalRamp": [
+          "#0c0b08",
+          "#272521",
+          "#44423c",
+          "#64615a",
+          "#85827b",
+          "#a7a59f",
+          "#cbc9c4",
+          "#f0eeea"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d9d1c2",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251d",
+          "#464138",
+          "#676054",
+          "#888175",
+          "#aaa499",
+          "#cec8bf",
+          "#f2eee6"
+        ]
+      },
+      "ivy": {
+        "role": "tertiary",
+        "displayName": "Ivy",
+        "canonical": "#2f6b4f",
+        "tonalRamp": [
+          "#001006",
+          "#092c1d",
+          "#204c37",
+          "#386e54",
+          "#599074",
+          "#83b199",
+          "#aed4bf",
+          "#d9f7e6"
+        ]
+      },
+      "amber-few": {
+        "role": "tertiary",
+        "displayName": "Amber Few",
+        "canonical": "#8a5a00",
+        "tonalRamp": [
+          "#180600",
+          "#381e00",
+          "#5c3900",
+          "#83570c",
+          "#a67837",
+          "#c59d68",
+          "#e5c398",
+          "#ffeac8"
+        ]
+      },
+      "signal": {
+        "role": "tertiary",
+        "displayName": "Signal Red",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#260000",
+          "#4f0000",
+          "#7c130e",
+          "#ab2c23",
+          "#d35245",
+          "#f08072",
+          "#ffad9f",
+          "#ffd9cd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1; Archivo 900 at 125% stretch (CSS font-stretch)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "H3, card, row and footer headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text, 68ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav, buttons, pills, chips, plaque terms."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Record facts: dates, prices, counts, stats, house numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "window-glow",
+        "value": "0 0 26px 6px rgba(255,214,90,.55)",
+        "purpose": "Lit event window only (live or today)."
+      },
+      {
+        "name": "focus-halo",
+        "value": "outline:3px solid #1b1a17; outline-offset:3px; box-shadow:0 0 0 7px #ffcd00",
+        "purpose": "Every focusable element."
+      },
+      {
+        "name": "pressed-inset",
+        "value": "inset 0 0 0 2px #1b1a17",
+        "purpose": "Selected donation amount."
+      },
+      {
+        "name": "nav-current",
+        "value": "inset 0 -3px 0 #1b1a17",
+        "purpose": "Current masthead nav item."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-house",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Single easing for all transitions."
+      },
+      {
+        "name": "lift",
+        "value": "transform .18s; translateY(-2px) on hover, 0 on active",
+        "purpose": "Doors and buttons."
+      },
+      {
+        "name": "row-tint",
+        "value": "background-color .2s",
+        "purpose": "Result row hover."
+      },
+      {
+        "name": "window-state",
+        "value": "background-color, box-shadow, color 1.2s",
+        "purpose": "Event window state changes."
+      },
+      {
+        "name": "switch-on",
+        "value": "keyframes switchon 1.1s, .3s delay",
+        "purpose": "Lit window flickers on once at load."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce removes all transitions and animations",
+        "purpose": "Accessibility floor."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-collapse",
+        "value": "1060px"
+      },
+      {
+        "name": "block-2col",
+        "value": "1000px"
+      },
+      {
+        "name": "one-column",
+        "value": "860px"
+      },
+      {
+        "name": "stoop-stack",
+        "value": "700px"
+      },
+      {
+        "name": "block-1col",
+        "value": "560px"
+      },
+      {
+        "name": "compact-header",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Door (primary)",
+      "kind": "button",
+      "refersTo": "door-primary",
+      "description": "Arched-top primary action; yellow on white or dark grounds.",
+      "html": "<a class=\"ds-door\" href=\"#\">Find a class</a>",
+      "css": ".ds-door{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:13px 22px 10px;font:800 16.5px/1.1 var(--text,'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif);text-decoration:none;border:3px solid #1b1a17;border-radius:999px 999px 4px 4px;background:#ffcd00;color:#1b1a17;cursor:pointer;transition:transform .18s cubic-bezier(.16,1,.3,1),background-color .18s cubic-bezier(.16,1,.3,1)}.ds-door:hover{transform:translateY(-2px)}.ds-door:active{transform:translateY(0)}.ds-door:focus-visible{outline:3px solid #1b1a17;outline-offset:3px;box-shadow:0 0 0 7px #ffcd00}"
+    },
+    {
+      "name": "Door (dark)",
+      "kind": "button",
+      "refersTo": "door-dark",
+      "description": "Iron door with yellow text, for yellow grounds such as the masthead.",
+      "html": "<div style=\"background:#ffcd00;padding:16px\"><a class=\"ds-door-dark\" href=\"#\">Register</a></div>",
+      "css": ".ds-door-dark{display:inline-flex;align-items:center;min-height:46px;padding:13px 22px 10px;font:800 16.5px/1.1 var(--text,'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif);text-decoration:none;border:3px solid #1b1a17;border-radius:999px 999px 4px 4px;background:#1b1a17;color:#ffcd00;transition:transform .18s cubic-bezier(.16,1,.3,1)}.ds-door-dark:hover{transform:translateY(-2px)}.ds-door-dark:active{transform:translateY(0)}.ds-door-dark:focus-visible{outline:3px solid #1b1a17;outline-offset:3px;box-shadow:0 0 0 7px #ffcd00}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Square-cornered white button with the same iron border.",
+      "html": "<a class=\"ds-btn\" href=\"#\">All news</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;font:800 16.5px/1.1 var(--text,'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif);text-decoration:none;border:3px solid #1b1a17;border-radius:4px;background:#fff;color:#1b1a17;transition:transform .18s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{transform:translateY(-2px)}.ds-btn:active{transform:translateY(0)}.ds-btn:focus-visible{outline:3px solid #1b1a17;outline-offset:3px;box-shadow:0 0 0 7px #ffcd00}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Capsule filters; pressed inverts to iron with yellow text.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Everyone</button><button class=\"ds-chip\" aria-pressed=\"false\">Faculty</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{font:700 15px var(--text,'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif);min-height:44px;padding:8px 16px;border:2px solid #1b1a17;border-radius:999px;background:#fff;color:#1b1a17;cursor:pointer}.ds-chip[aria-pressed=true]{background:#1b1a17;color:#ffcd00}.ds-chip:focus-visible{outline:3px solid #1b1a17;outline-offset:3px;box-shadow:0 0 0 7px #ffcd00}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Availability with a dot and a word; colour never stands alone.",
+      "html": "<span class=\"ds-pill ds-open\">Open</span> <span class=\"ds-pill ds-wait\">Waitlist</span> <span class=\"ds-pill ds-closed\">Closed</span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--text,'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif);padding:6px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}.ds-pill::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}.ds-open{color:#2f6b4f}.ds-wait{color:#55524b;border-style:dashed}.ds-closed{color:#b3261e}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "White field, 2px iron border, label above.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input type=\"email\" placeholder=\"you@example.org\"></label>",
+      "css": ".ds-field{display:grid;gap:6px;font:700 17px var(--text,'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif);color:#1b1a17}.ds-field input{font:400 17px var(--text,'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif);min-height:48px;padding:10px 12px;border:2px solid #1b1a17;border-radius:4px;background:#fff;color:#1b1a17}.ds-field input:focus-visible{outline:3px solid #1b1a17;outline-offset:3px;box-shadow:0 0 0 7px #ffcd00}.ds-field input[aria-invalid=true]{border-color:#b3261e}"
+    },
+    {
+      "name": "Masthead Nav",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Yellow masthead with a 4px iron base; current item tinted with an iron underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Learn</a><a href=\"#\">Music Therapy</a><a href=\"#\">Events</a><a href=\"#\">About</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:2px 4px;background:#ffcd00;border-bottom:4px solid #1b1a17;padding:10px 16px}.ds-nav a{display:block;padding:10px 12px;font:700 16.5px var(--text,'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif);color:#1b1a17;text-decoration:none;border-radius:4px}.ds-nav a:hover,.ds-nav a[aria-current]{background:rgba(27,26,23,.12)}.ds-nav a[aria-current]{box-shadow:inset 0 -3px 0 #1b1a17}.ds-nav a:focus-visible{outline:3px solid #1b1a17;outline-offset:3px;box-shadow:0 0 0 7px #ffcd00}"
+    },
+    {
+      "name": "Plaque",
+      "kind": "card",
+      "refersTo": "plaque",
+      "description": "Limestone fact panel on every record; values in Young Serif.",
+      "html": "<dl class=\"ds-plaque\"><div><dt>Ages</dt><dd>5 months to adult</dd></div><div><dt>Lessons from</dt><dd>$61</dd></div></dl>",
+      "css": ".ds-plaque{margin:0;background:#f3ede2;color:#1b1a17;border:2px solid #c7b48c;border-radius:3px;padding:10px 12px;display:grid;gap:4px;max-width:16rem;font-family:var(--text,'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif)}.ds-plaque div{border-bottom:1px dotted #b9a983;padding-bottom:5px}.ds-plaque div:last-child{border:0}.ds-plaque dt{font-weight:700;font-size:13.5px;color:#5c4a2a}.ds-plaque dd{margin:0;font:400 16px/1.3 var(--num,'Young Serif',Georgia,serif)}"
+    },
+    {
+      "name": "Result Row",
+      "kind": "card",
+      "refersTo": "result-row",
+      "description": "Whole-row link in the finder; hovers to stone; price in Young Serif.",
+      "html": "<div class=\"ds-row\"><h3><a href=\"#\">Tiny Tunes</a></h3><p>Ages 0-3 · Saturdays</p><span class=\"ds-price\"><b>$480</b>per semester</span></div>",
+      "css": ".ds-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:16px 18px;border:2px solid #1b1a17;border-radius:4px;background:#fff;color:#1b1a17;font-family:var(--text,'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif);transition:background-color .2s cubic-bezier(.16,1,.3,1)}.ds-row:hover{background:#f3ede2}.ds-row h3{margin:0;font:800 1.2rem/1.04 var(--display,'Archivo','Arial Narrow',sans-serif);letter-spacing:-.02em}.ds-row h3 a{color:inherit;text-decoration:none}.ds-row h3 a::after{content:'';position:absolute;inset:0}.ds-row p{margin:0;grid-column:1;font-size:15.5px;color:#55524b}.ds-price{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-size:14px}.ds-price b{display:block;font:400 1.35rem var(--num,'Young Serif',Georgia,serif)}"
+    },
+    {
+      "name": "Event Window",
+      "kind": "custom",
+      "refersTo": "window-event",
+      "description": "Signature: events as brick windows, lit when today, always with the written date.",
+      "html": "<div class=\"ds-win\"><div class=\"ds-when\">Dec<b>11</b>Fri</div><div><h3>Piano Department Recital</h3><p>6 pm · Allen Hall</p><p class=\"ds-state\">Today</p></div></div>",
+      "css": ".ds-win{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:16px;background:#5a281d;color:#f6ecdb;border-top:8px solid #3a1a12;font-family:var(--text,'Atkinson Hyperlegible Next','Segoe UI',system-ui,sans-serif);max-width:22rem}.ds-when{display:grid;justify-items:center;width:4.8rem;padding:8px 4px 6px;font:400 13px/1.05 var(--num,'Young Serif',Georgia,serif);text-align:center;background:#ffe27a;color:#1b1a17;border:5px solid #efe3cb;box-shadow:0 0 26px 6px rgba(255,214,90,.55)}.ds-when b{font-size:1.8rem;font-weight:400}.ds-win h3{margin:0 0 4px;font:900 1.2rem/1.04 var(--display,'Archivo','Arial Narrow',sans-serif)}.ds-win p{margin:0;font-size:15.5px}.ds-state{font-size:13.5px;font-weight:800;margin-top:6px;color:#f3d77a}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Open House on Warren Avenue",
+    "overview": "**Creative North Star: \"Open House on Warren Avenue\"**\n\nThe site is a real South End block with its doors open. CMCB yellow is the sky and the paint on every front door; warm brick in two tones builds the facades that give sections their identity; iron-black is the railing, used for every rule, border and focus ring. Facts sit on limestone plaques set in a transom serif. The page ground stays white, so colour comes from whole fields of yellow and brick, never from a tinted paper ground.\n\nDensity is civic rather than editorial: big wide headlines, plain highly legible text at 18px, generous touch targets (44 to 64px), and records that show their facts in a fixed plaque band. Depth comes from flat fields, thick iron borders and architectural silhouettes (arched door tops, cornices, dentil strips, a sidewalk), not from shadows. Light is reserved for meaning: a lamp-yellow glow appears only on things happening now.",
+    "keyCharacteristics": [
+      "Yellow owns whole fields (masthead, sky band, primary doors); it is never a thin accent.",
+      "Iron-black (#1b1a17) borders at 2-4px carry structure; 4px iron top rules open sidebars, stats and ruled bands.",
+      "Every primary action is a door: an arched-top button.",
+      "Numbers, dates and prices are set in Young Serif; everything else in Archivo (display) or Atkinson Hyperlegible Next (text).",
+      "Flat by default; the only blurred light is the lit-window glow."
+    ],
+    "rules": [
+      {
+        "name": "The Painted Field Rule",
+        "body": "Yellow appears as a whole field or a whole door, with iron on it. It is not used for thin decorative lines, except as the 3px underline of a story type tag and the 8px top bar of a text-only lead story.",
+        "section": "colors"
+      },
+      {
+        "name": "The Glow Means Now Rule",
+        "body": "Lamp yellow and the window glow mark only live or current things (today's events, the hovered door you are about to enter). Nothing static glows.",
+        "section": "colors"
+      },
+      {
+        "name": "The White Ground Rule",
+        "body": "The page ground is white. Stone is for plaques and occasional bands, not for the page.",
+        "section": "colors"
+      },
+      {
+        "name": "The House Number Rule",
+        "body": "A number, date or price that is a fact of a record is set in Young Serif. Running prose keeps its numbers in the text face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Wide-Black Rule",
+        "body": "Headlines are Archivo 800-900 between 100% and 125% stretch, tightened to -0.02em, balanced wrap. No other display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Block Rule",
+        "body": "Surfaces stay flat. If something needs to stand out, change its material or thicken its iron border; do not lift it.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put a door-shaped button (999px 999px 4px 4px) on every primary action, yellow on white or dark grounds and iron on yellow grounds.",
+      "**Do** set record facts (dates, prices, counts, ages) in Young Serif on a stone plaque with limestone-edge borders.",
+      "**Do** use iron borders at 2px for controls, 3px for buttons, 4px for section rules.",
+      "**Do** show unknown or unconfirmed values with a small slate \"(unknown)\" marker rather than inventing a number.",
+      "**Do** keep every touch target at least 44px tall and keep the iron-and-yellow double focus ring.",
+      "**Do** keep motion to short transforms and colour changes on the house easing (cubic-bezier(.16,1,.3,1)) and drop all of it under prefers-reduced-motion."
+    ],
+    "donts": [
+      "**Don't** use a tinted cream page ground; the ground is white and stone is only for plaques and bands.",
+      "**Don't** add drop shadows to cards, rows or buttons; the only blurred light is the lit-window glow.",
+      "**Don't** use lamp yellow or the glow on anything that is not live or current.",
+      "**Don't** signal state with colour alone; pills and windows always carry a word.",
+      "**Don't** replace the CMCB logo or shift the yellow away from #ffcd00.",
+      "**Don't** introduce a fourth typeface or set headlines in the text face."
+    ]
+  }
+}

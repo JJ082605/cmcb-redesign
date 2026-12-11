@@ -1,0 +1,1541 @@
+[
+ {
+  "slug": "cmcb-at-bls",
+  "old_slug": "",
+  "title": "CMCB at BLS",
+  "summary": "Private and semi-private music lessons at Boston Latin School. Open to the public; BLS students get priority for lesson times.",
+  "description_html": "<p><strong>CMCB at BLS</strong></p>\n<p>CMCB has a longstanding partnership with Boston Latin School, and is proud to offer music lessons on-site at BLS. While lessons at BLS are open to the public, BLS students have priority for lesson times, and the unique opportunity to work with our world-class faculty directly at your school! </p>\n<ul><li>Lessons offered in your school, starting right after classes end!</li><li>Priority on lesson times</li><li>The opportunity to take semi-private lessons with a friend!</li><li>The ability to apply for CMCB’s generous <a href=\"/register/financial-aid/\">financial aid</a> packages</li><li>Access to all of CMCB’s student benefits, including free concerts, events, competitions, and more!</li></ul>\n<ul><li><a href=\"/about/people/ting-chang/\">Ting Chang</a>, clarinet</li><li><a href=\"/about/people/katedavison/\">Kate Davison</a>, flute</li><li><a href=\"/about/people/andrew-gretzinger/\">Andrew Gretzinger</a>, violin and viola</li><li><a href=\"/about/people/travis-rowland/\">Travis Rowland</a>, percussion and mallets</li><li><a href=\"/about/people/kavita-shankar/\">Kavita Shankar</a>, violin and viola</li><li><a href=\"/about/people/kevin-mclean-sullivan/\">Kevin Sullivan</a>, cello and bass</li><li><a href=\"/about/people/janet-underhill/\">Janet Underhill</a>, bassoon</li></ul>\n<p><strong>Programs at BLS</strong></p>\n<p><strong><em>Private Lessons</em></strong> – individual 1:1 lessons with a phenomenal musician and educator. An incredible opportunity to grow as a musician and achieve your musical goals!</p>\n<p><strong><em>Semi-Private Lessons</em></strong> – sign up with a friend or classmate on the same instrument for a more affordable group lesson experience!</p>",
+  "ages": {
+   "min": null,
+   "max": null,
+   "label": "Boston Latin School students have priority; open to the public"
+  },
+  "format": "private",
+  "instruments": [
+   "clarinet",
+   "flute",
+   "violin",
+   "viola",
+   "percussion",
+   "cello",
+   "bass",
+   "bassoon"
+  ],
+  "department": "winds-brass-percussion",
+  "level": "all",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [
+   "Lessons in your school, starting right after classes end",
+   "Priority on lesson times for BLS students",
+   "Semi-private lessons with a friend or classmate on the same instrument",
+   "Eligible to apply for CMCB financial aid",
+   "Access to all CMCB student benefits, including free concerts, events and competitions"
+  ],
+  "materials": "",
+  "performance": "",
+  "location": "Boston Latin School",
+  "price": {
+   "amount": "$61",
+   "unit": "per 30-minute private lesson ($88.50 for 45 minutes, $116.75 for 60 minutes; semi-private $37.50 per student for 45 minutes, $50 for 60 minutes)",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [],
+  "register_url": "https://forms.monday.com/forms/86b1f13b89af25949ceee0351d6dcb5b?r=use1",
+  "faq": [],
+  "image": "",
+  "image_alt": "",
+  "stale_note": "Live page has no schedule, days or room. A duplicate of this page also exists at /cmcb-at-bls/."
+ },
+ {
+  "slug": "pathways-intensive",
+  "old_slug": "",
+  "title": "Pathways Intensive",
+  "summary": "A full-year Saturday program for teens who love music: four pathways, monthly themes, performances and a personal choice project.",
+  "description_html": "<p><strong>Music </strong>is more than what you <strong>play, </strong>it is how you <strong>connect, create, </strong>and <strong>express </strong>your <strong>authentic self.</strong></p>\n<p>Designed for students who <strong>truly love </strong>music<strong>, </strong>Pathways Intensive offers a <strong>one-of-a-kind opportunity </strong>to grow as a musician, collaborator, and creative thinker.</p>\n<p><strong>Expand Your Artistry Through Our Four Core Pathways:</strong></p>\n<p><strong>Performing Musician </strong><strong>– </strong>Elevate your performance skills through focused study of musicianship, engage in masterclasses, and discover new opportunities to share your musical skills.</p>\n<p><strong>Community Musician </strong><strong>–</strong> Build meaningful connections through music, collaborate with peers, and engage in community-centered events.</p>\n<p><strong>Citizen Musician</strong> – Spark dialogue and respond to the world around you by creating and sharing music rooted in real-world perspectives.</p>\n<p><strong>Musical Explorer</strong> – Expand your musicianship by adding new technologies, instruments, and genres to your repertoire.</p>\n<p><strong>Exclusive Discounts!</strong> Students enrolled in this program are eligible for 50% off ANY of our other Saturday group classes and ensembles, including Musicianship Essentials for Explorers, Intermediate Musicianship: Harmony Through History, and CMCB Orchestra</p>\n<p><a href=\"https://drive.google.com/file/d/1ibYsPisT1LIhVgtlGcP2uIHWcma-8EoI/view?usp=sharing\">Click here to see a sample monthly schedule!</a></p>",
+  "ages": {
+   "min": 12,
+   "max": 18,
+   "label": "Ages 12–18"
+  },
+  "format": "group-class",
+  "instruments": [],
+  "department": "jazz-popular-tech",
+  "level": "all",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [
+   "Monthly Themes: Each month focuses on different activities designed to connect to all four Pathways as well as the interests and experiences of the students in the program.",
+   "Unique Performance Opportunities: Students will not only gain experience playing music for an audience – they will also learn how to guide audience members towards a deeper listening experience, design programs and performances spaces focused on removing barriers, and create opportunities for dialog and audience interaction",
+   "Personal Choice Projects: The year concludes with each student completing a personal choice project focused on their areas of interest. Create an original composition, design a presentation on a favorite piece of music, or use your music to support a cause you are passionate about – the possibilities are endless!"
+  ],
+  "materials": "",
+  "performance": "Students end the year with a personal choice project.",
+  "location": {
+   "value": "South End",
+   "unknown": true
+  },
+  "price": {
+   "amount": "$685",
+   "unit": "per full year",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "2026–27 full year",
+    "day": "Saturday",
+    "time": "2:00–3:00 pm",
+    "start": "2026-09-12",
+    "end": "2027-06-05",
+    "weeks": null,
+    "instructor": "Kevin Sullivan",
+    "capacity": null,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#EventID=3024530"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#EventID=3024530",
+  "faq": [],
+  "image": "",
+  "image_alt": "",
+  "stale_note": "Live page says registration is \"now open\" although the year began on Sept. 12, 2026. It gives no location. The tuition page says grades 6–12; this page says ages 12–18."
+ },
+ {
+  "slug": "musical-explorers-string-and-sing",
+  "old_slug": "",
+  "title": "Musical Explorers: String and Sing!",
+  "summary": "A group class for ages 4–7 that mixes violin and viola with singing, solfege and ear training.",
+  "description_html": "<p>This class guides our students into a wonderful exploration of two major musical families offered at CMCB! <strong>Each student will have the opportunity to explore their artistry, find their voice, and perform some fun and easy tunes.</strong></p>\n<p>Students will focus on violin and viola, but learn about all the orchestral string instruments. Students will also sing a range of music and learn solfege, music literacy, and ear training which will directly help their string playing as well!</p>\n<p>This class will also prepare our students with music fundamentals including pitch, rhythm, harmony, composition, improvisation and ensemble playing. This class can also lead to wonderful opportunities of growth as a community in which students can graduate into semi-private lessons with a new friend from class, transition into their own individual private lessons or to one of our very popular group classes.</p>\n<p>Our <strong>Musical Explorers </strong>classes give students the opportunity to try out a range of instruments. They’re perfect for students brand new to music-making, who don’t know what instrument they want to focus on yet (or who want to try out a range of them!)</p>",
+  "ages": {
+   "min": 4,
+   "max": 7,
+   "label": "Ages 4–7"
+  },
+  "format": "group-class",
+  "instruments": [
+   "violin",
+   "viola",
+   "voice"
+  ],
+  "department": "strings",
+  "level": "beginner",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [
+   "Start Playing Right Away: From the very first class, students will create, read, and perform music.",
+   "Hands-On Learning: Over the first few weeks, students will explore the basics of string playing and singing, including string names, finger positions, and solfege.",
+   "Practice at Home: Students should take their instruments home for extra practice. The more they practice, the better they’ll become!",
+   "Exciting Finale: Students will perform their favorite music in a Culminating Event, with additional performance opportunities available at CMCB."
+  ],
+  "materials": "",
+  "performance": "A culminating event each semester, plus other performance opportunities at CMCB.",
+  "location": "Roxbury",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Saturday",
+    "time": "11:00–11:45 am",
+    "start": "",
+    "end": "",
+    "weeks": 16,
+    "instructor": "Kavita Shankar",
+    "capacity": null,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=326676"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=326676",
+  "faq": [],
+  "image": "assets/img/program-musical-explorers-string-and-sing.jpg",
+  "image_alt": "Students and teachers in the Musical Explorers: String and Sing! program at Community Music Center of Boston",
+  "stale_note": "Live page says \"Spring enrollment\" but gives no dates, year or class size."
+ },
+ {
+  "slug": "beginning-violin",
+  "old_slug": "",
+  "title": "Beginning Violin",
+  "summary": "A small group class for ages 4–7 that teaches violin technique, rhythm, ear training and basic note reading.",
+  "description_html": "<p>Introduce your child to the magic of violin in this engaging introductory class! This small group class introduces young students to the string family, focusing on violin technique, rhythm, ear training, and basic note reading. Taught by Kavita Shankar, students will begin playing simple songs while building a strong foundation for future private lessons or ensembles. Instruments are required for home practice and can be rented through CMCB. Class size is limited to 5 students.</p>",
+  "ages": {
+   "min": 4,
+   "max": 7,
+   "label": "Ages 4–7"
+  },
+  "format": "group-class",
+  "instruments": [
+   "violin"
+  ],
+  "department": "strings",
+  "level": "beginner",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [
+   "Start Playing Right Away : From the first class, students will create, read, and perform music.",
+   "Hands-On Learning : Over the first few weeks, students will build essential musical skills like note recognition, rhythm, and technique through engaging, interactive activities.",
+   "Practice at Home : Students are encouraged skills learned in class to continue developing their musicianship.",
+   "Exciting Finale : Each semester concludes with an in-class performance where students showcase their progress in a supportive and celebratory environment."
+  ],
+  "materials": "Students need at least one violin at home or can rent one through CMCB, and will be sized for the right violin. For rental questions, contact Student Services at registration@cmcb.org.",
+  "performance": "Each semester ends with an in-class performance.",
+  "location": "South End",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Monday",
+    "time": "5:15–6:00 pm",
+    "start": "",
+    "end": "",
+    "weeks": 16,
+    "instructor": "Kavita Shankar",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=320583"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=320583",
+  "faq": [],
+  "image": "assets/img/program-beginning-violin.jpg",
+  "image_alt": "Students and teachers in the Beginning Violin program at Community Music Center of Boston",
+  "stale_note": "Live page gives no dates or year for the spring term. Its rental contact is a personal address, replaced here with registration@cmcb.org."
+ },
+ {
+  "slug": "adult-beginner-band",
+  "old_slug": "",
+  "title": "Adult Beginner & Intermediate Band",
+  "summary": "Two weekly adult bands: a no-experience beginner band on Wednesdays and an intermediate band on Thursdays, both led by Mark Perez.",
+  "description_html": "<p><strong>About Adult Beginner Band</strong></p>\n<p>Ever wanted to learn to play an instrument? What about playing in a group with other newbies and making some new musical friends? Well then the adult beginner band is a place for you! In this CMCB ensemble, our adult community members can participate without any prior knowledge of music or instrument playing. Whether you finally wanted to learn keys, guitar, bass, horns, or be a lead singer, it is a space welcome to all beginners!</p>\n<p><strong>About Adult Intermediate Band</strong></p>\n<p>Do you have knowledge of playing musical instruments? Are you taking private lessons and are looking for a group to play in? Well then, the intermediate adult band is the space for you. This ensemble welcomes all instrument and voice types with experience to join. It’s a fun musical space where we get together, jam, and put on a show performing covers and original songs!</p>\n<p>Instrument rentals are $65/semester or $130 for the full year, and we can also make recommendations for a place to purchase one.</p>",
+  "ages": {
+   "min": 18,
+   "max": null,
+   "label": "Ages 18+"
+  },
+  "format": "ensemble",
+  "instruments": [
+   "keyboard",
+   "guitar",
+   "bass",
+   "horns",
+   "voice"
+  ],
+  "department": "jazz-popular-tech",
+  "level": "all",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": "Beginner band: no prior experience needed. Intermediate band: for people who already play an instrument or sing."
+  },
+  "audition": "",
+  "expect": [
+   "A Musical Community: Whether you are completely new to music, looking to try out a completely different instrument, or interested in making connections and friendships with other artsy adults, the Adult Beginner Band is a great option for you!",
+   "Side-by-Side Instruction: Our instructor, Mark Perez, is not only a conductor but a fellow performer as well! Mark is able to jump into the ensemble on all different instrument to provide direct support for each member.",
+   "Diverse Repertoire: Explore a range of pieces from different styles and genres, including original arrangements created by Mark to best match the individuals in the ensemble. Feel free to bring your own music to read as well!",
+   "Exciting Finale: There will be performance opportunities each semester for the ensemble to share the music they rehearsed with friends, family, and the larger CMCB community. There will also be ample opportunities for solos/solis for members that want to showcase their individual talents."
+  ],
+  "materials": "Instrument rentals are $65 per semester or $130 for the full year. CMCB can also recommend where to buy an instrument.",
+  "performance": "Performance opportunities every semester, with solo spots for members who want them.",
+  "location": {
+   "value": "South End",
+   "unknown": true
+  },
+  "price": {
+   "amount": "$685",
+   "unit": "per full year",
+   "midyear": "$342.50 if you join after February",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "2026–27 full year",
+    "day": "Wednesday",
+    "time": "6:00–7:30 pm",
+    "start": "2026-09-09",
+    "end": "2027-06-09",
+    "weeks": null,
+    "instructor": "Mark Perez",
+    "capacity": null,
+    "status": {
+     "value": "closed",
+     "unknown": true
+    },
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=314219",
+    "course": "Adult Beginner Band"
+   },
+   {
+    "term": "2026–27 full year",
+    "day": "Thursday",
+    "time": "6:00–7:30 pm",
+    "start": "2026-09-10",
+    "end": "2027-06-10",
+    "weeks": null,
+    "instructor": "Mark Perez",
+    "capacity": null,
+    "status": {
+     "value": "closed",
+     "unknown": true
+    },
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=326130",
+    "course": "Adult Intermediate Band"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=314219",
+  "faq": [],
+  "image": "assets/img/program-adult-beginner-band.jpg",
+  "image_alt": "An adult student playing the drums.",
+  "stale_note": "Live page says the group \"may be joined on a rolling basis\" and also \"closed for the remainder of this school year\", while still showing register buttons. It gives no location."
+ },
+ {
+  "slug": "musicianship-essentials-for-explorers",
+  "old_slug": "",
+  "title": "Musicianship Essentials for Explorers",
+  "summary": "A friendly, jargon-free music theory and history class for ages 12 and up. No experience required.",
+  "description_html": "<p>Have you ever listened to a piece of music and felt a sudden chill, or wondered how a simple melody can tell such a massive story? We all know that music moves us, but did you know there is a whole other world of “hidden magic” happening behind the curtains?</p>\n<p>This class is an invitation to go behind those curtains. We’re stripping away the textbook jargon and complicated theories. Instead, we are focusing on the “Wow!” moments that change how you hear your favorite music.</p>\n<p>In the first half of the semester, we’ll build your confidence with the building blocks of music. We’ll tackle how to read the written musical language that composers use to communicate with musicians, how to spot the difference between emotions such as “happy” (‘major’) and “sad” (‘minor’), and how music creates tension and release that makes you nervous or relaxed.</p>\n<p>In the second half, we’ll put our newly learned tools to work by visiting the greats. We’ll spend time with famous composers from centuries past to your beloved pop stars—not as dusty historical figures, but as real people who had bills to pay, bosses to please, and revolutionary ideas to share. You’ll learn how they wove different aspects of music together like a complex conversation and how the world they lived in shaped the sounds we love today.</p>\n<p>This class isn’t about memorizing rules; it’s about deepening your connection to the music you already love. Whether you’re a total beginner or a lifelong player, come join the conversation. No experience required—just bring your curiosity! </p>",
+  "ages": {
+   "min": 12,
+   "max": null,
+   "label": "Ages 12 and above"
+  },
+  "format": "group-class",
+  "instruments": [
+   "music theory"
+  ],
+  "department": "piano-keys",
+  "level": "beginner",
+  "next": "intermediate-musicianship-harmony-through-history",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [],
+  "materials": "",
+  "performance": "",
+  "location": "South End",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Saturday",
+    "time": "9:30–10:15 am",
+    "start": "2027-02-06",
+    "end": "2027-06-05",
+    "weeks": 16,
+    "instructor": "Vincent Yang",
+    "capacity": null,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=328490"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=328490",
+  "faq": [],
+  "image": "assets/img/program-musicianship-essentials-for-explorers.jpg",
+  "image_alt": "Students and teachers in the Musicianship Essentials for Explorers program at Community Music Center of Boston",
+  "stale_note": ""
+ },
+ {
+  "slug": "studio-fundamentals",
+  "old_slug": "introduction-to-music-production-and-live-recording",
+  "title": "Studio Fundamentals: Track Creation from Start to Finish",
+  "summary": "A hands-on studio course for adults: learn a DAW, signal flow and miking, and finish a track from start to finish.",
+  "description_html": "<p>Studio Fundamentals is a supportive, hands-on course designed to help adult learners and independent creators gain real confidence inside a recording studio by learning how to build a song from start to finish. Over 16 weekly 45-minute sessions, students master navigating a Digital Audio Workstation (DAW), understand studio signal flow, and explore essential miking techniques. </p>\n<p>The class will actively utilize various instruments available throughout CMCB to practice hands-on live audio capture, transforming real acoustic sounds into original custom samples and loops. The curriculum emphasizes end-to-end creative workflow, from sampling and arrangement to basic leveling, EQ, and spatial effects, leaving students ready to walk into any studio and export a completed track. </p>\n<p>Designed for folks with little to no experience; no instrument background is needed. This small group class is limited to 5 participants to ensure we are providing personalized attention while encouraging collaboration.</p>",
+  "ages": {
+   "min": 18,
+   "max": null,
+   "label": "Ages 18+"
+  },
+  "format": "group-class",
+  "instruments": [
+   "music production"
+  ],
+  "department": "jazz-popular-tech",
+  "level": "beginner",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [],
+  "materials": "",
+  "performance": "",
+  "location": "Roxbury",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Wednesday",
+    "time": "7:00–7:45 pm",
+    "start": "2027-02-03",
+    "end": "2027-05-26",
+    "weeks": 16,
+    "instructor": "Dominic Glaude",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=379467"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=379467",
+  "faq": [],
+  "image": "assets/img/program-studio-fundamentals.jpg",
+  "image_alt": "Students and teachers in the Studio Fundamentals: Track Creation from Start to Finish program at Community Music Center of Boston",
+  "stale_note": ""
+ },
+ {
+  "slug": "the-modern-producer",
+  "old_slug": "the-basics-of-beat-making",
+  "title": "The Modern Producer: Beats & Vocal Recording",
+  "summary": "A studio course for teens: beatmaking, drum programming, arrangement and optional vocal recording across hip-hop, R&B, Afrobeats and pop.",
+  "description_html": "<p>The Modern Producer gives teenagers direct, hands-on experience creating contemporary music in a professional studio setting. Meeting weekly for 45 minutes, students learn practical production workflows centered on beatmaking, sample selection, drum programming, and song arrangement across styles like Hip-Hop, R&amp;B, Afrobeats, and Pop.</p>\n<p>The course covers studio etiquette, audio signal basics, song structure, hands-on vocal tracking with live</p>\n<p>microphones in the recording booth, and introductory track leveling. Stepping into the vocal booth is fully supported and encouraged for singers, rappers, and poets, but remains strictly optional; producer-focused students can instead engineer tracking sessions for peers or chop and arrange vocal samples. No prior studio, singing, or rapping experience is required – open to all interested teens.</p>\n<p>This small group class is limited to 5 participants to ensure personalized guidance and foster a collaborative creative experience.</p>",
+  "ages": {
+   "min": 12,
+   "max": 18,
+   "label": "Ages 12–18"
+  },
+  "format": "group-class",
+  "instruments": [
+   "music production",
+   "voice"
+  ],
+  "department": "jazz-popular-tech",
+  "level": "beginner",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [],
+  "materials": "",
+  "performance": "",
+  "location": "Roxbury",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Wednesday",
+    "time": "6:00–6:45 pm",
+    "start": "2027-02-03",
+    "end": "2027-05-26",
+    "weeks": 16,
+    "instructor": "Dominic Glaude",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=379465"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=379465",
+  "faq": [],
+  "image": "assets/img/program-the-modern-producer.jpg",
+  "image_alt": "Students and teachers in the The Modern Producer: Beats & Vocal Recording program at Community Music Center of Boston",
+  "stale_note": ""
+ },
+ {
+  "slug": "elementary-piano",
+  "old_slug": "",
+  "title": "Elementary Piano",
+  "summary": "The most advanced group class in the Beginning Piano series, for ages 7–12 who already have a piano foundation.",
+  "description_html": "<p>Elementary Piano is our most advanced group class in the Beginning Piano series, designed for students ages 7 to 12 who already have a foundation in piano. In this small group setting—just 5 students per class—kids will build on their technique, learn chords, develop ear training, and explore musical expression. It’s a great next step for students preparing for private lessons or ensemble playing. A keyboard or piano at home is required, and completion of Beginning Piano II is recommended.</p>",
+  "ages": {
+   "min": 7,
+   "max": 12,
+   "label": "Ages 7–12"
+  },
+  "format": "group-class",
+  "instruments": [
+   "piano"
+  ],
+  "department": "piano-keys",
+  "level": "intermediate",
+  "next": "",
+  "prerequisite": {
+   "type": "recommended",
+   "text": "Completion of Beginning Piano II is recommended."
+  },
+  "audition": "",
+  "expect": [
+   "Skill Development: Focus on advancing piano technique, chord mastery, and musical expression.",
+   "Small Group Learning: Classes are limited to 5 students, ensuring individualized attention while fostering collaboration.",
+   "Pathways for Growth: Prepare for private lessons, elementary group classes, or ensemble participation.",
+   "Interactive Learning: Train your ear to recognize melodies and rhythms, translating these skills to the piano."
+  ],
+  "materials": "Students must have a keyboard or piano at home. Inexpensive electronic toy keyboards are fine for beginners.",
+  "performance": "",
+  "location": "Roxbury",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Thursday",
+    "time": "5:15–6:00 pm",
+    "start": "2027-02-04",
+    "end": "2027-05-27",
+    "weeks": 16,
+    "instructor": "Jimena Zubieta",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=307090"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=307090",
+  "faq": [],
+  "image": "assets/img/program-elementary-piano.jpg",
+  "image_alt": "Students and teachers in the Elementary Piano program at Community Music Center of Boston",
+  "stale_note": "Live page labels these dates \"Spring 2026\" (Feb. 4–May 27). The weekdays match 2027, so they are shown as Spring 2027. The live price read \"$4 80\" (typo)."
+ },
+ {
+  "slug": "chamber-music",
+  "old_slug": "",
+  "title": "Chamber Music, Pop & Rock Bands",
+  "summary": "Small-group chamber music for all ages, levels, instruments and styles. Bring a group or be placed in one after a short audition.",
+  "description_html": "<p>CMCB offers chamber music opportunities for students of <strong>all ages, levels, instruments and musical styles!</strong> Chamber music supports both the growth of each individual artist and the ensemble as a team. </p>\n<p>Come with your own pre-formed group, or come along and we’ll help place you into one. </p>\n<p>We welcome all genres and styles to this program. Mozart or great American songbook? BTS or Tower of Power? You name it and we’ll help you start making music with your friends. This program is open to all ages, and we’ll be sure to place you with other people from similar age groups or abilities. To help you get the best match, we’ll have you start by playing for one of our teachers at the beginning of the year and hear more about your goals. </p>\n<p>To learn more, fill out the <a href=\"https://forms.monday.com/forms/86b1f13b89af25949ceee0351d6dcb5b?r=use1\">inquiry form linked here</a>!</p>\n<p><strong>Already part of a chamber group?</strong> Whether you want to play piano duos with your daughter or have a rock band but want some coaching to get you to the next level, we can schedule you for weekly sessions with one of our talented faculty members. </p>\n<p>Please email our Student Services Team at <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> to start the conversation about Chamber Music at CMCB, or if you are new to CMCB fill out our New Student Inquiry Form linked below!</p>",
+  "ages": {
+   "min": null,
+   "max": null,
+   "label": "All ages"
+  },
+  "format": "ensemble",
+  "instruments": [],
+  "department": "strings",
+  "level": "all",
+  "next": "",
+  "prerequisite": {
+   "type": "audition",
+   "text": "Play for one of our teachers at the start of the year so we can match you to a group."
+  },
+  "audition": "2026–27 audition dates: Monday, Sept. 14, 6–7:30 pm; Friday, Sept. 18, 6–7:30 pm; Saturday, Sept. 19, 10 am–12 pm. Registrations after Sept. 19 are asked to send a short video audition.",
+  "expect": [],
+  "materials": "",
+  "performance": "",
+  "location": {
+   "value": "South End",
+   "unknown": true
+  },
+  "price": {
+   "amount": "",
+   "unit": "not stated on the live page",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [],
+  "register_url": "https://go.asapconnected.com/?org=5521#EventID=3091738",
+  "faq": [],
+  "image": "assets/img/program-chamber-music.jpg",
+  "image_alt": "two elementary age students playing violin",
+  "stale_note": "The audition dates listed on the live page have passed (Sept. 2026). The page gives no price, schedule, instructor or location."
+ },
+ {
+  "slug": "beginning-ukulele",
+  "old_slug": "",
+  "title": "Beginning Ukulele",
+  "summary": "A small group class for ages 4–7 that teaches string names, finger positions and rhythm on the ukulele.",
+  "description_html": "<p>This small group class introduces young beginners to the ukulele, teaching string names, finger positions, and rhythm while building foundational music skills. Taught by Javier Rosario, students will start playing right away and work toward a performance at the end of the semester. A ukulele is needed for home practice; rentals are available through CMCB. Class is limited to 5 students.</p>\n<p>This small group class focuses on preparing students for private lessons, elementary group classes, and ensembles. Each class is limited to 5 students to ensure individualized attention while fostering collaboration.</p>",
+  "ages": {
+   "min": 4,
+   "max": 7,
+   "label": "Ages 4–7"
+  },
+  "format": "group-class",
+  "instruments": [
+   "ukulele"
+  ],
+  "department": "strings",
+  "level": "beginner",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [
+   "Start Playing Right Away: From the very first class, students will create, read, and perform music.",
+   "Hands-On Learning: Over the first few weeks, students will master the basics of ukulele playing, including string names, finger positions, and hand coordination. They’ll also explore the musical alphabet and theory while learning to play solo and in an ensemble.",
+   "Practice at Home: Students should take their ukuleles home for extra practice. The more they practice, the better they’ll become!",
+   "Exciting Finale: Students will perform their favorite music in a Culminating Event, with additional performance opportunities available at CMCB."
+  ],
+  "materials": "Students should have a personal or rental ukulele at home to practice. CMCB has ukuleles for rent.",
+  "performance": "A culminating event at the end of the semester, with other performance chances at CMCB.",
+  "location": "South End",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Tuesday",
+    "time": "3:45–4:30 pm",
+    "start": "",
+    "end": "",
+    "weeks": 16,
+    "instructor": "Javier Rosario",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=272097"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=272097",
+  "faq": [],
+  "image": "assets/img/program-beginning-ukulele.jpg",
+  "image_alt": "Students and teachers in the Beginning Ukulele program at Community Music Center of Boston",
+  "stale_note": "Live page gives no dates or year for the spring term."
+ },
+ {
+  "slug": "beginning-piano",
+  "old_slug": "",
+  "title": "Beginning Piano",
+  "summary": "Two small group classes for ages 4–6: Beginning Piano I introduces rhythm, melody and the music alphabet; II builds on them.",
+  "description_html": "<p>Discover the joy of music in this engaging sequence of classes designed for young learners! </p>\n<p><strong>Beginning Piano I</strong> is introductory class for young beginners to explore the piano through rhythm, melody, and the music alphabet. Students will learn basic piano skills in a small group setting (max 5 students) that supports individual attention. This class helps build fine motor skills and musical understanding, preparing students for future private lessons or group instruction. No prior experience required!</p>\n<p><strong>Beginning Piano II </strong>is designed for students who have completed Beginning Piano I. This class builds on foundational piano skills with a focus on more advanced rhythm, melody, and notation. Students continue to develop their technique and confidence while preparing for private lessons or more advanced group classes. Class is limited to 5 students.</p>\n<p>Beginning Piano I introduces foundational skills like rhythm, melody, and the music alphabet, while Beginning Piano II builds on these skills, preparing students for private lessons. In Beginning Piano II, students delve into more advanced rhythms, melodies, and notation, gaining confidence in their technique.</p>",
+  "ages": {
+   "min": 4,
+   "max": 6,
+   "label": "Ages 4–6"
+  },
+  "format": "group-class",
+  "instruments": [
+   "piano"
+  ],
+  "department": "piano-keys",
+  "level": "beginner",
+  "next": "elementary-piano",
+  "prerequisite": {
+   "type": "referral",
+   "text": "Beginning Piano I is open to all new students. Beginning Piano II requires completing Beginning Piano I and a teacher recommendation."
+  },
+  "audition": "",
+  "expect": [
+   "Start Playing Right Away: From the first class, students will explore the piano keys, play simple melodies, and engage with fun musical patterns and rhythms.",
+   "Hands-On Learning: Over the first few weeks, students will build essential musical skills like note recognition, rhythm, and technique through engaging, interactive activities.",
+   "Practice at Home: Students are encouraged to practice songs, melodies, and patterns at home using their piano or keyboard to reinforce what they’ve learned in class.",
+   "Exciting Finale: Each semester concludes with an in-class performance where students showcase their progress in a supportive and celebratory environment."
+  ],
+  "materials": "Students should have a keyboard or piano at home. Electronic toy keyboards are fine for beginners.",
+  "performance": "Each semester ends with an in-class performance.",
+  "location": "South End",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Wednesday",
+    "time": "4:30–5:15 pm",
+    "start": "2027-02-03",
+    "end": "2027-05-26",
+    "weeks": 16,
+    "instructor": "Seth Campbell",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=260603",
+    "location": "South End",
+    "course": "Beginning Piano I"
+   },
+   {
+    "term": "Spring 2027",
+    "day": "Tuesday",
+    "time": "5:00–5:45 pm",
+    "start": {
+     "value": "2027-02-03",
+     "unknown": true
+    },
+    "end": "2027-05-26",
+    "weeks": 16,
+    "instructor": "Jimena Zubieta",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=260603",
+    "location": "Roxbury",
+    "course": "Beginning Piano I"
+   },
+   {
+    "term": "Spring 2027",
+    "day": "Saturday",
+    "time": "10:00–10:45 am",
+    "start": "2027-02-06",
+    "end": "2027-06-05",
+    "weeks": 16,
+    "instructor": "Seth Campbell",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=260603",
+    "location": "South End",
+    "course": "Beginning Piano I"
+   },
+   {
+    "term": "Spring 2027",
+    "day": "Tuesday",
+    "time": "3:45–4:30 pm",
+    "start": "2027-02-02",
+    "end": "2027-06-01",
+    "weeks": 16,
+    "instructor": "Jimena Zubieta",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=271719",
+    "location": "Roxbury",
+    "course": "Beginning Piano II"
+   },
+   {
+    "term": "Spring 2027",
+    "day": "Thursday",
+    "time": "3:45–4:30 pm",
+    "start": "2027-02-04",
+    "end": "2027-05-27",
+    "weeks": 16,
+    "instructor": "Jimena Zubieta",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=271719",
+    "location": "Roxbury",
+    "course": "Beginning Piano II"
+   },
+   {
+    "term": "Spring 2027",
+    "day": "Saturday",
+    "time": "9:15–10:00 am",
+    "start": "2027-02-06",
+    "end": "2027-06-05",
+    "weeks": 16,
+    "instructor": "Seth Campbell",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=271719",
+    "location": "South End",
+    "course": "Beginning Piano II"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=260603",
+  "faq": [],
+  "image": "assets/img/program-beginning-piano.jpg",
+  "image_alt": "Students and teachers in the Beginning Piano program at Community Music Center of Boston",
+  "stale_note": "Live page labels these dates \"Spring 2026\". The weekdays match 2027, so they are shown as Spring 2027. The Tuesday Beginning Piano I section lists a Feb. 3 start, which is a Wednesday in 2027 (flagged unknown)."
+ },
+ {
+  "slug": "beginning-guitar",
+  "old_slug": "",
+  "title": "Beginning Guitar",
+  "summary": "A small group class for ages 4–7 that teaches classical guitar basics: string names, finger positions and hand coordination.",
+  "description_html": "<p>A small group class for young beginners to learn classical guitar fundamentals, including string names, finger positions, and hand coordination. Taught by Javier Rosario, the class also builds general music skills and prepares students for future lessons or ensembles. Students need a guitar at home for practice; rentals are available through CMCB. Class size is limited to 5 students for individual attention. A performance is held at the end of the session.</p>\n<p>This small group class focuses on preparing students for private lessons, elementary group classes, and ensembles. Each class is limited to 5 students to ensure individualized attention while fostering collaboration.</p>",
+  "ages": {
+   "min": 4,
+   "max": 7,
+   "label": "Ages 4–7"
+  },
+  "format": "group-class",
+  "instruments": [
+   "guitar"
+  ],
+  "department": "strings",
+  "level": "beginner",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [
+   "Start Playing Right Away: From the very first class, students will create, read, and perform music.",
+   "Hands-On Learning: Over the first few weeks, students will master the basics of classical guitar, including finger positions, string names, and hand coordination. They’ll also explore the musical alphabet and theory while learning to play solo and in an ensemble.",
+   "Practice at Home: Students should take their guitars home for extra practice. The more they practice, the better they’ll become!",
+   "Exciting Finale: Students will perform their favorite music in a Culminating Event, with additional performance opportunities available at CMCB."
+  ],
+  "materials": "Students need a guitar at home to practice. CMCB has guitars for rent. For rental questions, contact Student Services at registration@cmcb.org.",
+  "performance": "A culminating event at the end of the semester, with other performance chances at CMCB.",
+  "location": "South End",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Tuesday",
+    "time": "4:30–5:15 pm",
+    "start": "",
+    "end": "",
+    "weeks": 16,
+    "instructor": "Javier Rosario",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseGroupID=64831"
+   },
+   {
+    "term": "Spring 2027",
+    "day": "Wednesday",
+    "time": "4:15–5:00 pm",
+    "start": "",
+    "end": "",
+    "weeks": 16,
+    "instructor": "Javier Rosario",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseGroupID=64831"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseGroupID=64831",
+  "faq": [],
+  "image": "assets/img/program-beginning-guitar.jpg",
+  "image_alt": "Students and teachers in the Beginning Guitar program at Community Music Center of Boston",
+  "stale_note": "Live page gives no dates or year for the spring term. Its rental contact is a personal address, replaced here with registration@cmcb.org."
+ },
+ {
+  "slug": "beginning-drums-1",
+  "old_slug": "",
+  "title": "Beginning Drums I",
+  "summary": "An introductory percussion class for ages 4–7 to explore rhythm and musicianship hands-on. Instruments are provided in class.",
+  "description_html": "<p>An introductory percussion class for young children to explore rhythm and musicianship in a fun, hands-on setting. Taught by Carlos Herrand Pou, students will learn basic drumming techniques, rhythmic notation, and play a variety of percussion instruments. Instruments are provided for in-class use. The class prepares students for future private lessons and ensembles, with a small group size (up to 4 students) for personalized attention. There will be a culminating performance to share what they’ve learned.</p>\n<p>This small group class focuses on preparing students for private lessons, elementary group classes, and ensembles. Each class is limited to 4 students, ensuring individualized attention while fostering collaboration.</p>",
+  "ages": {
+   "min": 4,
+   "max": 7,
+   "label": "Ages 4–7"
+  },
+  "format": "group-class",
+  "instruments": [
+   "percussion",
+   "drums"
+  ],
+  "department": "winds-brass-percussion",
+  "level": "beginner",
+  "next": "beginning-drums-2",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [
+   "Start Playing Right Away: From the very first class, students will create, read, and perform music.",
+   "Hands-On Learning: Over the first few weeks, students will master the basics of rhythm and percussion, including rhythmic notation reading and writing. They’ll play a variety of percussion instruments and explore the fundamentals of drumming technique.",
+   "Practice at Home: Students are encouraged to practice rhythms and skills learned in class to continue developing their musicianship.",
+   "Exciting Finale: Students will showcase their progress in a Culminating Event, with additional performance opportunities available at CMCB."
+  ],
+  "materials": "Students use percussion instruments provided by CMCB in class. Practice at home is encouraged.",
+  "performance": "A culminating event, with other performance chances at CMCB.",
+  "location": "South End",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Tuesday",
+    "time": "4:30–5:15 pm",
+    "start": "2027-02-02",
+    "end": "2027-06-01",
+    "weeks": 16,
+    "instructor": "Carlos Herrand Pou",
+    "capacity": 4,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#EventID=3141782"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#EventID=3141782",
+  "faq": [],
+  "image": "assets/img/program-beginning-drums-1.jpg",
+  "image_alt": "Students and teachers in the Beginning Drums I program at Community Music Center of Boston",
+  "stale_note": "Live page labels these dates \"Spring 2026\" (Feb. 2–June 1). The weekday matches 2027, so they are shown as Spring 2027."
+ },
+ {
+  "slug": "sound-explorers",
+  "old_slug": "intro-to-music-production",
+  "title": "Sound Explorers: Studio Discovery",
+  "summary": "A recording-studio introduction for ages 7–12: microphones, found sounds, MIDI controllers and group rhythm tracks.",
+  "description_html": "<p>Sound Explorers introduces young learners to the recording studio through hands-on creative play and digital audio basics. Designed to build musical confidence and active listening in an accessible environment, this 16-week course demystifies the studio setting for students ages 7 to 12. Students will learn the essentials of microphone handling, experiment with capturing live percussive sounds and everyday Foley effects, and explore digital beat arrangement using tactile MIDI controllers and beginner-friendly software interfaces. Over the course of the semester, students collaborate on shared group rhythm tracks and sound collages, developing foundational teamwork, rhythm skills, and an early enthusiasm for audio technology. No prior musical or technical experience is required – all curious young creators are welcome!</p>",
+  "ages": {
+   "min": 7,
+   "max": 12,
+   "label": "Ages 7–12"
+  },
+  "format": "group-class",
+  "instruments": [
+   "music production"
+  ],
+  "department": "jazz-popular-tech",
+  "level": "beginner",
+  "next": "the-modern-producer",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [
+   "Start Creating Right Away: From the very first class, students will explore various music creation programs on iPads and begin creating their own beats and melodies.",
+   "Interactive Exploration: CMCB provides iPads for use in class, focusing on a range of apps and DAWs including GarageBand to explore various musical and production concepts in an engaging and hands-on way.",
+   "Opportunities to Share: Students can present their works at culminating events at the end of each semester"
+  ],
+  "materials": "CMCB provides iPads for use in class.",
+  "performance": "Students can present their work at a culminating event each semester and join the annual Young Composers Festival.",
+  "location": "Roxbury",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Wednesday",
+    "time": "5:00–5:45 pm",
+    "start": "2027-02-03",
+    "end": "2027-05-26",
+    "weeks": 16,
+    "instructor": "Dominic Glaude",
+    "capacity": null,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=315214"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=315214",
+  "faq": [],
+  "image": "assets/img/program-sound-explorers.jpg",
+  "image_alt": "Students and teachers in the Sound Explorers: Studio Discovery program at Community Music Center of Boston",
+  "stale_note": "Live page names \"Saturday, May 9th\" for the Young Composers Festival, a 2026 date; the date was dropped here."
+ },
+ {
+  "slug": "string-seminar",
+  "old_slug": "",
+  "title": "String Seminar",
+  "summary": "A weekly Saturday seminar on playing and composing for strings, with audition and performance practice and peer feedback.",
+  "description_html": "<p>String Seminar is designed to provide an in-depth study and practice of playing and composing for string instruments. The specific content and focus may vary, but generally, it aims to enhance the skills and understanding of string musicians. </p>\n<p>Students will have an opportunity to work on audition and performance skills in front of other students in a supportive environment. Students will also learn how to listen critically and give helpful feedback to each other. The seminar also supplements private lessons by further developing technique. </p>",
+  "ages": {
+   "min": 12,
+   "max": null,
+   "label": "Ages 12+"
+  },
+  "format": "seminar",
+  "instruments": [
+   "violin",
+   "viola",
+   "cello",
+   "bass"
+  ],
+  "department": "strings",
+  "level": "all",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [],
+  "materials": "",
+  "performance": "",
+  "location": {
+   "value": "South End",
+   "unknown": true
+  },
+  "price": {
+   "amount": "$685",
+   "unit": "per full year",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "2026–27 full year",
+    "day": "Saturday",
+    "time": "1:00–2:00 pm",
+    "start": "2026-09-12",
+    "end": "2027-06-05",
+    "weeks": null,
+    "instructor": "William Shipley",
+    "capacity": null,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=260600"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=260600",
+  "faq": [],
+  "image": "assets/img/program-string-seminar.jpg",
+  "image_alt": "Students and teachers in the String Seminar program at Community Music Center of Boston",
+  "stale_note": "Live page gives no location or prerequisite."
+ },
+ {
+  "slug": "beginning-drums-2",
+  "old_slug": "",
+  "title": "Beginning Drums II",
+  "summary": "A percussion class for ages 7–12: snare drum, marimba, xylophone and ensemble skills. A good step toward private drum lessons.",
+  "description_html": "<p>Beginning Drums II is designed for ages 7–12 who are newer to percussion or continuing from Beginning Drums I. Taught by Carlos Herrand Pou, students explore a variety of instruments—including snare drum, marimba, and xylophone—and build core rhythm and ensemble skills. It’s a hands-on class that helps prepare students for private drum lessons or school band. The semester ends with a performance for family and friends. This class is an excellent precursor to private drum set instruction!</p>\n<p>This small group class is designed to prepare students for private percussion lessons or participation in school and community ensembles. It builds foundational skills while fostering a love for music-making.</p>",
+  "ages": {
+   "min": 7,
+   "max": 12,
+   "label": "Ages 7–12"
+  },
+  "format": "group-class",
+  "instruments": [
+   "percussion",
+   "drums"
+  ],
+  "department": "winds-brass-percussion",
+  "level": "beginner",
+  "next": "",
+  "prerequisite": {
+   "type": "recommended",
+   "text": "Beginning Drums I is suggested."
+  },
+  "audition": "",
+  "expect": [
+   "Start Playing Right Away: From the first class, students will engage with a variety of percussion instruments, creating rhythms and melodies as they explore the fundamentals of percussion.",
+   "Hands-On Learning: Over the first few weeks, students will learn the basics of snare drum techniques, pitched percussion instruments, and rhythm fundamentals. They’ll also develop ensemble skills while collaborating with classmates.",
+   "Practice at Home: Students are encouraged to practice their techniques and rhythms at home to reinforce class activities and enhance their skills.",
+   "Exciting Finale: Each semester culminates in a performance showcasing the rhythms and melodies students have mastered, providing a chance to share their progress with family and friends."
+  ],
+  "materials": "Students should have a drum pad at home to practice. CMCB has instruments for rent.",
+  "performance": "The semester ends with a performance for family and friends.",
+  "location": "South End",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Monday",
+    "time": "5:15–6:00 pm",
+    "start": "",
+    "end": "",
+    "weeks": 16,
+    "instructor": "Carlos Herrand Pou",
+    "capacity": null,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=270043"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=270043",
+  "faq": [],
+  "image": "assets/img/program-beginning-drums-2.jpg",
+  "image_alt": "Students and teachers in the Beginning Drums II program at Community Music Center of Boston",
+  "stale_note": "Live page gives no dates or year for the spring term."
+ },
+ {
+  "slug": "wind-seminar",
+  "old_slug": "",
+  "title": "Wind Seminar",
+  "summary": "A weekly seminar for intermediate to advanced wind players, ages 12–18, with a focus on audition and performance skills.",
+  "description_html": "<p>Wind Seminar is for Intermediate to Advanced wind players to build their general and performance skills in a supportive atmosphere. Special focus will be given to support students in their preparation for auditions and performances. Members will learn to critically hear the playing of themselves and their peers in an encouraging way. Students will explore ways practice efficiently and effectively, and how to prepare for sight reading in auditions.</p>",
+  "ages": {
+   "min": 12,
+   "max": 18,
+   "label": "Ages 12–18"
+  },
+  "format": "seminar",
+  "instruments": [
+   "flute",
+   "clarinet",
+   "oboe",
+   "bassoon",
+   "saxophone"
+  ],
+  "department": "winds-brass-percussion",
+  "level": "intermediate",
+  "next": "",
+  "prerequisite": {
+   "type": "recommended",
+   "text": "Intended for intermediate to advanced wind players."
+  },
+  "audition": "",
+  "expect": [],
+  "materials": "",
+  "performance": "",
+  "location": {
+   "value": "South End",
+   "unknown": true
+  },
+  "price": {
+   "amount": "$685",
+   "unit": "per full year",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "2026–27 full year",
+    "day": "Saturday",
+    "time": "2:30–3:30 pm",
+    "start": "2026-09-12",
+    "end": "2027-06-05",
+    "weeks": null,
+    "instructor": "Janet Underhill",
+    "capacity": null,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#EventID=3008986"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#EventID=3008986",
+  "faq": [],
+  "image": "assets/img/program-wind-seminar.jpg",
+  "image_alt": "Students and teachers in the Wind Seminar program at Community Music Center of Boston",
+  "stale_note": "Live page gives no location."
+ },
+ {
+  "slug": "musical-theatre-performance",
+  "old_slug": "",
+  "title": "Musical Theatre Performance",
+  "summary": "A high-energy class for ages 7–12 who love to sing, act and dance: improv, storytelling and songs from Broadway and movie musicals.",
+  "description_html": "<p>Musical Theatre Performance is a high-energy class for ages 7–12 who love to sing, act, dance, and use their imagination. Students build confidence and performance skills through improv, storytelling, movement, and songs from Broadway and movie musicals. They’ll learn solos, duets, and group numbers—and the semester ends with a fun recital for family and friends. No experience or special materials needed—just creativity and enthusiasm!</p>\n<p>MTP offers a safe, inclusive space for students to collaborate with peers while deepening their communication and observation skills. This class is designed to help students develop their creative expression and confidence as performers.</p>",
+  "ages": {
+   "min": 7,
+   "max": 12,
+   "label": "Ages 7–12"
+  },
+  "format": "group-class",
+  "instruments": [
+   "voice"
+  ],
+  "department": "voice-theatre",
+  "level": "beginner",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": "No experience needed."
+  },
+  "audition": "",
+  "expect": [
+   "Start Performing Right Away: From the first class, students will dive into singing, acting, and creative movement, engaging in activities like improv games, character analysis, and storytelling.",
+   "Hands-On Learning: Over the first few weeks, students will explore musical theatre repertoire, learning solos, duets, and group numbers from Broadway classics and contemporary movie musicals. They’ll also create and perform short skits.",
+   "Practice at Home: Students are encouraged to review their lines, songs, and choreography to build confidence for their performances.",
+   "Exciting Finale: Each semester culminates in a recital where students showcase their work, performing musical numbers and skits for family and friends."
+  ],
+  "materials": "No special materials needed.",
+  "performance": "Each semester ends with a recital for family and friends.",
+  "location": "South End",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Tuesday",
+    "time": "4:30–5:15 pm",
+    "start": "2027-02-02",
+    "end": "2027-06-01",
+    "weeks": 16,
+    "instructor": "Rosario Rivas",
+    "capacity": null,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=294169"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=294169",
+  "faq": [],
+  "image": "assets/img/program-musical-theatre-performance.jpg",
+  "image_alt": "Students and teachers in the Musical Theatre Performance program at Community Music Center of Boston",
+  "stale_note": "Live page labels these dates \"Spring 2026\" (Feb. 2–June 1). The weekday matches 2027, so they are shown as Spring 2027."
+ },
+ {
+  "slug": "una-voce",
+  "old_slug": "",
+  "title": "Una Voce",
+  "summary": "CMCB's adult chorus: casual, energetic and social. No auditions and no experience required.",
+  "description_html": "<p>The group is casual, energetic and social! Join your neighbors in Community Music Center of Boston’s Adult Chorus, Una Voce. There are <strong>NO AUDITIONS</strong> to join this chorus!</p>\n<ul><li>Engage in exercises that increase vocal health and singing stamina.</li><li>Explore movement practices that restore energy &amp; flexibility.</li><li>Experience the uniting and uplifting nature of simple, soulful songs and harmonies.</li><li>Sing for joy, peace, fellowship, healing, hope, truth and love in a supportive community environment.</li><li>No experience is required–all are welcome! </li></ul>",
+  "ages": {
+   "min": 18,
+   "max": null,
+   "label": "Ages 18+"
+  },
+  "format": "ensemble",
+  "instruments": [
+   "voice"
+  ],
+  "department": "voice-theatre",
+  "level": "all",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": "No auditions and no experience required."
+  },
+  "audition": "",
+  "expect": [],
+  "materials": "",
+  "performance": "",
+  "location": {
+   "value": "South End",
+   "unknown": true
+  },
+  "price": {
+   "amount": "$685",
+   "unit": "per full year",
+   "midyear": "$342.50 to join February–June",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "2026–27 full year",
+    "day": "Tuesday",
+    "time": "6:30–8:00 pm",
+    "start": "2026-09-15",
+    "end": "2027-06-08",
+    "weeks": null,
+    "instructor": "Kavita Shankar (Director), YJ Jeon (Accompanist)",
+    "capacity": null,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#EventID=3008982"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#EventID=3008982",
+  "faq": [],
+  "image": "assets/img/program-una-voce.jpg",
+  "image_alt": "A group of people singing outside",
+  "stale_note": "Live page still lists 2026–27 registration windows (priority May 6, general June 8), which have passed; they were dropped. It gives no location."
+ },
+ {
+  "slug": "cmcb-orchestra",
+  "old_slug": "",
+  "title": "CMCB Orchestra",
+  "summary": "CMCB's flagship chamber orchestra for string, woodwind, brass and percussion players ages 12 and up. Join at any time during the year.",
+  "description_html": "<p>CMCB Orchestra at the Community Music Center of Boston is our flagship ensemble for string, woodwind, brass, and percussion musicians.</p>\n<h3>Community</h3>\n<ul><li>A home away from home.</li><li>A safe, inclusive space.</li><li>A supportive, welcoming environment.</li><li>An accepting and nurturing world class faculty <strong><em>devoted to the individual </em></strong>needs of all of its members, including a wind and string coach available for sectionals and support at every rehearsal in addition to the conduct.</li><li>An integrative approach that allows students to get the best music education at the highest level for their specific needs and range of abilities.</li></ul>\n<h3><strong>Collaboration</strong></h3>\n<ul><li>With the incredible resources, classes, seminars, masterclasses, private instruction, and more that CMCB has to offer.</li><li>Specific collaborations with other CMCB ensembles, such as Una Voce.</li><li>With local schools.</li><li>With many of the best teachers and musicians in the Boston and larger New England community.</li><li>With parents and friends to help, support, encourage, and celebrate each student’s individual needs and successes.</li><li>With students to be active participants in programming through leadership committees, within the rehearsal environment, and through one-on-one feedback.</li></ul>\n<h3><strong>Cultural and Neurodiversity</strong></h3>\n<ul><li>Dedicated to performing, showcasing, and advocating historically overlooked and underrepresented BIPOC (Black, Indigenous, and People of Color) and female composers, alongside pulling from the classics, such as Beethoven, Mozart, and Gershwin.</li><li>Inclusive, welcoming, appreciative, and encouraging of the unique perspectives and experiences of our multicultural, LGBTQ+, and neurodiverse students</li></ul>\n<h3>Creativity</h3>\n<ul><li>Provide an often neglected opportunity for programming student arrangements and compositions specifically created by CMCB Orchestra members for CMCB Orchestra</li><li>Audition for our Concerto Competition and have the chance to perform solo with the CMCB Orchestra</li><li>Experiment with new approaches to music making with interdisciplinary collaborations and unique, less typical and/or collaborative performance styles</li></ul>\n<h3>What makes us different from other youth orchestras?</h3>\n<p>Size: Chamber orchestras tends to be about a quarter of the size of a symphony orchestra. This allows for:</p>\n<ul><li>More individual attention</li><li>More leadership opportunities</li><li>More voice in creative and artistic decisions</li></ul>\n<p>Time: A smaller time commitment without sacrificing the quality of the instruction.</p>\n<p>Inclusivity: From students with hopes of becoming a professional musician to students that simply love music, CMCB Orchestra provides enriching opportunities for students with a wide range of experience and goals. With over twenty years of experience teaching multi-level ensembles, including over 15 years with the Colleges of the Fenway Orchestra, CMCB’s conductor has a unique way of challenging and engaging high-level musicians while keeping it a safe, relaxed space for students that may find some aspects of music more vulnerable.</p>\n<p>Orchestral fundamentals are addressed at the beginning of each rehearsal (rhythmic concepts, intonation, balance, basic conducting, and how to practice ensemble skills at home).</p>",
+  "ages": {
+   "min": 12,
+   "max": null,
+   "label": "Ages 12+"
+  },
+  "format": "ensemble",
+  "instruments": [
+   "violin",
+   "viola",
+   "cello",
+   "bass",
+   "woodwinds",
+   "brass",
+   "percussion"
+  ],
+  "department": "strings",
+  "level": "all",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [],
+  "materials": "",
+  "performance": "Concerto Competition: members can audition to perform as a soloist with the orchestra.",
+  "location": {
+   "value": "South End",
+   "unknown": true
+  },
+  "price": {
+   "amount": "$685",
+   "unit": "per full year",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "2026–27 full year",
+    "day": "Saturday",
+    "time": "3:15–5:30 pm",
+    "start": "2026-09-12",
+    "end": "2027-06-05",
+    "weeks": null,
+    "instructor": "Kathleen Berger (Conductor)",
+    "capacity": null,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#EventID=3008882"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#EventID=3008882",
+  "faq": [],
+  "image": "assets/img/program-cmcb-orchestra.jpg",
+  "image_alt": "Students and teachers in the CMCB Orchestra program at Community Music Center of Boston",
+  "stale_note": "Live page gives no location. No staff page exists for the conductor."
+ },
+ {
+  "slug": "private-lessons",
+  "old_slug": "private-and-group-instruction",
+  "title": "Private Lessons",
+  "summary": "One-on-one lessons on 20+ instruments for ages 5 and up, all levels. Student Services matches you with the right teacher.",
+  "description_html": "<h3>Private lessons are available for students ages 5+ and all levels. </h3>\n<p>At CMCB, you can take lessons to support your musical journey no matter what Pathway you are on! We have teachers who can help you pursue rigorous conservatory-quality piano instruction, who can guide you through exploring up to 20 different instruments, who can help you prepare to create your own rock band or write your own protest song, and more! Our friendly Student Services Team works to pair you with the right teacher to match your unique goals and needs.</p>\n<p>New to CMCB? Please fill out the New Student Inquiry Form linked via the button below! This is the fastest way to get your information to our Student Services Team who will be able to match you with a private instructor. You can learn more about tuition by <a href=\"/register/tuition/\">clicking here</a>, and more about financial aid by <a href=\"/register/financial-aid/\">clicking here</a>.</p>\n<p>By signing up for private lessons, you join the CMCB ecosystem of opportunities and bonuses! These include:</p>\n<ul><li>Access to special Saturday workshops and events</li><li>Department and studio recitals every semesters</li><li>Multiple performance opportunities throughout the year, including Performathon, our annual Lapin Competition</li><li>Invitations to perform at external events throughout Boston (and get paid to make music!)</li><li>Free access to rehearsal space when available</li><li>Free admittance to Community Conversations, Kleshinski concerts, Young Composers Festival, and more!</li><li>Discount for family members when you register other children or adults for programming!</li></ul>\n<p>Are you a current student looking to sign up for summer lessons? Fill out this form below! (New students should fill out the form at the top of this page)</p>\n<p>To learn more about our teachers and their musical backgrounds, visit our <a href=\"/about/people/\">faculty page.</a></p>",
+  "ages": {
+   "min": 5,
+   "max": null,
+   "label": "Ages 5+"
+  },
+  "format": "private",
+  "instruments": [
+   "piano",
+   "violin",
+   "viola",
+   "cello",
+   "guitar",
+   "voice",
+   "flute",
+   "clarinet",
+   "saxophone",
+   "trumpet",
+   "trombone",
+   "percussion",
+   "harp",
+   "composition",
+   "music production",
+   "songwriting",
+   "music theory"
+  ],
+  "department": "piano-keys",
+  "level": "all",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [
+   "Access to special Saturday workshops and events",
+   "Department and studio recitals every semester",
+   "Multiple performance opportunities each year, including Performathon and the annual Lapin Competition",
+   "Invitations to perform at external events around Boston (paid)",
+   "Free access to rehearsal space when available",
+   "Free admission to Community Conversations, Kleshinski concerts, the Young Composers Festival and more",
+   "A discount for family members when you register other children or adults"
+  ],
+  "materials": "",
+  "performance": "Department and studio recitals every semester, Performathon, the annual Lapin Competition, and invitations to perform at outside events.",
+  "location": {
+   "value": "South End",
+   "unknown": true
+  },
+  "price": {
+   "amount": "$61",
+   "unit": "per 30-minute lesson ($88.50 for 45 minutes, $116.75 for 60 minutes)",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [],
+  "register_url": "https://forms.monday.com/forms/86b1f13b89af25949ceee0351d6dcb5b?r=use1",
+  "faq": [
+   {
+    "q": "Which instruments and lesson lengths suit each age?",
+    "a": "Ages 5–8: 30 minutes; composition, dulcimer, guitar, music production, percussion (drums, xylophone), piano, recorder, tin whistle, ukulele, violin and voice. Ages 9–11: 30 or 45 minutes; all of those plus banjo, cello, clarinet, double bass, flute, harp, saxophone, songwriting, trombone, trumpet and viola. Ages 12+: 30, 45 or 60 minutes; all of those plus bassoon, music theory and oboe. Exceptions are often made, so ask Student Services."
+   },
+   {
+    "q": "I am a current student. How do I ask for summer lessons?",
+    "a": "Current students fill out the \"Current Students: Request Summer Private Lessons\" form. New students use the New Student Inquiry Form."
+   }
+  ],
+  "image": "assets/img/program-private-lessons.jpg",
+  "image_alt": "Students and teachers in the Private Lessons program at Community Music Center of Boston",
+  "stale_note": "Instrument list and age bands come from the live page snapshot. No location is given on the live page."
+ },
+ {
+  "slug": "music-therapy",
+  "old_slug": "",
+  "title": "Music Therapy",
+  "summary": "Individual and group music therapy with board-certified music therapists, plus paid music therapy internships.",
+  "description_html": "<h2>Music Therapy at CMCB</h2>\n<p>For more than 50 years, we have been making music alongside children, adults, and seniors at our South End campus and at partner programs throughout Boston. Through a client-centered approach, we focus on helping participants empower themselves and use music to meet a variety of life goals.</p>\n<p>Learn more about our Music Therapy offerings by clicking below, which include:</p>\n<ul><li><strong>Individual sessions</strong> with a Board-Certified Music Therapist at our South End campus</li><li><strong>Group sessions </strong>in partnership with social services agencies throughout Boston</li><li><strong>Workforce training </strong>through paid Music Therapy internships at CMCB, which provide training en route to Board Certification</li></ul>\n<h3>Individual Sessions</h3>\n<p>Individual sessions are tailored to meet the needs of each participant. Our participants develop their life skills by exploring music through percussion, songwriting, piano, movement, guitar, creative improvisation, music technology and their own voice.</p>\n<h3>Group Sessions</h3>\n<p>Group sessions allow participants to belong to a community that highlights their abilities and encourages their contributions. Through activities such as songwriting, percussion circles, song discussion, and group improvisation, members build positive peer relationships and social skills.</p>\n<h3>Music Therapy Internships at CMCB</h3>\n<p>Our innovative arts and health programs, which helps credential Music Therapy internists in training en route to their board certification.</p>\n<h3>“Since Laura has autism and does not speak, this love of music allows her to interact with others in a positive, joyful way”</h3>\n<p>CMCB Parent<a href=\"/about/people/\">Meet Our Music Therapy Faculty</a></p>\n<h2>Let’s Have a Conversation!</h2>\n<p>Interested in learning more about the Music Therapy program? Contact Rachel Chao, Director of Programming, Community Engagement.</p>",
+  "ages": {
+   "min": null,
+   "max": null,
+   "label": "Children, adults and seniors"
+  },
+  "format": "therapy",
+  "instruments": [
+   "music therapy"
+  ],
+  "department": "music-therapy",
+  "level": "all",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": ""
+  },
+  "audition": "",
+  "expect": [
+   "Individual sessions with a board-certified music therapist at the South End campus",
+   "Group sessions in partnership with social services agencies across Boston",
+   "Paid music therapy internships at CMCB, toward board certification"
+  ],
+  "materials": "",
+  "performance": "",
+  "location": "South End",
+  "price": {
+   "amount": "",
+   "unit": "priced like private lessons; reduced tuition available on request",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [],
+  "register_url": "",
+  "faq": [],
+  "image": "assets/img/program-music-therapy.jpg",
+  "image_alt": "Students and teachers in the Music Therapy program at Community Music Center of Boston",
+  "stale_note": "Live page gives no days, times, therapist names or price. Individual sessions are priced on the tuition page. Its contact line uses a personal email address; here it names the contact (Rachel Chao, Director of Programming, Community Engagement) without the address."
+ },
+ {
+  "slug": "intermediate-musicianship-harmony-through-history",
+  "old_slug": "",
+  "title": "Intermediate Musicianship: Harmony Through History",
+  "summary": "An intermediate music theory and history class for ages 12 and up: harmony, form and chromaticism, from Bach to Taylor Swift.",
+  "description_html": "<p>Dive deep into harmony, musical form, and chromaticism. This class strengthens aural skills and helps students understand how composers shape emotion and structure in music.</p>\n<p>You have the knowledge to understand music—you know how to read the notes, count the rhythm, and hear the major and minor keys. But have you ever wondered how composers actually used those tools to define entirely different eras of music? What makes Bach’s music sound so different from Taylor Swift’s?</p>\n<p>This class takes you past the basics and straight into the minds of the musical masters. We won’t just look at what they wrote; we will explore how and why they wrote it, equipping you with the necessary historical and theoretical knowledge.</p>\n<p>In this intermediate course, we treat music history and music theory as two sides of the same coin. Each unit focuses on a specific musical era. We’ll start by setting the scene: exploring the culture of the time, and how culture influences the aesthetics of the great creators. Once we understand the world the musicians lived in, we’ll open up the hood and examine the details.</p>\n<p>You’ll learn how rigid rules guided the music of Bach’s era, how Mozart’s period valued clear structures and balanced phrases, and how Chopin and his contemporaries expressed the most innate human emotion through their music. We will then discuss what happened in the 20th century that made classical music “weird,” and how jazz was born and shaped by the hands of masters like Louis Armstrong. Finally, we will uncover what led to the great artists today like Taylor Swift and Laufey.</p>\n<p>You’ll leave with a deeper understanding of how history shapes sound, and the theoretical knowledge to understand exactly what you are hearing. If you are ready to take your listening and playing to the next level, join us as we explore the music that changed the world!</p>",
+  "ages": {
+   "min": 12,
+   "max": null,
+   "label": "Ages 12 and above"
+  },
+  "format": "group-class",
+  "instruments": [
+   "music theory"
+  ],
+  "department": "piano-keys",
+  "level": "intermediate",
+  "next": "",
+  "prerequisite": {
+   "type": "recommended",
+   "text": "You should already be able to read notes, count rhythm and hear major and minor keys. Musicianship Essentials for Explorers is a good lead-in."
+  },
+  "audition": "",
+  "expect": [],
+  "materials": "",
+  "performance": "",
+  "location": "South End",
+  "price": {
+   "amount": "$480",
+   "unit": "per 16-week semester",
+   "midyear": "",
+   "dropin": ""
+  },
+  "sections": [
+   {
+    "term": "Spring 2027",
+    "day": "Saturday",
+    "time": "1:15–2:00 pm",
+    "start": "2027-02-06",
+    "end": "2027-06-05",
+    "weeks": 16,
+    "instructor": "Vincent Yang",
+    "capacity": null,
+    "status": "open",
+    "register_url": "https://go.asapconnected.com/?org=5521#CourseID=328489"
+   }
+  ],
+  "register_url": "https://go.asapconnected.com/?org=5521#CourseID=328489",
+  "faq": [],
+  "image": "assets/img/program-intermediate-musicianship-harmony-through-history.jpg",
+  "image_alt": "CMCB instructor writing music on a white board",
+  "stale_note": ""
+ },
+ {
+  "slug": "tiny-tunes",
+  "old_slug": "little-notes",
+  "title": "Tiny Tunes",
+  "summary": "Movement-based music for infants, toddlers and their caregivers, led by a board-certified music therapist. Drop in or enroll weekly.",
+  "description_html": "<p>Tiny Tunes is designed for infants, toddlers and their caregivers to share in the joy of music together! Through movement-based musical activities, we will work on age-appropriate developmental skills including body awareness, motor movement, emotional regulation, and social skills. This course will run weekly and will be facilitated by one of our board certified music therapists. Be prepared for dancing, fun props, catchy tunes, and lots of laughter!</p>\n<p><strong>Each child must be accompanied by at least one dedicated caregiver.</strong></p>",
+  "ages": {
+   "min": 0,
+   "max": 4,
+   "label": "Ages 0–4, with a caregiver"
+  },
+  "format": "group-class",
+  "instruments": [],
+  "department": "early-childhood",
+  "level": "beginner",
+  "next": "",
+  "prerequisite": {
+   "type": "none",
+   "text": "Each child must be accompanied by at least one dedicated caregiver."
+  },
+  "audition": "",
+  "expect": [
+   "Skill Development: Movement-based activities foster a love of music and the development of motor skills and emotional regulation.",
+   "Small Group Learning: Classes are limited to 5 students, ensuring individualized attention while fostering collaboration.",
+   "Pathways for Growth: A wonderful first option for students just starting out on their musical journeys!",
+   "Interactive Learning: Learn and play with your child under the guidance of one of our expert Music Therapists!"
+  ],
+  "materials": "",
+  "performance": "",
+  "location": {
+   "value": "South End",
+   "unknown": true
+  },
+  "price": {
+   "amount": "$480",
+   "unit": "for 16 weeks, prorated by start date",
+   "midyear": "",
+   "dropin": "$30 per session"
+  },
+  "sections": [
+   {
+    "term": "Fall 2026",
+    "day": "Friday",
+    "time": "10:30–11:30 am",
+    "start": "2026-09-11",
+    "end": "2027-01-15",
+    "weeks": {
+     "value": 16,
+     "unknown": true
+    },
+    "instructor": "Hannah Johnson",
+    "capacity": 5,
+    "status": "open",
+    "register_url": "https://cmcb.asapconnected.com/#CourseID=314217"
+   }
+  ],
+  "register_url": "https://cmcb.asapconnected.com/#CourseID=314217",
+  "faq": [],
+  "image": "assets/img/program-tiny-tunes.jpg",
+  "image_alt": "Students and teachers in the Tiny Tunes program at Community Music Center of Boston",
+  "stale_note": "Live page says \"all 16 weeks\" but Sept. 11 to Jan. 15 is 18 calendar weeks (weeks flagged unknown). It gives no location. Drop-in price appears only on this page."
+ }
+]
