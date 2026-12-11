@@ -34,6 +34,8 @@ if (matchMedia('(max-width: 860px)').matches) for (const d of $$('details.tocd')
 const mb = $('.menu-btn'), nav = $('#nav');
 if (mb && nav) {
   mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  // the page's head script folds the menu away only while this is set; without it (script failed) the links stay visible
+  window.CMCB_MENU = 1;
   // Escape closes the open menu from the button or any link in it, and puts focus back on Menu
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !nav.classList.contains('open') || !(e.target === mb || nav.contains(e.target))) return;
@@ -79,6 +81,16 @@ for (const w of $$('.win[data-start]')) {
   else if (dd === 0 || (s <= now && e >= now)) { label = s <= now ? T('On now') : T('Today'); w.classList.add('lit'); }
   else if (dd <= 7) { w.classList.add('warm'); label = T('Next 7 days'); }
   if (st) st.textContent = label;
+}
+for (const p of $$('.evstat[data-start]')) {
+  const ds = p.dataset.start, de = p.dataset.end || ds;
+  const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = bosInstant(de.length <= 10 ? de + 'T23:59' : de);
+  if (!s || !e) continue;
+  const dd = dayDiff(ds.slice(0, 10)), over = e < now;
+  const st = over ? 'past' : (dd <= 0 && s <= now) || dd === 0 ? 'lit' : dd <= 7 ? 'warm' : '';
+  p.className = 'evstat ' + st; p.hidden = !st;
+  p.textContent = st === 'past' ? T('This event has already happened.') : st === 'lit' ? (s <= now ? T('On now') : T('Today')) : st === 'warm' ? T('Next 7 days') : '';
+  for (const x of $$('.ev-tix')) x.hidden = over;
 }
 // short lists (homepage) show only the next events still to come, so the page stays right between rebuilds
 for (const ul of $$('ul.windows[data-max]')) {
@@ -215,7 +227,10 @@ chipFilter('#nchips', '#nlist', 't', '.story', true);
 // events: a category whose events have all moved to Recently loses its chip; an empty view says so and offers a way back
 if (ewins) {
   const chips = $('#echips'), enone = $('#enone');
-  window.pruneChips = () => { if (chips) for (const b of $$('button[data-c]', chips)) if (b.dataset.c && !$$('.win', ewins).some(w => w.dataset.cat === b.dataset.c && !w.classList.contains('past'))) { if (b.getAttribute('aria-pressed') === 'true') { const a = $('button[data-c=""]', chips); if (a) a.click(); } b.parentElement.remove(); } };
+  const asked = new URLSearchParams(location.search).get('category');
+  window.pruneChips = () => { if (chips) for (const b of $$('button[data-c]', chips)) if (b.dataset.c && b.getAttribute('aria-pressed') !== 'true' && b.dataset.c !== asked && !$$('.win', ewins).some(w => w.dataset.cat === b.dataset.c && !w.classList.contains('past'))) {
+    if (document.activeElement === b) { const on = $('button[aria-pressed="true"]', chips); if (on) on.focus(); }
+    b.parentElement.remove(); } };
   pruneChips();
   // nothing left at all: say so and point to the school calendar and series; the reset button is only for an emptied category
   const showNone = (n, cat) => { if (!enone) return; enone.hidden = n > 0; const c = $('#enone-cat'), a = $('#enone-all'); if (c) c.hidden = !cat; if (a) a.hidden = !!cat; };
@@ -253,6 +268,24 @@ if (pq && plist) {
   $('#pnone-clear').addEventListener('click', () => { pq.value = ''; run(); setParam('q', ''); pq.focus(); });
   pq.value = new URLSearchParams(location.search).get('q') || ''; run();
 }
+
+// event and news pages opened from a filtered list: the back link returns to that filtered list
+for (const a of $$('a[data-back-index]')) {
+  try {
+    const ref = document.referrer ? new URL(document.referrer) : null, to = new URL(a.href, location.href);
+    if (ref && ref.origin === location.origin && ref.search && ref.pathname.replace(/index\.html$/, '') === to.pathname.replace(/index\.html$/, '')) { a.href = ref.pathname + ref.search; a.textContent = T('Back to filtered results'); }
+  } catch (e) {}
+}
+
+// tables wider than the page scroll sideways: then (only then) the scroll box is a named, focusable region
+const twFit = () => { for (const w of $$('.tw[data-label]')) { const o = w.scrollWidth > w.clientWidth + 1;
+  if (o) { w.setAttribute('role', 'region'); w.setAttribute('aria-label', w.dataset.label); w.tabIndex = 0; } else { w.removeAttribute('role'); w.removeAttribute('aria-label'); w.removeAttribute('tabindex'); }
+  w.classList.toggle('over', o); } };
+twFit(); addEventListener('resize', twFit);
+
+// news: a year heading hides when the chosen type has nothing that year, and so does its jump link
+const nl2 = $('#nlist');
+if (nl2) { const yrs = () => { for (const h of $$('h3.yr', nl2)) { const y = h.id.slice(2), any = $$('.story[data-y="' + y + '"]:not(.lead)', nl2).some(x => !x.hidden); h.hidden = !any; const l = $('.yrs a[href="#' + h.id + '"]'); if (l) l.parentElement.hidden = !any; } }; nl2.addEventListener('filtered', yrs); yrs(); }
 
 // class pages: "Back to all classes" returns to the filtered list the visitor came from
 // only when this visit came straight from the finder in this tab; other entry points keep "Back to all classes"
@@ -296,11 +329,28 @@ if (sf && window.CMCB_INDEX) {
     const sn = $('#snone'); if (sn) sn.hidden = true;
     if (!t) { sc.textContent = ''; return; }
     const words = t.split(/\s+/);
-    const score = i => { const tt = fold(i.t), all = tt + ' ' + fold(i.s); if (!words.every(w => all.includes(w))) return 0; return tt.includes(t) ? 3 : words.every(w => tt.includes(w)) ? 2 : 1; };
+    // every word must be somewhere; title matches rank first, then section headings, then keywords (lede, aliases), then body text
+    const F = i => i._f || (i._f = { t: fold(i.t), h: fold(i.h), s: fold(i.s), b: fold(i.b) });
+    const score = i => { const f = F(i), all = f.t + ' ' + f.h + ' ' + f.s + ' ' + f.b; if (!words.every(w => all.includes(w))) return 0;
+      const has = x => words.every(w => x.includes(w));
+      return f.t.includes(t) ? 6 : has(f.t) ? 5 : (f.h.includes(t) || has(f.h)) ? 4 : has(f.t + ' ' + f.h + ' ' + f.s) ? 3 : 1; };
     const all = window.CMCB_INDEX.map(i => [score(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]), hits = all.slice(0, 60);
     sc.textContent = all.length > hits.length ? TF('Showing {shown} of {n} results. Add a word to narrow them.', { shown: hits.length, n: all.length }) : all.length === 1 ? T('1 result') : all.length ? TF('{n} results', { n: all.length }) : TF('No results for “{q}”.', { q: inp.value.trim() });
     if (sn) sn.hidden = all.length > 0;
-    for (const h of hits) { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; a.textContent = h.t; h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); out.append(li); }
+    const row = (h, to) => { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; a.textContent = h.t; h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); to.append(li); };
+    for (const h of hits) row(h, out);
+    // nothing found: the pages that match some of the words, or a shorter form of a single word ("wheelchairs" -> "wheelchair")
+    const near = $('#snear'), nl = $('#snear-l');
+    if (near && nl) {
+      nl.textContent = ''; let sug = [];
+      if (!all.length) {
+        const part = i => { const f = F(i), x = f.t + ' ' + f.h + ' ' + f.s; return words.filter(w => w.length > 2 && x.includes(w)).length; };
+        if (words.length > 1) sug = window.CMCB_INDEX.map(i => [part(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+        else for (let n = t.length - 1; n >= 4 && !sug.length; n--) { const w = t.slice(0, n); sug = window.CMCB_INDEX.filter(i => { const f = F(i); return (f.t + ' ' + f.h + ' ' + f.s).includes(w); }); }
+      }
+      for (const h of sug.slice(0, 5)) row(h, nl);
+      near.hidden = !nl.children.length;
+    }
   };
   inp.value = new URLSearchParams(location.search).get('q') || ''; run();
   inp.addEventListener('input', () => { run(); history.replaceState(null, '', location.pathname + (inp.value ? '?q=' + encodeURIComponent(inp.value) : '')); });
@@ -316,7 +366,7 @@ for (const f of $$('form[data-demo]')) {
     const err = el.parentElement.querySelector('.err'); if (!err) return false;
     let msg = '';
     if (el.required && !el.value.trim()) msg = T('Please fill this in.');
-    else if (el.type === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value)) msg = T('That email doesn’t look complete. Check for an @ and a dot.');
+    else if (el.type === 'email' && el.value && (el.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()))) msg = T('That email doesn’t look complete. Check for an @ and a dot.');
     err.textContent = msg; err.hidden = !msg;
     if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
     return !!msg;

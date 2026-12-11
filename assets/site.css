@@ -315,11 +315,11 @@ table.data td.r{text-align:right;white-space:nowrap}
 .story.lead{grid-column:span 6;grid-row:span 2}
 .story img{aspect-ratio:4/3;object-fit:cover;width:100%;background:var(--stone-2)}
 .story.lead img{aspect-ratio:3/2}
-.story h3{margin:0;font-size:1.3rem;font-stretch:105%}
+.story :is(h3,h4){margin:0;font-size:1.3rem;font-stretch:105%}
 .story.noimg.lead{border-top:8px solid var(--yellow);padding-top:14px}
 .story.lead h3{font-size:clamp(1.4rem,2.4vw,2rem);font-stretch:125%;font-weight:900}
-.story h3 a{text-decoration:none}
-.story h3 a::after{content:"";position:absolute;inset:0}
+.story :is(h3,h4) a{text-decoration:none}
+.story :is(h3,h4) a::after{content:"";position:absolute;inset:0}
 .story .meta{font-size:14.5px;color:var(--slate);margin:0;display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center}
 .type{font-weight:700;color:var(--iron);border-bottom:3px solid var(--yellow)}
 .story p{margin:0;font-size:16px}
@@ -641,5 +641,62 @@ figcaption{text-wrap:pretty}
 /* == batch B (round 4) == */
 
 /* == batch C (round 4) == */
+/* F4: the menu folds away only once site.js runs (the head script sets .navjs and takes it back if site.js never arrives) */
+html:not(.navjs) .menu-btn{display:none!important}
+@media(max-width:1060px){html:not(.navjs) .nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+/* F40: phones keep Give in view, as a plain link beside Menu, so Register stays the one strong door */
+@media(max-width:520px){
+ .masthead .wrap{gap:8px}
+ .brand{width:108px}
+ .masthead .acts{gap:4px}
+ .masthead .door{padding-inline:12px}
+ .acts .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 4px;border:0;background:transparent;font:700 15px var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+ .nav .nav-give{display:none}
+}
+/* very narrow phones: no room beside Register, so Give goes back into the menu (Spanish words are longer) */
+@media(max-width:363px){.acts .btn{display:none}.nav .nav-give{display:list-item}}
+@media(max-width:381px){html:lang(es) .acts .btn{display:none}html:lang(es) .nav .nav-give{display:list-item}}
+/* F27: the utility bar fits one row on phones in every language */
+@media(max-width:520px){
+ .utility .wrap{column-gap:8px}
+ .langs{padding-inline:6px;gap:2px 6px}
+}
+@media(max-width:380px){.utility{font-size:13px}}
+/* F46: a wide table scrolls in a named, focusable box, with shadows at the edges that still hide content */
+.prose .tw.over{background:linear-gradient(90deg,var(--white) 30%,transparent) left/40px 100% no-repeat local,linear-gradient(270deg,var(--white) 30%,transparent) right/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(27,26,23,.22),transparent) left/14px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(27,26,23,.22),transparent) right/14px 100% no-repeat scroll}
+.prose .tw[tabindex]:focus-visible{outline:3px solid var(--iron);outline-offset:3px;box-shadow:0 0 0 7px var(--yellow)}
+/* F11/F43: the events list says what it holds and keeps the school calendar and past events in reach */
+.ev-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-bottom:18px}
+.ev-head h2{margin:0}
+.ev-head .acts-row{margin:0}
+@media(max-width:520px){.ev-head .acts-row{width:100%;gap:8px}.ev-head .acts-row > a.btn{flex:1 1 auto;padding-inline:12px;font-size:15px}}
+#recent-h{scroll-margin-top:16px}
+/* F41: event pages say when an event is today, soon, or over */
+.evstat{display:inline-block;margin:14px 0 0;padding:4px 14px;border-radius:999px;background:var(--yellow);color:var(--iron);font-weight:800;font-size:16px}
+.evstat.past{background:transparent;color:inherit;border:2px solid currentColor}
+/* F42: phones get a smaller window badge, so more events fit on a screen */
+@media(max-width:560px){
+ .win{padding:12px 14px;gap:14px}
+ .win .when{grid-template-rows:1.05rem auto auto auto;width:3.9rem;border-width:4px;padding-bottom:4px}
+ .win .when::before{border-bottom-width:3px}
+ .win .when b{font-size:1.5rem;margin-top:0}
+ .win .when span{font-size:12px;margin-top:2px}
+ .win .when::after{bottom:-11px;height:6px;left:-8px;right:-8px}
+}
+/* F31: the news lead is a full-width band; a text-only lead keeps a reading measure */
+#nlist .story.lead{grid-column:1/-1;grid-row:auto}
+#nlist .story.lead.noimg h3{max-width:24ch}
+#nlist .story.lead p{max-width:62ch}
+@media(min-width:861px){
+ #nlist .story.lead:not(.noimg){display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(20px,2.5vw,36px);align-content:start}
+ #nlist .story.lead:not(.noimg) > img{grid-row:1/span 4;grid-column:1}
+ #nlist .story.lead:not(.noimg) > :not(img){grid-column:2}
+}
+/* F32: the archive by year, with a jump list */
+.yrs{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;margin:-8px 0 22px}
+.yrs h2{font:700 15px var(--text);margin:0}
+.yrs ul{display:flex;flex-wrap:wrap;gap:0 2px;margin:0;padding:0;list-style:none}
+.yrs a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px;font-weight:700;font-variant-numeric:tabular-nums}
+#nlist .yr{grid-column:1/-1;margin:clamp(18px,3vw,34px) 0 0;padding-top:10px;border-top:3px solid var(--iron);font:900 clamp(1.5rem,2.6vw,2.1rem)/1.1 var(--display);font-variant-numeric:tabular-nums;scroll-margin-top:16px}
 
 /* == batch D (round 4) == */
