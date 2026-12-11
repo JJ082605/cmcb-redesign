@@ -310,6 +310,8 @@ if (sf && window.CMCB_INDEX) {
 // demo forms: validate in words, confirm inline, send nothing
 for (const f of $$('form[data-demo]')) {
   const ok = $('.success', f), sum = $('.form-errs', f);
+  // the check button ships disabled so a page without JavaScript can't submit the preview; turn it on now the handler is here
+  for (const b of $$('[data-demo-btn]', f)) b.disabled = false;
   const reset = () => { if (ok) ok.hidden = true; };
   // one field: show or clear its message; returns true when it needs fixing
   const check = el => {
@@ -339,6 +341,22 @@ for (const f of $$('form[data-demo]')) {
     if (bad) { bad.focus(); return; }
     // re-insert the confirmation so screen readers announce it again; keep the original text once, so a double submit can't blank it
     if (ok) { if (ok.dataset.html == null) ok.dataset.html = ok.innerHTML; const h = ok.dataset.html; ok.innerHTML = ''; ok.hidden = false; setTimeout(() => { ok.innerHTML = h; }, 50); }
+  });
+}
+// register: the "Have ready for ASAP" list can be copied (same field names as ASAP) or printed on its own
+for (const box of $$('.asap-ready')) {
+  const acts = $('.ready-acts', box); if (!acts) continue;
+  const msg = $('[role=status]', acts), cp = $('[data-copy]', acts), pr = $('[data-print-ready]', acts);
+  acts.hidden = false;
+  const say = m => { msg.textContent = ''; setTimeout(() => { msg.textContent = m; }, 50); };
+  if (cp) {
+    if (!navigator.clipboard) cp.hidden = true;
+    else cp.addEventListener('click', () => navigator.clipboard.writeText(cp.dataset.copy).then(() => say(T('Copied. Paste it into a note or message and fill it in.')), () => say(T('Couldn’t copy. Select the list and copy it instead.'))));
+  }
+  if (pr) pr.addEventListener('click', () => {
+    document.documentElement.classList.add('print-ready');
+    addEventListener('afterprint', () => document.documentElement.classList.remove('print-ready'), { once: true });
+    print();
   });
 }
 }
