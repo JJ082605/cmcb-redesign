@@ -13,7 +13,10 @@ TODAY = datetime.datetime.now(ZoneInfo("America/New_York")).date()  # CMCB's clo
 # The day content/ was last copied from cmcb.org. Change it when you refresh content with scripts/.
 CONTENT_DATE = datetime.date(2026, 12, 11)
 # Path the site is served under, e.g. "/cmcb-redesign/" on GitHub Pages. Only the 404 page needs it.
-SITE_BASE = os.environ.get("SITE_BASE", "")
+ON_VERCEL = os.environ.get("VERCEL") == "1"  # Vercel sets this during its builds
+SITE_BASE = os.environ.get("SITE_BASE", "/" if ON_VERCEL else "")
+# On a web host, link to /learn/ like the real site; on disk (file://) links need /learn/index.html.
+CLEAN_URLS = ON_VERCEL or os.environ.get("CLEAN_URLS") == "1"
 E = html.escape
 
 def load(name, default):
@@ -94,7 +97,7 @@ def rel(target, cur):
         t, frag = t.split("#", 1); frag = "#" + frag
     if t and not t.startswith("assets/") and not t.endswith((".html", ".xml", ".json", ".pdf")) and not t.endswith("/"):
         t += "/"
-    if t.endswith("/") or t == "":
+    if (t.endswith("/") or t == "") and not CLEAN_URLS:
         t += "index.html"
     return E((pre + t + q + frag) or "./")
 
@@ -249,6 +252,8 @@ def facade(cur, title, lede="", crumbs=None, extra="", cls=""):
         cr = '<ol class="crumbs">' + "".join(f'<li><a href="{rel(u, cur)}">{E(n)}</a></li>' for n, u in crumbs) + "</ol>"
     ld = f'<p class="lede">{lede}</p>' if lede else ""
     return f'<section class="facade {cls}"><div class="wrap"><nav aria-label="Breadcrumb">{cr}</nav><h1>{E(title)}</h1>{ld}{extra}</div></section>'
+
+LEARN_UP = "../" if CLEAN_URLS else "../index.html"
 
 def write(cur, doc):
     p = DIST / cur.strip("/") / "index.html" if cur.strip("/") else DIST / "index.html"
@@ -410,7 +415,7 @@ def page_learn():
 <p class="note" style="margin-top:18px">Prices are per student. Financial aid is available for every program. <a href="{rel('/register/financial-aid/', cur)}">How aid works</a>.</p>
 </section></div>"""
     write(cur, layout(cur, "Find a class", body, section="/learn/"))
-    write("/learn/find/", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Find a class</title><meta http-equiv="refresh" content="0; url=../index.html"><script>location.replace("../index.html"+location.search)</script></head><body><a href="../index.html">Find a class</a></body></html>')
+    write("/learn/find/", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Find a class</title><meta http-equiv="refresh" content="0; url={LEARN_UP}"><script>location.replace("{LEARN_UP}"+location.search)</script></head><body><a href="{LEARN_UP}">Find a class</a></body></html>')
 
 def page_program(p):
     cur = f"/learn/{p['slug']}/"
@@ -700,7 +705,7 @@ def redirect_pairs():
          ("/news_category/*", "/news/"), ("/venue/*", "/events/"), ("/age/*", "/learn/"), ("/class/*", "/learn/"), ("/department/*", "/learn/"),
          ("/program-category/*", "/learn/"), ("/role/*", "/about/people/")]
     for p in PROGRAMS:
-        m.append(("/programs/" + p.get("old_slug", p["slug"]), "/learn/" + p["slug"] + "/"))
+        m.append(("/programs/" + (p.get("old_slug") or p["slug"]), "/learn/" + p["slug"] + "/"))
     for x in PEOPLE:
         m.append(("/staff/" + x["slug"], "/about/people/" + x["slug"] + "/"))
     for e in EVENTS.get("events", []):
@@ -709,7 +714,33 @@ def redirect_pairs():
     for name in instruments():
         s = re.sub(r"[^a-z0-9]+", "-", name).strip("-")
         m.append(("/instrument/" + s, "/learn/instruments/" + s + "/"))
-    return m
+    seen, out = set(), []
+    for a, b in m:  # first rule wins, so the hand-written exceptions above beat the generated ones
+        k = a.rstrip("/")
+        if k not in seen:
+            seen.add(k); out.append((a, b))
+    return out
+
+def write_vercel_json(pairs):
+    """vercel.json: real 301s for every old cmcb.org address (wildcards too), and noindex on every file.
+    Vercel reads it before building, so commit it whenever it changes."""
+    red = []
+    for a, b in pairs:
+        if a.endswith("/*"):
+            red.append({"source": a[:-2] + "/:path*", "destination": b, "permanent": True})
+        else:
+            a = a.rstrip("/") or "/"
+            red += [{"source": a, "destination": b, "permanent": True}, {"source": a + "/", "destination": b, "permanent": True}]
+    cfg = {
+        "buildCommand": "python3 -I scripts/validate.py && python3 -I build.py",
+        "outputDirectory": "dist", "installCommand": "", "framework": None, "trailingSlash": True,
+        "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}],
+        "redirects": red,
+    }
+    out = json.dumps(cfg, indent=1, ensure_ascii=False) + "\n"
+    f = ROOT / "vercel.json"
+    if not f.exists() or f.read_text(encoding="utf-8") != out:
+        f.write_text(out, encoding="utf-8")
 
 def redirects():
     lines = ["# Old cmcb.org URL -> new URL (301 unless noted). Netlify/Cloudflare _redirects format."]
@@ -718,8 +749,9 @@ def redirects():
     lines += ["/employee-resources/*  /404.html  410", "/12574-2/  /404.html  410", "/john-kleshinski-luncheon-2021/  /404.html  410"]
     (DIST / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
     # Hosts that ignore _redirects (GitHub Pages) get a small forwarding page at each old address.
+    write_vercel_json(m)
     for a, b in m:
-        if a.endswith("*"):
+        if a.endswith("*") or ON_VERCEL:  # Vercel uses real redirects from vercel.json instead
             continue
         cur = a.rstrip("/") + "/"
         f = DIST / cur.strip("/") / "index.html"
