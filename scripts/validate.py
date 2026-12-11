@@ -62,7 +62,7 @@ if P is not None:
         pc = chk(w, p, 'price', dict)
         if isinstance(pc, dict):
             for k in ('amount', 'unit', 'midyear', 'dropin'):
-                if not isinstance(pc.get(k), str): err(f'{w}.price.{k}')
+                if not isinstance(val(pc.get(k)), str): err(f'{w}.price.{k}')
         for i, s in enumerate(chk(w, p, 'sections', list) or []):
             ws = f'{w}.sections[{i}]'
             for k in ('term', 'day', 'time', 'instructor', 'register_url'): chk(ws, s, k, str)
