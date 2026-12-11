@@ -466,6 +466,13 @@ def lday(s):
     if LANG == "en" or not s: return s
     return re.sub(r"\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?\b", lambda m: t(m.group(1) + "day"), s)
 
+def lclock(s):
+    """'4:30–5:15 pm' -> '下午 4:30–5:15' (zh) or '4:30–5:15 p. m.' (es)."""
+    m = re.fullmatch(r"(.*?)\s*(am|pm)", s or "")
+    if LANG == "en" or not m: return s
+    if LANG == "zh": return ("上午 " if m.group(2) == "am" else "下午 ") + m.group(1)
+    return m.group(1) + (" a. m." if m.group(2) == "am" else " p. m.")
+
 def lcap(s):
     return t(s.capitalize()) if LANG != "en" else s.capitalize()
 
@@ -717,7 +724,7 @@ def section_card(p, sec, cur, shared=False):
     url = sec.get("register_url") or SITE["asap"]
     course = sec.get("course") or p["title"]
     loc = sec.get("location") or p.get("location") or ""
-    when = " ".join(x for x in [lday(sec.get("day", "")), sec.get("time", "")] if x)
+    when = " ".join(x for x in [lday(sec.get("day", "")), lclock(sec.get("time", ""))] if x)
     label = " · ".join(x for x in [course, lterm(sec.get("term", "")), when, t(plain(loc))] if x)
     notes = []
     if st == "closed":
@@ -1146,7 +1153,7 @@ def page_404():
     cur = "/404/"
     body = facade(cur, "That page has moved", "CMCB's website was reorganized. Most old addresses forward automatically; this one didn't.", [("Home", "/")])
     body += f'<div class="wrap band split"><div><h2 style="margin-top:0">Try one of these</h2><ul><li><a href="{rel("/learn/", cur)}">Find a class</a></li><li><a href="{rel("/register/", cur)}">{t("How to register")}</a></li><li><a href="{rel("/events/", cur)}">Events</a></li><li><a href="{rel("/give/", cur)}">Give</a></li><li><a href="{rel("/about/contact/", cur)}">Contact</a></li></ul></div><div><h2 style="margin-top:0">Or search</h2><p><a class="door" href="{rel("/search/", cur)}">Search the site</a></p></div></div>'
-    doc = layout(cur, "Page not found", body)
+    doc = layout(cur, t("Page not found"), body)
     write(cur, doc)
     if LANG != "en":
         return

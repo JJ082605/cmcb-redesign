@@ -476,7 +476,131 @@
   "· Mix 104.1 (Audacy)": "· Mix 104.1 (Audacy)",
   "· WBUR": "· WBUR",
   "· WBZ (iHeart)": "· WBZ (iHeart)",
-  "“CMCB’s focus on the joy of music and not necessarily where one ends up with music is really important. Anyone can come here and enjoy music. I think so many music schools eliminate people and CMCB brings together.”": "“CMCB 注重音乐带来的快乐，而不一定在意一个人最终在音乐上走到哪一步，这一点非常重要。任何人都可以来这里享受音乐。我觉得很多音乐学校会把人淘汰掉，而 CMCB 把人们聚在一起。”"
+  "“CMCB’s focus on the joy of music and not necessarily where one ends up with music is really important. Anyone can come here and enjoy music. I think so many music schools eliminate people and CMCB brings together.”": "“CMCB 注重音乐带来的快乐，而不一定在意一个人最终在音乐上走到哪一步，这一点非常重要。任何人都可以来这里享受音乐。我觉得很多音乐学校会把人淘汰掉，而 CMCB 把人们聚在一起。”",
+  "Students each week, all programs": "每周学生人数（所有项目）",
+  "(PDF, closed days are marked)": "（PDF，已标出停课日）",
+  "(optional)": "（选填）",
+  "(up-to-date holiday closings)": "（最新节假日停课信息）",
+  "1 answer needs fixing. The message under it says how.": "有 1 项回答需要修改，下方提示会告诉您怎么改。",
+  "26-27 Academic Calendar": "2026-27 学年校历（26-27 Academic Calendar）",
+  "A class or ensemble": "集体课或合奏团",
+  "A first violin lesson, from CMCB’s Beginning Violin class": "第一节小提琴课，来自 CMCB 的小提琴入门班（Beginning Violin）",
+  "A young child draws a bow across a violin that a teacher holds out": "一个小孩在老师扶着的小提琴上拉弓",
+  "ASAP Connected and the New Student Inquiry Form are in English.": "ASAP Connected 和新学员咨询表（New Student Inquiry Form）只有英文版。",
+  "About 85%, per cmcb.org Dec 2026": "约 85%（据 cmcb.org，2026 年 12 月）",
+  "About music therapy": "关于音乐治疗",
+  "Ages 14 and up. Part time, 5-25 hours a week.": "14 岁及以上。兼职，每周 5-25 小时。",
+  "All stories": "全部故事",
+  "Already in a group? Email us": "已经在团里了？请发电子邮件给我们",
+  "Any location": "任何地点",
+  "Ask Student Services whether there is room, or when the next group starts.": "请向学生服务处询问是否还有名额，或下一期什么时候开始。",
+  "Ask about joining": "咨询加入事宜",
+  "Ask about placement": "咨询分班",
+  "Black out your Social Security number before you send any document.": "寄送任何文件前，请先涂黑您的社会安全号码（Social Security number）。",
+  "Browse program guides (7)": "浏览项目指南（7）",
+  "Browse program guides ({n})": "浏览项目指南（{n}）",
+  "CMCB’s digital calendar on cmcb.org": "cmcb.org 上的 CMCB 电子日历",
+  "Check my answers (demo)": "检查我的回答（演示）",
+  "Choose your path": "选择您的情况",
+  "Classes and lessons": "集体课与一对一课程",
+  "Clear search": "清除搜索",
+  "Coming up": "近期活动",
+  "Dates aren’t posted yet. Ask Student Services before you register:": "日期尚未公布。报名前请先咨询学生服务处：",
+  "Dates aren’t posted yet. Ask Student Services before you register: {phone} ext 54.": "日期尚未公布。报名前请先咨询学生服务处：{phone} 转 54。",
+  "Edit filters": "修改筛选条件",
+  "Eligibility": "报名资格",
+  "Every field is required unless it says optional.": "除标明“选填”的项目外，所有项目均为必填。",
+  "Financial aid is available for every program: how to apply": "所有项目都可申请助学金：申请方法",
+  "Find your way around": "网站导航",
+  "For help filling it in, call Student Services at {phone} ext 54.": "如需填写帮助，请致电学生服务处：{phone} 转 54。",
+  "For help, call Student Services at {phone} ext 54 or email": "如需帮助，请致电学生服务处 {phone} 转 54，或发送电子邮件至",
+  "Free assessment first": "先免费评估",
+  "Have these ready": "请准备好以下材料",
+  "In English": "英文版",
+  "In this section": "本栏目内容",
+  "Listed as “Closed” on cmcb.org, not confirmed": "cmcb.org 上标为“已关闭”，尚未确认",
+  "Listed as “{x}” on cmcb.org, not confirmed": "cmcb.org 上标为“{x}”，尚未确认",
+  "Location": "地点",
+  "Make-up week for lessons, ensembles and full-year classes: June 11-17, 2027.": "一对一课程、合奏团和全学年集体课的补课周：2027 年 6 月 11-17 日。",
+  "More about CMCB": "更多关于 CMCB",
+  "New students send the New Student Inquiry Form. Student Services places you in a group after a short audition with a teacher.": "新学生请提交新学员咨询表（New Student Inquiry Form）。经老师简短试音后，学生服务处会为您安排合适的团。",
+  "No upcoming events are listed.": "目前没有即将举行的活动。",
+  "Nobody in {group} matches “{q}”.": "{group}中没有与“{q}”相符的人。",
+  "Nobody matches that.": "没有相符的人。",
+  "Nobody matches “{q}”.": "没有与“{q}”相符的人。",
+  "Not listed. Call": "未列出。请致电",
+  "Not listed. Call {phone} to ask.": "未列出。请致电 {phone} 询问。",
+  "Not sure where to start? Call Student Services at": "不知道从哪里开始？请致电学生服务处",
+  "Opens CMCB’s monthly donation form, where you choose the amount.": "打开 CMCB 的每月捐款表，您可以在那里选择金额。",
+  "Opens the Beginning Guitar listing in ASAP Connected. Choose Tuesday 4:30–5:15 pm there.": "在 ASAP Connected 中打开吉他入门班（Beginning Guitar）的课程页面。请在该页面选择星期二下午 4:30–5:15。",
+  "Opens the Beginning Guitar listing in ASAP Connected. Choose Wednesday 4:15–5:00 pm there.": "在 ASAP Connected 中打开吉他入门班（Beginning Guitar）的课程页面。请在该页面选择星期三下午 4:15–5:00。",
+  "Opens the Beginning Piano I listing in ASAP Connected. Choose Saturday 10:00–10:45 am there.": "在 ASAP Connected 中打开钢琴入门 I（Beginning Piano I）的课程页面。请在该页面选择星期六上午 10:00–10:45。",
+  "Opens the Beginning Piano I listing in ASAP Connected. Choose Tuesday 5:00–5:45 pm there.": "在 ASAP Connected 中打开钢琴入门 I（Beginning Piano I）的课程页面。请在该页面选择星期二下午 5:00–5:45。",
+  "Opens the Beginning Piano I listing in ASAP Connected. Choose Wednesday 4:30–5:15 pm there.": "在 ASAP Connected 中打开钢琴入门 I（Beginning Piano I）的课程页面。请在该页面选择星期三下午 4:30–5:15。",
+  "Opens the Beginning Piano II listing in ASAP Connected. Choose Saturday 9:15–10:00 am there.": "在 ASAP Connected 中打开钢琴入门 II（Beginning Piano II）的课程页面。请在该页面选择星期六上午 9:15–10:00。",
+  "Opens the Beginning Piano II listing in ASAP Connected. Choose Thursday 3:45–4:30 pm there.": "在 ASAP Connected 中打开钢琴入门 II（Beginning Piano II）的课程页面。请在该页面选择星期四下午 3:45–4:30。",
+  "Opens the Beginning Piano II listing in ASAP Connected. Choose Tuesday 3:45–4:30 pm there.": "在 ASAP Connected 中打开钢琴入门 II（Beginning Piano II）的课程页面。请在该页面选择星期二下午 3:45–4:30。",
+  "Opens the {x} listing in ASAP Connected. Choose {when} there.": "在 ASAP Connected 中打开{x}的课程页面。请在该页面选择{when}。",
+  "Optional: a letter about extra expenses or special circumstances.": "选交：一封说明额外开支或特殊情况的信。",
+  "Or ask Student Services:": "或咨询学生服务处：",
+  "PDF, closed days are marked": "PDF，已标出停课日",
+  "Plus a $50 yearly registration fee ($65 per family).": "另加每年 $50 的报名费（每个家庭 $65）。",
+  "Plus a {a} yearly registration fee ({b} per family).": "另加每年 {a} 的报名费（每个家庭 {b}）。",
+  "Preview of the form": "表格预览",
+  "Prices, aid and policies": "费用、助学金与规定",
+  "Private lessons and music therapy are set for a day that suits you and your teacher.": "一对一课程和音乐治疗的上课日由您和老师商定。",
+  "Questions: {email} or {phone} ext 54.": "如有问题：{email} 或 {phone} 转 54。",
+  "Register opens ASAP Connected, the system CMCB uses for sign-up and payment. You sign in or create a family account, check the class in your cart, and pay or choose to be billed. ASAP emails a confirmation. Need help? Student Services:": "点击“报名”会打开 ASAP Connected，这是 CMCB 用于报名和付款的系统。您需要登录或创建家庭账户，在购物车中核对课程，然后付款或选择稍后开账单。ASAP 会通过电子邮件发送确认。需要帮助？学生服务处：",
+  "Rental prices": "租赁价格",
+  "Returning family": "老家庭续报",
+  "Roughly 85% of the goal, per cmcb.org, December 2026": "约为目标的 85%（据 cmcb.org，2026 年 12 月）",
+  "Scheduled with your teacher (any day)": "与老师商定时间（任何一天）",
+  "Search everyone": "搜索所有人",
+  "See current positions and apply": "查看现有职位并申请",
+  "See the full events list": "查看全部活动列表",
+  "Sign up on cmcb.org": "在 cmcb.org 上订阅",
+  "Sign-up opens on cmcb.org.": "订阅页面在 cmcb.org 上打开。",
+  "Spots and status as listed on cmcb.org on Dec 11, 2026. ASAP Connected shows what is open now.": "名额和状态以 2026 年 12 月 11 日 cmcb.org 上的信息为准。ASAP Connected 显示当前可报名的课程。",
+  "Spots and status as listed on cmcb.org on {date}. ASAP Connected shows what is open now.": "名额和状态以 {date} cmcb.org 上的信息为准。ASAP Connected 显示当前可报名的课程。",
+  "Spots as listed on cmcb.org on Dec 11, 2026. ASAP Connected shows what is open now.": "名额以 2026 年 12 月 11 日 cmcb.org 上的信息为准。ASAP Connected 显示当前可报名的课程。",
+  "Spots as listed on cmcb.org on {date}. ASAP Connected shows what is open now.": "名额以 {date} cmcb.org 上的信息为准。ASAP Connected 显示当前可报名的课程。",
+  "Start date to be confirmed; ends May 26": "开始日期待定；5 月 26 日结束",
+  "Start date to be confirmed; ends {date}": "开始日期待定；{date} 结束",
+  "Student Services: {phone} ext 54": "学生服务处：{phone} 转 54",
+  "The New Student Inquiry Form is in English.": "新学员咨询表（New Student Inquiry Form）只有英文版。",
+  "The application is a Google Form. You must sign in to a Google account to open it; its last question lets you upload your documents.": "申请表是 Google 表单（Google Form）。您必须登录 Google 账户才能打开；表单的最后一题可以上传您的文件。",
+  "The filters need JavaScript, so every program is listed below. You can also browse the program guides above, or call Student Services at": "筛选功能需要 JavaScript，因此下方列出了所有项目。您也可以浏览上方的项目指南，或致电学生服务处",
+  "The filters need JavaScript, so every program is listed below. You can also browse the program guides above, or call Student Services at 617-482-7494 ext 54.": "筛选功能需要 JavaScript，因此下方列出了所有项目。您也可以浏览上方的项目指南，或致电学生服务处 617-482-7494 转 54。",
+  "The first two pages of your most recent 1040 tax return, and any supplemental schedules.": "最近一年 1040 报税表的前两页，以及所有附表。",
+  "The start date on cmcb.org doesn’t match the class day. Ask Student Services:": "cmcb.org 上的开始日期与上课日不一致。请咨询学生服务处：",
+  "The start date on cmcb.org doesn’t match the class day. Ask Student Services: {phone} ext 54.": "cmcb.org 上的开始日期与上课日不一致。请咨询学生服务处：{phone} 转 54。",
+  "This form is a preview: it checks your answers but sends nothing.": "此表格仅为预览：它会检查您的回答，但不会发送任何内容。",
+  "This is a demo; nothing was sent.": "这是演示，没有发送任何内容。",
+  "This site does not list every closed day. To check a day:": "本网站没有列出所有停课日。如需查询某一天：",
+  "To reach CMCB:": "联系 CMCB：",
+  "Try part of a first or last name, or an instrument.": "试试输入名字或姓氏的一部分，或乐器名称。",
+  "Watch on YouTube: A Visit with Yo-Yo Ma": "在 YouTube 上观看：马友友到访",
+  "Watch on YouTube: A Week with Partners for Youth with Disabilities": "在 YouTube 上观看：与 Partners for Youth with Disabilities 共度一周",
+  "Watch on YouTube: Effectively Navigating the Relationship between Leaders of Color and Nonprofit Boards": "在 YouTube 上观看：有效处理有色人种领导者与非营利机构董事会之间的关系",
+  "Watch on YouTube: Listening In: Music and Youth Mental Health": "在 YouTube 上观看：倾听：音乐与青少年心理健康",
+  "Watch on YouTube: Russell Multicultural Night": "在 YouTube 上观看：Russell 学校多元文化之夜",
+  "Watch on YouTube: Supporting Artists of Color from High School and Beyond": "在 YouTube 上观看：从高中开始，支持有色人种艺术家",
+  "Watch on YouTube: The John Kleshinski Concert Series Presents Analog By Choice": "在 YouTube 上观看：John Kleshinski 音乐会系列：Analog By Choice",
+  "Watch on YouTube: The John Kleshinski Concert Series Presents Rasa String Quartet": "在 YouTube 上观看：John Kleshinski 音乐会系列：Rasa String Quartet",
+  "Watch on YouTube: The John Kleshinski Concert Series Presents Stephanie McKay": "在 YouTube 上观看：John Kleshinski 音乐会系列：Stephanie McKay",
+  "Watch on YouTube: {x}": "在 YouTube 上观看：{x}",
+  "What to bring:": "请携带：",
+  "With spots": "有名额",
+  "You can also send documents by mail, email or in person:": "您也可以通过邮寄、电子邮件或亲自递交的方式提交文件：",
+  "see How to apply": "见“如何申请”",
+  "the contact form on cmcb.org": "cmcb.org 上的联系表",
+  "the in-kind form on cmcb.org": "cmcb.org 上的实物捐赠表",
+  "the volunteer form on cmcb.org": "cmcb.org 上的志愿者报名表",
+  "up-to-date holiday closings": "最新节假日停课信息",
+  "{a} and {b}": "{a}和{b}",
+  "{n} answers need fixing. The message under each says how.": "有 {n} 项回答需要修改，每项下方的提示会告诉您怎么改。",
+  "Story": "故事",
+  "Page not found": "找不到页面"
  },
  "pages": {
   "/learn/": {
@@ -699,15 +823,20 @@
   },
   "/register/": {
    "title": "如何报名",
-   "lede": "在 ASAP 网上报名课程，或请学生服务处帮您报名。",
+   "lede": "在 ASAP 上在线报名一对一课程和集体课，或请学生服务处帮忙。",
+   "paths": {
+    "class": "<ol><li>在<a href=\"/learn/\">课程查找</a>中找到课程并打开。</li><li>点击“报名”（Register），ASAP Connected 会打开。</li><li>登录或创建家庭账户，把课程加入购物车。</li><li>结账：见下方<a href=\"#s1\">在 ASAP 中结账</a>。</li></ol>",
+    "private": "<ol><li>填写新学员咨询表（New Student Inquiry Form）。</li><li>学生服务处为您安排老师和上课时间。</li><li>在 ASAP 中进入 Register / Class Search，选择课程（例如“30 Min Private Lessons”），加入购物车。</li><li>填写工作人员告诉您的 Instrument/Subject（乐器/科目）、Requested Teacher（指定老师）和 Requested Time（指定时间），然后结账。</li></ol>",
+    "returning": "<ol><li>打开 ASAP Connected 并登录。</li><li>进入 Register / Class Search，把您的集体课或一对一课程加入购物车。一对一课程请填写乐器、老师和时间。</li><li>结账：见下方<a href=\"#s1\">在 ASAP 中结账</a>。</li></ol>"
+   },
    "sections": [
     {
      "h": "开始之前",
-     "body_html": "<p>CMCB 使用 <a href=\"https://go.asapconnected.com/?org=5521\">ASAP</a> 系统为学生办理报名。可在<a href=\"/learn/find/\">课程查找工具</a>中浏览课程。如需上一对一课程，请先填写新学员咨询表（New Student Inquiry Form），以便学生服务处（Student Services）为您匹配老师。</p><p>每年需缴纳报名费：个人 $50，家庭 $65。请见<a href=\"/register/tuition/\">学费</a>。</p>"
+     "body_html": "<p>CMCB 使用 <a href=\"https://go.asapconnected.com/?org=5521\">ASAP</a> 为学生办理报名。请在<a href=\"/learn/find/\">课程查找</a>中浏览课程。如果报名一对一课程，请先填写新学员咨询表，以便学生服务处为您安排老师。</p><p>每年报名费为个人 $50，家庭 $65。详见<a href=\"/register/tuition/\">学费</a>。</p>"
     },
     {
-     "h": "在 ASAP 中的步骤",
-     "body_html": "<ol><li>进入 Register / Class Search（报名 / 课程搜索）。</li><li>选择一门课程，例如 \"30 Min Private Lessons\"（30 分钟一对一课程），然后选择 add to cart（加入购物车）。</li><li>如果网站要求，请登录。然后填写 Instrument/Subject（乐器/科目）、Requested Teacher（希望的老师）和 Requested Time（希望的时间）。</li><li>选择 view cart（查看购物车）。确认您选对了课程，然后点击黄色的 Checkout（结账）按钮。</li><li>点击灰色的 Please Bill Me Later（稍后寄账单给我）按钮。您无需在此输入付款信息。</li><li>选择 Agree（同意），然后同意 CMCB 的各项规定。</li><li>选择是否允许 CMCB 在广告和宣传材料中使用学生的照片或影像。</li><li>选择 Place Order（下单），然后选择 Submit（提交）。会弹出一个窗口确认您已报名。</li><li>请留在网站上，直到弹出感谢您报名的窗口。点击 OK 完成。</li></ol>"
+     "h": "在 ASAP 中结账",
+     "body_html": "<p>无论走哪种流程，课程加入购物车后的步骤都一样：</p><ol><li>点击 view cart（查看购物车）。确认课程选对了，然后点击黄色的 Checkout（结账）按钮。</li><li>点击灰色的 Please Bill Me Later（稍后开账单）按钮。这里不需要输入付款信息。</li><li>点击 Agree（同意），然后同意 CMCB 的各项规定。</li><li>选择 CMCB 是否可以在广告和宣传材料中使用学生的照片或影像。</li><li>点击 Place Order（下单），然后点击 Submit（提交）。会弹出窗口确认您的报名。</li><li>请留在页面上，直到弹出窗口感谢您报名。点击 OK 完成。</li></ol>"
     },
     {
      "h": "付款",
@@ -715,10 +844,10 @@
     },
     {
      "h": "帮助",
-     "body_html": "<p>请发邮件至 <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>，或致电 617-482-7494 转 54。西班牙语使用者：请见 <a href=\"/es/register/\">Cómo registrarse</a>。助学金：<a href=\"/register/financial-aid/\">在此申请</a>。已报名的家庭：<a href=\"/families/resources/\">ASAP 使用指南</a>在资源页面上。</p>"
+     "body_html": "<p>请发送电子邮件至 <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>，或致电学生服务处 617-482-7494 转 54。助学金：<a href=\"/register/financial-aid/\">在这里申请</a>。已报名的家庭：请下载 <a href=\"https://cmcb.org/wp-content/uploads/2022/09/ASAP-Guide-for-Registered-Families.pdf\">ASAP 使用指南</a>（PDF，7 页，英文）。</p>"
     }
    ],
-   "note": "英文步骤改编自西班牙语的现行页面；ASAP 的界面可能已有变化。"
+   "note": "英文步骤改编自西班牙语的现有页面；ASAP 的页面可能已有变化。"
   },
   "/register/tuition/": {
    "title": "学费及其他费用",
@@ -741,69 +870,69 @@
   },
   "/register/financial-aid/": {
    "title": "助学金",
-   "lede": "任何年龄、任何水平的学生都可以申请助学金。请先在网上申请，然后通过上传、邮寄、电子邮件或亲自送交的方式提交材料。",
+   "lede": "任何年龄、任何水平的学生都可以申请助学金。先在线申请，再通过上传、邮寄、电子邮件或亲自递交的方式提交文件。",
    "sections": [
     {
      "h": "关于助学金",
-     "body_html": "<p>我们的资金有限，会尽最大努力消除费用障碍。我们无法提供全额奖学金，但会与每个家庭一起商定合适的安排。资助金额根据每个家庭的情况而定。报名费和乐器租借费不可申请助学金。获得助学金的学生不能再享受其他折扣。</p>"
+     "body_html": "<p>我们的资金有限，但会尽力消除费用带来的障碍。我们无法提供全额奖学金，但会与每个家庭商量合适的安排。资助金额根据每个家庭的情况而定。报名费和乐器租金不能用助学金抵扣。获得助学金的学生不能再享受其他折扣。</p>"
     },
     {
      "h": "2026-2027 学年",
-     "body_html": "<p>每个学年都需要重新提交申请。2026-27 年度的申请采用随到随审的方式。我们接受申请的截止时间为秋季课程开始后的第四周。请在您第一次上课后的四周内提交申请。</p>"
+     "body_html": "<p>每个学年都需要重新提交申请。2026-27 学年的申请随到随审。</p><p><strong>截止日期：您第一天上课后的四周内。</strong>cmcb.org 上也写着，申请截至秋季课程开始后的第四周。如果您在学年中途才开始上课，请发送电子邮件至 <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>，确认是否仍可申请。</p>"
     },
     {
-     "h": "所需材料",
-     "body_html": "<ol><li>您最近一年 1040 报税表的前两页，以及所有附表。</li><li>填写完整的助学金申请表，可在网上用英文、西班牙文或中文填写。</li><li>可选：一封说明额外开支或特殊情况的信。</li></ol><p>寄送材料前，请把文件上的社会安全号码涂黑。所有信息都会保密，不会与 CMCB 以外的任何人分享。材料不完整的申请我们无法处理。</p>"
+     "h": "需要准备的材料",
+     "body_html": "<ol><li>最近一年 1040 报税表的前两页，以及所有附表。</li><li>填写完整的助学金申请表，可在线填写英文、西班牙文或中文版。</li><li>选交：一封说明额外开支或特殊情况的信。</li></ol><p>寄送文件前，请先涂黑文件上的社会安全号码（Social Security number）。所有信息都会保密，不会提供给 CMCB 以外的人。资料不全的申请无法处理。</p>"
     },
     {
      "h": "如何申请",
-     "body_html": "<p>请填写网上申请表。最后一个问题可以让您上传材料。申请表是 Google 表单，有英文、西班牙文和中文版本，请使用本页顶部的按钮。由于需要上传文件，Google 会要求您登录；如果您不想登录，可以用下面任一方式寄送材料。</p><p>您也可以通过其他方式提交材料：</p><ul><li>邮寄：Community Music Center of Boston, ATTN: Financial Aid Committee, P.O. Box 171737, Boston, MA 02117。</li><li>电子邮件：将材料的清晰图片发送至 <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>。</li><li>亲自送交：送到 34 Warren Avenue, Boston, MA 02116 的前台。</li></ul>"
+     "body_html": "<p>请填写在线申请表，有英文、西班牙文和中文版：请使用本页顶部的按钮。申请表是 Google 表单（Google Form），您必须登录 Google 账户才能打开。表单的最后一题可以上传您的文件。</p><p>您也可以通过其他方式提交文件：</p><ul><li>邮寄：Community Music Center of Boston, ATTN: Financial Aid Committee, P.O. Box 171737, Boston, MA 02117。</li><li>电子邮件：把文件的清晰图片发送至 <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>。</li><li>亲自递交：送到 34 Warren Avenue, Boston, MA 02116 的前台。</li></ul><p>如果您无法使用 Google 账户，请致电 617-482-7494 转 54，或发送电子邮件至 <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a> 询问申请方法。</p>"
     },
     {
      "h": "之后的流程",
-     "body_html": "<ol><li>您会收到 financialaid@cmcb.org 发来的确认邮件，告知您的申请已收到。</li><li>助学金委员会按收到申请的先后顺序进行审核。</li><li>您会收到 financialaid@cmcb.org 发来的决定通知邮件。请预留至少 2 周时间。</li><li>您报名之后，资助决定会体现在您的账单上。</li></ol>"
+     "body_html": "<ol><li>您会收到 financialaid@cmcb.org 发来的确认，说明您的申请已收到。</li><li>助学金委员会（Financial Aid Committee）按收到的先后顺序审核申请。</li><li>您会收到 financialaid@cmcb.org 发来的电子邮件，告知审核结果。请至少等待 2 周。</li><li>完成报名后，审核结果会体现在您的账单上。</li></ol><p>没有收到确认，或 2 周后还没有收到结果？请先查看垃圾邮件文件夹，然后致电 617-482-7494 转 54，或发送电子邮件至 <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>。</p>"
     },
     {
-     "h": "有疑问",
-     "body_html": "<p>请致电 617-482-7494 转 54，或发邮件至 <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>。</p>"
+     "h": "如有问题",
+     "body_html": "<p>请致电 617-482-7494 转 54，或发送电子邮件至 <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>。</p>"
     }
    ],
-   "note": "网上申请表的链接由网站构建程序添加。"
+   "note": "在线申请表链接由网站构建时添加。"
   },
   "/register/policies/": {
-   "title": "规章制度",
-   "lede": "关于费用、课程安排和账单的须知。",
+   "title": "规定",
+   "lede": "关于费用、上课安排和账单的须知。",
    "sections": [
     {
      "h": "本页内容",
-     "body_html": "<p>完整的《学生与家庭手册》（Student and Family Handbook）载有关于账单、报名和出勤的全部规定。请从<a href=\"/families/resources/\">家庭资源</a>下载最新版手册。以下是基本内容。</p>"
+     "body_html": "<p>完整的《学生与家庭手册》（Student and Family Handbook）载有关于账单、报名和出勤的全部规定。请下载 <a href=\"https://cmcb.org/wp-content/uploads/2026/09/FY27-CMCB-Student-Family-Handbook-1.pdf\">FY27 手册</a>（PDF，21 页，英文），或在<a href=\"/families/resources/\">家庭资源</a>页面找到它。以下是基本内容。</p>"
     },
     {
      "h": "报名费",
-     "body_html": "<p>每年的报名费为个人 $50，家庭 $65。报名费不予退还，也不可申请助学金。</p>"
+     "body_html": "<p>每年报名费为个人 $50，家庭 $65。报名费不予退还，也不能用助学金抵扣。</p>"
     },
     {
-     "h": "课程安排",
-     "body_html": "<p>一对一课程从您报名之日起每周上一次，直到学年结束。2026-27 年度最后一个上课日是 6 月 17 日星期四。是否隔周上课由老师决定。</p>"
+     "h": "一对一课程安排",
+     "body_html": "<p>一对一课程从您报名之日起每周上课一次，直到学年结束。2026-27 学年最后一天课是 6 月 17 日（星期四）。是否可以隔周上课由老师决定。</p>"
     },
     {
-     "h": "集体课和合奏团",
-     "body_html": "<p>学期课程为 16 周。秋季学期从 9 月到次年 1 月，春季学期从 2 月到 5 月或 6 月。全年课程为 32-36 周。如果您中途加入，学费可能会按比例折算或减少：请见<a href=\"/register/tuition/\">学费</a>。</p>"
+     "h": "集体课与合奏团",
+     "body_html": "<p>学期集体课为期 16 周。秋季学期为 9 月至 1 月，春季学期为 2 月至 5 月或 6 月。全学年课程为期 32-36 周。如果中途加入，学费可能会按比例计算或减免：详见<a href=\"/register/tuition/\">学费</a>。</p>"
     },
     {
      "h": "付款",
-     "body_html": "<p>可以一次付清，也可以按月分期付款。付款方式请见<a href=\"/register/tuition/\">学费</a>。</p>"
+     "body_html": "<p>可一次付清，也可按月分期付款。付款方式请见<a href=\"/register/tuition/\">学费</a>。</p>"
     },
     {
      "h": "助学金",
-     "body_html": "<p>获得助学金的学生不能再享受其他折扣。请见<a href=\"/register/financial-aid/\">助学金</a>。</p>"
+     "body_html": "<p>获得助学金的学生不能再享受其他折扣。详见<a href=\"/register/financial-aid/\">助学金</a>。</p>"
     },
     {
      "h": "出勤、补课和退课",
-     "body_html": "<p>关于出勤、补课和退课的规定载于手册中，旧网站上没有公布<span data-unknown></span>。请发邮件至 <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>，或致电 617-482-7494 转 54。</p>"
+     "body_html": "<p>出勤、补课和退课规定写在手册中，旧网站上没有公布<span data-unknown></span>。请发送电子邮件至 <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> 或致电 617-482-7494 转 54。</p>"
     }
    ],
-   "note": "现行网站没有单独的规章制度页面。出勤、补课和退款规定需要从 FY27 手册中获取。"
+   "note": "现有网站没有单独的规定页面。出勤、补课和退款规定需要从 FY27 手册中获取。"
   },
   "/register/gift-certificates/": {
    "title": "礼品卡",
@@ -838,42 +967,34 @@
    ]
   },
   "/families/calendar/": {
-   "title": "校历",
-   "lede": "2026-27 年度的学期、停课日和近期独奏会。",
+   "title": "学校日历",
+   "lede": "2026-27 学年的学期、停课日和近期演出会。",
    "sections": [
     {
      "h": "学期",
-     "body_html": "<p>秋季学期：9 月到次年 1 月。春季学期：2 月到 5 月或 6 月。全年课程从 9 月到次年 6 月。2026-27 年度最后一个上课日是 6 月 17 日星期四。</p><p>请从<a href=\"/families/resources/\">资源</a>页面下载 26-27 学年校历，查看节假日停课和补课周安排。</p>"
-    },
-    {
-     "h": "近期活动",
-     "body_html": "<table><thead><tr><th>日期</th><th>活动</th></tr></thead><tbody><tr><td>12 月 12 日星期六，3:30 pm</td><td>合奏团演出活动（Ensembles Event）</td></tr><tr><td>12 月 14 日星期一，6:30 pm</td><td>YJ Jeon 工作室独奏会</td></tr><tr><td>12 月 15 日星期二，5:00 pm</td><td>幼儿/初级课程结课演出 1（ECH/ELEM Culminating Event 1）</td></tr><tr><td>12 月 16 日星期三，6:30 pm</td><td>成人沙龙音乐会（Adult Salon）</td></tr><tr><td>12 月 17 日星期四，5:00 pm</td><td>幼儿/初级课程结课演出 2</td></tr><tr><td>12 月 18 日星期五，6:00 pm</td><td>Alexander Morollo 工作室独奏会</td></tr><tr><td>12 月 19 日星期六，3:30 pm</td><td>Janet Underhill 工作室独奏会</td></tr><tr><td>2027 年 1 月 29 日至 2 月 1 日</td><td>Performathon</td></tr><tr><td>2027 年 2 月 27 日星期六，9:00 am</td><td>Lapin 比赛预赛（Lapin Competition Preliminary Round）</td></tr></tbody></table><p>以上活动均在 CMCB 举行。结束时间和更多信息请见<a href=\"/events/\">完整活动列表</a>。</p>"
-    },
-    {
-     "h": "停课日",
-     "body_html": "<p>节假日停课和补课周已列在校历和活动列表中。旧页面文字中没有 2027 年补课周的日期<span data-unknown></span>。</p>"
+     "body_html": "<p>秋季学期：9 月至 1 月。春季学期：2 月至 5 月或 6 月。全学年课程从 9 月上到 6 月。2026-27 学年最后一天课是 6 月 17 日（星期四）。</p><p>校历中的重要日期（2026 年 7 月更新，日期可能会有变动）：</p><ul><li>9 月 9-15 日：所有课程开始（一对一课程和小组双人课、合奏团、全学年集体课、秋季学期集体课）。</li><li>1 月 11-12 日、14-16 日和 20 日：秋季学期集体课结束。</li><li>2 月 1-6 日：春季学期集体课开始。</li><li>5 月 26-28 日、6 月 1 日和 6 月 5 日：春季学期集体课结束。</li><li>6 月 11-17 日：一对一课程、小组双人课、合奏团和全学年集体课的补课周。</li></ul><p>停课日已标在 <a href=\"https://cmcb.org/wp-content/uploads/2026/08/26-27-Academic-Calendar.pdf\">2026-27 学年校历（26-27 Academic Calendar）</a>上（PDF，1 页）。</p>"
     }
    ]
   },
   "/families/resources/": {
    "title": "家庭资源",
-   "lede": "手册、校历、ASAP 指南和乐器等候名单。",
+   "lede": "手册、校历、ASAP 使用指南和乐器等候名单。",
    "sections": [
     {
-     "h": "学生与家庭手册",
-     "body_html": "<p>手册涵盖账单和报名规定、学生资源、CMCB 活动和学期安排。手册经常更新，请下载最新版本。目前适用的是 FY27 版手册。</p>"
+     "h": "学生与家庭手册（Student and Family Handbook）",
+     "body_html": "<p>手册涵盖账单和报名规定、学生资源、CMCB 活动和学期安排。手册经常更新，需要时请重新下载。</p><p><a href=\"https://cmcb.org/wp-content/uploads/2026/09/FY27-CMCB-Student-Family-Handbook-1.pdf\">下载 FY27 学生与家庭手册（2026-27）</a>：PDF，21 页，700 KB，英文，最近更新于 2026 年 8 月。</p>"
     },
     {
-     "h": "26-27 学年校历",
-     "body_html": "<p>节假日停课、独奏会、音乐会和特别活动。另请参阅<a href=\"/families/calendar/\">校历</a>页面。</p>"
+     "h": "2026-27 学年校历（26-27 Academic Calendar）",
+     "body_html": "<p>一页纸列出 2026-27 学年的节假日停课、补课周和重要日期。</p><p><a href=\"https://cmcb.org/wp-content/uploads/2026/08/26-27-Academic-Calendar.pdf\">下载 2026-27 学年校历</a>：PDF，1 页，800 KB，英文，更新于 2026 年 7 月。如需西班牙语或普通话帮助，请发送电子邮件至 <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>。</p><p>另请参阅本网站上的<a href=\"/families/calendar/\">学校日历</a>。</p>"
     },
     {
-     "h": "已报名家庭的 ASAP 指南",
-     "body_html": "<p>本指南介绍如何查看文件、更新您的信息、查看课程安排以及付款。如有问题：<a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>。</p>"
+     "h": "已报名家庭的 ASAP 使用指南",
+     "body_html": "<p>本指南介绍如何在 ASAP 中查看文件、更新您的信息、查看课表和付款。</p><p><a href=\"https://cmcb.org/wp-content/uploads/2022/09/ASAP-Guide-for-Registered-Families.pdf\">下载已报名家庭 ASAP 使用指南（ASAP Guide for Registered Families）</a>：PDF，7 页，425 KB，英文。</p><p>如有问题：<a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> 或 617-482-7494 转 54。</p>"
     },
     {
      "h": "捐赠乐器等候名单",
-     "body_html": "<p>CMCB 经常有人提出捐赠乐器，但我们无法全部接受。如果您需要乐器，请加入等候名单。当有捐赠的乐器符合您的需求时，我们会安排把它送到您手中。</p>"
+     "body_html": "<p>CMCB 经常收到捐赠乐器的意向，但无法全部接受。如果您需要乐器，请<a href=\"https://docs.google.com/forms/d/e/1FAIpQLScVLBXewB3yyaLP5T_6iZWcMCRd0jmQ7mdnx91_ClOXzHw92A/viewform\">填写等候名单表</a>（Google 表单）。如果有捐赠的乐器符合您的需求，CMCB 会联系您并安排把乐器交给您。如需查询您的申请，请致电学生服务处 617-482-7494 转 54。</p>"
     },
     {
      "h": "关注我们",
@@ -1075,34 +1196,34 @@
   },
   "/youth-employment/": {
    "title": "青年就业计划",
-   "lede": "为 14 岁及以上年轻人提供的艺术行政类带薪兼职工作。",
+   "lede": "为 14 岁及以上的年轻人提供艺术行政方面的有薪兼职工作。",
    "sections": [
     {
-     "h": "项目介绍",
-     "body_html": "<p>参与者可以了解一家音乐教育非营利机构是如何运作的。他们协助制作项目和活动，并参与市场推广、平面设计、调研、财务记录、沟通和客户服务等工作。本项目帮助年轻人建立自信，提供导师指导，并支持他们实现经济独立。</p><ul><li>年龄：14 岁及以上。</li><li>兼职：每周 5-25 小时，时间安排灵活。</li><li>工资：每小时 $18.20<span data-unknown></span>。</li><li>地点：在正常工作时间于我们的 South End 校区工作。根据部门不同，可现场办公、混合办公或完全远程。</li><li>部门：发展部（Advancement）、项目部（Programs）、财务部（Finance）和运营部（Operations）。</li></ul>"
+     "h": "计划介绍",
+     "body_html": "<p>参与者可以了解一家音乐教育非营利机构是如何运作的。他们协助制作项目和活动，并参与市场推广、平面设计、调研、财务记录、沟通和客户服务等工作。该计划帮助年轻人建立自信，提供辅导，并支持他们实现经济独立。</p><ul><li>14 岁及以上。</li><li>兼职：每周 5-25 小时，时间灵活。</li><li>工资：每小时 $18.20<span data-unknown></span>。</li><li>地点：正常办公时间在我们位于 South End 的学校。视部门而定，可现场、混合或完全远程工作。</li><li>部门：发展部（Advancement）、项目部（Programs）、财务部（Finance）和运营部（Operations）。</li></ul>"
     },
     {
-     "h": "为什么申请",
-     "body_html": "<p>您将获得实际的职业经验，加入一个互相支持的团队，并得到职业发展培训和导师指导。我们会根据您的兴趣为您安排部门，同时让您接受其他部门的交叉培训。</p>"
+     "h": "为什么要申请",
+     "body_html": "<p>您可以获得实际的职业经验，加入一个互相支持的团队，并得到职业发展机会和辅导。我们会根据您的兴趣为您安排部门，并让您在其他部门接受交叉培训。</p>"
     },
     {
      "h": "如何申请",
-     "body_html": "<p>请在 <a href=\"https://cmcb.isolvedhire.com\">cmcb.isolvedhire.com</a> 查看现有职位并申请。请提交：</p><ol><li>一份最新的简历，列出您的工作或志愿服务经历。</li><li>可选：一封写给青年发展经理 Taylor Rogers 的求职信。</li></ol><p>如有问题，请联系青年发展经理 Taylor Hope Rogers：<a href=\"mailto:trogers@cmcb.org\">trogers@cmcb.org</a>。目前没有公布申请截止日期<span data-unknown></span>。</p>"
+     "body_html": "<p>请在 <a href=\"https://cmcb.isolvedhire.com/jobs/\">CMCB 的招聘网站</a>上查看现有职位并申请。请提交：</p><ol><li>一份最新的简历，列出您的工作或志愿服务经历。</li><li>选交：一封写给青少年发展经理 Taylor Rogers 的求职信。</li></ol><p>如有问题：青少年发展经理 Taylor Hope Rogers，<a href=\"mailto:trogers@cmcb.org\">trogers@cmcb.org</a>。目前没有公布申请截止日期<span data-unknown></span>。</p>"
     },
     {
-     "h": "项目历史",
-     "body_html": "<p>CMCB 长期为 SummerARTS 和 SummerMUSIC 招聘辅导员和实习辅导员。学生们希望获得更多职业培训和全年的带薪工作，因此我们在整个机构的各个岗位中都加入了青年就业。每年有 20-30 名年轻人在这里担任带薪职位。</p><p>2019 年，在 Sphinx Organization 的资助下，我们为年轻艺术从业者开展了为期 8 周的试点项目，课程由参与者共同设计。2022-23 年，CMCB 获得美国国家艺术基金会（National Endowment for the Arts）的资助，与市长艺术文化办公室（Mayor's Office of Arts and Culture）及其他六家非营利机构合作，带领该项目扩展到全市。年轻人通过 CMCB 的项目、与其他非营利机构的交流，以及 SuccessLink 和 EdVestors Bloomberg Arts Internship 等项目加入我们。</p>"
+     "h": "计划的历史",
+     "body_html": "<p>CMCB 长期为 SummerARTS 和 SummerMUSIC 招聘辅导员和实习辅导员。学生们希望获得更多职业培训和全年有薪工作，因此我们把青年就业融入了整个机构的各个岗位。每年有 20-30 名年轻人在这里担任有薪职位。</p><p>2019 年，在 Sphinx Organization 的资助下，我们为年轻艺术工作者开展了为期 8 周的试点项目，课程由参与者共同设计。2022-23 年，CMCB 获得美国国家艺术基金会（National Endowment for the Arts）的资助，与波士顿市长艺术文化办公室（Mayor's Office of Arts and Culture）及另外六家非营利机构合作，在全市范围内扩展了这一项目。年轻人通过 CMCB 的项目、与其他非营利机构的交流，以及 SuccessLink 和 EdVestors Bloomberg Arts Internship 等项目加入。</p>"
     },
     {
      "h": "Our Town 项目，2022-23",
-     "body_html": "<p>Our Town 青年艺术领导力计划（Our Town Youth Arts Leadership Initiative）是一个由 NEA 资助的创意场所营造项目，属于 Valuing All Voices 活动的一部分。CMCB 投入了超过 $150,000。一批 15 名年轻艺术领导者在 CMCB、Center for Teen Empowerment 和 Boston Chinatown Neighborhood Center（波士顿华埠社区中心）工作，并在 Abilities Dance、Castle of Our Skins 和 The Record Co 进行校外实习。他们每月聚会一次，分享各自的项目。BCNC 的实习生协助策划了在 Pao Arts Center 举办的展览 \"Call and Response: Illustrations During Uncertain Times\"（呼唤与回应：不确定时期的插画）。</p>"
+     "body_html": "<p>Our Town 青年艺术领导力计划（Our Town Youth Arts Leadership Initiative）是由美国国家艺术基金会（NEA）资助的创意场所营造项目，属于 Valuing All Voices 活动的一部分。CMCB 投入了超过 $150,000。15 名年轻艺术领导者在 CMCB、Center for Teen Empowerment 和波士顿华埠社区中心（Boston Chinatown Neighborhood Center）工作，并在 Abilities Dance、Castle of Our Skins 和 The Record Co. 进行校外实习。他们每月聚会一次，分享各自的项目。BCNC 的实习生协助在 Pao Arts Center 策划了展览“Call and Response: Illustrations During Uncertain Times”（呼唤与回应：动荡时期的插画）。</p>"
     },
     {
-     "h": "想做志愿者？",
-     "body_html": "<p>CMCB 不提供无薪实习。希望长期做志愿服务的学生请联系 Taylor Rogers。成人：请见<a href=\"/give/volunteer/\">志愿服务</a>。</p>"
+     "h": "想做志愿服务？",
+     "body_html": "<p>CMCB 不提供无薪实习。想要长期做志愿服务的学生请联系 Taylor Rogers。成人：请见<a href=\"/give/volunteer/\">志愿服务</a>。</p>"
     }
    ],
-   "note": "工资显示为 $18.20；同一页面上另有一处写的是 $18。"
+   "note": "工资按 $18.20 显示；同一页面上也写着 $18。"
   },
   "/about/": {
    "title": "关于 CMCB",
@@ -1216,28 +1337,28 @@
    "note": "视频 ID 在 content/videos.json 中。大多数视频没有注明日期。"
   },
   "/about/accessibility/": {
-   "title": "无障碍信息",
-   "lede": "如何进入大楼、停车以及联系我们。",
+   "title": "无障碍",
+   "lede": "如何进入大楼、停车和联系我们。",
    "sections": [
     {
      "h": "入口",
-     "body_html": "<p>CMCB 有一个无障碍入口，位于 537 Tremont Street，与 Boston Center for the Arts 的其他机构共用。您可以走楼梯或乘电梯。在电梯里请按 \"B\" 到达地面层。门是锁着的：走近时门铃在右侧墙上。前往大厅、报名处或 Allen Hall，请沿走廊继续前行。</p><p>大楼平面图上标出了无障碍洗手间的位置。关于其位置的文字说明尚未发布<span data-unknown></span>。</p>"
+     "body_html": "<p>CMCB 有一个无障碍入口，位于 537 Tremont Street，与 Boston Center for the Arts 的其他机构共用。您可以走楼梯或乘电梯。在电梯里按“B”到达地面层。门是锁着的：门铃在您走近时右手边的墙上。沿走廊继续往前走，就能到达大厅、报名处或 Allen Hall。</p><p>大楼平面图上标有无障碍洗手间。关于洗手间位置的文字说明尚未公布<span data-unknown></span>。</p>"
     },
     {
      "h": "停车",
-     "body_html": "<p>CMCB 没有停车场。Clarendon Street、Tremont Street 及附近有收费和免费的路边停车位。无障碍停车位：</p><ul><li>15 Warren Avenue：1 个车位</li><li>80 Warren Avenue：1 个车位</li><li>537 Tremont Street：2 个车位</li><li>565 Tremont Street：1 个车位</li></ul>"
+     "body_html": "<p>CMCB 没有停车场。Clarendon Street、Tremont Street 及附近有收费和免费的路边停车位。无障碍停车位：</p><ul><li>15 Warren Avenue：1 个</li><li>80 Warren Avenue：1 个</li><li>537 Tremont Street：2 个</li><li>565 Tremont Street：1 个</li></ul>"
     },
     {
      "h": "公共交通",
-     "body_html": "<p>最近的 MBTA 车站是 Back Bay Station（橙线），距离 0.3 英里。</p>"
+     "body_html": "<p>最近的 MBTA 车站是 Back Bay 站（橙线），距离 0.3 英里。</p>"
     },
     {
      "h": "网站",
-     "body_html": "<p>我们的网站为有视觉、认知、行动和手部灵活性障碍的用户提供支持。网站遵循《Web 内容无障碍指南》（WCAG）2.1 AA 级标准，可在所有现代浏览器中使用。</p>"
+     "body_html": "<p>cmcb.org 上的 CMCB 无障碍声明表示，其网站支持有视觉、认知、行动和手部灵活性障碍的用户，符合《网页内容无障碍指南》（WCAG）2.1 AA 级标准，并可在所有现代浏览器中使用。</p><p>这个重新设计的概念网站也力求符合 WCAG 2.1 AA 级标准，但尚未经过独立测试。如果这里有任何内容不方便使用，请告诉无障碍协调员。</p>"
     },
     {
      "h": "无障碍协调员",
-     "body_html": "<p>Rachel Chao 是我们的无障碍协调员。请致电 617-482-7494 转 26，或发邮件至 <a href=\"mailto:rchao@cmcb.org\">rchao@cmcb.org</a>。</p><p>我们认为残障人士的权利是多元化的核心，也是包容不可或缺的一部分，我们承诺优先保障包容和无障碍。</p>"
+     "body_html": "<p>Rachel Chao 是我们的无障碍协调员。请致电 617-482-7494 转 26，或发送电子邮件至 <a href=\"mailto:rchao@cmcb.org\">rchao@cmcb.org</a>。</p><p>我们认为残障人士的权利是多元化的核心，也是包容的关键。我们承诺把包容和无障碍放在优先位置。</p>"
     }
    ]
   },
@@ -1260,24 +1381,24 @@
    ]
   },
   "/about/contact/": {
-   "title": "联系与到访",
-   "lede": "电话、电子邮箱、地址和办公时间。",
+   "title": "联系与来访",
+   "lede": "电话、电子邮件、地址和办公时间。",
    "sections": [
     {
      "h": "联系谁",
-     "body_html": "<ul><li>课程咨询，学生服务处：617-482-7494 转 54。报名：<a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>。</li><li>助学金：<a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>。</li><li>媒体：首席发展官 Zach Sheets<span data-unknown></span>，<a href=\"mailto:sheets@cmcb.org\">sheets@cmcb.org</a>，617-482-7494 转 33。</li><li>捐款和志愿服务：<a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>。</li><li>音乐治疗和社区合作：Rachel Chao，<a href=\"mailto:rchao@cmcb.org\">rchao@cmcb.org</a>，617-482-7494 转 26。</li></ul>"
+     "body_html": "<ul><li>一对一课程和集体课，学生服务处：617-482-7494 转 54。报名：<a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>。</li><li>助学金：<a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>。</li><li>媒体：首席发展官 Zach Sheets<span data-unknown></span>，<a href=\"mailto:sheets@cmcb.org\">sheets@cmcb.org</a>，617-482-7494 转 33。</li><li>捐款和志愿服务：<a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>。</li><li>音乐治疗和社区合作：Rachel Chao，<a href=\"mailto:rchao@cmcb.org\">rchao@cmcb.org</a>，617-482-7494 转 26。</li></ul>"
     },
     {
      "h": "地址",
-     "body_html": "<p>Community Music Center of Boston, 34 Warren Avenue（入口在 537 Tremont Street，有电梯）, Boston, MA 02116。</p><p>电话：617-482-7494<span data-unknown></span>。传真：617-482-6267。EIN（雇主识别号）：04-2437973。</p><p>我们位于 South End 的 BCA 建筑群内，停车位有限。入口和停车信息请见<a href=\"/about/accessibility/\">无障碍信息</a>。我们距离 Back Bay Station（橙线）只有几个街区。</p>"
+     "body_html": "<p>Community Music Center of Boston, 34 Warren Avenue（入口在 537 Tremont Street，有电梯）, Boston, MA 02116。</p><p>电话：617-482-7494<span data-unknown></span>。传真：617-482-6267。EIN（雇主识别号）：04-2437973。</p><p>我们位于 South End 的 BCA 建筑群内，停车位有限。入口和停车信息请见<a href=\"/about/accessibility/\">无障碍</a>页面。我们距离 Back Bay 站（橙线）只有几个街区。</p>"
     },
     {
      "h": "办公时间",
-     "body_html": "<table><thead><tr><th>日期</th><th>时间</th></tr></thead><tbody><tr><td>周日</td><td>休息</td></tr><tr><td>周一至周五</td><td>10:00 am-8:00 pm</td></tr><tr><td>周六</td><td>9:00 am-5:30 pm</td></tr></tbody></table>"
+     "body_html": "<table><thead><tr><th>星期</th><th>时间</th></tr></thead><tbody><tr><td>星期日</td><td>关闭</td></tr><tr><td>星期一至星期五</td><td>上午 10:00 - 晚上 8:00</td></tr><tr><td>星期六</td><td>上午 9:00 - 下午 5:30</td></tr></tbody></table>"
     },
     {
-     "h": "给我们留言",
-     "body_html": "<p>请使用联系表：填写您的姓名、电子邮箱、联系事由和留言内容。联系事由包括：报名问题、音乐治疗、捐款问题或意见、媒体请求、加入董事会或理事会、志愿服务、学校或社区合作、赞助，或一般意见。选择事由后，您的留言会被转给合适的负责人。发送成功后，本页面会显示确认信息。</p><p>通过电子邮件获取最新消息：<a href=\"/newsletter/\">订阅电子通讯</a>。</p>"
+     "h": "留言",
+     "body_html": "<p>请使用<a data-live href=\"https://cmcb.org/contact-us/\">cmcb.org 上的联系表</a>：填写您的姓名、电子邮件、联系原因和留言内容。可选的原因有：报名问题、音乐治疗、捐款问题或意见、媒体请求、加入董事会或法人成员（Corporation）、志愿服务、学校或社区合作、赞助，以及一般意见。选择原因后，您的留言会转给合适的人；发送成功后，cmcb.org 会显示确认信息。本概念网站下方的表格只是预览，不会发送任何内容。</p><p>通过电子邮件获取新闻：<a href=\"/newsletter/\">订阅电子通讯</a>。</p>"
     }
    ]
   },
@@ -1327,11 +1448,11 @@
    "sections": [
     {
      "h": "为什么每月捐款",
-     "body_html": "<p>我们的老师每天都能看到，音乐如何在音乐学习和生活中支持成长、身心健康和积极发展。每月捐款是一份稳定的支持，帮助我们在波士顿各地持续开展校内、课后和夏季音乐教学。</p>"
+     "body_html": "<p>我们的老师每天都看到音乐如何帮助学生成长、促进身心健康和积极发展，无论是在音乐上还是在生活中。每月捐款是稳定的支持，帮助我们在波士顿各地持续开展校内、课后和暑期音乐教学。</p>"
     },
     {
      "h": "每月捐款",
-     "body_html": "<p>请在<a href=\"/give/\">捐款表</a>上选择每月捐款选项。如有问题：<a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>。</p>"
+     "body_html": "<p>请使用 <a data-live href=\"https://host.nxt.blackbaud.com/donor-form?formId=7c227d56-7d17-4f57-b790-b5ef6c606de1&amp;envid=p-6DSS7il6T0W_blQpT_5oHg\">CMCB 的每月捐款表</a>。如有问题：<a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>。</p>"
     }
    ]
   },
@@ -1377,18 +1498,18 @@
    "sections": [
     {
      "h": "我们接受的乐器",
-     "body_html": "<p>我们接受全新或轻度使用过的铜管乐器、电子键盘及琴架、吉他、打击乐器、弦乐器、尤克里里和木管乐器。我们无法接受需要大修的乐器。</p><p>我们正在为 Roxbury 校区接受少量状况非常好的三角钢琴。在接受钢琴之前，CMCB 的一位钢琴教师会上门查看。</p>"
+     "body_html": "<p>我们接受全新或轻度使用的铜管乐器、电子琴及琴架、吉他、打击乐器、弦乐器、尤克里里和木管乐器。需要大修的乐器我们无法接受。</p><p>我们正在为 Roxbury 校区接收少量状况非常好的三角钢琴。接受前，CMCB 的钢琴教师会上门检查钢琴。</p>"
     },
     {
      "h": "如何捐赠",
-     "body_html": "<p>请填写实物捐赠表：物品名称、描述（乐器请注明品牌、型号、使用年限和尺寸）、是否需要维修、估计价值，以及您的联系方式。您可以附上照片或估价证明。CMCB 无法搬运捐赠物品，也无法为其提供维护。</p><p>乐器捐赠可按估计价值抵税。根据 IRS（美国国税局）的规定，价值由捐赠人申报。</p><ul><li>超过 $5,000：您需要一份由合格估价师出具的书面估价（由您安排并支付费用），签字日期不得早于捐赠日前 60 天，并需填写 IRS 8283 表格（Form 8283）。</li><li>低于 $5,000，或不需要税务收据：请通过表格安排送交时间。</li></ul>"
+     "body_html": "<p>请使用<a data-live href=\"https://cmcb.org/in-kind-donations/\">cmcb.org 上的实物捐赠表</a>：填写物品名称、描述（乐器请写明品牌、型号、年份和尺寸）、是否需要维修、估计价值以及您的联系方式。该表格可以上传照片或估价报告（jpg、png 或 pdf）。CMCB 无法搬运捐赠物品，也无法提供相关支持。</p><p>捐赠的乐器可按估计价值抵税。根据美国国税局（IRS）的规定，由捐赠人申报价值。</p><ul><li>超过 $5,000：您需要由合格的估价师出具书面估价报告（由您自行安排并付费），签字日期不得早于捐赠前 60 天，并需填写 IRS 8283 表（IRS Form 8283）。</li><li>低于 $5,000，或不需要报税收据：请用表格安排送货时间。</li></ul>"
     },
     {
      "h": "其他物品和服务",
-     "body_html": "<p>我们可能会根据需要接受其他实物捐赠或服务。请通过表格告诉我们您能提供什么。</p>"
+     "body_html": "<p>我们可能会根据需要接受其他实物捐赠或服务。请通过<a data-live href=\"https://cmcb.org/in-kind-donations/\">cmcb.org 上的实物捐赠表</a>告诉我们您能提供什么。</p>"
     },
     {
-     "h": "有疑问",
+     "h": "如有问题",
      "body_html": "<p>发展办公室：<a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>。</p>"
     }
    ]
@@ -1398,20 +1519,20 @@
    "lede": "贡献您的时间和技能。",
    "sections": [
     {
-     "h": "帮忙的方式",
-     "body_html": "<ul><li>活动协助：布置和撤场、迎接来宾并发放节目单、拍照、张贴指示牌。</li><li>社区音乐学校协助：给在读家庭打电话、跟进新学生、在大厅接待来访者、帮助学生填写问卷。</li><li>体力协助：邮寄物品、开车运送物品、整理公共空间、整理乐谱图书室。</li><li>社区参与：接待家庭、在活动中设摊、把乐器运送到合作场所、参加焦点小组。</li><li>翻译：用西班牙语、普通话、海地克里奥尔语、越南语和其他语言处理电子邮件、电话和海报。</li><li>乐器清点：评估和整理乐器。</li><li>导师指导：主持一场工作坊，或与一位年轻人建立长期的指导关系。</li><li>其他：告诉我们您能提供什么。</li></ul>"
+     "h": "可以帮忙的方式",
+     "body_html": "<ul><li>活动帮忙：布置和收拾场地、迎接来宾并发放节目单、拍照、张贴指示牌。</li><li>社区音乐学校帮忙：给在读家庭打电话、跟进新学生、在大厅接待来访者、协助学生填写调查问卷。</li><li>体力帮忙：寄送邮件、开车运送物品、整理公共空间、整理乐谱图书室。</li><li>社区参与：接待家庭、在活动中摆摊宣传、把乐器运到合作场所、参加焦点小组。</li><li>翻译：用西班牙语、普通话、海地克里奥尔语、越南语等语言翻译电子邮件、电话和海报。</li><li>乐器清点：评估和整理乐器。</li><li>辅导：主持一场工作坊，或与一位年轻人建立长期的辅导关系。</li><li>其他：告诉我们您能提供什么帮助。</li></ul>"
     },
     {
      "h": "报名",
-     "body_html": "<p>请填写志愿者表：姓名、电子邮箱、您感兴趣的原因、年龄段、空闲时间以及您想做的事情。如有问题：<a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>。</p>"
+     "body_html": "<p>请填写<a data-live href=\"https://cmcb.org/volunteer-opportunities/\">cmcb.org 上的志愿者报名表</a>：姓名、电子邮件、您感兴趣的原因、年龄段、空闲时间和您想做的事。如有问题：<a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>。</p>"
     },
     {
      "h": "学生",
-     "body_html": "<p>CMCB 不提供无薪实习。希望长期做志愿服务的高中生和大学生，请联系青年发展经理 Taylor Rogers（<a href=\"mailto:trogers@cmcb.org\">trogers@cmcb.org</a>）。另请参阅<a href=\"/youth-employment/\">青年就业计划（Youth Employment Program）</a>。</p>"
+     "body_html": "<p>CMCB 不提供无薪实习。想要长期做志愿服务的高中生和大学生，请联系青少年发展经理 Taylor Rogers（<a href=\"mailto:trogers@cmcb.org\">trogers@cmcb.org</a>）。另请参阅<a href=\"/youth-employment/\">青年就业计划</a>。</p>"
     },
     {
-     "h": "志愿者的话",
-     "body_html": "<blockquote>三十年来，我以家长、董事会和理事会成员以及志愿者的身份参与 CMCB 的工作，因为我认同它的使命。Leslie，CMCB 理事会成员、校友家长</blockquote><blockquote>做志愿者让我特别有成就感。和员工以及其他志愿者一起工作，是一段非常温暖、让人感到被接纳的经历。Allyson，CMCB 家长、理事会成员</blockquote>"
+     "h": "志愿者心声",
+     "body_html": "<blockquote>三十年来，我以家长、董事会成员、法人成员和志愿者的身份参与 CMCB，因为我相信它的使命。Leslie，CMCB 法人成员、校友家长</blockquote><blockquote>作为志愿者参与其中特别有成就感。和员工及其他志愿者一起工作，让我感到非常温暖、非常受欢迎。Allyson，CMCB 家长、法人成员</blockquote>"
     }
    ]
   },
@@ -1447,7 +1568,7 @@
    "sections": [
     {
      "h": "订阅",
-     "body_html": "<p>输入您的电子邮箱，接收有关活动、新闻和课程报名的消息。我们只会用您的邮箱发送 CMCB 的最新消息，您可以随时退订。订阅后，本页面会显示确认信息。</p>"
+     "body_html": "<p>CMCB 会通过电子邮件发送活动、新闻和课程报名的消息。您可以随时退订。</p><p>订阅需在 CMCB 自己的网站 cmcb.org 上进行，不是在这个概念网站上。</p>"
     }
    ]
   },
@@ -1489,21 +1610,22 @@
  "programs": {
   "cmcb-at-bls": {
    "title": "CMCB at BLS（CMCB 波士顿拉丁学校课程）",
-   "summary": "在 Boston Latin School（BLS）开设的一对一课程和小组双人课。课程对公众开放；BLS 学生可优先选择上课时间。",
-   "description_html": "<p><strong>CMCB at BLS（CMCB 波士顿拉丁学校课程）</strong></p>\n<p>CMCB 与 Boston Latin School 有着长期的合作关系，很荣幸能在 BLS 校内开设音乐课程。BLS 的课程对公众开放，但 BLS 学生可以优先选择上课时间，还能在自己的学校里直接跟随我们世界一流的教师学习，机会难得！</p>\n<ul><li>就在你的学校上课，放学后马上开始！</li><li>优先选择上课时间</li><li>可以和朋友一起上小组双人课！</li><li>可以申请 CMCB 慷慨的<a href=\"/register/financial-aid/\">助学金</a></li><li>享受 CMCB 所有学生福利，包括免费音乐会、活动、比赛等等！</li></ul>\n<ul><li><a href=\"/about/people/ting-chang/\">Ting Chang</a>，单簧管</li><li><a href=\"/about/people/katedavison/\">Kate Davison</a>，长笛</li><li><a href=\"/about/people/andrew-gretzinger/\">Andrew Gretzinger</a>，小提琴和中提琴</li><li><a href=\"/about/people/travis-rowland/\">Travis Rowland</a>，打击乐和键盘打击乐</li><li><a href=\"/about/people/kavita-shankar/\">Kavita Shankar</a>，小提琴和中提琴</li><li><a href=\"/about/people/kevin-mclean-sullivan/\">Kevin Sullivan</a>，大提琴和低音提琴</li><li><a href=\"/about/people/janet-underhill/\">Janet Underhill</a>，大管</li></ul>\n<p><strong>BLS 开设的课程</strong></p>\n<p><strong><em>一对一课程（Private Lessons）</em></strong> – 跟随一位出色的音乐家和教育者上一对一课。这是成长为音乐人、实现音乐目标的绝佳机会！</p>\n<p><strong><em>小组双人课（Semi-Private Lessons）</em></strong> – 和学同一种乐器的朋友或同学一起报名，以更实惠的价格体验小组课！</p>",
+   "summary": "在 Boston Latin School（波士顿拉丁学校）上的一对一课程和小组双人课。对公众开放；BLS 学生优先选择上课时间。",
+   "description_html": "<p><strong>CMCB 在 BLS</strong></p>\n<p>CMCB 与 Boston Latin School 长期合作，很荣幸能在 BLS 校内开设音乐课。BLS 的课程对公众开放，但 BLS 学生可以优先选择上课时间，还能在自己的学校直接跟随我们世界一流的教师学习！</p>\n<ul><li>就在学校里上课，放学后马上开始！</li><li>优先选择上课时间</li><li>可以和朋友一起上小组双人课！</li><li>可以申请 CMCB 慷慨的<a href=\"/register/financial-aid/\">助学金</a></li><li>享受 CMCB 的所有学生福利，包括免费音乐会、活动、比赛等！</li></ul>\n<ul><li><a href=\"/about/people/ting-chang/\">Ting Chang</a>，单簧管</li><li><a href=\"/about/people/katedavison/\">Kate Davison</a>，长笛</li><li><a href=\"/about/people/andrew-gretzinger/\">Andrew Gretzinger</a>，小提琴和中提琴</li><li><a href=\"/about/people/travis-rowland/\">Travis Rowland</a>，打击乐和键盘打击乐</li><li><a href=\"/about/people/kavita-shankar/\">Kavita Shankar</a>，小提琴和中提琴</li><li><a href=\"/about/people/kevin-mclean-sullivan/\">Kevin Sullivan</a>，大提琴和低音提琴</li><li><a href=\"/about/people/janet-underhill/\">Janet Underhill</a>，巴松管</li></ul>\n<p><strong>BLS 的课程</strong></p>\n<p><strong><em>一对一课程（Private Lessons）</em></strong> – 跟随一位出色的音乐家和教育者单独上课。这是成长为音乐人、实现音乐目标的绝佳机会！</p>\n<p><strong><em>小组双人课（Semi-Private Lessons）</em></strong> – 和学同一种乐器的朋友或同学一起报名，费用更实惠！</p>",
    "ages": {
     "label": "Boston Latin School 学生优先；对公众开放"
    },
    "expect": [
-    "就在你的学校上课，放学后马上开始",
+    "就在学校里上课，放学后马上开始",
     "BLS 学生优先选择上课时间",
     "和学同一种乐器的朋友或同学一起上小组双人课",
     "可以申请 CMCB 助学金",
-    "享受 CMCB 所有学生福利，包括免费音乐会、活动和比赛"
+    "享受 CMCB 的所有学生福利，包括免费音乐会、活动和比赛"
    ],
    "price": {
-    "unit": "每节 30 分钟一对一课程（45 分钟 $88.50，60 分钟 $116.75；小组双人课 45 分钟每位学生 $37.50，60 分钟 $50）"
-   }
+    "unit": "每节 30 分钟一对一课程（45 分钟 $88.50，60 分钟 $116.75；小组双人课 45 分钟每人 $37.50，60 分钟每人 $50）"
+   },
+   "eligibility": "对公众开放。Boston Latin School 学生优先选择上课时间。"
   },
   "pathways-intensive": {
    "title": "音乐进阶强化项目（Pathways Intensive）",
@@ -1710,23 +1832,23 @@
   },
   "beginning-piano": {
    "title": "钢琴入门班（Beginning Piano）",
-   "summary": "两门面向 4–6 岁儿童的小班集体课：钢琴入门 I 介绍节奏、旋律和音名；钢琴入门 II 在此基础上继续提高。",
-   "description_html": "<p>在这套专为小朋友设计的生动系列课程中，发现音乐的乐趣！</p>\n<p><strong>钢琴入门 I（Beginning Piano I）</strong>是一门入门课，带领小小初学者通过节奏、旋律和音名来探索钢琴。学生在小班环境中（最多 5 名学生）学习基本钢琴技能，每个人都能得到关注。本课程有助于培养精细动作能力和音乐理解力，为将来上一对一课程或集体课做好准备。无需任何经验！</p>\n<p><strong>钢琴入门 II（Beginning Piano II）</strong>专为已完成钢琴入门 I 的学生设计。本课程在基础钢琴技能上继续提高，重点学习更进阶的节奏、旋律和记谱。学生在为一对一课程或更高程度的集体课做准备的同时，不断提高技巧、增强信心。每班最多 5 名学生。</p>\n<p>钢琴入门 I 介绍节奏、旋律和音名等基础技能，钢琴入门 II 则在这些技能的基础上继续提高，为学生上一对一课程做准备。在钢琴入门 II 中，学生将深入学习更进阶的节奏、旋律和记谱，对自己的技巧更有信心。</p>",
+   "summary": "两门面向 4–6 岁儿童的小班课：钢琴入门 I 介绍节奏、旋律和音名；钢琴入门 II 在此基础上继续提高。",
+   "description_html": "<p>这一系列课程专为小学员设计，生动有趣，让孩子发现音乐的乐趣！</p>\n<p><strong>钢琴入门 I（Beginning Piano I）</strong>是一门入门课，让零基础的小朋友通过节奏、旋律和音名来认识钢琴。学生在小班（最多 5 人）里学习基本的钢琴技能，老师能照顾到每个孩子。这门课有助于培养精细动作能力和音乐理解力，为以后上一对一课程或集体课打好基础。不需要任何学习经验！</p>\n<p><strong>钢琴入门 II（Beginning Piano II） </strong>专为已完成钢琴入门 I 的学生设计。这门课在钢琴基础技能之上，重点学习更进阶的节奏、旋律和记谱。学生继续提高技巧、增强信心，为上一对一课程或更高级的集体课做准备。每班最多 5 名学生。</p>\n<p>钢琴入门 I 介绍节奏、旋律和音名等基础技能，钢琴入门 II 则在这些技能的基础上继续提高，为学生上一对一课程做准备。在钢琴入门 II 中，学生会深入学习更进阶的节奏、旋律和记谱，对自己的技巧更有信心。</p>",
    "ages": {
     "label": "4–6 岁"
    },
    "next": "elementary-piano",
    "prerequisite": {
-    "text": "钢琴入门 I 对所有新学生开放。钢琴入门 II 要求已完成钢琴入门 I，并有老师推荐。"
+    "text": "钢琴入门 I 对所有新学生开放。钢琴入门 II 需要先完成钢琴入门 I，并有老师推荐。"
    },
    "expect": [
-    "马上开始演奏：从第一节课起，学生就会认识琴键、弹奏简单的旋律，并接触有趣的音乐规律和节奏。",
-    "动手学习：在最初几周，学生将通过生动的互动活动，掌握认音、节奏和技巧等基本音乐技能。",
-    "在家练习：鼓励学生在家用钢琴或键盘练习歌曲、旋律和音型，巩固课上所学。",
-    "精彩的结课演出：每学期以一场课堂演出结束，学生在充满支持和欢庆的氛围中展示自己的进步。"
+    "马上开始弹琴：从第一节课起，学生就会认识琴键、弹简单的旋律，并玩有趣的音乐模式和节奏。",
+    "动手学习：在最初几周里，学生会通过生动的互动活动，掌握认音符、节奏和技巧等基本音乐技能。",
+    "在家练习：鼓励学生在家用钢琴或电子琴练习歌曲、旋律和音乐模式，巩固课上学到的内容。",
+    "精彩的结课演出：每个学期结束时都有一场课堂演出，学生在充满鼓励和欢乐的氛围中展示自己的进步。"
    ],
-   "materials": "学生家里应有键盘或钢琴。对初学者来说，电子玩具键盘也可以。",
-   "performance": "每学期以一场课堂演出结束。",
+   "materials": "学生家里需要有电子琴或钢琴。初学者用玩具电子琴也可以。",
+   "performance": "每个学期结束时有一场课堂演出。",
    "price": {
     "unit": "每 16 周学期"
    },
@@ -1738,7 +1860,11 @@
     {},
     {}
    ],
-   "image_alt": "Community Music Center of Boston 钢琴入门班的学生和老师"
+   "image_alt": "Community Music Center of Boston 钢琴入门班的学生和老师",
+   "course_notes": {
+    "Beginning Piano I": "对所有新学生开放。",
+    "Beginning Piano II": "需要先完成钢琴入门 I，并有老师推荐。"
+   }
   },
   "beginning-guitar": {
    "title": "吉他入门班（Beginning Guitar）",
@@ -1933,32 +2059,23 @@
   },
   "private-lessons": {
    "title": "一对一课程（Private Lessons）",
-   "summary": "20 多种乐器的一对一课程，面向 5 岁及以上、所有程度的学生。学生服务处会为你匹配合适的老师。",
-   "description_html": "<h3>一对一课程面向 5 岁以上、所有程度的学生。</h3>\n<p>在 CMCB，无论你走在哪条音乐道路上，都可以通过上课来支持你的音乐旅程！我们的老师可以帮你接受严格的音乐学院水准的钢琴训练，可以带你探索多达 20 种不同的乐器，也可以帮你组建自己的摇滚乐队或写出自己的抗议歌曲，等等！我们友善的学生服务处团队会根据你独特的目标和需要，为你匹配合适的老师。</p>\n<p>第一次来 CMCB？请通过下方按钮填写新学生咨询表！这是把你的信息送到学生服务处团队最快的方式，他们会为你匹配一对一课程老师。<a href=\"/register/tuition/\">点击这里</a>了解更多学费信息，<a href=\"/register/financial-aid/\">点击这里</a>了解更多助学金信息。</p>\n<p>报名一对一课程，你就加入了 CMCB 充满机会和福利的大家庭！福利包括：</p>\n<ul><li>参加特别的周六工作坊和活动</li><li>每学期的声部和教室独奏会</li><li>全年多次演出机会，包括 Performathon 和我们一年一度的 Lapin 比赛</li><li>受邀在波士顿各地的外部活动中演出（还能靠演奏音乐赚钱！）</li><li>在有空档时免费使用排练室</li><li>免费参加 Community Conversations、Kleshinski 音乐会、青年作曲家音乐节等活动！</li><li>为其他孩子或成年家人报名课程时，可享受家庭成员折扣！</li></ul>\n<p>你是在读学生，想报名夏季课程吗？请填写下方表格！（新学生请填写本页顶部的表格）</p>\n<p>想进一步了解我们的老师和他们的音乐背景，请访问我们的<a href=\"/about/people/\">教师页面。</a></p>",
+   "summary": "20 多种乐器的一对一课程，面向 5 岁及以上、各种水平的学生。学生服务处会为您安排合适的老师。",
+   "description_html": "<h3>一对一课程面向 5 岁及以上、各种水平的学生。</h3>\n<p>在 CMCB，无论您走的是哪条学习路径（Pathway），都可以通过上课支持自己的音乐之路！我们的老师可以帮助您接受严格的音乐学院水准的钢琴教学，带您探索多达 20 种不同的乐器，帮您准备组建自己的摇滚乐队或创作自己的抗议歌曲，等等！我们热情友好的学生服务处团队会根据您独特的目标和需要，为您安排合适的老师。</p>\n<p>第一次来 CMCB？请点击本页顶部的“预约上课时间”按钮，填写新学员咨询表（New Student Inquiry Form）。这是把您的信息交给学生服务处团队的最快方式，他们会为您安排一对一课程老师。请见<a href=\"/register/tuition/\">一对一课程学费</a>和<a href=\"/register/financial-aid/\">如何申请助学金</a>。</p>\n<p>报名一对一课程，就能加入 CMCB 的学习体系，享受各种机会和福利！包括：</p>\n<ul><li>参加特别的周六工作坊和活动</li><li>每学期的分部和琴室演出会</li><li>全年多次演出机会，包括 Performathon 和我们一年一度的 Lapin 比赛（Lapin Competition）</li><li>受邀到波士顿各地的外部活动演出（还能靠演奏音乐赚钱！）</li><li>排练室空闲时可免费使用</li><li>免费参加社区对话（Community Conversations）、Kleshinski 音乐会、青年作曲家音乐节（Young Composers Festival）等活动！</li><li>为其他孩子或成人家人报名课程时，可享受家庭折扣！</li></ul>\n<p>在读学生可以申请暑期一对一课程：请见<a href=\"/learn/summer/\">暑期</a>，或发送电子邮件至 <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>，或致电 617-482-7494 转 54。新学生请使用本页顶部的“预约上课时间”。</p>\n<p>想进一步了解我们的老师和他们的音乐背景，请访问我们的<a href=\"/about/people/\">教师页面。</a></p>",
    "ages": {
-    "label": "5 岁以上"
+    "label": "5 岁及以上"
    },
-   "expect": [
-    "参加特别的周六工作坊和活动",
-    "每学期的声部和教室独奏会",
-    "每年多次演出机会，包括 Performathon 和一年一度的 Lapin 比赛",
-    "受邀在波士顿各地的外部活动中演出（有报酬）",
-    "在有空档时免费使用排练室",
-    "免费参加 Community Conversations、Kleshinski 音乐会、青年作曲家音乐节等活动",
-    "为其他孩子或成年家人报名时，可享受家庭成员折扣"
-   ],
-   "performance": "每学期的声部和教室独奏会、Performathon、一年一度的 Lapin 比赛，以及受邀在外部活动中演出。",
+   "performance": "每学期的分部和琴室演出会、Performathon、一年一度的 Lapin 比赛，以及受邀到外部活动演出的机会。",
    "price": {
     "unit": "每节 30 分钟课程（45 分钟 $88.50，60 分钟 $116.75）"
    },
    "faq": [
     {
-     "q": "不同年龄适合哪些乐器和课时长度？",
-     "a": "5–8 岁：30 分钟；作曲、扬琴（dulcimer）、吉他、音乐制作、打击乐（鼓、木琴）、钢琴、竖笛、锡口哨、尤克里里、小提琴和声乐。9–11 岁：30 或 45 分钟；以上全部，另加班卓琴、大提琴、单簧管、低音提琴、长笛、竖琴、萨克斯管、歌曲创作、长号、小号和中提琴。12 岁以上：30、45 或 60 分钟；以上全部，另加大管、乐理和双簧管。经常会有例外，请咨询学生服务处。"
+     "q": "不同年龄适合哪些乐器和多长的课？",
+     "a": "5–8 岁：30 分钟；可学作曲、扬琴、吉他、音乐制作、打击乐（鼓、木琴）、钢琴、竖笛、锡口哨、尤克里里、小提琴和声乐。9–11 岁：30 或 45 分钟；除以上所有项目外，还可学班卓琴、大提琴、单簧管、低音提琴、长笛、竖琴、萨克斯管、歌曲创作、长号、小号和中提琴。12 岁及以上：30、45 或 60 分钟；除以上所有项目外，还可学巴松管、乐理和双簧管。经常会有例外，请咨询学生服务处。"
     },
     {
-     "q": "我是在读学生。怎样申请夏季课程？",
-     "a": "在读学生请填写“Current Students: Request Summer Private Lessons”（在读学生：申请夏季一对一课程）表格。新学生请使用新学生咨询表（New Student Inquiry Form）。"
+     "q": "我是在读学生。如何申请暑期课程？",
+     "a": "在读学生请填写“Current Students: Request Summer Private Lessons”（在读学生：申请暑期一对一课程）表格。新学生请使用新学员咨询表（New Student Inquiry Form）。"
     }
    ],
    "image_alt": "Community Music Center of Boston 一对一课程的学生和老师"
