@@ -329,8 +329,8 @@ def page_home():
            f'<dl class="plaque"><div><dt>Opens</dt><dd>2027{UNK}</dd></div><div><dt>Goal</dt><dd>$20 million{UNK}</dd></div><div><dt>Raised</dt><dd>$17 million+{UNK}</dd></div></dl>'
            f'<p><a href="{r("/give/volunteer/")}">Or volunteer</a></p></div>'
            f'<a class="door" href="{r("/give/")}">Give to Roxbury</a></div><div class="step"></div></article>')
-    upcoming = sorted([e for e in EVENTS.get("events", []) if (e.get("end") or e.get("start") or "")[:10] >= TODAY.isoformat()], key=lambda e: e.get("start", ""))[:12]  # the page shows the next 6 that are still to come
-    wins = "".join(event_window(e, cur) for e in upcoming) or '<li class="empty">No events are listed yet. See the <a href="' + r("/events/") + '">full calendar</a>.</li>'
+    upcoming = sorted([e for e in EVENTS.get("events", []) if (e.get("end") or e.get("start") or "")[:10] >= TODAY.isoformat()], key=lambda e: e.get("start", ""))  # the browser hides ones that have finished and shows the next 6
+    wins = "".join(event_window(e, cur) for e in upcoming) + '<li class="empty"' + (" hidden" if upcoming else "") + '>No events are listed yet. See the <a href="' + r("/events/") + '">full calendar</a>.</li>'
     stories = NEWS[:5]
     st = "".join(story_card(n, cur, lead=(i == 0)) for i, n in enumerate(stories))
     body = f"""
@@ -516,7 +516,7 @@ def page_events():
     sl = "".join(f'<li><a href="{rel("/events/series/" + s["slug"] + "/", cur)}">{E(s["title"])}</a></li>' for s in series)
     body = facade(cur, "Events", "Recitals, concerts, talks and school closings. Lit windows are today; warm ones are this week.", [("Home", "/")])
     body += f'<section class="band iron"><div class="wrap"><h2 class="sr">Upcoming events</h2>{chips}<ul class="windows" id="ewins">{wl(up) or "<li>No upcoming events are listed.</li>"}</ul></div></section>'
-    body += f'<div class="wrap band split"><div><h2 style="margin-top:0">Series</h2><ul>{sl}</ul></div><div><h2 style="margin-top:0">Recently</h2><ul class="windows">{wl(past)}</ul></div></div>'
+    body += f'<div class="wrap band split"><div><h2 style="margin-top:0">Series</h2><ul>{sl}</ul></div><div><h2 style="margin-top:0">Recently</h2><ul class="windows" id="epast">{wl(past)}</ul></div></div>'
     write(cur, layout(cur, "Events", body, section="/events/"))
     for e in evs:
         c2 = f"/events/{e['slug']}/"
@@ -739,6 +739,8 @@ def write_vercel_json(pairs):
     }
     out = json.dumps(cfg, indent=1, ensure_ascii=False) + "\n"
     f = ROOT / "vercel.json"
+    if ON_VERCEL and (not f.exists() or f.read_text(encoding="utf-8") != out):
+        raise SystemExit("vercel.json is out of date: run python3 -I build.py on your computer and commit vercel.json")
     if not f.exists() or f.read_text(encoding="utf-8") != out:
         f.write_text(out, encoding="utf-8")
 

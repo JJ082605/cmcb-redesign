@@ -13,22 +13,36 @@ if (mb && nav) mb.addEventListener('click', () => { const o = nav.classList.togg
 const cl = (window.CMCB_CLOSINGS || []).find(c => { const s = parse(c.s), e = parse(c.e) || s; if (!s) return false; const end = new Date(e); end.setHours(23, 59); return end >= now && s <= new Date(day0.getTime() + 2 * 864e5); });
 if (cl) { $('#closing-text').textContent = cl.t; $('#closing').hidden = false; }
 
-// windows lit tonight: lit = on now or today, warm = within 7 days, past = over
+// windows lit tonight: lit = on now or today, warm = within 7 days, past = over.
+// Event times are Boston wall-clock times, so compare them in Boston time whatever the visitor's timezone.
+const BOS = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+const bosParts = d => Object.fromEntries(BOS.formatToParts(d).map(p => [p.type, p.value]));
+const bosInstant = s => { // "2026-12-11T18:00" in Boston -> real Date
+  const guess = new Date(s + 'Z'); if (isNaN(guess)) return null;
+  const p = bosParts(guess), asBos = Date.UTC(+p.year, p.month - 1, +p.day, p.hour % 24, +p.minute);
+  return new Date(guess.getTime() - (asBos - guess.getTime()));
+};
+const np = bosParts(now);
+const dayDiff = d => (Date.UTC(+d.slice(0, 4), d.slice(5, 7) - 1, +d.slice(8, 10)) - Date.UTC(+np.year, np.month - 1, +np.day)) / 864e5;
 for (const w of $$('.win[data-start]')) {
-  const s = parse(w.dataset.start); let e = parse(w.dataset.end) || new Date(s); if (!s) continue; if ((w.dataset.end || w.dataset.start).length <= 10) e.setHours(23, 59);
-  const st = $('.state', w); let label = '';
-  const sd = new Date(s.getFullYear(), s.getMonth(), s.getDate());
-  if (e < now && !(sd.getTime() === day0.getTime() && w.classList.contains('closing'))) { w.classList.add('past'); label = 'Already happened'; }
-  else if (sd.getTime() === day0.getTime() || (s <= now && e >= now)) { label = s <= now ? 'On now' : 'Today'; w.classList.add('lit'); }
-  else if (sd - day0 <= 7 * 864e5) { w.classList.add('warm'); label = 'This week'; }
+  const ds = w.dataset.start, de = w.dataset.end || ds;
+  const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = bosInstant(de.length <= 10 ? de + 'T23:59' : de);
+  if (!s || !e) continue;
+  const st = $('.state', w); let label = ''; const dd = dayDiff(ds.slice(0, 10));
+  if (e < now && !(dd === 0 && w.classList.contains('closing'))) { w.classList.add('past'); label = 'Already happened'; }
+  else if (dd === 0 || (s <= now && e >= now)) { label = s <= now ? 'On now' : 'Today'; w.classList.add('lit'); }
+  else if (dd <= 7) { w.classList.add('warm'); label = 'This week'; }
   if (st) st.textContent = label;
 }
-
-// short lists (homepage) show only events still to come, so the page stays right between rebuilds
+// short lists (homepage) show only the next events still to come, so the page stays right between rebuilds
 for (const ul of $$('ul.windows[data-max]')) {
   let n = 0;
   for (const w of $$('.win', ul)) { if (w.classList.contains('past') || n >= +ul.dataset.max) w.hidden = true; else n++; }
+  const em = $('.empty', ul); if (em) em.hidden = n > 0;
 }
+// events page: finished events move from Upcoming to Recently
+const ewins = $('#ewins'), epast = $('#epast');
+if (ewins && epast) for (const w of $$('.win.past', ewins)) epast.append(w);
 
 // finder: filters live in the query string so every view has an address
 const facets = $('#facets'), res = $('#results');
