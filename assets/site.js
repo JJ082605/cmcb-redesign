@@ -1,8 +1,8 @@
 {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const now = new Date();
-const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+let now = new Date();
+let day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const T = k => (window.CMCB_T || {})[k] || k;
 const TF = (k, o) => T(k).replace(/\{(\w+)\}/g, (_, x) => o[x]);
 const setParam = (k, v) => { const p = new URLSearchParams(location.search); if (v) p.set(k, v); else p.delete(k); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash); };
@@ -15,25 +15,31 @@ if (matchMedia('(max-width: 860px)').matches) for (const d of $$('details.tocd')
 const mb = $('.menu-btn'), nav = $('#nav');
 if (mb && nav) mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
 
+// time-dependent labels are worked out on load, every minute and when the tab comes back, so a tab left open stays right
+const BOS = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+const bosParts = d => Object.fromEntries(BOS.formatToParts(d).map(p => [p.type, p.value]));
+const ewins = $('#ewins'), epast = $('#epast');
+let np;
+const paint = () => {
+now = new Date(); day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 // closings alert: today or tomorrow
 const cl = (window.CMCB_CLOSINGS || []).find(c => { const s = parse(c.s), e = parse(c.e) || s; if (!s) return false; const end = new Date(e); end.setHours(23, 59); return end >= now && s <= new Date(day0.getTime() + 2 * 864e5); });
-if (cl) { $('#closing-text').textContent = cl.t; $('#closing').hidden = false; }
+const ca = $('#closing'); if (ca) { ca.hidden = !cl; if (cl) $('#closing-text').textContent = cl.t; }
 
 // windows lit tonight: lit = on now or today, warm = within 7 days, past = over.
 // Event times are Boston wall-clock times, so compare them in Boston time whatever the visitor's timezone.
-const BOS = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
-const bosParts = d => Object.fromEntries(BOS.formatToParts(d).map(p => [p.type, p.value]));
 const bosInstant = s => { // "2026-12-11T18:00" in Boston -> real Date
   const guess = new Date(s + 'Z'); if (isNaN(guess)) return null;
   const p = bosParts(guess), asBos = Date.UTC(+p.year, p.month - 1, +p.day, p.hour % 24, +p.minute);
   return new Date(guess.getTime() - (asBos - guess.getTime()));
 };
-const np = bosParts(now);
+np = bosParts(now);
 const dayDiff = d => (Date.UTC(+d.slice(0, 4), d.slice(5, 7) - 1, +d.slice(8, 10)) - Date.UTC(+np.year, np.month - 1, +np.day)) / 864e5;
 for (const w of $$('.win[data-start]')) {
   const ds = w.dataset.start, de = w.dataset.end || ds;
   const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = bosInstant(de.length <= 10 ? de + 'T23:59' : de);
   if (!s || !e) continue;
+  w.classList.remove('past', 'lit', 'warm');
   const st = $('.state', w); let label = ''; const dd = dayDiff(ds.slice(0, 10));
   if (e < now && !(dd === 0 && w.classList.contains('closing'))) { w.classList.add('past'); label = T('Already happened'); }
   else if (dd === 0 || (s <= now && e >= now)) { label = s <= now ? T('On now') : T('Today'); w.classList.add('lit'); }
@@ -43,12 +49,17 @@ for (const w of $$('.win[data-start]')) {
 // short lists (homepage) show only the next events still to come, so the page stays right between rebuilds
 for (const ul of $$('ul.windows[data-max]')) {
   let n = 0;
-  for (const w of $$('.win', ul)) { if (w.classList.contains('past') || n >= +ul.dataset.max) w.hidden = true; else n++; }
+  for (const w of $$('.win', ul)) { w.hidden = false;
+    if (w.classList.contains('past') || n >= +ul.dataset.max) w.hidden = true; else n++; }
   const em = $('.empty', ul); if (em) em.hidden = n > 0;
 }
 // events page: finished events move from Upcoming to Recently
-const ewins = $('#ewins'), epast = $('#epast');
-if (ewins && epast) for (const w of $$('.win.past', ewins)) epast.append(w);
+// newest finished first, like the built Recently list
+let moved = 0;
+if (ewins && epast) for (const w of $$('.win.past', ewins)) { w.hidden = false; epast.prepend(w); moved++; }
+return moved;
+};
+paint();
 
 // finder: filters live in the query string so every view has an address
 const facets = $('#facets'), res = $('#results');
@@ -95,8 +106,10 @@ if (facets && res) {
 }
 
 // chip filters (people, news, events)
-const chipFilter = (chipSel, listSel, attr, itemSel) => {
+const chipFilter = (chipSel, listSel, attr, itemSel, announce) => {
   const chips = $(chipSel), list = $(listSel); if (!chips || !list) return;
+  let live = null;
+  if (announce) { live = document.createElement('p'); live.className = 'sr'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite'); chips.after(live); }
   chips.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     $$('button', chips).forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -105,13 +118,14 @@ const chipFilter = (chipSel, listSel, attr, itemSel) => {
     $$(itemSel, list).forEach(i => { i.hidden = (!!v && i.dataset[attr === 'c' ? 'cat' : attr === 'g' ? 'group' : 't'] !== v) || i.classList.contains('past'); if (!i.hidden) shown++; });
     setParam(param, v);
     list.dispatchEvent(new CustomEvent('filtered', { detail: shown }));
+    if (live) live.textContent = (shown === 1 ? T('1 result') : TF('{n} results', { n: shown })) + ': ' + b.textContent.trim();
   });
   const param = attr === 'g' ? 'group' : attr === 'c' ? 'category' : 'type';
   const pre = new URLSearchParams(location.search).get(param);
   if (pre) { const b = $(`button[data-${attr}="${CSS.escape(pre)}"]`, chips); if (b) b.click(); }
 };
 chipFilter('#pchips', '#plist', 'g', '.pgroup');
-chipFilter('#nchips', '#nlist', 't', '.story');
+chipFilter('#nchips', '#nlist', 't', '.story', true);
 // events: a category whose events have all moved to Recently loses its chip; an empty view says so and offers a way back
 if (ewins) {
   const chips = $('#echips'), enone = $('#enone');
@@ -120,7 +134,11 @@ if (ewins) {
   if (enone) enone.hidden = $$('.win', ewins).some(w => !w.classList.contains('past'));
   const all = $('#eall'); if (all && chips) all.addEventListener('click', () => { const b = $('button[data-c=""]', chips); if (b) { b.click(); b.focus(); } });
 }
-chipFilter('#echips', '#ewins', 'c', '.win');
+chipFilter('#echips', '#ewins', 'c', '.win', true);
+// a tab left open: relabel windows, and re-apply the chosen chip if events just finished
+const repaint = () => { if (!paint() || !ewins) return; const b = $('#echips button[aria-pressed="true"]'); if (b) b.click(); else { const en = $('#enone'); if (en) en.hidden = $$('.win', ewins).some(w => !w.classList.contains('past')); } };
+setInterval(repaint, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) repaint(); });
 
 // people: find by name or instrument, inside the chosen group
 const pq = $('#pq'), plist = $('#plist');

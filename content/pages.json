@@ -316,7 +316,7 @@
    },
    {
     "h": "Help",
-    "body_html": "<p>Email <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> or call 617-482-7494 ext. 54. Spanish speakers: see <a href=\"/es/register/\">Cómo registrarse</a>. Financial aid: <a href=\"/register/financial-aid/\">apply here</a>. Families already enrolled: the <a href=\"/families/resources/\">ASAP user guide</a> is on the resources page.</p>"
+    "body_html": "<p>Email <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> or call 617-482-7494 ext. 54. Spanish speakers: see <a href=\"/es/register/\">Cómo registrarse</a>. Financial aid: <a href=\"/register/financial-aid/\">apply here</a>. Families already enrolled: download the <a href=\"https://cmcb.org/wp-content/uploads/2022/09/ASAP-Guide-for-Registered-Families.pdf\">ASAP user guide</a> (PDF, 7 pages, in English).</p>"
    }
   ],
   "updated": "2026-12-11",
@@ -409,7 +409,7 @@
   "sections": [
    {
     "h": "What this page covers",
-    "body_html": "<p>The full Student and Family Handbook has the complete rules on billing, registration and attendance. Download the current handbook from <a href=\"/families/resources/\">Family resources</a>. The basics are below.</p>"
+    "body_html": "<p>The full Student and Family Handbook has the complete rules on billing, registration and attendance. Download the <a href=\"https://cmcb.org/wp-content/uploads/2026/09/FY27-CMCB-Student-Family-Handbook-1.pdf\">FY27 handbook</a> (PDF, 21 pages, in English) or find it on <a href=\"/families/resources/\">Family resources</a>. The basics are below.</p>"
    },
    {
     "h": "Registration fee",
@@ -496,28 +496,21 @@
   "sections": [
    {
     "h": "Terms",
-    "body_html": "<p>Fall semester: September to January. Spring semester: February to May or June. Full-year classes run September to June. The last day of programming in 2026-27 is Thursday, June 17.</p><p>Download the 26-27 Academic Calendar from <a href=\"/families/resources/\">Resources</a> for holiday closings and make-up weeks.</p>"
-   },
-   {
-    "h": "Coming up",
-    "body_html": "<table><thead><tr><th>Date</th><th>Event</th></tr></thead><tbody><tr><td>Sat, Dec 12, 3:30 pm</td><td>Ensembles Event</td></tr><tr><td>Mon, Dec 14, 6:30 pm</td><td>YJ Jeon Studio Recital</td></tr><tr><td>Tue, Dec 15, 5:00 pm</td><td>ECH/ELEM Culminating Event 1</td></tr><tr><td>Wed, Dec 16, 6:30 pm</td><td>Adult Salon</td></tr><tr><td>Thu, Dec 17, 5:00 pm</td><td>ECH/ELEM Culminating Event 2</td></tr><tr><td>Fri, Dec 18, 6:00 pm</td><td>Alexander Morollo Studio Recital</td></tr><tr><td>Sat, Dec 19, 3:30 pm</td><td>Janet Underhill Studio Recital</td></tr><tr><td>Jan 29-Feb 1, 2027</td><td>Performathon</td></tr><tr><td>Sat, Feb 27, 2027, 9:00 am</td><td>Lapin Competition Preliminary Round</td></tr></tbody></table><p>All of these take place at CMCB. See the <a href=\"/events/\">full events list</a> for end times and more.</p>"
-   },
-   {
-    "h": "Closings",
-    "body_html": "<p>Holiday closings and make-up weeks are listed in the academic calendar and on the events list. Dates for 2027 make-up weeks are not in the old page text<span data-unknown></span>.</p>"
+    "body_html": "<p>Fall semester: September to January. Spring semester: February to May or June. Full-year classes run September to June. The last day of programming in 2026-27 is Thursday, June 17.</p><p>Important dates from the academic calendar (updated July 2026, dates are subject to change):</p><ul><li>September 9-15: all programming begins (private and semi-private lessons, ensembles, full-year classes, fall semester classes).</li><li>January 11-12, 14-16 and 20: fall semester classes end.</li><li>February 1-6: spring semester classes begin.</li><li>May 26-28, June 1 and June 5: spring semester classes end.</li><li>June 11-17: make-up week for private and semi-private lessons, ensembles and full-year classes.</li></ul><p>The closed days are marked on the <a href=\"https://cmcb.org/wp-content/uploads/2026/08/26-27-Academic-Calendar.pdf\">26-27 Academic Calendar</a> (PDF, 1 page).</p>"
    }
   ],
   "updated": "2026-12-11",
   "source": [
    "/events/",
    "/student-resources/",
-   "/tuition-fees/"
+   "/tuition-fees/",
+   "/wp-content/uploads/2026/08/26-27-Academic-Calendar.pdf"
   ],
   "image": "",
   "image_alt": "",
   "dropped": [
    "Event end dates (the old site ended every event on Dec 31).",
-   "Past December events."
+   "Hand-written \"Coming up\" table (now built from the events list)."
   ]
  },
  "/families/resources/": {
@@ -526,19 +519,19 @@
   "sections": [
    {
     "h": "Student and Family Handbook",
-    "body_html": "<p>The handbook covers billing and registration policies, student resources, CMCB events and terms. It is updated often, so download the latest version. The FY27 handbook is current.</p>"
+    "body_html": "<p>The handbook covers billing and registration policies, student resources, CMCB events and terms. It is updated often, so download it again when you need it.</p><p><a href=\"https://cmcb.org/wp-content/uploads/2026/09/FY27-CMCB-Student-Family-Handbook-1.pdf\">Download the FY27 Student and Family Handbook (2026-27)</a>: PDF, 21 pages, 700 KB, in English, last updated August 2026.</p>"
    },
    {
     "h": "26-27 Academic Calendar",
-    "body_html": "<p>Holiday closings, recitals, concerts and special events. See also the <a href=\"/families/calendar/\">school calendar</a>.</p>"
+    "body_html": "<p>One page with holiday closings, make-up weeks and important dates for 2026-27.</p><p><a href=\"https://cmcb.org/wp-content/uploads/2026/08/26-27-Academic-Calendar.pdf\">Download the 26-27 Academic Calendar</a>: PDF, 1 page, 800 KB, in English, updated July 2026. For help in Spanish or Mandarin, email <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>.</p><p>See also the <a href=\"/families/calendar/\">school calendar</a> on this site.</p>"
    },
    {
     "h": "ASAP guide for registered families",
-    "body_html": "<p>This guide shows how to view documents, update your information, see your schedule and make a payment. Questions: <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>.</p>"
+    "body_html": "<p>This guide shows how to view documents, update your information, see your schedule and make a payment in ASAP.</p><p><a href=\"https://cmcb.org/wp-content/uploads/2022/09/ASAP-Guide-for-Registered-Families.pdf\">Download the ASAP Guide for Registered Families</a>: PDF, 7 pages, 425 KB, in English.</p><p>Questions: <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> or 617-482-7494 ext. 54.</p>"
    },
    {
     "h": "Instrument donation wait list",
-    "body_html": "<p>CMCB often gets offers of donated instruments but cannot accept all of them. If you want an instrument, join the wait list. When a donation matches your request, we will arrange to get it to you.</p>"
+    "body_html": "<p>CMCB often gets offers of donated instruments but cannot accept all of them. If you want an instrument, <a href=\"https://docs.google.com/forms/d/e/1FAIpQLScVLBXewB3yyaLP5T_6iZWcMCRd0jmQ7mdnx91_ClOXzHw92A/viewform\">fill out the wait list form</a> (a Google Form). If a donated instrument matches your request, CMCB will contact you and arrange to get it to you. To ask about your request, call Student Services at 617-482-7494 ext. 54.</p>"
    },
    {
     "h": "Follow us",
@@ -1387,7 +1380,7 @@
   "sections": [
    {
     "h": "Sign up",
-    "body_html": "<p>Enter your email to hear about events, news and class registration. We use your email only to send you CMCB updates, and you can opt out at any time. When you sign up, you will see a confirmation on this page.</p>"
+    "body_html": "<p>CMCB sends email about events, news and class registration. You can opt out at any time.</p><p>Sign-up happens on CMCB’s own website, cmcb.org, not on this concept site.</p>"
    }
   ],
   "updated": "2026-12-11",
@@ -1398,7 +1391,8 @@
   "image": "",
   "image_alt": "",
   "dropped": [
-   "Separate thank-you page (now inline)."
+   "Separate thank-you page (cmcb.org shows it after you sign up).",
+   "Demo sign-up form (it could not send anything)."
   ]
  },
  "/privacy/": {

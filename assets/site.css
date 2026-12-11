@@ -259,6 +259,9 @@ table.data td.r{text-align:right;white-space:nowrap}
 .win.closing{background:#fff;color:var(--iron);border-top-color:var(--signal)}
 .win.closing .state{color:var(--signal)}
 /* == batch C (round 2) == */
+.foot .ext-note{font-size:14px;color:#bdb4a4;margin:-4px 0 0}
+.prose ul.cal-wins{padding-left:0;max-width:none;margin:0 0 18px}
+.prose ul.cal-wins .empty{color:var(--iron)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* cards for stories and people (not equal-card scaffolds: mixed sizes) */

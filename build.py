@@ -285,6 +285,9 @@ def pill(s):
 def js(o):
     return json.dumps(o).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
+NEWSLETTER_URL = "https://cmcb.org/sign-up-for-updates/"  # CMCB's real Constant Contact sign-up page
+ACAD_CAL_URL = "https://cmcb.org/wp-content/uploads/2026/08/26-27-Academic-Calendar.pdf"
+
 def closings_json():
     out = []
     for e in EVENTS.get("events", []):
@@ -339,7 +342,7 @@ def layout(cur, title, body, desc="", section=None, lang=None):
 <div class="grid">
 <div><h2>Community Music Center of Boston</h2>
 <p class="addr">{SITE['address']}<br>In Boston's South End, near Back Bay station<br>Phone <a href="tel:+16174827494">{SITE['phone']}</a><br><a href="mailto:{SITE['registration']}">{SITE['registration']}</a></p>
-<p><a class="door" href="{r('/newsletter/')}">Get the newsletter</a></p></div>
+<p><a class="door" href="{NEWSLETTER_URL}" rel="noopener">Get the newsletter</a></p><p class="ext-note">{t("Sign-up opens on cmcb.org.")}</p></div>
 <div><h2>Learn</h2><ul><li><a href="{r('/learn/')}">Find a class</a></li><li><a href="{r('/register/')}">{t("How to register")}</a></li><li><a href="{r('/register/tuition/')}">Tuition</a></li><li><a href="{r('/register/financial-aid/')}">Financial aid</a></li><li><a href="{r('/families/')}">Current families</a></li><li><a href="{r('/music-therapy/')}">Music therapy</a></li></ul></div>
 <div><h2>About</h2><ul><li><a href="{r('/about/')}">About CMCB</a></li><li><a href="{r('/about/people/')}">People</a></li><li><a href="{r('/news/')}">News</a></li><li><a href="{r('/events/')}">Events</a></li><li><a href="{r('/about/careers/')}">Careers</a></li><li><a href="{r('/about/accessibility/')}">Accessibility</a></li></ul></div>
 <div><h2>Support</h2><ul><li><a href="{r('/give/')}">Give</a></li><li><a href="{r('/give/monthly/')}">Give monthly</a></li><li><a href="{r('/give/volunteer/')}">Volunteer</a></li><li><a href="{r('/about/roxbury/')}">Roxbury campus</a></li></ul><h2 style="margin-top:18px">Follow</h2><ul>{soc}</ul></div>
@@ -721,7 +724,7 @@ def page_events():
     cur = "/events/"
     evs = sorted(EVENTS.get("events", []), key=lambda e: e.get("start", ""))
     up = [e for e in evs if (e.get("end") or e.get("start", ""))[:10] >= TODAY.isoformat()]
-    past = [e for e in evs if e not in up][-12:]
+    past = [e for e in evs if e not in up][-12:][::-1]  # newest first
     series = EVENTS.get("series", [])
     chips = '<ul class="chips" id="echips"><li><button type="button" aria-pressed="true" data-c="">All</button></li>' + "".join(f'<li><button type="button" aria-pressed="false" data-c="{c}">{n}</button></li>' for c, n in [("concert", "Concerts"), ("recital", "Recitals"), ("community-conversation", "Talks"), ("special", "Special events"), ("closing", "Closings")] if any(e.get("category") == c for e in up)) + "</ul>"
     def wl(lst, here=cur): return "".join(event_window(e, here).replace('<li class="win', f'<li data-cat="{E(e.get("category",""))}" class="win', 1) for e in lst)
@@ -741,7 +744,7 @@ def page_events():
             when = ldate(d.date(), "full") + " – " + ldate(d2.date(), "full")
         else:
             when = (ldate(d.date(), "full") if d else "") + ("" if e.get("all_day") or not d else " · " + ltime(d) + (("–" + ltime(d2)) if d2 else ""))
-        rows = plaque([("When", E(when)), ("Where", E(t(v.get("name", ""))) + (f"<br><small>{E(v.get('address',''))}</small>" if v.get("address") else "")), ("Cost", E(e.get("cost", "") or t("Free")))])
+        rows = plaque([("When", E(when)), ("Where", E(t(v.get("name", ""))) + (f"<br><small>{E(v.get('address',''))}</small>" if v.get("address") else "")), ("Cost", E(e.get("cost", "") or tf("Not listed. Call {phone} to ask.", phone=SITE["phone"])))])
         ser = next((s for s in series if s["slug"] == e.get("series")), None)
         x = f'<p>{E(e.get("summary",""))}</p>'
         if e.get("register_url"): x += f'<p><a class="door" href="{E(e["register_url"])}" rel="noopener">Register or get tickets</a></p>'
@@ -794,7 +797,6 @@ FORM_PAGES = {
     "/give/volunteer/": [("name", "Your name", "text", True), ("email", "Email", "email", True), ("when", "When can you help?", "select:Weekdays|Evenings|Weekends|Events only", True), ("how", "How would you like to help?", "textarea", False)],
     "/give/in-kind/": [("name", "Your name", "text", True), ("email", "Email", "email", True), ("item", "What would you like to give?", "textarea", True), ("receipt", "Do you need a tax receipt?", "select:Yes|No", True)],
     "/community/bring-cmcb/": [("name", "Your name", "text", True), ("org", "School or organization", "text", True), ("email", "Email", "email", True), ("hood", "Neighborhood", "text", False), ("msg", "What are you hoping for?", "textarea", True)],
-    "/newsletter/": [("email", "Email", "email", True), ("lang", "Language", "select:English|Español|中文", False)],
 }
 
 def form_html(path, cur):
@@ -823,9 +825,26 @@ def page_long(path, pg):
         content += (f'<h2 id="s{i}">{E(s.get("h",""))}</h2>' if s.get("h") else "") + clean(s.get("body_html", ""), cur)
     if path in FORM_PAGES:
         content += "<h2>Get in touch</h2>" + form_html(path, cur)
+    if path == "/newsletter/":
+        content += f'<p><a class="door" href="{NEWSLETTER_URL}" rel="noopener">{t("Sign up on cmcb.org")}</a></p>'
     if path == "/families/calendar/":
-        cl = [e for e in EVENTS.get("events", []) if e.get("category") in ("closing", "make-up-week")]
-        content += "<h2>Closings and make-up weeks</h2>" + (f'<ul class="windows">{"".join(event_window(e, cur) for e in cl)}</ul>' if cl else "<p>No closings are listed right now.</p>")
+        # same source and date logic as the events page: built from events.json, finished ones hidden in the browser
+        evs = sorted(EVENTS.get("events", []), key=lambda e: e.get("start", ""))
+        live = [e for e in evs if (e.get("end") or e.get("start", ""))[:10] >= TODAY.isoformat()]
+        up = [e for e in live if e.get("category") not in ("closing", "make-up-week")]
+        cl = [e for e in live if e.get("category") in ("closing", "make-up-week")]
+        toc += f'<li><a href="#s-up">{t("Coming up")}</a></li><li><a href="#s-closed">{t("Closings and make-up weeks")}</a></li>'
+        content += (f'<h2 id="s-up">{t("Coming up")}</h2><ul class="windows cal-wins" data-max="10">{"".join(event_window(e, cur) for e in up)}'
+                    f'<li class="empty"{" hidden" if up else ""}>{t("No upcoming events are listed.")}</li></ul>'
+                    f'<p><a href="{rel("/events/", cur)}">{t("See the full events list")}</a></p>')
+        content += f'<h2 id="s-closed">{t("Closings and make-up weeks")}</h2>'
+        if cl:
+            content += f'<ul class="windows cal-wins">{"".join(event_window(e, cur) for e in cl)}</ul>'
+        content += (f'<p>{t("This site does not list every closed day. To check a day:")}</p><ul>'
+                    f'<li><a href="{ACAD_CAL_URL}">{t("26-27 Academic Calendar")}</a> ({t("PDF, closed days are marked")})</li>'
+                    f'<li><a href="https://cmcb.org/calendar/" rel="noopener">{t("CMCB’s digital calendar on cmcb.org")}</a> ({t("up-to-date holiday closings")})</li>'
+                    f'<li>{tf("Student Services: {phone} ext 54", phone=SITE["phone"])}</li></ul>'
+                    f'<p>{t("Make-up week for lessons, ensembles and full-year classes: June 11-17, 2027.")}</p>')
     if path == "/about/videos/" and VIDEOS:
         content += '<div class="cols3" style="margin-top:20px">' + "".join(f'<figure style="margin:0"><a class="video" href="https://www.youtube.com/watch?v={E(v["youtube_id"])}" rel="noopener"><img src="https://i.ytimg.com/vi/{E(v["youtube_id"])}/hqdefault.jpg" alt="" loading="lazy"><span>Watch on YouTube</span></a><figcaption><strong>{E(v.get("title",""))}</strong>{(" · " + E(v["date"])) if v.get("date") else ""}<br>{E(v.get("caption",""))}</figcaption></figure>' for v in VIDEOS if v.get("youtube_id")) + "</div>"
     if path == "/about/reports/":
