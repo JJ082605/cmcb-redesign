@@ -228,6 +228,7 @@ button[disabled],.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transfo
 .row.dim{display:none}
 .empty{border:2px dashed var(--iron);padding:22px;border-radius:4px}
 @media(max-width:860px){.finder{grid-template-columns:1fr}.facets{position:static}}
+/* == batch A (round 2) == */
 
 /* sections table */
 .table-wrap{overflow-x:auto;border:2px solid var(--iron);border-radius:4px}
@@ -257,6 +258,7 @@ table.data td.r{text-align:right;white-space:nowrap}
 .win.past .state{color:#a9a297}
 .win.closing{background:#fff;color:var(--iron);border-top-color:var(--signal)}
 .win.closing .state{color:var(--signal)}
+/* == batch C (round 2) == */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* cards for stories and people (not equal-card scaffolds: mixed sizes) */
@@ -313,6 +315,7 @@ table.data td.r{text-align:right;white-space:nowrap}
 .field .err{font-size:15px;color:var(--signal);font-weight:700}
 .field input[aria-invalid=true]{border-color:var(--signal)}
 .success{border:3px solid var(--ivy);background:#e6f2ea;padding:18px 20px;border-radius:4px}
+/* == batch B (round 2) == */
 
 
 
@@ -455,3 +458,4 @@ p,li,dd{text-wrap:pretty}
  .utility .wrap{gap:2px 12px;justify-content:space-between;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
  .langs{padding-inline:8px;gap:2px 8px}
 }
+/* == batch D (round 2) == */
