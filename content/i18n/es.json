@@ -600,7 +600,9 @@
   "{a} and {b}": "{a} y {b}",
   "{n} answers need fixing. The message under each says how.": "Hay {n} respuestas que corregir. El mensaje debajo de cada una le indica cómo.",
   "Story": "Historia",
-  "Page not found": "Página no encontrada"
+  "Page not found": "Página no encontrada",
+  "Starts {date}; end date to be confirmed": "Empieza el {date}; fecha de cierre por confirmar",
+  "Any instrument or subject": "Cualquier instrumento o materia"
  },
  "pages": {
   "/learn/": {

@@ -43,11 +43,13 @@ def unwrap(o, key=None):
     return o
 RAW_PROGRAMS = load("programs.json", [])
 RAW_EVENTS = load("events.json", {"series": [], "events": []})
-PROGRAMS = unwrap(RAW_PROGRAMS)
-# keep which section facts the source marks uncertain (status, start...), since unwrap drops the flag for attribute keys
-for _rp, _p in zip(RAW_PROGRAMS, PROGRAMS):
-    for _rs, _s in zip(_rp.get("sections") or [], _p.get("sections") or []):
-        _s["_unk"] = sorted(k for k, v in _rs.items() if isinstance(v, dict) and v.get("unknown"))
+def mark_unk(progs):
+    """Keep which section facts the source marks uncertain (status, start...), since unwrap drops the flag for attribute keys."""
+    for _rp, _p in zip(RAW_PROGRAMS, progs):
+        for _rs, _s in zip(_rp.get("sections") or [], _p.get("sections") or []):
+            _s["_unk"] = sorted(k for k, v in _rs.items() if isinstance(v, dict) and v.get("unknown"))
+    return progs
+PROGRAMS = mark_unk(unwrap(RAW_PROGRAMS))
 PEOPLE = unwrap(load("people.json", []))
 EVENTS = unwrap(RAW_EVENTS)
 NEWS = unwrap(load("news.json", []))
@@ -105,7 +107,7 @@ def set_lang(code):
         return
     tr = I18N.get(code) or {}
     T = tr.get("ui", {})
-    PROGRAMS = unwrap([overlay(p, (tr.get("programs") or {}).get(p["slug"], {})) for p in RAW_PROGRAMS])
+    PROGRAMS = mark_unk(unwrap([overlay(p, (tr.get("programs") or {}).get(p["slug"], {})) for p in RAW_PROGRAMS]))
     ev = dict(RAW_EVENTS)
     ev["events"] = [overlay(e, (tr.get("events") or {}).get(e["slug"], {})) for e in RAW_EVENTS.get("events", [])]
     ev["series"] = [overlay(x, (tr.get("series") or {}).get(x["slug"], {})) for x in RAW_EVENTS.get("series", [])]
@@ -182,9 +184,11 @@ class Clean(HTMLParser):
         d = dict(a)
         if t == "a":
             href = (d.get("href") or "#").strip()
-            for pre in ("https://cmcb.org", "http://cmcb.org", "https://www.cmcb.org", "http://www.cmcb.org"):
-                if href.startswith(pre + "/"): href = href[len(pre):]
-            if "data-live" in d and href.startswith("https://"):
+            live = "data-live" in d and href.startswith("https://")
+            if not live:
+                for pre in ("https://cmcb.org", "http://cmcb.org", "https://www.cmcb.org", "http://www.cmcb.org"):
+                    if href.startswith(pre + "/"): href = href[len(pre):]
+            if live:
                 href = E(href)
             elif href.startswith("/"):
                 href = internal(href, self.cur)
@@ -403,9 +407,9 @@ PHONE_RE = re.compile(r"617-482-7494(?:,? (?:ext\.?|ext|extensión|分机|转)\s
 def linkify(doc):
     """Make plain-text CMCB phone numbers and emails tappable (tel:/mailto:), outside links, buttons, scripts and the head."""
     out, skip = [], 0
-    for part in re.split(r"(<[^>]+>)", doc):
+    for part in re.split(r"""(<(?:[^>"']|"[^"]*"|'[^']*')*>)""", doc):
         if part.startswith("<"):
-            m = re.match(r"</?(a|button|script|head|title|option|textarea|label)\b", part, re.I)
+            m = re.match(r"</?(a|button|script|style|head|title|option|textarea|label)\b", part, re.I)
             if m: skip += -1 if part.startswith("</") else 1
             out.append(part)
         elif skip > 0 or not part.strip():
@@ -431,7 +435,10 @@ def outline(doc):
         new = min(lv, prev + 1) if prev else lv
         prev = new; stack.append(new)
         return f"<h{new}"
-    return doc[:a] + re.sub(r"<(/?)h([1-6])(?=[\s>])", fix, doc[a:b]) + doc[b:]
+    def walk(m):
+        return m.group(0) if m.group(3) else fix(m)
+    # script and style bodies pass through untouched
+    return doc[:a] + re.sub(r"<(/?)h([1-6])(?=[\s>])|(<(script|style)\b.*?</\4>)", walk, doc[a:b], flags=re.S | re.I) + doc[b:]
 
 def write(cur, doc):
     full = PFX + cur if PFX else cur
@@ -524,6 +531,12 @@ def sec_locs(p):
 def locs(p):
     return sec_locs(p) or ([plain(p.get("location"))] if plain(p.get("location")) else [])
 
+def slots(p):
+    """'day@campus' for each section, so a day and a campus filter must match the same section."""
+    fb = plain(p.get("location"))
+    return sorted({(sec.get("day") or "").split()[0].lower() + "@" + loc_key(plain(sec.get("location")) or fb)
+                   for sec in p.get("sections") or [] if sec.get("day") and (plain(sec.get("location")) or fb)})
+
 def loc_key(l):
     return re.sub(r"[^a-z0-9]+", "-", l.lower()).strip("-")
 
@@ -548,10 +561,11 @@ def program_row(p, cur):
     unit = re.split(r" ?[(（]|[;；]", pr.get("unit") or "")[0].strip()
     ghost = " ghost" if st in ("waitlist", "closed") else ""
     flex = "1" if p.get("format") in ("private", "semi-private", "therapy") and not days(p) else "0"
-    data = f'data-age="{" ".join(age_keys(p))}" data-inst="{E("|".join(i.lower() for i in p.get("instruments") or []))}" data-format="{E(p.get("format",""))}" data-day="{E(" ".join(x.lower() for x in days(p)))}" data-flex="{flex}" data-loc="{E(" ".join(loc_key(x) for x in locs(p)))}" data-open="{1 if st in ("open","few") else 0}"'
+    data = f'data-age="{" ".join(age_keys(p))}" data-inst="{E("|".join(i.lower() for i in p.get("instruments") or []))}" data-format="{E(p.get("format",""))}" data-day="{E(" ".join(x.lower() for x in days(p)))}" data-flex="{flex}" data-loc="{E(" ".join(loc_key(x) for x in locs(p)))}" data-slots="{E(" ".join(slots(p)))}" data-open="{1 if st in ("open","few") else 0}"'
     return (f'<li class="row{ghost}" {data}><h3><a href="{rel("/learn/" + p["slug"] + "/", cur)}">{en_bits(E(p["title"]))}</a></h3>'
-            f'<p class="meta">{E(a)} · {E(t(FORMATS.get(p.get("format",""), "")))} · {E(d)} · {E(where_text(p))}</p>'
-            f'<div class="price"><b>{E(pr.get("amount",""))}</b><span class="note">{E(unit)}</span>{pill(st)}<span class="aid">{t("Financial aid available")}</span></div></li>')
+            + (f'<p class="meta elig">{E(a)}</p>' if p.get("eligibility") else "")
+            + f'<p class="meta">' + ("" if p.get("eligibility") else f'{E(a)} · ') + f'{E(t(FORMATS.get(p.get("format",""), "")))} · {E(d)} · {E(where_text(p))}</p>'
+            + f'<div class="price"><b>{E(pr.get("amount",""))}</b><span class="note">{E(unit)}</span>{pill(st)}<span class="aid">{t("Financial aid available")}</span></div></li>')
 
 # ---------- pages ----------
 def page_home():
@@ -682,7 +696,7 @@ def page_learn():
 <details class="fdisc" id="fdisc" open><summary><span>Filters <span class="fsum" id="fsum"></span></span></summary>
 <form class="facets" id="facets" aria-label="Filter classes">
 <fieldset><legend><label for="f-age">Age</label></legend><select id="f-age" name="age" aria-describedby="age-hint"><option value="">Any age</option>{ao}</select><p class="hint" id="age-hint">Groups overlap at the edges. Check the ages on each class.</p></fieldset>
-<fieldset><legend><label for="f-inst">Instrument or subject</label></legend><select id="f-inst" name="instrument"><option value="">Any</option>{io}</select></fieldset>
+<fieldset><legend><label for="f-inst">Instrument or subject</label></legend><select id="f-inst" name="instrument"><option value="">Any instrument or subject</option>{io}</select></fieldset>
 <fieldset><legend><label for="f-format">Format</label></legend><select id="f-format" name="format"><option value="">Any format</option>{fo}</select></fieldset>
 <fieldset><legend><label for="f-day">Day</label></legend><select id="f-day" name="day"><option value="">Any day</option>{do}</select></fieldset>
 <fieldset><legend><label for="f-loc">{t("Location")}</label></legend><select id="f-loc" name="location"><option value="">{t("Any location")}</option>{lo}</select></fieldset>
@@ -710,11 +724,14 @@ def sec_dates(sec):
     """(text, confirmed). A start date the source marks uncertain, or whose weekday contradicts the class day, is shown as to be confirmed."""
     st, en = sec.get("start") or "", sec.get("end") or ""
     if not (st and en): return t("Dates to be confirmed"), False
-    bad = "start" in sec.get("_unk", ())
-    try:
-        if sec.get("day") and not sec["day"].startswith(datetime.date.fromisoformat(st[:10]).strftime("%A")): bad = True
-    except Exception: bad = True
-    if bad: return tf("Start date to be confirmed; ends {date}", date=fdate(en, "%b %-d")), False
+    def off(key, val):
+        if key in sec.get("_unk", ()): return True
+        try: return bool(sec.get("day")) and not sec["day"].startswith(datetime.date.fromisoformat(val[:10]).strftime("%A"))
+        except Exception: return True
+    bs, be = off("start", st), off("end", en)
+    if bs and be: return t("Dates to be confirmed"), False
+    if bs: return tf("Start date to be confirmed; ends {date}", date=fdate(en, "%b %-d")), False
+    if be: return tf("Starts {date}; end date to be confirmed", date=fdate(st, "%b %-d")), False
     return fdate(st, "%b %-d") + "–" + fdate(en, "%b %-d"), True
 
 def section_card(p, sec, cur, shared=False):

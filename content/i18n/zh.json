@@ -600,7 +600,9 @@
   "{a} and {b}": "{a}和{b}",
   "{n} answers need fixing. The message under each says how.": "有 {n} 项回答需要修改，每项下方的提示会告诉您怎么改。",
   "Story": "故事",
-  "Page not found": "找不到页面"
+  "Page not found": "找不到页面",
+  "Starts {date}; end date to be confirmed": "{date} 开课；结课日期待确认",
+  "Any instrument or subject": "任何乐器或科目"
  },
  "pages": {
   "/learn/": {

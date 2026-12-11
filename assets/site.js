@@ -88,7 +88,8 @@ if (facets && res) {
     for (const r of rows) {
       const ok = (!f.age || r.dataset.age.split(' ').includes(f.age)) && (!f.instrument || r.dataset.inst.split('|').includes(f.instrument)) &&
         (!f.format || r.dataset.format === f.format) && (!f.day || r.dataset.day.split(' ').includes(f.day) || r.dataset.flex === '1') && (!f.open || r.dataset.open === '1') &&
-        (!f.location || (r.dataset.loc || '').split(' ').includes(f.location));
+        (!f.location || (r.dataset.loc || '').split(' ').includes(f.location)) &&
+        (!f.day || !f.location || r.dataset.flex === '1' || !(r.dataset.slots || '') || r.dataset.slots.split(' ').includes(f.day + '@' + f.location));
       r.classList.toggle('dim', !ok); if (ok) n++;
     }
     // a chosen day: classes that meet that day first, then lessons and therapy set with the teacher on any day
@@ -130,7 +131,10 @@ if (facets && res) {
   // phones: once the filters scroll away, a small button brings them back, open
   const fjump = $('#fjump');
   if (fjump && disc && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { fjump.hidden = !mq.matches || e.isIntersecting || e.boundingClientRect.top > 0; }).observe(disc);
+    // hidden while the filters are on screen, above them, or once the footer comes into view (so it never covers footer links)
+    let atDisc = true, atFoot = false; const upd = () => { fjump.hidden = !mq.matches || atDisc || atFoot; };
+    new IntersectionObserver(([e]) => { atDisc = e.isIntersecting || e.boundingClientRect.top > 0; upd(); }).observe(disc);
+    const foot = $('footer'); if (foot) new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; upd(); }).observe(foot);
     fjump.addEventListener('click', () => { disc.open = true; disc.scrollIntoView({ block: 'start' }); const s = $('summary', disc); if (s) s.focus(); fjump.hidden = true; });
   }
 }
@@ -159,14 +163,15 @@ chipFilter('#nchips', '#nlist', 't', '.story', true);
 // events: a category whose events have all moved to Recently loses its chip; an empty view says so and offers a way back
 if (ewins) {
   const chips = $('#echips'), enone = $('#enone');
-  if (chips) for (const b of $$('button[data-c]', chips)) if (b.dataset.c && !$$('.win', ewins).some(w => w.dataset.cat === b.dataset.c && !w.classList.contains('past'))) b.parentElement.remove();
+  window.pruneChips = () => { if (chips) for (const b of $$('button[data-c]', chips)) if (b.dataset.c && !$$('.win', ewins).some(w => w.dataset.cat === b.dataset.c && !w.classList.contains('past'))) { if (b.getAttribute('aria-pressed') === 'true') { const a = $('button[data-c=""]', chips); if (a) a.click(); } b.parentElement.remove(); } };
+  pruneChips();
   ewins.addEventListener('filtered', e => { if (enone) enone.hidden = e.detail > 0; });
   if (enone) enone.hidden = $$('.win', ewins).some(w => !w.classList.contains('past'));
   const all = $('#eall'); if (all && chips) all.addEventListener('click', () => { const b = $('button[data-c=""]', chips); if (b) { b.click(); b.focus(); } });
 }
 chipFilter('#echips', '#ewins', 'c', '.win', true);
 // a tab left open: relabel windows, and re-apply the chosen chip if events just finished
-const repaint = () => { if (!paint() || !ewins) return; const b = $('#echips button[aria-pressed="true"]'); if (b) b.click(); else { const en = $('#enone'); if (en) en.hidden = $$('.win', ewins).some(w => !w.classList.contains('past')); } };
+const repaint = () => { if (!paint() || !ewins) return; if (window.pruneChips) pruneChips(); const b = $('#echips button[aria-pressed="true"]'); if (b) b.click(); else { const en = $('#enone'); if (en) en.hidden = $$('.win', ewins).some(w => !w.classList.contains('past')); } };
 setInterval(repaint, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) repaint(); });
 
@@ -240,7 +245,8 @@ for (const f of $$('form[data-demo]')) {
     }
     if (sum) { sum.textContent = n ? (n === 1 ? T('1 answer needs fixing. The message under it says how.') : TF('{n} answers need fixing. The message under each says how.', { n })) : ''; sum.hidden = !n; }
     if (bad) { bad.focus(); return; }
-    if (ok) { const h = ok.innerHTML; ok.innerHTML = ''; ok.hidden = false; setTimeout(() => { ok.innerHTML = h; }, 50); }
+    // re-insert the confirmation so screen readers announce it again; keep the original text once, so a double submit can't blank it
+    if (ok) { if (ok.dataset.html == null) ok.dataset.html = ok.innerHTML; const h = ok.dataset.html; ok.innerHTML = ''; ok.hidden = false; setTimeout(() => { ok.innerHTML = h; }, 50); }
   });
 }
 }

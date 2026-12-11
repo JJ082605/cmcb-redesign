@@ -441,6 +441,7 @@ p,li,dd{text-wrap:pretty}
 .empty.on-dark{border-color:var(--chalk);margin-top:14px}
 .acts-row{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;max-width:none}
 .acts-row > span{font-size:15.5px}
+@media(max-width:520px){.acts-row > a.door,.acts-row > a.btn{flex:1 1 100%;justify-content:center;text-align:center}}
 .band.actions{padding-block:clamp(24px,3vw,40px)}
 .band.actions h2{font-size:clamp(1.3rem,1.8vw,1.55rem);margin-top:0}
 .demo-note{border-left:6px solid var(--yellow);padding:6px 0 6px 12px;max-width:40rem}
