@@ -90,7 +90,7 @@
   "Chief Advancement Officer": "首席发展官",
   "Chief Executive Officer": "首席执行官",
   "Chief Programming Officer": "首席项目官",
-  "Choose a section": "选择栏目",
+  "Choose a section": "选择上课时段",
   "Choose one": "请选择",
   "Clarinet": "单簧管",
   "Class": "课程",
@@ -136,7 +136,7 @@
   "Do you need a tax receipt?": "需要报税收据吗？",
   "Drums": "鼓",
   "Drums and percussion": "鼓与打击乐",
-  "Dulcimer, Harp, Recorder, Tinwhistle": "扬琴、竖琴、竖笛、锡口哨",
+  "Dulcimer, Harp, Recorder, Tinwhistle": "Dulcimer、竖琴、竖笛、锡口哨",
   "Early childhood": "幼儿",
   "Effectively Navigating the Relationship between Leaders of Color and Nonprofit Boards": "有效处理有色人种领导者与非营利机构董事会之间的关系",
   "Ellison Parks (BPS)": "Ellison Parks (BPS)",
@@ -597,12 +597,73 @@
   "the in-kind form on cmcb.org": "cmcb.org 上的实物捐赠表",
   "the volunteer form on cmcb.org": "cmcb.org 上的志愿者报名表",
   "up-to-date holiday closings": "最新节假日停课信息",
-  "{a} and {b}": "{a}和{b}",
+  "{a} and {b}": "{a} 和 {b}",
   "{n} answers need fixing. The message under each says how.": "有 {n} 项回答需要修改，每项下方的提示会告诉您怎么改。",
   "Story": "故事",
   "Page not found": "找不到页面",
   "Starts {date}; end date to be confirmed": "{date} 开课；结课日期待确认",
-  "Any instrument or subject": "任何乐器或科目"
+  "Any instrument or subject": "任何乐器或科目",
+  "About the campus": "关于校区",
+  "After you apply, watch for a confirmation email from {email}. The decision comes from the same address; allow at least 2 weeks.": "提交申请后，请留意 {email} 发来的确认邮件。审核结果也会从同一地址发出，请至少等待 2 周。",
+  "Age groups overlap at the edges. An exact age shows only classes that accept it.": "各年龄段之间有重叠。输入具体年龄后，只会显示接受该年龄的课程。",
+  "Aid covers tuition only, not the registration fee or instrument rental. CMCB does not give 100% awards.": "助学金只用于学费，不包括报名费和乐器租金。CMCB 不提供 100% 的全额资助。",
+  "All fees": "全部费用",
+  "As reported on cmcb.org": "据 cmcb.org 公布的信息",
+  "Ask Student Services about dates": "向学生服务处询问日期",
+  "Ask about your preferred day": "询问您希望的上课日",
+  "Call {phone}": "致电 {phone}",
+  "Confirm dates before registering.": "报名前请先确认日期。",
+  "Dates aren’t posted yet. Ask Student Services: {phone} ext 54.": "日期尚未公布。请咨询学生服务处：{phone} 转 54。",
+  "Deadline:": "截止日期：",
+  "Have ready for ASAP": "在 ASAP 中填写前请准备好",
+  "In ASAP, choose {when}, {where}.": "在 ASAP 中选择{when}（地点：{where}）。",
+  "In ASAP, choose {when}.": "在 ASAP 中选择{when}。",
+  "Jump to the steps for:": "直接查看以下情况的步骤：",
+  "Labels as of {date}.": "标签信息截至 {date}。",
+  "Lesson length": "课程时长",
+  "No Google account? Call {phone} ext 54 or email {email} and ask how to apply another way.": "没有 Google 账户？请致电 {phone} 转 54，或发送电子邮件至 {email}，询问其他申请方式。",
+  "No events are listed yet.": "目前还没有活动。",
+  "No reply? Call Student Services at {phone} ext 54.": "没有收到回复？请致电学生服务处：{phone} 转 54。",
+  "No upcoming events are listed right now.": "目前没有即将举行的活动。",
+  "Open {x} in ASAP": "在 ASAP 中打开 {x}",
+  "Open, Few spots and Waitlist are as reported on cmcb.org on {date}. ASAP Connected shows what is open now.": "“开放”“名额不多”和“候补名单”以 {date} cmcb.org 上公布的信息为准。ASAP Connected 显示当前可报名的课程。",
+  "Or exact age": "或输入具体年龄",
+  "Prices shown are tuition. Every student also pays a {a} yearly registration fee ({b} per family).": "所示价格为学费。每位学生另需缴纳每年 {a} 的报名费（每个家庭 {b}）。",
+  "Private lessons and music therapy are arranged with a teacher. Student Services will confirm which days a teacher has open.": "一对一课程和音乐治疗的时间需要与老师商定。学生服务处会确认老师哪几天有空。",
+  "Questions about a gift? Development Office:": "对捐款有疑问？请联系发展办公室：",
+  "Register opens ASAP Connected, the system CMCB uses for sign-up and payment. Sign in or create a family account and check the class in your cart. At checkout, choose Please Bill Me Later: you pay afterwards in ASAP, under My Billing Info. A window confirms your registration.": "点击“报名”会打开 ASAP Connected，这是 CMCB 用于报名和付款的系统。请登录或创建家庭账户，并在购物车中核对课程。结账时选择 Please Bill Me Later（稍后开账单）：之后再在 ASAP 的 My Billing Info 中付款。会弹出窗口确认您的报名。",
+  "Rental: {a} a semester or {b} a year (not covered by aid).": "租金：每学期 {a}，或每年 {b}（不可用助学金抵扣）。",
+  "Scheduled classes come first. Private lessons are arranged with a teacher:": "固定时间的课程列在前面。一对一课程的时间需要与老师商定：",
+  "School calendar and closings": "校历与停课通知",
+  "Search needs JavaScript. Browse instead:": "搜索功能需要 JavaScript。您可以改为浏览：",
+  "Search results": "搜索结果",
+  "See the fee table": "查看收费表",
+  "Student Services gives you these when they match you with a teacher. Enter them exactly as they wrote them.": "学生服务处为您安排老师时会提供这些信息。请完全按照他们写的内容填写。",
+  "The application is a Google Form: you must sign in to a Google account to open it. Its last question lets you upload your documents.": "申请表是 Google 表单（Google Form）：您必须登录 Google 账户才能打开。表单的最后一题可以上传您的文件。",
+  "Try a shorter word, or go straight to:": "请试试更短的词，或直接前往：",
+  "Use the New Student Inquiry Form; a music therapist will contact you about a free assessment.": "请填写新学员咨询表（New Student Inquiry Form），音乐治疗师会与您联系，安排一次免费评估。",
+  "View {n} results": "查看 {n} 条结果",
+  "cmcb.org says within four weeks of your first day of programming. Starting after the fall? Before you register, ask": "cmcb.org 上写的是第一天上课后的四周内。如果您在秋季之后才开始上课，报名前请先询问",
+  "how private lessons work": "一对一课程的安排方式",
+  "opens January 2027": "2027 年 1 月开放",
+  "“Can I still apply for aid this school year?”": "“这个学年我还能申请助学金吗？”",
+  "A filter in this link could not be used (“{v}”), so it was left out.": "此链接中有一个筛选条件（“{v}”）无法使用，已被忽略。",
+  "Age {n}": "{n} 岁",
+  "No results for “{q}”.": "没有找到“{q}”的结果。",
+  "Other times and locations": "其他时间和地点",
+  "Showing {shown} of {n} results. Add a word to narrow them.": "显示 {n} 条结果中的 {shown} 条。再加一个词可以缩小范围。",
+  "Times that match your search": "符合您搜索条件的时间",
+  "View 1 result": "查看 1 条结果",
+  "{n} people": "{n} 人",
+  "{n} people in {group}": "{group}：{n} 人",
+  "Biography available in English.": "简介仅有英文版。",
+  "Directory sections": "名录分类",
+  "Enter an age from 0 to 120.": "请输入 0 到 120 之间的年龄。",
+  "By type of instruction": "按教学形式",
+  "By stage of life": "按人生阶段",
+  "By season": "按季节",
+  "Board & Corporation": "董事会与法人成员",
+  "Private lessons in 20+ instruments, group classes and ensembles at our South End home.": "在我们 South End 的校址提供 20 多种乐器的一对一课程、集体课和合奏团。"
  },
  "pages": {
   "/learn/": {
@@ -637,7 +698,7 @@
     },
     {
      "h": "乐器、年龄与课时长度",
-     "body_html": "<p>以下仅为一般参考。老师经常会灵活调整，如有疑问请咨询学生服务处。</p><table><thead><tr><th>年龄</th><th>建议课时长度</th><th>推荐乐器</th></tr></thead><tbody><tr><td>5-8</td><td>30 分钟</td><td>作曲、扬琴（dulcimer）、吉他、音乐制作、打击乐（鼓、木琴）、钢琴、竖笛、锡口笛、尤克里里、小提琴、声乐</td></tr><tr><td>9-11</td><td>30 或 45 分钟</td><td>以上全部，另加班卓琴、大提琴、单簧管、低音提琴、长笛、竖琴、萨克斯管、歌曲创作、长号、小号、中提琴</td></tr><tr><td>12 岁及以上</td><td>30、45 或 60 分钟</td><td>以上全部，另加大管、乐理、双簧管</td></tr></tbody></table>"
+     "body_html": "<p>以下仅为一般参考。老师经常会灵活调整，如有疑问请咨询学生服务处。</p><table><thead><tr><th>年龄</th><th>建议课时长度</th><th>推荐乐器</th></tr></thead><tbody><tr><td>5-8</td><td>30 分钟</td><td>作曲、dulcimer、吉他、音乐制作、打击乐（鼓、木琴）、钢琴、竖笛、锡口笛、尤克里里、小提琴、声乐</td></tr><tr><td>9-11</td><td>30 或 45 分钟</td><td>以上全部，另加班卓琴、大提琴、单簧管、低音提琴、长笛、竖琴、萨克斯管、歌曲创作、长号、小号、中提琴</td></tr><tr><td>12 岁及以上</td><td>30、45 或 60 分钟</td><td>以上全部，另加大管、乐理、双簧管</td></tr></tbody></table>"
     },
     {
      "h": "价格",
@@ -710,7 +771,7 @@
    "lede": "为婴儿、学步儿童和幼儿开设的音乐课。适合 0 到 7 岁。",
    "sections": [
     {
-     "h": "小小旋律（Tiny Tunes）：0 到 4 岁，由看护人陪同",
+     "h": "小小乐音（Tiny Tunes）：0 到 4 岁，由看护人陪同",
      "body_html": "<p>每周五 10:30-11:30 am。由一位持有认证的音乐治疗师带领以律动为主的音乐活动。孩子们可以培养身体意识、运动能力、情绪调节和社交能力。课上会有跳舞、道具和朗朗上口的歌曲。</p><ul><li>2026 年秋季学期从 9 月 11 日到 1 月 15 日。</li><li>16 周学费共 $480，按开始上课的日期折算。</li><li>单次体验课 $30。</li><li>每班最多 5 名学生。每个孩子须至少有一位专门陪同的看护人。</li></ul>"
     },
     {
@@ -755,11 +816,11 @@
    "sections": [
     {
      "h": "成人初级乐队（Adult Beginner Band）",
-     "body_html": "<p>每周三 6:00-7:30 pm，由 Mark Perez 带领。2026 年 9 月 9 日至 2027 年 6 月 9 日。无需任何音乐基础。可以尝试键盘、吉他、贝斯、管乐或主唱。每学期都有演出机会。</p>"
+     "body_html": "<p>每周三 6:00-7:30 pm，由 Mark Perez 带领。2026 年 9 月 9 日至 2027 年 6 月 9 日。无需任何音乐基础。可以尝试键盘、吉他、贝斯、管乐或主唱。每学期都有演出机会。</p><p><strong>状态：</strong>2026 年 12 月 11 日 cmcb.org 上标为已关闭<span data-unknown></span>。请询问下一期招生，或 2 月之后加入的事宜：<a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> 或 617-482-7494 转 54。</p>"
     },
     {
      "h": "成人中级乐队（Adult Intermediate Band）",
-     "body_html": "<p>每周四 6:00-7:30 pm，由 Mark Perez 带领。2026 年 9 月 10 日至 2027 年 6 月 10 日。面向有一定演奏经验的成人，包括正在上一对一课程的学员。欢迎所有乐器和声部。乐队演奏翻唱歌曲和原创歌曲。</p>"
+     "body_html": "<p>每周四 6:00-7:30 pm，由 Mark Perez 带领。2026 年 9 月 10 日至 2027 年 6 月 10 日。面向有一定演奏经验的成人，包括正在上一对一课程的学员。欢迎所有乐器和声部。乐队演奏翻唱歌曲和原创歌曲。</p><p><strong>状态：</strong>2026 年 12 月 11 日 cmcb.org 上标为已关闭<span data-unknown></span>。请询问下一期招生，或 2 月之后加入的事宜：<a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> 或 617-482-7494 转 54。</p>"
     },
     {
      "h": "Una Voce",
@@ -842,7 +903,7 @@
     },
     {
      "h": "付款",
-     "body_html": "<p>您可以一次付清，也可以按月分期付款。付款方式请见<a href=\"/register/tuition/\">学费</a>。</p>"
+     "body_html": "<p>结账时您选择了 Please Bill Me Later（稍后开账单），所以之后再付款。在 ASAP 中点击您的名字，然后进入 My Billing Info（我的账单信息），选择账单并点击 Pay Now（立即付款）。收到付款后，ASAP 会给您发送电子邮件。您可以一次付清，也可以按月分期付款。其他付款方式请见<a href=\"/register/tuition/\">学费</a>。</p>"
     },
     {
      "h": "帮助",
@@ -857,7 +918,7 @@
    "sections": [
     {
      "h": "费用一览",
-     "body_html": "<table><thead><tr><th>项目</th><th>价格</th><th>说明</th><th>生效时间</th></tr></thead><tbody><tr><td>报名费（每年）</td><td>个人 $50，家庭 $65</td><td>适用于所有项目。不予退还。不可申请助学金。</td><td>现行</td></tr><tr><td>一对一课程或音乐治疗，30 分钟</td><td>每节 $61</td><td>从报名之日起每周一次，直到学年结束。2026-27 年度最后一个上课日：6 月 17 日星期四。是否隔周上课由老师决定。</td><td>2025 年 6 月</td></tr><tr><td>一对一课程或音乐治疗，45 分钟</td><td>每节 $88.50</td><td>同上。</td><td>2025 年 6 月</td></tr><tr><td>一对一课程或音乐治疗，60 分钟</td><td>每节 $116.75</td><td>同上。</td><td>2025 年 6 月</td></tr><tr><td>小组双人课，45 分钟</td><td>每名学生每节 $37.50</td><td>按 35 周学年计算，每名学生 $1,312.50。我们不负责为学生配对：请在咨询表上写明您的搭档姓名。</td><td>2026-27</td></tr><tr><td>小组双人课，60 分钟（BLS）</td><td>每名学生每节 $50</td><td>在 Boston Latin School 开设。</td><td>2026-27</td></tr><tr><td>学期课程，16 周</td><td>$480</td><td>例如钢琴入门（Beginning Piano）、音乐剧表演（Musical Theatre Performance）、音乐素养和音乐制作类课程。</td><td>2026-27</td></tr><tr><td>全年课程或合奏团，32-36 周</td><td>$685</td><td>例如 Una Voce、CMCB 管弦乐团（CMCB Orchestra）、成人乐队、Pathways 强化项目（Pathways Intensive）和研讨课。</td><td>2026-27</td></tr><tr><td>2 月之后加入（Una Voce、成人乐队）</td><td>$342.50</td><td>学年剩余时间。</td><td>2026-27</td></tr><tr><td>小小旋律（Tiny Tunes）单次体验课</td><td>每次 $30</td><td>学期价格为 $480，按开始上课的日期折算。</td><td>2026 年秋季</td></tr><tr><td>乐器租借</td><td>每学期 $65，每年 $130</td><td>不可申请助学金。</td><td>2026-27</td></tr><tr><td>家庭折扣</td><td>一对一课程九折</td><td>同一家庭中有两人或以上报名。不会自动扣减：请向学生服务处申请。</td><td>现行</td></tr><tr><td>Pathways 强化项目折扣</td><td>其他周六集体项目五折</td><td>包括 CMCB 管弦乐团和音乐素养课程。</td><td>2026-27</td></tr></tbody></table><p>获得助学金的学生不能再享受其他折扣。助学金不包括报名费和乐器租借费。请见<a href=\"/register/financial-aid/\">助学金</a>。</p>"
+     "body_html": "<table><thead><tr><th>项目</th><th>价格</th><th>说明</th><th>生效时间</th></tr></thead><tbody><tr><td>报名费（每年）</td><td>个人 $50，家庭 $65</td><td>适用于所有项目。不予退还。不可申请助学金。</td><td>现行</td></tr><tr><td>一对一课程或音乐治疗，30 分钟</td><td>每节 $61</td><td>从报名之日起每周一次，直到学年结束。2026-27 年度最后一个上课日：6 月 17 日星期四。是否隔周上课由老师决定。</td><td>2025 年 6 月</td></tr><tr><td>一对一课程或音乐治疗，45 分钟</td><td>每节 $88.50</td><td>同上。</td><td>2025 年 6 月</td></tr><tr><td>一对一课程或音乐治疗，60 分钟</td><td>每节 $116.75</td><td>同上。</td><td>2025 年 6 月</td></tr><tr><td>小组双人课，45 分钟</td><td>每名学生每节 $37.50</td><td>按 35 周学年计算，每名学生 $1,312.50。我们不负责为学生配对：请在咨询表上写明您的搭档姓名。</td><td>2026-27</td></tr><tr><td>小组双人课，60 分钟（BLS）</td><td>每名学生每节 $50</td><td>在 Boston Latin School 开设。</td><td>2026-27</td></tr><tr><td>学期课程，16 周</td><td>$480</td><td>例如钢琴入门（Beginning Piano）、音乐剧表演（Musical Theatre Performance）、音乐素养和音乐制作类课程。</td><td>2026-27</td></tr><tr><td>全年课程或合奏团，32-36 周</td><td>$685</td><td>例如 Una Voce、CMCB 管弦乐团（CMCB Orchestra）、成人乐队、Pathways 强化项目（Pathways Intensive）和研讨课。</td><td>2026-27</td></tr><tr><td>2 月之后加入（Una Voce、成人乐队）</td><td>$342.50</td><td>学年剩余时间。</td><td>2026-27</td></tr><tr><td>小小乐音（Tiny Tunes）单次体验课</td><td>每次 $30</td><td>学期价格为 $480，按开始上课的日期折算。</td><td>2026 年秋季</td></tr><tr><td>乐器租借</td><td>每学期 $65，每年 $130</td><td>不可申请助学金。</td><td>2026-27</td></tr><tr><td>家庭折扣</td><td>一对一课程九折</td><td>同一家庭中有两人或以上报名。不会自动扣减：请向学生服务处申请。</td><td>现行</td></tr><tr><td>Pathways 强化项目折扣</td><td>其他周六集体项目五折</td><td>包括 CMCB 管弦乐团和音乐素养课程。</td><td>2026-27</td></tr></tbody></table><p>获得助学金的学生不能再享受其他折扣。助学金不包括报名费和乐器租借费。请见<a href=\"/register/financial-aid/\">助学金</a>。</p>"
     },
     {
      "h": "如何付款",
@@ -880,7 +941,7 @@
     },
     {
      "h": "2026-2027 学年",
-     "body_html": "<p>每个学年都需要重新提交申请。2026-27 学年的申请随到随审。</p><p><strong>截止日期：您第一天上课后的四周内。</strong>cmcb.org 上也写着，申请截至秋季课程开始后的第四周。如果您在学年中途才开始上课，请发送电子邮件至 <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>，确认是否仍可申请。</p>"
+     "body_html": "<p>每个学年都需要重新提交申请。2026-27 学年的申请随到随审。</p><p><strong>秋季之后才开始上课？报名前请先询问。</strong>CMCB 对截止日期有三种说法：cmcb.org 上写的是第一天上课后的四周内，同时也写着申请在秋季课程开始四周后截止；《2026-27 Student &amp; Family Handbook》（学生与家庭手册）写的是报名后的四周内。请发送电子邮件至 <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a> 或致电 617-482-7494 转 54，询问：“这个学年我还能申请助学金吗？”助学金不会追溯发放。</p>"
     },
     {
      "h": "需要准备的材料",
@@ -960,7 +1021,7 @@
    "sections": [
     {
      "h": "快速链接",
-     "body_html": "<ul><li><a href=\"/families/calendar/\">校历</a>：学期、停课日、独奏会。</li><li><a href=\"/families/resources/\">资源</a>：手册、ASAP 指南、乐器等候名单。</li><li><a href=\"/register/tuition/\">学费</a>和<a href=\"/register/financial-aid/\">助学金</a>。</li><li><a href=\"/events/\">活动</a>：独奏会和音乐会。</li></ul>"
+     "body_html": "<ul><li><a href=\"https://go.asapconnected.com/?org=5521\">打开我的 ASAP 账户</a>：付款、查看课表和文件，或重新报名。</li><li><a href=\"/families/calendar/\">校历</a>：学期、停课日、独奏会。</li><li><a href=\"/families/resources/\">资源</a>：手册、ASAP 指南、乐器等候名单。</li><li><a href=\"/register/tuition/\">学费</a>和<a href=\"/register/financial-aid/\">助学金</a>。</li><li><a href=\"/events/\">活动</a>：独奏会和音乐会。</li></ul>"
     },
     {
      "h": "联系方式",
@@ -1036,7 +1097,7 @@
     },
     {
      "h": "如何开始",
-     "body_html": "<p>父母和监护人可以填写新学员咨询表（New Student Inquiry Form）。我们的音乐治疗师会与您沟通家庭的需求，并安排一次免费评估。</p>"
+     "body_html": "<p>治疗面向所有年龄。开始之前，请填写新学员咨询表（New Student Inquiry Form）：</p><ul><li><strong>为自己报名</strong>：成人可以为自己填写。</li><li><strong>为您照顾的人报名</strong>：父母、监护人和看护人为参与者填写。</li><li><strong>学校或社会服务机构</strong>：如需转介参与者或与 CMCB 合作，请联系项目与社区参与总监 Rachel Chao：<a href=\"mailto:rchao@cmcb.org\">rchao@cmcb.org</a> 或 617-482-7494 转 26。</li></ul><p>音乐治疗师会与您沟通需求，并安排一次免费评估。没有收到回复？请致电学生服务处 617-482-7494 转 54。</p>"
     },
     {
      "h": "费用",
@@ -1285,7 +1346,7 @@
    "sections": [
     {
      "h": "新校区",
-     "body_html": "<p>CMCB 正在 Roxbury 的 Nubian Square 开设第二个校区，地点靠近 2164 Washington Street。开放日期尚未确定<span data-unknown></span>。部分课程已经将 Roxbury 列为上课地点：钢琴入门 I 和 II（Beginning Piano I and II）、初级钢琴（Elementary Piano）、音乐探索者：弹弦与歌唱（Musical Explorers: String and Sing!）、声音探索者（Sound Explorers）、现代音乐制作人（The Modern Producer）和录音室基础（Studio Fundamentals）。请见<a href=\"/learn/find/\">课程查找工具</a>。</p><p>我们位于 34 Warren Avenue 的 South End 校区将继续开放。首席执行官 Ian Saunders 负责新校区的开放和资本募捐活动的收尾工作。</p>"
+     "body_html": "<p>CMCB 正在 Roxbury 的 Nubian Square 开设第二个校区，地址为 2164 Washington Street。CMCB 的《2026-27 Student &amp; Family Handbook》（学生与家庭手册）写明，所有一对一课程、集体课和合奏团秋季都在 South End 校区开始，Roxbury 的课程从 2027 年 1 月开始。部分课程已经将 Roxbury 列为上课地点：钢琴入门 I 和 II（Beginning Piano I and II）、初级钢琴（Elementary Piano）、音乐探索者：弹弦与歌唱（Musical Explorers: String and Sing!）、声音探索者（Sound Explorers）、现代音乐制作人（The Modern Producer）和录音室基础（Studio Fundamentals）。请在<a href=\"/learn/?location=roxbury\">课程查找</a>中查看。如需确认 Roxbury 课程的教室或第一天上课日期，请致电学生服务处 617-482-7494 转 54。</p><p>我们位于 34 Warren Avenue 的 South End 校区将继续开放。首席执行官 Ian Saunders 负责新校区的开放和资本募捐活动的收尾工作。</p>"
     },
     {
      "h": "Valuing All Voices 募捐活动",
@@ -1344,7 +1405,7 @@
    "sections": [
     {
      "h": "入口",
-     "body_html": "<p>CMCB 有一个无障碍入口，位于 537 Tremont Street，与 Boston Center for the Arts 的其他机构共用。您可以走楼梯或乘电梯。在电梯里按“B”到达地面层。门是锁着的：门铃在您走近时右手边的墙上。沿走廊继续往前走，就能到达大厅、报名处或 Allen Hall。</p><p>大楼平面图上标有无障碍洗手间。关于洗手间位置的文字说明尚未公布<span data-unknown></span>。</p>"
+     "body_html": "<p>CMCB 有一个无障碍入口，位于 537 Tremont Street，与 Boston Center for the Arts 的其他机构共用。您可以走楼梯或乘电梯。在电梯里按“B”到达地面层。门是锁着的：门铃在您走近时右手边的墙上。沿走廊继续往前走，就能到达大厅、报名处或 Allen Hall。</p><p>CMCB 的<a href=\"https://cmcb.org/wp-content/uploads/2020/09/ChrisCMCBAccessibleMap-1.png\">大楼平面图</a>（图片，位于 cmcb.org）标出了无障碍洗手间。CMCB 的<a href=\"https://cmcb.org/wp-content/uploads/2023/04/CMCB-Accessible-Entrance-Description.pdf\">入口说明</a>（PDF）用文字描述了路线。</p><p>从 Tremont Street 入口进入：乘电梯下一层，出电梯后左转，走过一段短走廊，CMCB 的门就在您的右手边。进门后，直行穿过双开门。经过左手边的 Allen Hall 入口后，继续穿过另外两道双开门。女洗手间在您的左手边，旁边有一张黑色双人沙发。向右穿过另一道双开门：左手边还有两个洗手间，走廊尽头是主等候区和前台。</p>"
     },
     {
      "h": "停车",
@@ -1440,7 +1501,7 @@
     },
     {
      "h": "税务信息",
-     "body_html": "<p>CMCB 是注册的 501(c)(3) 非营利机构。您的捐款可以抵税。EIN（雇主识别号）：04-2437973。</p><p>发展办公室：<a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>，617-482-7494<span data-unknown></span>。</p>"
+     "body_html": "<p>CMCB 是注册的 501(c)(3) 非营利机构。您的捐款可以抵税。EIN（雇主识别号）：04-2437973。</p><p>发展办公室：<a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>，617-482-7494。</p>"
     }
    ]
   },
@@ -1576,15 +1637,19 @@
   },
   "/privacy/": {
    "title": "隐私政策",
-   "lede": "我们如何处理来自本网站的信息。",
+   "lede": "CMCB 针对 cmcb.org 的隐私政策，以及本概念网站的做法。",
    "sections": [
+    {
+     "h": "本概念网站",
+     "body_html": "<p>这是一个非官方的重新设计概念稿，不是 CMCB 的网站。下面各部分的政策是 CMCB 针对 cmcb.org 的隐私政策，按照它在本站上的样子展示。</p><p>本概念网站本身不运行任何数据分析，也不设置任何 Cookie。网站上的表单只是演示，不会发送任何信息。它会在您的浏览器标签页中记住您上一次的课程搜索（会话存储），以便“返回搜索结果”链接能正常使用；这些信息只保存在您的设备上，关闭标签页后就会清除。中文页面会从 Google Fonts 加载字体，因此 Google 会收到这些请求。和所有网站一样，托管服务商会收到基本的请求信息，例如您的 IP 地址。指向 cmcb.org、ASAP Connected 和其他服务的链接适用这些服务各自的政策。</p>"
+    },
     {
      "h": "概述",
      "body_html": "<p>您无需提供任何个人信息即可浏览主要页面。捐款、订阅电子通讯或填写表格等功能可能会要求您提供姓名或电子邮箱。我们只会用这些信息处理您的请求或与您联系。我们绝不会向第三方出售或交换您的信息。我们可能会询问人口统计信息，您可自愿提供。</p>"
     },
     {
      "h": "Cookie 和数据分析",
-     "body_html": "<p>我们使用 Cookie 来改进网站。您可以在浏览器中关闭 Cookie，所有主要功能仍然可以正常使用。我们使用 Google Analytics，它会收集 IP 地址、访问时间、浏览器类型和访问过的页面，用于衡量网站使用情况和修复错误。Google Analytics 有自己的隐私政策。</p>"
+     "body_html": "<p>在 cmcb.org 上，我们使用 Cookie 来改进网站。您可以在浏览器中关闭 Cookie，所有主要功能仍然可以正常使用。我们使用 Google Analytics，它会收集 IP 地址、访问时间、浏览器类型和访问过的页面，用于衡量网站使用情况和修复错误。Google Analytics 有自己的隐私政策。</p>"
     },
     {
      "h": "付款",
@@ -2062,7 +2127,7 @@
   "private-lessons": {
    "title": "一对一课程（Private Lessons）",
    "summary": "20 多种乐器的一对一课程，面向 5 岁及以上、各种水平的学生。学生服务处会为您安排合适的老师。",
-   "description_html": "<h3>一对一课程面向 5 岁及以上、各种水平的学生。</h3>\n<p>在 CMCB，无论您走的是哪条学习路径（Pathway），都可以通过上课支持自己的音乐之路！我们的老师可以帮助您接受严格的音乐学院水准的钢琴教学，带您探索多达 20 种不同的乐器，帮您准备组建自己的摇滚乐队或创作自己的抗议歌曲，等等！我们热情友好的学生服务处团队会根据您独特的目标和需要，为您安排合适的老师。</p>\n<p>第一次来 CMCB？请点击本页顶部的“预约上课时间”按钮，填写新学员咨询表（New Student Inquiry Form）。这是把您的信息交给学生服务处团队的最快方式，他们会为您安排一对一课程老师。请见<a href=\"/register/tuition/\">一对一课程学费</a>和<a href=\"/register/financial-aid/\">如何申请助学金</a>。</p>\n<p>报名一对一课程，就能加入 CMCB 的学习体系，享受各种机会和福利！包括：</p>\n<ul><li>参加特别的周六工作坊和活动</li><li>每学期的分部和琴室演出会</li><li>全年多次演出机会，包括 Performathon 和我们一年一度的 Lapin 比赛（Lapin Competition）</li><li>受邀到波士顿各地的外部活动演出（还能靠演奏音乐赚钱！）</li><li>排练室空闲时可免费使用</li><li>免费参加社区对话（Community Conversations）、Kleshinski 音乐会、青年作曲家音乐节（Young Composers Festival）等活动！</li><li>为其他孩子或成人家人报名课程时，可享受家庭折扣！</li></ul>\n<p>在读学生可以申请暑期一对一课程：请见<a href=\"/learn/summer/\">暑期</a>，或发送电子邮件至 <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>，或致电 617-482-7494 转 54。新学生请使用本页顶部的“预约上课时间”。</p>\n<p>想进一步了解我们的老师和他们的音乐背景，请访问我们的<a href=\"/about/people/\">教师页面。</a></p>",
+   "description_html": "<h3>一对一课程面向 5 岁及以上、各种水平的学生。</h3>\n<p>在 CMCB，无论您的音乐目标是什么，都可以通过上课支持自己的音乐之路！我们的老师可以帮助您接受严格的音乐学院水准的钢琴教学，带您探索多达 20 种不同的乐器，帮您准备组建自己的摇滚乐队或创作自己的抗议歌曲，等等！我们热情友好的学生服务处团队会根据您独特的目标和需要，为您安排合适的老师。</p>\n<p>第一次来 CMCB？请点击本页顶部的“预约上课时间”按钮，填写新学员咨询表（New Student Inquiry Form）。这是把您的信息交给学生服务处团队的最快方式，他们会为您安排一对一课程老师。请见<a href=\"/register/tuition/\">一对一课程学费</a>和<a href=\"/register/financial-aid/\">如何申请助学金</a>。</p>\n<p>报名一对一课程，就能加入 CMCB 的学习体系，享受各种机会和福利！包括：</p>\n<ul><li>参加特别的周六工作坊和活动</li><li>每学期的分部和琴室演出会</li><li>全年多次演出机会，包括 Performathon 和我们一年一度的 Lapin 比赛（Lapin Competition）</li><li>受邀到波士顿各地的外部活动演出（还能靠演奏音乐赚钱！）</li><li>排练室空闲时可免费使用</li><li>免费参加社区对话（Community Conversations）、Kleshinski 音乐会、青年作曲家音乐节（Young Composers Festival）等活动！</li><li>为其他孩子或成人家人报名课程时，可享受家庭折扣！</li></ul>\n<p>在读学生可以申请暑期一对一课程：请见<a href=\"/learn/summer/\">暑期</a>，或发送电子邮件至 <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>，或致电 617-482-7494 转 54。新学生请使用本页顶部的“预约上课时间”。</p>\n<p>想进一步了解我们的老师和他们的音乐背景，请访问我们的<a href=\"/about/people/\">教师页面。</a></p>",
    "ages": {
     "label": "5 岁及以上"
    },
@@ -2073,7 +2138,7 @@
    "faq": [
     {
      "q": "不同年龄适合哪些乐器和多长的课？",
-     "a": "5–8 岁：30 分钟；可学作曲、扬琴、吉他、音乐制作、打击乐（鼓、木琴）、钢琴、竖笛、锡口哨、尤克里里、小提琴和声乐。9–11 岁：30 或 45 分钟；除以上所有项目外，还可学班卓琴、大提琴、单簧管、低音提琴、长笛、竖琴、萨克斯管、歌曲创作、长号、小号和中提琴。12 岁及以上：30、45 或 60 分钟；除以上所有项目外，还可学巴松管、乐理和双簧管。经常会有例外，请咨询学生服务处。"
+     "a": "5–8 岁：30 分钟；可学作曲、dulcimer、吉他、音乐制作、打击乐（鼓、木琴）、钢琴、竖笛、锡口哨、尤克里里、小提琴和声乐。9–11 岁：30 或 45 分钟；除以上所有项目外，还可学班卓琴、大提琴、单簧管、低音提琴、长笛、竖琴、萨克斯管、歌曲创作、长号、小号和中提琴。12 岁及以上：30、45 或 60 分钟；除以上所有项目外，还可学巴松管、乐理和双簧管。经常会有例外，请咨询学生服务处。"
     },
     {
      "q": "我是在读学生。如何申请暑期课程？",

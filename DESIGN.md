@@ -36,6 +36,17 @@ colors:
   ivy: "#2f6b4f"
   amber-few: "#8a5a00"
   signal: "#b3261e"
+  roof-slate: "#2e2a26"
+  stoop-stone: "#cbbfa8"
+  meter-bed: "#e4d7b9"
+  meter-edge: "#9c8a60"
+  lamp-text: "#f3d77a"
+  window-dark: "#3b302b"
+  night-glass: "#101417"
+  ivy-wash: "#e6f2ea"
+  glow-strong: "rgba(255, 214, 90, 0.85)"
+  glow-mid: "rgba(255, 214, 90, 0.55)"
+  glow-soft: "rgba(255, 214, 90, 0.35)"
 typography:
   display:
     fontFamily: "Archivo, Arial Narrow, sans-serif"
@@ -77,6 +88,71 @@ typography:
     fontSize: "15px"
     fontWeight: 700
     lineHeight: 1.1
+  lead-story:
+    fontFamily: "Archivo, Arial Narrow, sans-serif"
+    fontSize: "clamp(1.4rem, 2.4vw, 2rem)"
+    fontWeight: 900
+    lineHeight: 1.04
+  prose-headline:
+    fontFamily: "Archivo, Arial Narrow, sans-serif"
+    fontSize: "clamp(1.4rem, 2.4vw, 1.9rem)"
+    fontWeight: 900
+    lineHeight: 1.04
+  section-title:
+    fontFamily: "Archivo, Arial Narrow, sans-serif"
+    fontSize: "1.45rem"
+    fontWeight: 800
+    lineHeight: 1.04
+  card-title:
+    fontFamily: "Archivo, Arial Narrow, sans-serif"
+    fontSize: "1.3rem"
+    fontWeight: 800
+    lineHeight: 1.04
+  card-title-sm:
+    fontFamily: "Archivo, Arial Narrow, sans-serif"
+    fontSize: "1.2rem"
+    fontWeight: 800
+    lineHeight: 1.04
+  lede:
+    fontFamily: "Atkinson Hyperlegible Next, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(1.05rem, 1.5vw, 1.25rem)"
+    fontWeight: 400
+    lineHeight: 1.6
+  body-sm:
+    fontFamily: "Atkinson Hyperlegible Next, Segoe UI, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.6
+  nav:
+    fontFamily: "Atkinson Hyperlegible Next, Segoe UI, system-ui, sans-serif"
+    fontSize: "16.5px"
+    fontWeight: 700
+    lineHeight: 1.1
+  label-lg:
+    fontFamily: "Atkinson Hyperlegible Next, Segoe UI, system-ui, sans-serif"
+    fontSize: "15.5px"
+    fontWeight: 700
+    lineHeight: 1.2
+  meta:
+    fontFamily: "Atkinson Hyperlegible Next, Segoe UI, system-ui, sans-serif"
+    fontSize: "14.5px"
+    fontWeight: 400
+    lineHeight: 1.4
+  small:
+    fontFamily: "Atkinson Hyperlegible Next, Segoe UI, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.35
+  caption:
+    fontFamily: "Atkinson Hyperlegible Next, Segoe UI, system-ui, sans-serif"
+    fontSize: "13.5px"
+    fontWeight: 700
+    lineHeight: 1.3
+  source-note:
+    fontFamily: "Atkinson Hyperlegible Next, Segoe UI, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.2
   numeral:
     fontFamily: "Young Serif, Georgia, serif"
     fontSize: "1.15rem"
@@ -88,6 +164,7 @@ rounded:
   plaque: "3px"
   sm: "4px"
   md: "6px"
+  thumb: "8px"
   pill: "999px"
 spacing:
   course: "8px"
@@ -200,6 +277,8 @@ A three-material palette (painted yellow, brick, iron) on a white ground, with l
 - **Plaque Rule** (plaque-rule) and **Plaque Ink** (plaque-ink): the dotted dividers and the brown term labels inside plaques.
 - **Window Glass** (window-glass) and **Ember** (ember): the dark pane of an event window and the warm pane of one within seven days. **Therapy Slate** (therapy-slate): the music therapy facade.
 - **Dark-band neutrals**: **Util Ink** / **Util Rule** (utility bar text and dividers), **Foot Ink** / **Foot Muted** / **Foot Rule** (footer text, small print and its rule), **Chalk** (outlines of buttons and chips on dark bands), **Muted on Dark** (quiet notes on iron), **Scrollbar** (the scrollbar thumb). These are CSS custom properties in `:root`; no raw hex outside it.
+- **Street trim and night**: **Roof Slate** (roof-slate) is the pitched roof over the third house; **Stoop Stone** (stoop-stone) is the step under each house door; **Meter Bed** / **Meter Edge** (meter-bed, meter-edge) are the empty part and the edge of the Roxbury progress meter; **Lamp Text** (lamp-text) is the state line on an event window; **Window Dark** and **Night Glass** (window-dark, night-glass) are a past event's window and its pane; **Ivy Wash** (ivy-wash) is the success message fill.
+- **Glow** (glow-strong, glow-mid, glow-soft): lamp-yellow light at 85%, 55% and 35% for the lit window's halo and its switch-on animation only (see The Glow Means Now Rule).
 - **Slate** (slate): secondary text (meta lines, help text, waitlist rows, dated source notes on unconfirmed values). **Rule** (rule): hairline table and divider lines.
 
 ### Named Rules
@@ -259,7 +338,7 @@ Flat. Depth is made by material change (a yellow field ending in a 4px iron rule
 
 ## Shapes
 
-Mostly square with gentle 4px corners on interactive surfaces (buttons, inputs, rows, tables, the facts band); 3px on plaques; 6px on the stoop panel top and the menu button. The signature shape is the door arch (999px top corners, 4px bottom corners), used on every primary action and on the video play label; house doors on the block are full arches that sit on a step. Pills and chips are full capsules. Portraits are square with a 6px brick base; testimonial photos are circles with a 4px yellow ring. Borders are iron at 2px (controls, rows, chips), 3px (buttons) and 4px (section and sidebar rules); dashed borders mean "not yet" (waitlist rows, ghost rows, empty states).
+Mostly square with gentle 4px corners on interactive surfaces (buttons, inputs, rows, tables, the facts band); 3px on plaques; 6px on the stoop panel top and the menu button; 8px (`--radius-thumb`) only on the scrollbar thumb. The signature shape is the door arch (999px top corners, 4px bottom corners), used on every primary action and on the video play label; house doors on the block are full arches that sit on a step. Pills and chips are full capsules. Portraits are square with a 6px brick base; testimonial photos are circles with a 4px yellow ring. Borders are iron at 2px (controls, rows, chips), 3px (buttons) and 4px (section and sidebar rules); dashed borders mean "not yet" (waitlist rows, ghost rows, empty states).
 
 ## Components
 

@@ -57,6 +57,11 @@ for i, n in enumerate(N):
         except Exception as e:
             print('img fail', n['slug'], e, file=sys.stderr)
     out.append(rec)
-json.dump(out, open(os.path.join(ROOT, 'content', 'news.json'), 'w'), ensure_ascii=False, indent=1)
+# keep the editor's choice of lead story across updates
+_path = os.path.join(ROOT, 'content', 'news.json')
+_lead = {r['slug'] for r in (json.load(open(_path)) if os.path.exists(_path) else []) if r.get('lead')}
+for rec in out:
+    if rec['slug'] in _lead: rec['lead'] = True
+json.dump(out, open(_path, 'w'), ensure_ascii=False, indent=1)
 from collections import Counter
 print(len(out), Counter(o['type'] for o in out), 'images', sum(1 for o in out if o['image']))

@@ -63,6 +63,8 @@ Some prices also appear as text in `content/pages.json`, for example the private
 
 **Cancel or remove an event.** Delete its `{ … }` block and one comma next to it: the comma before it, or the comma after it if it's the first event in the list. If you get this wrong, a red X appears next to the commit and the live site stays as it was.
 
+**Choose the lead news story.** The big story at the top of News and on the home page is the one with `"lead": true` in `content/news.json` (add it after the story's `"slug"` line, with a comma). Only one story should have it; remove it from the old one. With no `"lead"`, the newest story leads. `scripts/fetch_news.py` keeps the flag when it refreshes the news.
+
 **Mark a fact as not confirmed.** Write the value like this and a small grey source note ("per cmcb.org, Dec 2026") appears next to it, so readers know where the number came from and how old it is:
 
 ```json

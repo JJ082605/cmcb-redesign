@@ -23,6 +23,11 @@
  --chalk:#efe6d4; --muted-on-dark:#b9b09f; --scroll:#bfb5a3;
  --limestone-edge:#c7b48c; --plaque-rule:#b9a983; --plaque-ink:#5c4a2a; --brass:#c9a35a;
  --cornice:#3a1a12; --mortar:#efe3cb; --glass:#1c2326; --ember:#7a5a22; --therapy-slate:#3f4a48; --pavement:#cfc6b4;
+ /* street trim, meter, windows after dark, success wash, lamp glow, scrollbar radius */
+ --roof-slate:#2e2a26; --stoop-stone:#cbbfa8; --meter-bed:#e4d7b9; --meter-edge:#9c8a60;
+ --lamp-text:#f3d77a; --window-dark:#3b302b; --night-glass:#101417; --ivy-wash:#e6f2ea;
+ --glow-strong:rgba(255,214,90,.85); --glow-mid:rgba(255,214,90,.55); --glow-soft:rgba(255,214,90,.35); --glow-off:rgba(255,214,90,0);
+ --radius-thumb:8px;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--course)*12)}
@@ -119,7 +124,7 @@ button[disabled],.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transfo
 .house.h0{padding-top:28px;border-radius:70px 70px 0 0;background:var(--brick)}
 .house.h0 .cap{border-radius:6px}
 .house.h2{padding-top:0}
-.house.h2::before{content:"";position:absolute;left:-4px;right:-4px;top:-46px;height:46px;background:#2e2a26;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.house.h2::before{content:"";position:absolute;left:-4px;right:-4px;top:-46px;height:46px;background:var(--roof-slate);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
 .house.h2 .cap{margin-top:0}
 .house .no{align-self:center;margin-top:auto;font:400 15px var(--num);background:var(--brass);color:var(--iron);padding:2px 10px;border:2px solid var(--iron);border-radius:3px}
 .house:nth-child(even){background:var(--brick-2)}
@@ -136,7 +141,7 @@ button[disabled],.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transfo
 .plaque dd{margin:0;font-family:var(--num);font-size:16px;line-height:1.3}
 .house .door{align-self:center;margin:auto 0 0;min-width:72%;max-width:100%;white-space:normal;text-wrap:balance;line-height:1.2;padding-inline:18px;min-height:64px;border-bottom:0;border-radius:999px 999px 0 0;font-size:15.5px;text-align:center}
 .house .no+.door{margin-top:8px}
-.house .step{height:10px;background:#cbbfa8;margin-inline:18%}
+.house .step{height:10px;background:var(--stoop-stone);margin-inline:18%}
 .house a.cover{position:absolute;inset:0;z-index:1}
 .house:hover .door{background:var(--lamp);color:var(--iron)}
 /* Roxbury: same house, its top storey still going up (dashed outline + scaffolding over the sky) */
@@ -144,7 +149,7 @@ button[disabled],.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transfo
 .house.building .unbuilt{background:var(--yellow);height:96px;margin-inline:-6px}
 .house.building .unbuilt .scaf{display:block;width:100%;height:100%}
 .house.building .plaque .meter-row{border:0;padding-bottom:0}
-.meter{display:block;height:10px;background:#e4d7b9;border:1px solid #9c8a60;border-radius:999px;overflow:hidden;margin:2px 0 4px}
+.meter{display:block;height:10px;background:var(--meter-bed);border:1px solid var(--meter-edge);border-radius:999px;overflow:hidden;margin:2px 0 4px}
 .meter i{display:block;height:100%;background:var(--ivy)}
 .sidewalk{height:30px;background:linear-gradient(var(--iron) 0 8px,var(--pavement) 8px 24px,var(--iron) 24px)}
 @media(max-width:1000px){.houses{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px;padding-bottom:14px}.house.h0{border-radius:40px 40px 0 0}.house.h2::before{display:none}}
@@ -289,12 +294,12 @@ table.data td.r{text-align:right;white-space:nowrap}
 .win h3 a{text-decoration:none}
 .win h3 a::after{content:"";position:absolute;inset:0}
 .win p{margin:0;font-size:15.5px}
-.win .state{font-size:13.5px;font-weight:800;margin-top:6px;color:#f3d77a}
+.win .state{font-size:13.5px;font-weight:800;margin-top:6px;color:var(--lamp-text)}
 .win.warm .when{background-color:var(--ember)}
-.win.lit .when{background-color:var(--lamp);color:var(--iron);box-shadow:0 0 26px 6px rgba(255,214,90,.55)}
+.win.lit .when{background-color:var(--lamp);color:var(--iron);box-shadow:0 0 26px 6px var(--glow-mid)}
 .win.lit .when::before{border-color:var(--brass);background:linear-gradient(90deg,transparent calc(50% - 2px),var(--brass) calc(50% - 2px) calc(50% + 2px),transparent calc(50% + 2px))}
-.win.past{background:#3b302b;color:#b9b0a2}
-.win.past .when{background-color:#101417;color:#8a857c}
+.win.past{background:var(--window-dark);color:#b9b0a2}
+.win.past .when{background-color:var(--night-glass);color:#8a857c}
 .win.past .state{color:#a9a297}
 .win.closing{background:#fff;color:var(--iron);border-top-color:var(--signal)}
 .win.closing .state{color:var(--signal)}
@@ -357,7 +362,7 @@ table.data td.r{text-align:right;white-space:nowrap}
 .field .help{font-size:15px;color:var(--slate)}
 .field .err{font-size:15px;color:var(--signal);font-weight:700}
 .field input[aria-invalid=true]{border-color:var(--signal)}
-.success{border:3px solid var(--ivy);background:#e6f2ea;padding:18px 20px;border-radius:4px}
+.success{border:3px solid var(--ivy);background:var(--ivy-wash);padding:18px 20px;border-radius:4px}
 /* == batch B (round 2) == */
 .field .opt{font-weight:400;color:var(--slate)}
 .form-errs{border:3px solid var(--signal);background:#fff;padding:12px 16px;border-radius:4px;font-weight:700;color:var(--signal)}
@@ -406,13 +411,13 @@ table.data td.r{text-align:right;white-space:nowrap}
 .video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
 .video span{position:relative;background:var(--yellow);color:var(--iron);font-weight:800;padding:10px 16px;border-radius:999px 999px 4px 4px}
 ::-webkit-scrollbar{height:10px;width:10px}
-::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:8px}
+::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:var(--radius-thumb)}
 html{scrollbar-color:var(--scroll) transparent}
 @media print{.masthead,.utility,.foot,.facets,.toc{display:none}body{font-size:12pt}}
 .band.iron .chips [aria-pressed=true]{background:var(--iron);color:var(--yellow);border-color:var(--yellow)}
 .band.iron .chips button{border-color:var(--chalk)}
 [hidden]{display:none!important}
-@keyframes switchon{0%{box-shadow:0 0 0 0 rgba(255,214,90,0)}40%{box-shadow:0 0 40px 14px rgba(255,214,90,.85)}55%{box-shadow:0 0 12px 2px rgba(255,214,90,.35)}100%{}}
+@keyframes switchon{0%{box-shadow:0 0 0 0 var(--glow-off)}40%{box-shadow:0 0 40px 14px var(--glow-strong)}55%{box-shadow:0 0 12px 2px var(--glow-soft)}100%{}}
 .win.lit .when{animation:switchon 1.1s var(--ease) .3s backwards}
 .story.lead img{object-position:50% 25%}
 .note{font-size:15px;color:var(--slate)}
@@ -447,7 +452,7 @@ p,li,dd{text-wrap:pretty}
 .demo-note{border-left:6px solid var(--yellow);padding:6px 0 6px 12px;max-width:40rem}
 
 /* class page: one card per section, each with its own action */
-.sections{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:12px}
+.sections{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr));gap:12px}
 .section{display:grid;gap:12px;align-content:start;background:var(--stone);color:var(--iron);border:2px solid var(--limestone-edge);border-radius:4px;padding:12px}
 .section .facts{border:0;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
 .section .facts > div{padding:6px 8px;border:0}
@@ -527,7 +532,7 @@ h1,h2,h3,h4{hyphens:manual}
 /* home: the house titles are card titles under the section's own heading */
 .house h3{font-size:clamp(1.12rem,1.45vw,1.35rem)}
 /* Roxbury plaque: the bar is a rough picture, the words say so */
-.meter{height:14px;background:repeating-linear-gradient(90deg,#e4d7b9 0 calc(10% - 2px),var(--plaque-rule) calc(10% - 2px) 10%)}
+.meter{height:14px;background:repeating-linear-gradient(90deg,var(--meter-bed) 0 calc(10% - 2px),var(--plaque-rule) calc(10% - 2px) 10%)}
 .meter i{background:repeating-linear-gradient(90deg,var(--ivy) 0 calc(11.76% - 2px),transparent calc(11.76% - 2px) 11.76%)}
 .plaque .approx{display:block;font:400 13px/1.3 var(--text);color:var(--plaque-ink)}
 /* lit window: text stays dark on the lamp; only the glow animates */
@@ -552,3 +557,81 @@ h1,h2,h3,h4{hyphens:manual}
 /* utility bar on phones wraps instead of scrolling sideways */
 @media(max-width:520px){.utility .wrap{row-gap:0}.utility a,.langs a{padding-block:10px;display:inline-block}}
 
+/* == batch A (round 3) == */
+.row .meta .unk,.row .price .unk{display:block;margin:2px 0 0;vertical-align:0}
+.facade .section .sec-pre{color:var(--iron);margin:0 0 8px}
+@media(max-width:560px){.section .door,.section .btn{width:100%;justify-content:center;text-align:center}}
+#years-err{margin:6px 0 0;font-size:15px;color:var(--signal);font-weight:700}
+/* finder: dated availability beside the count, fee and private-lesson notes, link problems */
+.countbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 6px}
+.countbar .count{margin:0}
+.countbar .asof{margin:0;font-size:14px;max-width:60ch}
+.badq{border:2px solid var(--iron);border-radius:4px;padding:8px 12px;color:var(--iron);background:var(--stone);max-width:62ch}
+.feeline,.privline{margin:0 0 8px;max-width:65ch}
+.feeline a,.privline a{font-weight:700;color:var(--ivy)}
+.privline{margin-bottom:12px}
+.results .row{scroll-margin-top:120px;scroll-margin-bottom:96px}
+.results .row:target{outline:3px solid var(--yellow);outline-offset:4px}
+/* exact age next to the age groups */
+.facets .years{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.facets input[type=number]{width:100%;font:16px var(--text);min-height:46px;border:2px solid var(--iron);border-radius:4px;padding:8px 10px;background:#fff;color:var(--iron)}
+.facets .fview{display:flex;justify-content:center;width:100%;margin-top:12px}
+.facets .fview[hidden]{display:none}
+/* program guides grouped by how the visitor is deciding */
+.ggroups{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:6px}
+.ggroup .ghead{margin:6px 0 0;font-weight:800;font-size:15px}
+.guides .ggroup ul{margin-top:0}
+/* class pages: rate stays in the facts; itemized rates and the yearly fee get their own full-width line */
+.facade .costline{color:var(--brick-ink);margin:10px 0 0;max-width:65ch;font-size:15px}
+.facade .costline a{color:inherit;font-weight:700}
+.section .snote.pre{font-weight:700}
+.section .acts-row{margin:0}
+.section .sec-course{margin:0;font-weight:800;font-family:var(--display);font-size:1.05rem}
+.section .facts a{color:inherit;font-weight:700}
+.facade .match-h{margin-top:22px}
+/* notes keep a readable measure; sidebar contact links are full-size targets */
+.facade .note,.facade .handoff,.facade .costline{max-width:35em}
+.side-r .toc p a{display:inline-flex;align-items:center;min-height:44px}
+
+/* == batch B (round 3) == */
+/* register, phones: the path row reads as jump links (they scroll this page), not as a mode switch */
+.path-jump{align-items:center;column-gap:18px;row-gap:0}
+.path-jump .pj-l{flex-basis:100%;margin:0;font-weight:700}
+.path-jump a{padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.path-jump a:hover{background:none;text-decoration-color:var(--brick)}
+.asap-ready{margin:0 0 14px;padding:12px 14px;border:2px solid var(--iron);border-radius:4px;background:#fff}
+.asap-ready h3{margin:0 0 6px;font-size:1rem}
+.asap-ready ul{margin:0 0 8px;padding-left:1.2em}
+.asap-ready li{margin-bottom:2px}
+.asap-ready .note{margin:0}
+.aid-apply .aid-covers{margin:0 0 14px}
+
+/* == batch C (round 3) == */
+/* section cue for pages inside a nav section; aria-current is kept for the exact page */
+.nav a.here{background:color-mix(in srgb,var(--iron) 12%,transparent);box-shadow:inset 0 -3px 0 var(--iron)}
+.crumbs .cur span{color:inherit}
+ul.acts-row{list-style:none;padding:0;margin:0}
+ul.acts-row li{margin:0}
+.note.on-dark{color:var(--chalk)}
+.pjump .chips{margin-bottom:22px}
+
+/* == batch D (round 3) == */
+
+/* home: the candid violin photo sits in the first house at every width, framed like a window in the brick */
+.house-photo{display:block;padding:14px 14px 0;margin:0}
+.house-photo img{aspect-ratio:4/3;object-fit:cover;object-position:40% 45%;width:100%;border:3px solid var(--mortar)}
+.house-photo figcaption{font-size:14px;line-height:1.35;color:var(--brick-ink);margin-top:6px}
+figcaption{text-wrap:pretty}
+.house-photo figcaption{text-wrap:balance}
+/* 44px targets: utility bar, language links, concept link, brand, "On this page" */
+.utility .wrap{padding-block:0}
+.utility a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-block:0}
+@media(max-width:520px){.utility a,.langs a{display:inline-flex;padding-block:0}}
+.concept a{display:inline-block;padding:13px 2px;margin-block:-8px}
+.brand{display:flex;align-items:center;min-height:44px}
+.tocd > summary{padding-block:10px}
+.read .toc a{padding-block:10px}
+/* Give: the other ways to take part, as one compact list */
+.give-dir{margin-bottom:28px}
+.give-dir li{padding:4px 0 12px}
+.give-dir span{color:var(--slate);font-size:16px}

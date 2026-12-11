@@ -11,6 +11,17 @@ for (const a of langLinks) a.dataset.base = a.getAttribute('href');
 const syncLang = () => { for (const a of langLinks) a.setAttribute('href', a.dataset.base + location.search); };
 { const rs = history.replaceState.bind(history); history.replaceState = (...x) => { rs(...x); syncLang(); }; }
 syncLang();
+// keep the reader's place: if the page in the other language has the same section id, go there with the #fragment
+for (const a of langLinks) a.addEventListener('click', e => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id || !document.getElementById(id) || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const go = h => { location.href = a.href.split('#')[0] + h; };
+  fetch(a.href.split('#')[0]).then(r => r.ok ? r.text() : '').then(t => {
+    const d = new DOMParser().parseFromString(t, 'text/html');
+    go(d.getElementById(id) ? '#' + encodeURIComponent(id) : '');
+  }).catch(() => go('#' + encodeURIComponent(id)));  // can't check (e.g. opened from disk): pages share their section ids, so keep it
+});
 const setParam = (k, v) => { const p = new URLSearchParams(location.search); if (v) p.set(k, v); else p.delete(k); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash); };
 // matching ignores case and accents ("Jose" finds "José"); displayed text keeps its spelling
 const fold = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -21,7 +32,14 @@ if (matchMedia('(max-width: 860px)').matches) for (const d of $$('details.tocd')
 
 // menu
 const mb = $('.menu-btn'), nav = $('#nav');
-if (mb && nav) mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+if (mb && nav) {
+  mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  // Escape closes the open menu from the button or any link in it, and puts focus back on Menu
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !nav.classList.contains('open') || !(e.target === mb || nav.contains(e.target))) return;
+    nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.focus();
+  });
+}
 // phones: Give/Register sit next to Menu on screen, so they come right after it in the tab order too (desktop keeps nav first)
 const acts = $('.masthead .acts'), navw = nav && nav.parentElement;
 if (mb && acts && navw) {
@@ -35,10 +53,13 @@ const BOS = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', hou
 const bosParts = d => Object.fromEntries(BOS.formatToParts(d).map(p => [p.type, p.value]));
 const ewins = $('#ewins'), epast = $('#epast');
 let np;
+// whole days from today in Boston to a YYYY-MM-DD date
+const dayDiff = d => (Date.UTC(+d.slice(0, 4), d.slice(5, 7) - 1, +d.slice(8, 10)) - Date.UTC(+np.year, np.month - 1, +np.day)) / 864e5;
 const paint = () => {
 now = new Date(); day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-// closings alert: today or tomorrow
-const cl = (window.CMCB_CLOSINGS || []).find(c => { const s = parse(c.s), e = parse(c.e) || s; if (!s) return false; const end = new Date(e); end.setHours(23, 59); return end >= now && s <= new Date(day0.getTime() + 2 * 864e5); });
+np = bosParts(now);
+// closings alert: a closing that covers today or tomorrow on Boston's calendar, whatever the visitor's timezone
+const cl = (window.CMCB_CLOSINGS || []).find(c => { if (!parse(c.s)) return false; const e = (c.e || c.s).slice(0, 10); return dayDiff(c.s.slice(0, 10)) <= 1 && dayDiff(e) >= 0; });
 const ca = $('#closing'); if (ca) { ca.hidden = !cl; if (cl) $('#closing-text').textContent = cl.t; }
 
 // windows lit tonight: lit = on now or today, warm = within 7 days, past = over.
@@ -48,8 +69,6 @@ const bosInstant = s => { // "2026-12-11T18:00" in Boston -> real Date
   const p = bosParts(guess), asBos = Date.UTC(+p.year, p.month - 1, +p.day, p.hour % 24, +p.minute);
   return new Date(guess.getTime() - (asBos - guess.getTime()));
 };
-np = bosParts(now);
-const dayDiff = d => (Date.UTC(+d.slice(0, 4), d.slice(5, 7) - 1, +d.slice(8, 10)) - Date.UTC(+np.year, np.month - 1, +np.day)) / 864e5;
 for (const w of $$('.win[data-start]')) {
   const ds = w.dataset.start, de = w.dataset.end || ds;
   const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = bosInstant(de.length <= 10 ? de + 'T23:59' : de);
@@ -81,15 +100,34 @@ const facets = $('#facets'), res = $('#results');
 if (facets && res) {
   const rows = $$('.row', res), count = $('#count'), none = $('#none'), flexhead = $('#flexhead');
   const q = new URLSearchParams(location.search);
-  for (const el of facets.elements) { if (!el.name) continue; const v = q.get(el.name); if (v != null) { if (el.type === 'checkbox') el.checked = v === '1'; else el.value = v; } }
+  const okAge = v => /^\d{1,3}$/.test(v) && +v <= 120;
+  // values from a shared link are checked against the real choices; one that can't be used is left out, and the page says so
+  const bad = [];
+  for (const el of facets.elements) {
+    if (!el.name) continue; const v = q.get(el.name); if (v == null || v === '') continue;
+    let ok = true;
+    if (el.type === 'checkbox') { ok = v === '1'; el.checked = ok; }
+    else if (el.tagName === 'SELECT') { ok = [...el.options].some(o => o.value && o.value === v); el.value = ok ? v : ''; }
+    else if (el.type === 'number') { ok = okAge(v); el.value = ok ? v : ''; }
+    else el.value = v;
+    if (!ok) bad.push(v);
+  }
+  const badq = $('#badq');
+  if (badq && bad.length) { badq.textContent = TF('A filter in this link could not be used (“{v}”), so it was left out.', { v: bad.join('”, “') }); badq.hidden = false; }
   const apply = push => {
     const f = Object.fromEntries(new FormData(facets));
+    const years = okAge(f.years || '') ? f.years : '';
+    const yel = facets.elements.years; if (yel) { let ye = $('#years-err'); if (!ye) { ye = document.createElement('p'); ye.id = 'years-err'; ye.className = 'err'; ye.hidden = true; yel.after(ye); yel.setAttribute('aria-describedby', (yel.getAttribute('aria-describedby') || '') + ' years-err'); }
+      if (f.years && !years) { yel.setAttribute('aria-invalid', 'true'); ye.textContent = T('Enter an age from 0 to 120.'); ye.hidden = false; delete f.years; } else { yel.removeAttribute('aria-invalid'); ye.hidden = true; } }
     let n = 0;
     for (const r of rows) {
       const ok = (!f.age || r.dataset.age.split(' ').includes(f.age)) && (!f.instrument || r.dataset.inst.split('|').includes(f.instrument)) &&
         (!f.format || r.dataset.format === f.format) && (!f.day || r.dataset.day.split(' ').includes(f.day) || r.dataset.flex === '1') && (!f.open || r.dataset.open === '1') &&
         (!f.location || (r.dataset.loc || '').split(' ').includes(f.location)) &&
-        (!f.day || !f.location || r.dataset.flex === '1' || !(r.dataset.slots || '') || r.dataset.slots.split(' ').includes(f.day + '@' + f.location));
+        (!f.day || !f.location || r.dataset.flex === '1' || !(r.dataset.slots || '') || r.dataset.slots.split(' ').includes(f.day + '@' + f.location)) &&
+        // day, campus and "with spots" must all hold for the same section
+        (!(f.open && (f.day || f.location)) || r.dataset.flex === '1' || !(r.dataset.secs || '') || r.dataset.secs.split(' ').some(x => { const [d, l, o] = x.split('@'); return o === '1' && (!f.day || d === f.day) && (!f.location || l === f.location); })) &&
+        (!years || (+r.dataset.amin <= +years && +years <= +r.dataset.amax));
       r.classList.toggle('dim', !ok); if (ok) n++;
     }
     // a chosen day: classes that meet that day first, then lessons and therapy set with the teacher on any day
@@ -97,13 +135,17 @@ if (facets && res) {
     const exact = rows.filter(r => !r.classList.contains('dim') && !isFlex(r)), flex = rows.filter(isFlex);
     if (flexhead) { for (const r of [...exact, flexhead, ...flex, ...rows.filter(r => r.classList.contains('dim'))]) res.append(r); flexhead.hidden = !flex.length; }
     count.textContent = n === 1 ? T('1 program') : TF('{n} programs', { n });
+    const fv = $('#fview'); if (fv) fv.textContent = n === 1 ? T('View 1 result') : TF('View {n} results', { n });
+    // a chosen day or campus travels to the class page, which then shows the matching times first
+    const carry = new URLSearchParams(); if (f.day) carry.set('day', f.day); if (f.location) carry.set('location', f.location); if (f.open && (f.day || f.location)) carry.set('open', '1');
+    for (const r of rows) { const a = $('h3 a', r); if (!a) continue; if (!a.dataset.base) a.dataset.base = a.getAttribute('href'); a.setAttribute('href', a.dataset.base + (carry.toString() && r.dataset.flex !== '1' ? '?' + carry : '')); }
     none.hidden = n > 0;
     // one-tap recovery: drop a single filter, keep the rest
     const uf = $('#unfilter'); if (uf) {
       uf.textContent = '';
       if (!n) for (const el of facets.elements) {
         if (!el.name || !(el.type === 'checkbox' ? el.checked : el.value)) continue;
-        const label = el.type === 'checkbox' ? el.parentElement.textContent.trim() : el.selectedOptions[0].textContent;
+        const label = el.type === 'checkbox' ? el.parentElement.textContent.trim() : el.type === 'number' ? TF('Age {n}', { n: el.value }) : el.selectedOptions[0].textContent;
         const b = document.createElement('button'); b.type = 'button'; b.className = 'btn';
         b.textContent = TF('Remove “{f}”', { f: label });
         b.addEventListener('click', () => { if (el.type === 'checkbox') el.checked = false; else el.value = ''; apply(true); const first = $('#count'); if (first) first.focus(); });
@@ -111,7 +153,7 @@ if (facets && res) {
       }
     }
     // the closed Filters control and the Edit filters button name the active filters, not just how many
-    const act = [...facets.elements].filter(el => el.name && (el.type === 'checkbox' ? el.checked : el.value)).map(el => el.type === 'checkbox' ? (el.dataset.short || el.parentElement.textContent.trim()) : el.selectedOptions[0].textContent);
+    const act = [...facets.elements].filter(el => el.name && (el.type === 'checkbox' ? el.checked : el.type === 'number' ? years : el.value)).map(el => el.type === 'checkbox' ? (el.dataset.short || el.parentElement.textContent.trim()) : el.type === 'number' ? TF('Age {n}', { n: el.value }) : el.selectedOptions[0].textContent);
     const sum = act.length ? '(' + act.length + '): ' + act.join(', ') : '';
     const fs = $('#fsum'); if (fs) fs.textContent = sum;
     const fj = $('#fjsum'); if (fj) fj.textContent = sum;
@@ -124,10 +166,20 @@ if (facets && res) {
   const mq = matchMedia('(max-width: 860px)');
   if (disc) { disc.open = !mq.matches; mq.addEventListener('change', e => { disc.open = !e.matches; }); }
   count.tabIndex = -1;
+  // phones: a button at the end of the open filters closes them and goes to the updated count
+  const fview = $('#fview');
+  if (fview && disc) {
+    const sv = () => { fview.hidden = !mq.matches; }; sv(); mq.addEventListener('change', sv);
+    fview.addEventListener('click', () => { disc.open = false; count.scrollIntoView({ block: 'start' }); count.focus(); });
+  }
+  // F14: remember which result was opened, so "Back to your results" returns to it
+  res.addEventListener('click', e => { const a = e.target.closest('.row h3 a'); if (a) try { sessionStorage.setItem('cmcb-last-' + document.documentElement.lang, a.closest('.row').id); } catch (x) {} });
   facets.addEventListener('change', () => apply(true));
   facets.addEventListener('reset', () => setTimeout(() => apply(true)));
   facets.addEventListener('submit', e => e.preventDefault());
   apply(false);
+  // back from a class page: bring the card the visitor opened back into view and focus its link
+  if (/^#r-[\w-]+$/.test(location.hash)) { const r = document.getElementById(location.hash.slice(1)); const a = r && $('h3 a', r); if (a) { if (disc && mq.matches) disc.open = false; const go = () => { r.scrollIntoView({ block: 'center' }); a.focus({ preventScroll: true }); }; go(); addEventListener('load', () => setTimeout(() => { if (document.activeElement === a) r.scrollIntoView({ block: 'center' }); }, 0), { once: true }); } }
   // phones: once the filters scroll away, a small button brings them back, open
   const fjump = $('#fjump');
   if (fjump && disc && 'IntersectionObserver' in window) {
@@ -149,14 +201,14 @@ const chipFilter = (chipSel, listSel, attr, itemSel, announce) => {
     $$('button', chips).forEach(x => x.setAttribute('aria-pressed', x === b));
     const v = b.dataset[attr];
     let shown = 0;
-    $$(itemSel, list).forEach(i => { i.hidden = (!!v && i.dataset[attr === 'c' ? 'cat' : attr === 'g' ? 'group' : 't'] !== v) || i.classList.contains('past'); if (!i.hidden) shown++; });
+    $$(itemSel, list).forEach(i => { i.hidden = (!!v && !(i.dataset[attr === 'c' ? 'cat' : attr === 'g' ? 'group' : 't'] || '').split(' ').includes(v)) || i.classList.contains('past'); if (!i.hidden) shown++; });
     setParam(param, v);
     list.dispatchEvent(new CustomEvent('filtered', { detail: shown }));
     if (live) live.textContent = (shown === 1 ? T('1 result') : TF('{n} results', { n: shown })) + ': ' + b.textContent.trim();
   });
   const param = attr === 'g' ? 'group' : attr === 'c' ? 'category' : 'type';
   const pre = new URLSearchParams(location.search).get(param);
-  if (pre) { const b = $(`button[data-${attr}="${CSS.escape(pre)}"]`, chips); if (b) b.click(); }
+  if (pre) { const b = $(`button[data-${attr}="${CSS.escape(pre)}"]`, chips) || $$(`button[data-${attr}]`, chips).find(x => x.dataset.also && x.dataset.also.split(' ').includes(pre)); if (b) b.click(); }
 };
 chipFilter('#pchips', '#plist', 'g', '.pgroup');
 chipFilter('#nchips', '#nlist', 't', '.story', true);
@@ -165,25 +217,30 @@ if (ewins) {
   const chips = $('#echips'), enone = $('#enone');
   window.pruneChips = () => { if (chips) for (const b of $$('button[data-c]', chips)) if (b.dataset.c && !$$('.win', ewins).some(w => w.dataset.cat === b.dataset.c && !w.classList.contains('past'))) { if (b.getAttribute('aria-pressed') === 'true') { const a = $('button[data-c=""]', chips); if (a) a.click(); } b.parentElement.remove(); } };
   pruneChips();
-  ewins.addEventListener('filtered', e => { if (enone) enone.hidden = e.detail > 0; });
-  if (enone) enone.hidden = $$('.win', ewins).some(w => !w.classList.contains('past'));
+  // nothing left at all: say so and point to the school calendar and series; the reset button is only for an emptied category
+  const showNone = (n, cat) => { if (!enone) return; enone.hidden = n > 0; const c = $('#enone-cat'), a = $('#enone-all'); if (c) c.hidden = !cat; if (a) a.hidden = !!cat; };
+  window.eNone = showNone;
+  ewins.addEventListener('filtered', e => { const b = chips && $('button[aria-pressed="true"]', chips); showNone(e.detail, b && b.dataset.c); });
+  showNone($$('.win', ewins).filter(w => !w.classList.contains('past')).length, '');
   const all = $('#eall'); if (all && chips) all.addEventListener('click', () => { const b = $('button[data-c=""]', chips); if (b) { b.click(); b.focus(); } });
 }
 chipFilter('#echips', '#ewins', 'c', '.win', true);
 // a tab left open: relabel windows, and re-apply the chosen chip if events just finished
-const repaint = () => { if (!paint() || !ewins) return; if (window.pruneChips) pruneChips(); const b = $('#echips button[aria-pressed="true"]'); if (b) b.click(); else { const en = $('#enone'); if (en) en.hidden = $$('.win', ewins).some(w => !w.classList.contains('past')); } };
+const repaint = () => { if (!paint() || !ewins) return; if (window.pruneChips) pruneChips(); const b = $('#echips button[aria-pressed="true"]'); if (b) b.click(); else if (window.eNone) eNone($$('.win', ewins).filter(w => !w.classList.contains('past')).length, ''); };
 setInterval(repaint, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) repaint(); });
 
 // people: find by name or instrument, inside the chosen group
 const pq = $('#pq'), plist = $('#plist');
 if (pq && plist) {
-  const run = () => {
-    const v = fold(pq.value.trim()); let n = 0;
-    for (const li of $$('.person', plist)) { li.hidden = !!v && !fold(li.dataset.q).includes(v); if (!li.hidden && !li.closest('.pgroup').hidden) n++; }
+  // each word may match anywhere in the name or instruments ("kavita violin")
+  const run = fromChip => {
+    const v = fold(pq.value.trim()), words = v.split(/\s+/).filter(Boolean); let n = 0;
+    for (const li of $$('.person', plist)) { const q = fold(li.dataset.q); li.hidden = !!v && !words.every(w => q.includes(w)); if (!li.hidden && !li.closest('.pgroup').hidden) n++; }
     for (const g of $$('.pgroup', plist)) g.classList.toggle('nomatch', !$$('.person', g).some(li => !li.hidden));
-    $('#pcount').textContent = v ? (n === 1 ? T('1 result') : TF('{n} results', { n })) : '';
     const none = $('#pnone'), gb = $('#pchips button[aria-pressed="true"]'), scoped = gb && gb.dataset.g;
+    // a group chip on its own also says how many people it shows
+    $('#pcount').textContent = v ? (n === 1 ? T('1 result') : TF('{n} results', { n })) : fromChip === true ? (scoped ? TF('{n} people in {group}', { n, group: gb.textContent.trim() }) : TF('{n} people', { n })) : '';
     none.hidden = !v || n > 0;
     if (!none.hidden) {
       $('#pnone-msg').textContent = scoped ? TF('Nobody in {group} matches “{q}”.', { group: gb.textContent, q: pq.value.trim() }) : TF('Nobody matches “{q}”.', { q: pq.value.trim() });
@@ -191,7 +248,7 @@ if (pq && plist) {
     }
   };
   pq.addEventListener('input', () => { run(); setParam('q', pq.value.trim()); });
-  plist.addEventListener('filtered', run);
+  plist.addEventListener('filtered', () => run(true));
   $('#pnone-all').addEventListener('click', () => { const b = $('#pchips button[data-g=""]'); if (b) b.click(); pq.focus(); });
   $('#pnone-clear').addEventListener('click', () => { pq.value = ''; run(); setParam('q', ''); pq.focus(); });
   pq.value = new URLSearchParams(location.search).get('q') || ''; run();
@@ -202,8 +259,32 @@ if (pq && plist) {
 for (const a of $$('a[data-back-results]')) {
   try {
     const u = sessionStorage.getItem('cmcb-results-' + document.documentElement.lang), ref = document.referrer ? new URL(document.referrer) : null;
-    if (u && u.includes('?') && ref && ref.origin === location.origin && ref.pathname === u.split('?')[0] && ref.search) { a.href = ref.pathname + ref.search; a.textContent = T('Back to your results'); }
+    if (u && u.includes('?') && ref && ref.origin === location.origin && ref.pathname === u.split('?')[0] && ref.search) { let last = ''; try { last = sessionStorage.getItem('cmcb-last-' + document.documentElement.lang) || ''; } catch (x) {} a.href = ref.pathname + ref.search + (/^r-[\w-]+$/.test(last) ? '#' + last : ''); a.textContent = T('Back to your results'); }
   } catch (e) {}
+}
+
+// class pages opened from a filtered list: sections on the chosen day and campus come first, the rest under "Other times and locations"
+{
+  const qp = new URLSearchParams(location.search), wd = qp.get('day') || '', wl = qp.get('location') || '', wo = qp.get('open') === '1';
+  const cards = $$('li.section[data-day]');
+  const hit = c => (!wd || c.dataset.day === wd) && (!wl || c.dataset.loc === wl) && (!wo || c.dataset.open === '1');
+  const first = cards.length && $$('ul.sections')[0];
+  if ((wd || wl) && first && cards.some(hit) && !cards.every(hit)) {
+    const multi = $$('.sec-h').length > 0;
+    const h = document.createElement('h3'); h.className = 'sec-h match-h';
+    h.textContent = T('Times that match your search');
+    const ul = document.createElement('ul'); ul.className = 'sections match';
+    for (const c of cards.filter(hit)) {
+      if (multi && c.dataset.course) { const p = document.createElement('p'); p.className = 'sec-course'; p.textContent = c.dataset.course; c.prepend(p);
+        if (c.dataset.req) { const r = document.createElement('p'); r.className = 'note sec-pre'; r.textContent = c.dataset.req; p.after(r); } }
+      ul.append(c);
+    }
+    const anchor = first.previousElementSibling && first.previousElementSibling.matches('.sec-h, .sec-pre') ? ($$('.sec-h')[0] || first) : first;
+    const oh = document.createElement('h3'); oh.className = 'sec-h'; oh.textContent = T('Other times and locations');
+    anchor.before(h, ul, oh);
+    // a course whose sections all moved up loses its now-empty heading and list
+    for (const u of $$('ul.sections:not(.match)')) if (!u.children.length) { let p = u.previousElementSibling; while (p && p.matches('.sec-pre, .sec-h') && p !== oh) { const q = p.previousElementSibling; p.remove(); if (!p.matches('.sec-pre')) break; p = q; } u.remove(); }
+  }
 }
 
 // search
@@ -212,11 +293,13 @@ if (sf && window.CMCB_INDEX) {
   const inp = $('#q'), out = $('#sres'), sc = $('#scount');
   const run = () => {
     const t = fold(inp.value.trim()); out.textContent = '';
+    const sn = $('#snone'); if (sn) sn.hidden = true;
     if (!t) { sc.textContent = ''; return; }
     const words = t.split(/\s+/);
     const score = i => { const tt = fold(i.t), all = tt + ' ' + fold(i.s); if (!words.every(w => all.includes(w))) return 0; return tt.includes(t) ? 3 : words.every(w => tt.includes(w)) ? 2 : 1; };
-    const hits = window.CMCB_INDEX.map(i => [score(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]).slice(0, 60);
-    sc.textContent = hits.length === 1 ? T('1 result') : hits.length ? TF('{n} results', { n: hits.length }) : T('No results. Try a shorter word, or call 617-482-7494.');
+    const all = window.CMCB_INDEX.map(i => [score(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]), hits = all.slice(0, 60);
+    sc.textContent = all.length > hits.length ? TF('Showing {shown} of {n} results. Add a word to narrow them.', { shown: hits.length, n: all.length }) : all.length === 1 ? T('1 result') : all.length ? TF('{n} results', { n: all.length }) : TF('No results for “{q}”.', { q: inp.value.trim() });
+    if (sn) sn.hidden = all.length > 0;
     for (const h of hits) { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; a.textContent = h.t; h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); out.append(li); }
   };
   inp.value = new URLSearchParams(location.search).get('q') || ''; run();
@@ -228,22 +311,31 @@ if (sf && window.CMCB_INDEX) {
 for (const f of $$('form[data-demo]')) {
   const ok = $('.success', f), sum = $('.form-errs', f);
   const reset = () => { if (ok) ok.hidden = true; };
-  f.addEventListener('input', reset);
+  // one field: show or clear its message; returns true when it needs fixing
+  const check = el => {
+    const err = el.parentElement.querySelector('.err'); if (!err) return false;
+    let msg = '';
+    if (el.required && !el.value.trim()) msg = T('Please fill this in.');
+    else if (el.type === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value)) msg = T('That email doesn’t look complete. Check for an @ and a dot.');
+    err.textContent = msg; err.hidden = !msg;
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    return !!msg;
+  };
+  const summarize = n => { if (sum) { sum.textContent = n ? (n === 1 ? T('1 answer needs fixing. The message under it says how.') : TF('{n} answers need fixing. The message under each says how.', { n })) : ''; sum.hidden = !n; } };
+  const fields = () => $$('input,select,textarea', f).filter(el => el.parentElement.querySelector('.err'));
+  // after a failed check, a field that had an error is re-checked as it is corrected, and the summary count follows
+  let tried = false;
+  const recheck = e => { const el = e.target; if (tried && el.parentElement && el.parentElement.querySelector('.err')) { check(el); summarize(fields().filter(x => x.getAttribute('aria-invalid') === 'true').length); } };
+  f.addEventListener('input', e => { reset(); recheck(e); });
+  f.addEventListener('change', recheck);
   f.addEventListener('submit', e => {
     e.preventDefault();
     if (f.dataset.demo !== 'form') return;
     reset();
+    tried = true;
     let bad = null, n = 0;
-    for (const el of $$('input,select,textarea', f)) {
-      const err = el.parentElement.querySelector('.err'); if (!err) continue;
-      let msg = '';
-      if (el.required && !el.value.trim()) msg = T('Please fill this in.');
-      else if (el.type === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value)) msg = T('That email doesn’t look complete. Check for an @ and a dot.');
-      err.textContent = msg; err.hidden = !msg;
-      if (msg) { el.setAttribute('aria-invalid', 'true'); n++; } else el.removeAttribute('aria-invalid');
-      if (msg && !bad) bad = el;
-    }
-    if (sum) { sum.textContent = n ? (n === 1 ? T('1 answer needs fixing. The message under it says how.') : TF('{n} answers need fixing. The message under each says how.', { n })) : ''; sum.hidden = !n; }
+    for (const el of fields()) { if (check(el)) { n++; if (!bad) bad = el; } }
+    summarize(n);
     if (bad) { bad.focus(); return; }
     // re-insert the confirmation so screen readers announce it again; keep the original text once, so a double submit can't blank it
     if (ok) { if (ok.dataset.html == null) ok.dataset.html = ok.innerHTML; const h = ok.dataset.html; ok.innerHTML = ''; ok.hidden = false; setTimeout(() => { ok.innerHTML = h; }, 50); }

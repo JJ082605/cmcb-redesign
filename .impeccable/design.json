@@ -383,6 +383,61 @@
         "role": "neutral",
         "displayName": "Scrollbar",
         "canonical": "#bfb5a3"
+      },
+      "roof-slate": {
+        "role": "neutral",
+        "displayName": "Roof Slate",
+        "canonical": "#2e2a26"
+      },
+      "stoop-stone": {
+        "role": "neutral",
+        "displayName": "Stoop Stone",
+        "canonical": "#cbbfa8"
+      },
+      "meter-bed": {
+        "role": "neutral",
+        "displayName": "Meter Bed",
+        "canonical": "#e4d7b9"
+      },
+      "meter-edge": {
+        "role": "neutral",
+        "displayName": "Meter Edge",
+        "canonical": "#9c8a60"
+      },
+      "lamp-text": {
+        "role": "primary",
+        "displayName": "Lamp Text",
+        "canonical": "#f3d77a"
+      },
+      "window-dark": {
+        "role": "neutral",
+        "displayName": "Window Dark",
+        "canonical": "#3b302b"
+      },
+      "night-glass": {
+        "role": "neutral",
+        "displayName": "Night Glass",
+        "canonical": "#101417"
+      },
+      "ivy-wash": {
+        "role": "tertiary",
+        "displayName": "Ivy Wash",
+        "canonical": "#e6f2ea"
+      },
+      "glow-strong": {
+        "role": "primary",
+        "displayName": "Glow Strong",
+        "canonical": "rgba(255, 214, 90, 0.85)"
+      },
+      "glow-mid": {
+        "role": "primary",
+        "displayName": "Glow Mid",
+        "canonical": "rgba(255, 214, 90, 0.55)"
+      },
+      "glow-soft": {
+        "role": "primary",
+        "displayName": "Glow Soft",
+        "canonical": "rgba(255, 214, 90, 0.35)"
       }
     },
     "typographyMeta": {
