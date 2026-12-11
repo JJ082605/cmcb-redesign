@@ -380,7 +380,7 @@
    },
    {
     "h": "How to apply",
-    "body_html": "<p>Fill out the online application form. The last question lets you upload your documents. The form is available in English, Spanish (<a href=\"/es/register/financial-aid/\">Formulario de Ayuda Financiera</a>) and Chinese (财务援助申请表). You do not need a Google account.</p><p>You can also send documents another way:</p><ul><li>Mail: Community Music Center of Boston, ATTN: Financial Aid Committee, P.O. Box 171737, Boston, MA 02117.</li><li>Email: clear images of your documents to <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>.</li><li>In person: bring them to the front office at 34 Warren Avenue, Boston, MA 02116.</li></ul>"
+    "body_html": "<p>Fill out the online application form. The last question lets you upload your documents. The form is a Google Form in English, Spanish and Chinese: use the buttons at the top of this page. Because it asks you to upload files, Google asks you to sign in; if you would rather not, send your documents one of the ways below.</p><p>You can also send documents another way:</p><ul><li>Mail: Community Music Center of Boston, ATTN: Financial Aid Committee, P.O. Box 171737, Boston, MA 02117.</li><li>Email: clear images of your documents to <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>.</li><li>In person: bring them to the front office at 34 Warren Avenue, Boston, MA 02116.</li></ul>"
    },
    {
     "h": "What happens next",
@@ -991,7 +991,7 @@
   "sections": [
    {
     "h": "Annual reports",
-    "body_html": "<p>CMCB has published annual reports for fiscal years 2020 through 2026. Each is available as a PDF.</p><ul><li>FY2026</li><li>FY2025</li><li>FY2024</li><li>FY2023</li><li>FY2022</li><li>FY2021</li><li>FY2020</li></ul><p>FY2026 ended June 30, 2026. Confirm it is the final report<span data-unknown></span>.</p>"
+    "body_html": "<p>CMCB has published annual reports for fiscal years 2020 through 2026. Each is available as a PDF.</p><ul><li>FY2026</li><li>FY2025</li><li>FY2024</li><li>FY2023</li><li>FY2022</li><li>FY2021</li><li>FY2020</li></ul>"
    },
    {
     "h": "Research",

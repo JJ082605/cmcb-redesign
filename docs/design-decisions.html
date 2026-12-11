@@ -137,7 +137,7 @@ footer .note{color:#bdb5a6}
 <header class="band sky">
  <div class="wrap top">
   <div>
-   <p class="note" style="margin:0 0 10px">Design decisions · unofficial concept, not affiliated with CMCB · planned 10 Dec 2026, built 11 Dec 2026</p>
+   <p class="note" style="margin:0 0 10px">Design decisions · unofficial concept, not affiliated with CMCB · planned 10 Dec 2026, built 11 Dec 2026, revised after design review</p>
    <p class="note" style="margin:0 0 10px">Live demo: <b>cmcb-redesign.vercel.app</b> · Source and editing guide: <b>github.com/JJ082605/cmcb-redesign</b></p>
    <h1>Why the new cmcb.org works the way it does</h1>
    <p class="lede">The site is ~700 URLs. It has three event systems, six people directories and 27 empty archive pages, and its only registration call is a Fall slide in December. This document shows what was wrong, what the redesign does instead, and why. The fix: nine sections in one consistent build, a working class finder on the homepage, and one source of truth for every fact. All of it in a world taken from CMCB's own street.</p>
@@ -146,13 +146,13 @@ footer .note{color:#bdb5a6}
    <li><b>~700</b><span>URLs in the sitemaps</span></li>
    <li><b>55</b><span>pages mapped one by one</span></li>
    <li><b>~200</b><span>URLs that 301 or retire</span></li>
-   <li><b>371</b><span>pages built in the demo</span></li>
+   <li><b>1,107</b><span>pages built in the demo (English, Español, 中文)</span></li>
   </ul>
  </div>
 </header>
 
 <nav class="toc" aria-label="Sections"><div class="scroll">
- <a href="#ba">Before / after</a><a href="#why">What changed</a><a href="#built">Build decisions</a><a href="#upkeep">Updating</a><a href="#block">New sitemap</a><a href="#findings">Findings</a><a href="#audiences">Audiences</a><a href="#tree">URL tree</a><a href="#map">Old → new</a><a href="#model">Content model</a><a href="#templates">Templates</a><a href="#direction">Direction</a><a href="#system">Design system</a><a href="#a11y">Access</a><a href="#plugins">Plugins</a><a href="#confirm">To confirm</a><a href="#phases">Phases</a>
+ <a href="#ba">Before / after</a><a href="#why">What changed</a><a href="#built">Build decisions</a><a href="#review">Design review</a><a href="#upkeep">Updating</a><a href="#block">New sitemap</a><a href="#findings">Findings</a><a href="#audiences">Audiences</a><a href="#tree">URL tree</a><a href="#map">Old → new</a><a href="#model">Content model</a><a href="#templates">Templates</a><a href="#direction">Direction</a><a href="#system">Design system</a><a href="#a11y">Access</a><a href="#plugins">Plugins</a><a href="#confirm">To confirm</a><a href="#phases">Phases</a>
 </div></nav>
 
 
@@ -175,11 +175,11 @@ footer .note{color:#bdb5a6}
  <tr><td data-l="Area"><b>Classes and prices</b></td><td data-l="Today">Prices, ages and dates are typed into each page's text, so they disagree from page to page.</td><td data-l="Redesign">Each class page shows age, format, where, price and next step in the same plaque, with a Register button to CMCB's real sign-up system (ASAP).</td><td data-l="Why">Each fact is stored once and appears everywhere from that one place, so pages can't contradict each other.</td></tr>
  <tr><td data-l="Area"><b>Events</b></td><td data-l="Today">Three event systems, 126 duplicate events, every event "ends Dec 31".</td><td data-l="Redesign">One events list. Lit, warm and dark windows, and the date is always written out.</td><td data-l="Why">The house-and-window idea makes "what's on tonight?" visible without reading.</td></tr>
  <tr><td data-l="Area"><b>People</b></td><td data-l="Today">Six overlapping directories. The faculty list only shows A–J.</td><td data-l="Redesign">One People page, grouped by role, with filters. 130 profiles.</td><td data-l="Why">One place to look, and nobody is missing.</td></tr>
- <tr><td data-l="Area"><b>Numbers that disagree</b></td><td data-l="Today">Weekly students given as 2,000, 2,500 and 4,000; partners as 20+ or 30+; two phone numbers.</td><td data-l="Redesign">One figure each. Facts CMCB hasn't confirmed carry a small grey "(unknown)".</td><td data-l="Why">Honest about what isn't certain, without shouting about it.</td></tr>
- <tr><td data-l="Area"><b>Giving</b></td><td data-l="Today">Two donation hubs and a monthly page, none with a form. Performathon over three pages that disagree.</td><td data-l="Redesign">One Give section. On the homepage, giving lives in the Roxbury house, drawn under scaffolding, with a "Give to Roxbury" door.</td><td data-l="Why">Donors respond to a concrete thing being built. The campus isn't open yet, so it's drawn as a building site.</td></tr>
- <tr><td data-l="Area"><b>Menus and addresses</b></td><td data-l="Today">~700 addresses, many duplicates, and a menu hidden behind a button on desktop.</td><td data-l="Redesign">Five sections in the menu (Learn, Music Therapy, In the Community, Events, About) plus Give and Register. 262 old addresses forward to their new page.</td><td data-l="Why">Old links in emails and on Google keep working.</td></tr>
+ <tr><td data-l="Area"><b>Numbers that disagree</b></td><td data-l="Today">Weekly students given as 2,000, 2,500 and 4,000; partners as 20+ or 30+; two phone numbers.</td><td data-l="Redesign">One figure each. Facts CMCB hasn't confirmed carry a small dated source note: "per cmcb.org, Dec 2026".</td><td data-l="Why">Readers see where a number came from and how old it is, without the page shouting about it.</td></tr>
+ <tr><td data-l="Area"><b>Giving</b></td><td data-l="Today">Two donation hubs and a monthly page, none with a form. Performathon over three pages that disagree.</td><td data-l="Redesign">One Give section. On the homepage, giving lives in the Roxbury house, drawn under scaffolding, with a meter showing how much of the goal is raised and a "See the Roxbury plans" door. The Give page sends people to CMCB's secure giving page, where they choose the amount.</td><td data-l="Why">Donors respond to a concrete thing being built. The campus isn't open yet, so it's drawn as a building site.</td></tr>
+ <tr><td data-l="Area"><b>Menus and addresses</b></td><td data-l="Today">~700 addresses, many duplicates, and a menu hidden behind a button on desktop.</td><td data-l="Redesign">Five sections in the menu (Learn, Music Therapy, In the Community, Events, About) plus Give and Register. 260 old addresses forward to their new page with a real 301 redirect.</td><td data-l="Why">Old links in emails and on Google keep working.</td></tr>
  <tr><td data-l="Area"><b>Accessibility</b></td><td data-l="Today">Most images have no description, several pages have more than one main heading, and links say "Click here".</td><td data-l="Redesign">Every meaningful image described, one main heading per page, links that say where they go, a skip link, keyboard-friendly filters, and no motion for people who turn it off.</td><td data-l="Why">CMCB serves people with disabilities through music therapy. Its site should meet the standard it claims.</td></tr>
- <tr><td data-l="Area"><b>Spanish</b></td><td data-l="Today">One registration page in mixed Spanish and English.</td><td data-l="Redesign">Spanish register and financial aid pages, linked from every page. (A machine draft: needs a fluent speaker to review.)</td><td data-l="Why">Many CMCB families speak Spanish at home.</td></tr>
+ <tr><td data-l="Area"><b>Languages</b></td><td data-l="Today">An "Español" link that always opens one registration page in mixed Spanish and English. The aid form exists in Chinese, but no page around it does.</td><td data-l="Redesign">The whole site in English, Spanish and Simplified Chinese, the two languages cmcb.org already offers. The switch keeps you on the same page; dates, prices and times are written the local way. News and staff bios stay in English and say so. (AI-translated with a glossary: a fluent speaker should review before launch.)</td><td data-l="Why">Many CMCB families speak Spanish or Chinese at home, and registration and financial aid are where language matters most.</td></tr>
  <tr><td data-l="Area"><b>Private material</b></td><td data-l="Today">Staff resource pages expose internal procedures and personal emails.</td><td data-l="Redesign">Left off the public site; no personal emails are shown.</td><td data-l="Why">Privacy and security.</td></tr>
  <tr><td data-l="Area"><b>Look and feel</b></td><td data-l="Today">A standard template: yellow blocks and big photos.</td><td data-l="Redesign">The brick rowhouse block CMCB actually sits on, at 34 Warren Avenue. Logo and yellow kept.</td><td data-l="Why">It looks like CMCB and nowhere else, while staying recognisable to current families.</td></tr>
  </tbody></table>
@@ -197,6 +197,23 @@ footer .note{color:#bdb5a6}
   <li><b>Music Therapy gets the calmest facade,</b> a quiet slate green instead of brick, because its visitors are often families looking for support.</li>
   <li><b>Forms in the demo send nothing.</b> They show what would happen on the live site. Register buttons go to CMCB's real ASAP sign-up system.</li>
   <li><b>The demo is a plain static site.</b> It costs nothing to host and is fast. If CMCB adopted the design, it could be rebuilt as a WordPress theme with the plugins listed below, keeping the same look.</li>
+ </ul>
+</div></section>
+
+<section class="band sec" id="review"><div class="wrap">
+ <h2>What the design review changed</h2>
+ <p>After the first build, the design was scored against ten usability heuristics with the impeccable design skill, using two separate reviews (one by a different AI model, so nobody marked their own work). It found 59 problems. All 59 were fixed, then the site was checked again in a browser on desktop and phone, in all three languages.</p>
+ <ul class="check">
+  <li><b>Register has three clear paths:</b> joining a class, starting private lessons (the New Student Inquiry Form), and returning families (sign in to ASAP).</li>
+  <li><b>Each class section has its own card and button,</b> with term, day, time, teacher and status, so families register for the right one. Private lessons and therapy go to "Ask for a lesson time" instead of a dead button.</li>
+  <li><b>The class finder is easier on phones:</b> filters fold under one button, the count comes first, and when nothing matches, one tap removes a single filter. "Back to your results" returns to the filtered list.</li>
+  <li><b>The day filter is honest:</b> lessons scheduled with the teacher match any day; classes whose days aren't set yet don't match.</li>
+  <li><b>Give no longer shows a fake amount picker.</b> It says plainly that the amount is chosen on CMCB's giving page.</li>
+  <li><b>The Roxbury campus is drawn as a house still being built</b> (scaffolding over the top floor) with a fundraising meter.</li>
+  <li><b>People can be searched</b> by name or instrument, and the phone directory is compact.</li>
+  <li><b>Events filters never leave an empty grid,</b> and selections stay in the web address.</li>
+  <li><b>51 of 109 news posts now have their picture</b> (up from 15), and the annual reports link to the real PDFs.</li>
+  <li><b>Buttons say where they go</b> ("See tuition and fees", not "Go in"), and the demo forms say up front that they send nothing.</li>
  </ul>
 </div></section>
 
@@ -357,7 +374,7 @@ footer .note{color:#bdb5a6}
   <li>Captions and transcripts on every video; a text alternative to every map</li>
   <li>Labelled forms, with errors in words beside the field</li>
   <li>Equalize Digital checker in the editor, axe in CI, NVDA and VoiceOver passes on the six key templates</li>
-  <li>English, Español and 中文 (human-translated) for Home, Learn, Register, Tuition, Aid, Families and Contact</li>
+  <li>English, Español and 中文 on every page, with a per-page language switch and <code>hreflang</code> links; Chinese set in Noto Sans SC with taller lines</li>
   <li>LCP under 2.0 s on 4G, under 150 KB of JS on content pages, WebP with srcset, self-hosted subset fonts, no Instagram embed</li>
  </ul>
 </div></section>
@@ -374,7 +391,7 @@ footer .note{color:#bdb5a6}
 
 <section class="band sec" id="confirm"><div class="wrap">
  <h2>Facts CMCB must confirm</h2>
- <p>These are marked on the demo with a small grey "(unknown)" until CMCB confirms them.</p>
+ <p>These are marked on the demo with a small dated source note ("per cmcb.org, Dec 2026") until CMCB confirms them.</p>
  <ul class="check" id="conf"></ul>
 </div></section>
 

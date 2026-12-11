@@ -16,8 +16,9 @@ This is a free, unofficial redesign concept for cmcb.org (Community Music Center
 | 27 empty archive pages and a buried finder | One Learn page that filters all 25 programs, with shareable links |
 | Three event systems; every event "ends Dec 31" | One events list drawn as windows: lit today, warm this week, dark when past |
 | Six overlapping staff directories | One People page with 130 profiles |
-| Numbers that disagree (2,000 / 2,500 / 4,000 students) | Each fact stored once; unconfirmed ones marked "(unknown)" |
+| Numbers that disagree (2,000 / 2,500 / 4,000 students) | Each fact stored once; unconfirmed ones carry a dated source note |
 | Two donation hubs, no form | One Give section, led by the Roxbury campus |
+| An "Español" link that always goes to one Spanish page | The whole site in English, Spanish and Simplified Chinese, with a switch that keeps you on the same page |
 | Most images without descriptions | Described images, one heading per page, skip link, reduced motion |
 
 The full reasoning, with before/after screenshots, is in the [design-decisions PDF](docs/cmcb-redesign-design-decisions.pdf).
@@ -52,8 +53,8 @@ To refresh the content from cmcb.org, run the scripts in `scripts/`. The steps a
 
 ## What's in it
 
-- 371 pages: home, a class finder, 25 programs, instrument pages, 130 people, events, 109 news posts, about/give/register/families/community/therapy pages, search, a 404 page, and two Spanish pages.
-- `dist/_redirects`: 262 redirects from old cmcb.org addresses to the new ones.
-- Facts that CMCB needs to confirm show a small "(unknown)" note.
+- About 370 pages in each of three languages (English, Español at `/es/`, 中文 at `/zh/`): home, a class finder, 25 programs, instrument pages, 130 people, events, 109 news posts, about/give/register/families/community/therapy pages, search and a 404 page. News posts and staff bios stay in English and say so.
+- `vercel.json`: 260 redirects from old cmcb.org addresses to the new ones.
+- Facts that CMCB still needs to confirm show a small dated source note ("per cmcb.org, Dec 2026").
 - Design: "Open House on Warren Avenue". The design system is in `DESIGN.md`, and the full plan is in `PLAN.md`.
 - Forms don't send anything. They show what would happen on the live site.

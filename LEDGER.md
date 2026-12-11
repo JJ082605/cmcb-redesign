@@ -29,10 +29,14 @@ Read this first if you are a fresh session. It is the single source of truth for
 - [x] DESIGN.md + .impeccable/design.json written; merged site-v1 into main (ba92632)
 - [x] Morning report given
 
+## Standing instruction (user, 2026-12-11 evening, while away)
+Loop until impeccable gives a full score: run the impeccable critique as its creator instructs → apply all suggested changes (skip only if bad or against an earlier user instruction; ask via notify-send only when it's truly their call) → full bug fix, both in code AND by walking the real site (desktop AND mobile, en/es/zh) → PR → Codex review (builder ≠ reviewer) → merge → check the Vercel deploy → next critique. Mobile gets the same treatment as desktop. Follow ~/.claude/CLAUDE.md + brain workflow. Also: regenerate docs/cmcb-redesign-design-decisions.pdf when finished.
+
 ## Open / next (for the user to decide)
 - Ask CMCB: the (unknown) facts list in PLAN.md section 12 + briefs/content-notes.md
-- [x] Hosting: user asked on 2026-12-11. Public repo github.com/JJ082605/cmcb-redesign, demo at https://jj082605.github.io/cmcb-redesign/ (Pages via Actions, on push to main + daily). Keep the unofficial banner + noindex.
-- Pages known limits: robots.txt can't apply under a subpath (noindex meta covers HTML; the PDF can be indexed). Wildcard old URLs (/calendar/*, /age/* ...) only get the 404 page, not a redirect.
+- [x] Hosting: Vercel (PR #2), https://cmcb-redesign.vercel.app; main = production, branches = previews. Real 301s incl. wildcards, X-Robots-Tag noindex on every file. GitHub Pages removed.
+- [x] Languages: English, Español (/es/), 中文 (/zh/), the two the real site offers. content/i18n/{es,zh}.json; Opus translations against briefs/translation-brief.md. News + staff bios stay English (marked). A native-speaker review is still worth doing before CMCB uses it.
+- [x] Impeccable critique 1 (score 20/40, .impeccable/critique/) — user chose: fix all 59; numbers get a dated source note; Roxbury door goes to the Roxbury page.
 - Optional: full-site finish review of uncaptured pages (/give, /register, /learn subpages); human Spanish review; remaining detector notes (dark-glow is the intended lit window)
 
 ## Log
@@ -42,3 +46,5 @@ Read this first if you are a fresh session. It is the single source of truth for
 - 2026-12-11 ~03:00: fix round done and committed; verdict pass + documenter launched.
 - 2026-12-11 ~03:40: done. 371 pages, 0 broken links, reviews passed, merged to main.
 - 2026-12-11 ~14:45: PR #1 merged: Pages deploy, EDITING.md, design-decisions PDF (docs/), redirect stubs, Boston-time date, CONTENT_DATE. Codex review: 8 of 9 fixed (P1 'hosting needs OK' moot, user asked). Live checks passed.
+- 2026-12-11 ~16:00: PR #2 merged: Vercel hosting. Codex review 5 of 5 fixed.
+- 2026-12-11 evening: i18n branch: full es/zh build (1,107 pages), critique fixes (Give without fake picker, Register paths, section cards, finder disclosure + one-tap Remove, Back to results, people search, event empty state, CJK fonts, Roxbury house redrawn as under construction), news pictures 15 → 51, report PDFs linked, validator image rule changed from "newest 24 only" to a per-file 600 KB cap + 40 MB total.

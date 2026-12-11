@@ -3,7 +3,13 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const now = new Date();
 const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const T = k => (window.CMCB_T || {})[k] || k;
+const TF = (k, o) => T(k).replace(/\{(\w+)\}/g, (_, x) => o[x]);
+const setParam = (k, v) => { const p = new URLSearchParams(location.search); if (v) p.set(k, v); else p.delete(k); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash); };
 const parse = s => { if (!s) return null; const d = new Date(s.length <= 10 ? s + 'T00:00' : s); return isNaN(d) ? null : d; };
+
+// long pages: the contents list folds away on phones so the page itself comes first
+if (matchMedia('(max-width: 860px)').matches) for (const d of $$('details.tocd')) d.open = false;
 
 // menu
 const mb = $('.menu-btn'), nav = $('#nav');
@@ -29,9 +35,9 @@ for (const w of $$('.win[data-start]')) {
   const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = bosInstant(de.length <= 10 ? de + 'T23:59' : de);
   if (!s || !e) continue;
   const st = $('.state', w); let label = ''; const dd = dayDiff(ds.slice(0, 10));
-  if (e < now && !(dd === 0 && w.classList.contains('closing'))) { w.classList.add('past'); label = 'Already happened'; }
-  else if (dd === 0 || (s <= now && e >= now)) { label = s <= now ? 'On now' : 'Today'; w.classList.add('lit'); }
-  else if (dd <= 7) { w.classList.add('warm'); label = 'This week'; }
+  if (e < now && !(dd === 0 && w.classList.contains('closing'))) { w.classList.add('past'); label = T('Already happened'); }
+  else if (dd === 0 || (s <= now && e >= now)) { label = s <= now ? T('On now') : T('Today'); w.classList.add('lit'); }
+  else if (dd <= 7) { w.classList.add('warm'); label = T('Next 7 days'); }
   if (st) st.textContent = label;
 }
 // short lists (homepage) show only the next events still to come, so the page stays right between rebuilds
@@ -55,13 +61,33 @@ if (facets && res) {
     let n = 0;
     for (const r of rows) {
       const ok = (!f.age || r.dataset.age.split(' ').includes(f.age)) && (!f.instrument || r.dataset.inst.split('|').includes(f.instrument)) &&
-        (!f.format || r.dataset.format === f.format) && (!f.day || r.dataset.day.split(' ').includes(f.day) || r.dataset.day === '') && (!f.open || r.dataset.open === '1');
+        (!f.format || r.dataset.format === f.format) && (!f.day || r.dataset.day.split(' ').includes(f.day) || r.dataset.flex === '1') && (!f.open || r.dataset.open === '1');
       r.classList.toggle('dim', !ok); if (ok) n++;
     }
-    count.textContent = n === 1 ? '1 program' : n + ' programs';
+    count.textContent = n === 1 ? T('1 program') : TF('{n} programs', { n });
     none.hidden = n > 0;
-    if (push) { const p = new URLSearchParams(); for (const [k, v] of Object.entries(f)) if (v) p.set(k, v); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '')); }
+    // one-tap recovery: drop a single filter, keep the rest
+    const uf = $('#unfilter'); if (uf) {
+      uf.textContent = '';
+      if (!n) for (const el of facets.elements) {
+        if (!el.name || !(el.type === 'checkbox' ? el.checked : el.value)) continue;
+        const label = el.type === 'checkbox' ? el.parentElement.textContent.trim() : el.selectedOptions[0].textContent;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn';
+        b.textContent = TF('Remove “{f}”', { f: label });
+        b.addEventListener('click', () => { if (el.type === 'checkbox') el.checked = false; else el.value = ''; apply(true); const first = $('#count'); if (first) first.focus(); });
+        uf.append(b);
+      }
+    }
+    const fs = $('#fsum'); if (fs) { const k = [...facets.elements].filter(el => el.name && (el.type === 'checkbox' ? el.checked : el.value)).length; fs.textContent = k ? '(' + k + ')' : ''; }
+    const qs = new URLSearchParams(); for (const [k, v] of Object.entries(f)) if (v) qs.set(k, v);
+    if (push) history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : ''));
+    try { sessionStorage.setItem('cmcb-results-' + document.documentElement.lang, location.pathname + (qs.toString() ? '?' + qs : '')); } catch (e) {}
   };
+  // on phones, filters fold away under one button so the results come first
+  const disc = $('#fdisc');
+  const mq = matchMedia('(max-width: 860px)');
+  if (disc) { disc.open = !mq.matches; mq.addEventListener('change', e => { disc.open = !e.matches; }); }
+  count.tabIndex = -1;
   facets.addEventListener('change', () => apply(true));
   facets.addEventListener('reset', () => setTimeout(() => apply(true)));
   facets.addEventListener('submit', e => e.preventDefault());
@@ -75,14 +101,46 @@ const chipFilter = (chipSel, listSel, attr, itemSel) => {
     const b = e.target.closest('button'); if (!b) return;
     $$('button', chips).forEach(x => x.setAttribute('aria-pressed', x === b));
     const v = b.dataset[attr];
-    $$(itemSel, list).forEach(i => { i.hidden = !!v && i.dataset[attr === 'c' ? 'cat' : attr === 'g' ? 'group' : 't'] !== v; });
+    let shown = 0;
+    $$(itemSel, list).forEach(i => { i.hidden = (!!v && i.dataset[attr === 'c' ? 'cat' : attr === 'g' ? 'group' : 't'] !== v) || i.classList.contains('past'); if (!i.hidden) shown++; });
+    setParam(param, v);
+    list.dispatchEvent(new CustomEvent('filtered', { detail: shown }));
   });
-  const pre = new URLSearchParams(location.search).get(attr === 'g' ? 'group' : attr === 'c' ? 'series' : 'type');
+  const param = attr === 'g' ? 'group' : attr === 'c' ? 'category' : 'type';
+  const pre = new URLSearchParams(location.search).get(param);
   if (pre) { const b = $(`button[data-${attr}="${CSS.escape(pre)}"]`, chips); if (b) b.click(); }
 };
 chipFilter('#pchips', '#plist', 'g', '.pgroup');
 chipFilter('#nchips', '#nlist', 't', '.story');
+// events: a category whose events have all moved to Recently loses its chip; an empty view says so and offers a way back
+if (ewins) {
+  const chips = $('#echips'), enone = $('#enone');
+  if (chips) for (const b of $$('button[data-c]', chips)) if (b.dataset.c && !$$('.win', ewins).some(w => w.dataset.cat === b.dataset.c && !w.classList.contains('past'))) b.parentElement.remove();
+  ewins.addEventListener('filtered', e => { if (enone) enone.hidden = e.detail > 0; });
+  if (enone) enone.hidden = $$('.win', ewins).some(w => !w.classList.contains('past'));
+  const all = $('#eall'); if (all && chips) all.addEventListener('click', () => { const b = $('button[data-c=""]', chips); if (b) { b.click(); b.focus(); } });
+}
 chipFilter('#echips', '#ewins', 'c', '.win');
+
+// people: find by name or instrument, inside the chosen group
+const pq = $('#pq'), plist = $('#plist');
+if (pq && plist) {
+  const run = () => {
+    const v = pq.value.trim().toLowerCase(); let n = 0;
+    for (const li of $$('.person', plist)) { li.hidden = !!v && !li.dataset.q.includes(v); if (!li.hidden && !li.closest('.pgroup').hidden) n++; }
+    for (const g of $$('.pgroup', plist)) g.classList.toggle('nomatch', !$$('.person', g).some(li => !li.hidden));
+    $('#pcount').textContent = v ? (n === 1 ? T('1 result') : TF('{n} results', { n })) : '';
+    $('#pnone').hidden = !v || n > 0;
+  };
+  pq.addEventListener('input', () => { run(); setParam('q', pq.value.trim()); });
+  plist.addEventListener('filtered', run);
+  pq.value = new URLSearchParams(location.search).get('q') || ''; run();
+}
+
+// class pages: "Back to all classes" returns to the filtered list the visitor came from
+for (const a of $$('a[data-back-results]')) {
+  try { const u = sessionStorage.getItem('cmcb-results-' + document.documentElement.lang); if (u && u.includes('?')) { a.href = u; a.textContent = T('Back to your results'); } } catch (e) {}
+}
 
 // search
 const sf = $('#sform');
@@ -91,8 +149,10 @@ if (sf && window.CMCB_INDEX) {
   const run = () => {
     const t = inp.value.trim().toLowerCase(); out.textContent = '';
     if (!t) { sc.textContent = ''; return; }
-    const hits = window.CMCB_INDEX.filter(i => i.t.toLowerCase().includes(t)).slice(0, 60);
-    sc.textContent = hits.length ? hits.length + ' results' : 'No results. Try a shorter word, or call 617-482-7494.';
+    const words = t.split(/\s+/);
+    const score = i => { const tt = i.t.toLowerCase(), all = tt + ' ' + (i.s || ''); if (!words.every(w => all.includes(w))) return 0; return tt.includes(t) ? 3 : words.every(w => tt.includes(w)) ? 2 : 1; };
+    const hits = window.CMCB_INDEX.map(i => [score(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]).slice(0, 60);
+    sc.textContent = hits.length === 1 ? T('1 result') : hits.length ? TF('{n} results', { n: hits.length }) : T('No results. Try a shorter word, or call 617-482-7494.');
     for (const h of hits) { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; a.textContent = h.t; h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); out.append(li); }
   };
   inp.value = new URLSearchParams(location.search).get('q') || ''; run();
@@ -104,14 +164,13 @@ if (sf && window.CMCB_INDEX) {
 for (const f of $$('form[data-demo]')) {
   f.addEventListener('submit', e => {
     e.preventDefault();
-    if (f.dataset.demo === 'newsletter') { const i = $('input', f), s = $('[role=status]', f); s.classList.remove('sr'); s.style.flexBasis = '100%'; s.textContent = i.value.includes('@') ? 'Thanks. (This concept site doesn’t store emails.)' : 'Please enter an email address with an @.'; return; }
     if (f.dataset.demo !== 'form') return;
     let bad = null;
     for (const el of $$('input,select,textarea', f)) {
       const err = el.parentElement.querySelector('.err'); if (!err) continue;
       let msg = '';
-      if (el.required && !el.value.trim()) msg = 'Please fill this in.';
-      else if (el.type === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value)) msg = 'That email doesn’t look complete. Check for an @ and a dot.';
+      if (el.required && !el.value.trim()) msg = T('Please fill this in.');
+      else if (el.type === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value)) msg = T('That email doesn’t look complete. Check for an @ and a dot.');
       err.textContent = msg; err.hidden = !msg; el.setAttribute('aria-invalid', !!msg);
       if (msg && !bad) bad = el;
     }
