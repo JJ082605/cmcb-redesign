@@ -33,6 +33,8 @@ You don't need to edit HTML. Every event, class, price, person and news post is 
 }
 ```
 
+Some prices also appear as text in `content/pages.json`, for example the private lessons overview and the tuition page (`"/register/tuition/"`). Search that file for the old amount (for example `$61`) and change every copy.
+
 **Add an event.** In `content/events.json`, copy an existing event inside `"events": [ … ]`, paste it after it (with a comma between the two), and change the details:
 
 ```json
@@ -59,7 +61,7 @@ You don't need to edit HTML. Every event, class, price, person and news post is 
 - `series` must match a `"slug"` in the `"series"` list at the top of the file, or be `""`.
 - The site works out by itself whether an event is today (lit window), this week or past.
 
-**Cancel or remove an event.** Delete its `{ … }` block, along with the comma before it.
+**Cancel or remove an event.** Delete its `{ … }` block and one comma next to it: the comma before it, or the comma after it if it's the first event in the list. If you get this wrong, the Actions tab shows a red X and the live site stays as it was.
 
 **Mark a fact as not confirmed.** Write the value like this and a small grey "(unknown)" appears next to it:
 
@@ -85,7 +87,7 @@ Then open http://localhost:8000. You only need Python 3, nothing else. Commit an
 
 ## Pulling fresh content from cmcb.org
 
-The scripts in `scripts/` copy the current events, news, classes and people from the live cmcb.org. They overwrite the files in `content/`, so commit any manual edits first. The order is in `briefs/content-notes.md`.
+The scripts in `scripts/` copy the current events, news, classes and people from the live cmcb.org. They overwrite the files in `content/`, so commit any manual edits first. The order is in `briefs/content-notes.md`. Afterwards, set `CONTENT_DATE` near the top of `build.py` to that day. It's the "Facts are from cmcb.org as of" date in the banner.
 
 ## If CMCB adopted this for real
 

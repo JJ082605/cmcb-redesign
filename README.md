@@ -37,7 +37,7 @@ Then go to http://localhost:8000.
 
 ## Publishing
 
-Every push to `main` rebuilds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). It also rebuilds once a day so the event list stays current. The demo has a `noindex` tag and a `robots.txt` so search engines don't list it next to the real cmcb.org.
+Every push to `main` rebuilds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). It also rebuilds once a day so the event list stays current. Every page has a `noindex` tag so search engines don't list it next to the real cmcb.org. GitHub Pages ignores `_redirects`, so the build also writes a small forwarding page at each old cmcb.org address.
 
 The design-decisions PDF is generated from `docs/design-decisions.html` by printing it to PDF in Chrome (Letter size).
 
