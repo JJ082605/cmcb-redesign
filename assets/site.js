@@ -162,20 +162,26 @@ if (sf && window.CMCB_INDEX) {
 
 // demo forms: validate in words, confirm inline, send nothing
 for (const f of $$('form[data-demo]')) {
+  const ok = $('.success', f), sum = $('.form-errs', f);
+  const reset = () => { if (ok) ok.hidden = true; };
+  f.addEventListener('input', reset);
   f.addEventListener('submit', e => {
     e.preventDefault();
     if (f.dataset.demo !== 'form') return;
-    let bad = null;
+    reset();
+    let bad = null, n = 0;
     for (const el of $$('input,select,textarea', f)) {
       const err = el.parentElement.querySelector('.err'); if (!err) continue;
       let msg = '';
       if (el.required && !el.value.trim()) msg = T('Please fill this in.');
       else if (el.type === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value)) msg = T('That email doesn’t look complete. Check for an @ and a dot.');
-      err.textContent = msg; err.hidden = !msg; el.setAttribute('aria-invalid', !!msg);
+      err.textContent = msg; err.hidden = !msg;
+      if (msg) { el.setAttribute('aria-invalid', 'true'); n++; } else el.removeAttribute('aria-invalid');
       if (msg && !bad) bad = el;
     }
+    if (sum) { sum.textContent = n ? (n === 1 ? T('1 answer needs fixing. The message under it says how.') : TF('{n} answers need fixing. The message under each says how.', { n })) : ''; sum.hidden = !n; }
     if (bad) { bad.focus(); return; }
-    $('.success', f).hidden = false;
+    if (ok) { const h = ok.innerHTML; ok.innerHTML = ''; ok.hidden = false; setTimeout(() => { ok.innerHTML = h; }, 50); }
   });
 }
 }
