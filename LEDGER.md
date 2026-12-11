@@ -31,7 +31,8 @@ Read this first if you are a fresh session. It is the single source of truth for
 
 ## Open / next (for the user to decide)
 - Ask CMCB: the (unknown) facts list in PLAN.md section 12 + briefs/content-notes.md
-- Hosting (never without the user's OK; it uses CMCB's brand)
+- [x] Hosting: user asked on 2026-12-11. Public repo github.com/JJ082605/cmcb-redesign, demo at https://jj082605.github.io/cmcb-redesign/ (Pages via Actions, on push to main + daily). Keep the unofficial banner + noindex.
+- Pages known limits: robots.txt can't apply under a subpath (noindex meta covers HTML; the PDF can be indexed). Wildcard old URLs (/calendar/*, /age/* ...) only get the 404 page, not a redirect.
 - Optional: full-site finish review of uncaptured pages (/give, /register, /learn subpages); human Spanish review; remaining detector notes (dark-glow is the intended lit window)
 
 ## Log
@@ -40,3 +41,4 @@ Read this first if you are a fresh session. It is the single source of truth for
 - 2026-12-11 ~02:15: all content in, reviews launched.
 - 2026-12-11 ~03:00: fix round done and committed; verdict pass + documenter launched.
 - 2026-12-11 ~03:40: done. 371 pages, 0 broken links, reviews passed, merged to main.
+- 2026-12-11 ~14:45: PR #1 merged: Pages deploy, EDITING.md, design-decisions PDF (docs/), redirect stubs, Boston-time date, CONTENT_DATE. Codex review: 8 of 9 fixed (P1 'hosting needs OK' moot, user asked). Live checks passed.
