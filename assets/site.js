@@ -15,11 +15,11 @@ if (cl) { $('#closing-text').textContent = cl.t; $('#closing').hidden = false; }
 
 // windows lit tonight: lit = on now or today, warm = within 7 days, past = over
 for (const w of $$('.win[data-start]')) {
-  const s = parse(w.dataset.start), e = parse(w.dataset.end) || s; if (!s) continue;
+  const s = parse(w.dataset.start); let e = parse(w.dataset.end) || new Date(s); if (!s) continue; if ((w.dataset.end || w.dataset.start).length <= 10) e.setHours(23, 59);
   const st = $('.state', w); let label = '';
   const sd = new Date(s.getFullYear(), s.getMonth(), s.getDate());
   if (e < now && !(sd.getTime() === day0.getTime() && w.classList.contains('closing'))) { w.classList.add('past'); label = 'Already happened'; }
-  else if (sd.getTime() === day0.getTime() || (s <= now && e >= now)) { w.classList.add('lit'); label = s <= now ? 'On now' : 'Today'; }
+  else if (sd.getTime() === day0.getTime() || (s <= now && e >= now)) { label = s <= now ? 'On now' : 'Today'; w.classList.add('warm'); requestAnimationFrame(() => setTimeout(() => { w.classList.remove('warm'); w.classList.add('lit'); }, 450)); }
   else if (sd - day0 <= 7 * 864e5) { w.classList.add('warm'); label = 'This week'; }
   if (st) st.textContent = label;
 }
@@ -34,7 +34,7 @@ if (facets && res) {
     const f = Object.fromEntries(new FormData(facets));
     let n = 0;
     for (const r of rows) {
-      const ok = (!f.age || r.dataset.age.split(' ').includes(f.age)) && (!f.instrument || r.dataset.inst.split(' ').includes(f.instrument)) &&
+      const ok = (!f.age || r.dataset.age.split(' ').includes(f.age)) && (!f.instrument || r.dataset.inst.split('|').includes(f.instrument)) &&
         (!f.format || r.dataset.format === f.format) && (!f.day || r.dataset.day.split(' ').includes(f.day) || r.dataset.day === '') && (!f.open || r.dataset.open === '1');
       r.classList.toggle('dim', !ok); if (ok) n++;
     }
@@ -60,7 +60,7 @@ const chipFilter = (chipSel, listSel, attr, itemSel) => {
   const pre = new URLSearchParams(location.search).get(attr === 'g' ? 'group' : attr === 'c' ? 'series' : 'type');
   if (pre) { const b = $(`button[data-${attr}="${CSS.escape(pre)}"]`, chips); if (b) b.click(); }
 };
-chipFilter('#pchips', '#plist', 'g', '.person');
+chipFilter('#pchips', '#plist', 'g', '.pgroup');
 chipFilter('#nchips', '#nlist', 't', '.story');
 chipFilter('#echips', '#ewins', 'c', '.win');
 

@@ -37,8 +37,24 @@ PROGRAMS = unwrap(load("programs.json", []))
 PEOPLE = unwrap(load("people.json", []))
 EVENTS = unwrap(load("events.json", {"series": [], "events": []}))
 NEWS = unwrap(load("news.json", []))
+FIX_TITLES = {"COMMUNITY MUSIC CENTER OF BOSTON ANNOUNCES NEW CHIEF EXECUTIVE OFFICER DR. IAN SAUNDERS": "Community Music Center of Boston announces new CEO Dr. Ian Saunders",
+              "SAME MISSION. EXPANDED LOCATION.": "Same mission, expanded location"}
+for _n in NEWS:
+    _n["title"] = FIX_TITLES.get(_n.get("title", ""), _n.get("title", ""))
+    _x = re.sub(r"\s+([.,;:])", r"\1", (_n.get("excerpt") or "").strip())
+    _x = re.sub(r"(\.{2,}|…)+$", "…", _x)
+    if _x and not _x.endswith((".", "!", "?", "”", '"', "…")):
+        _cut = max(_x.rfind(". "), _x.rfind("? "), _x.rfind("! "))
+        _x = _x[:_cut + 1] if _cut > 60 else _x.rstrip(" .,;:…") + "…"
+    _n["excerpt"] = _x
+    if _n.get("type") == "press":
+        _n["image"] = ""
 PAGES = load("pages.json", {})
 VIDEOS = load("videos.json", [])
+SCAFFOLD = ('<svg class="scaf" viewBox="0 0 200 520" preserveAspectRatio="none" aria-hidden="true">'
+            '<g stroke="#1b1a17" stroke-width="5" stroke-linecap="square"><path d="M14 0V520M100 0V520M186 0V520"/>'
+            '<path d="M8 70H192M8 190H192M8 310H192M8 430H192" stroke-width="4"/><path d="M14 190L100 310M100 70L186 190" stroke-width="3"/></g>'
+            '<g fill="#b98c4a" stroke="#1b1a17" stroke-width="2"><rect x="4" y="60" width="192" height="12"/><rect x="4" y="300" width="192" height="12"/></g></svg>')
 SITE = {
     "phone": "617-482-7494", "address": "34 Warren Avenue, Boston, MA 02116",
     "mail": "P.O. Box 171737, Boston, MA 02117",
@@ -71,7 +87,7 @@ def rel(target, cur):
         t += "/"
     if t.endswith("/") or t == "":
         t += "index.html"
-    return (pre + t + q + frag) or "./"
+    return E((pre + t + q + frag) or "./")
 
 ALLOWED = {"p", "h2", "h3", "ul", "ol", "li", "a", "strong", "em", "blockquote", "table", "thead",
            "tbody", "tr", "th", "td", "br", "span"}
@@ -84,11 +100,17 @@ class Clean(HTMLParser):
         if t not in ALLOWED: return
         d = dict(a)
         if t == "a":
-            href = d.get("href") or "#"
-            if href.startswith("https://cmcb.org/") or href.startswith("/"):
-                href = rel(href.replace("https://cmcb.org", ""), self.cur)
+            href = (d.get("href") or "#").strip()
+            for pre in ("https://cmcb.org", "http://cmcb.org", "https://www.cmcb.org", "http://www.cmcb.org"):
+                if href.startswith(pre + "/"): href = href[len(pre):]
+            if href.startswith("/"):
+                href = internal(href, self.cur)
+            elif not href.startswith(("http://", "https://", "mailto:", "tel:", "#")):
+                href = "#"
+            else:
+                href = E(href)
             ext = href.startswith("http")
-            self.out.append(f'<a href="{E(href)}"' + (' rel="noopener"' if ext else "") + ">")
+            self.out.append(f'<a href="{href}"' + (' rel="noopener"' if ext else "") + ">")
         elif t == "span" and "data-unknown" in d:
             self.out.append(UNK); self._void = True
         elif t == "span":
@@ -103,6 +125,19 @@ class Clean(HTMLParser):
         self.out.append("</table></div>" if t == "table" else f"</{t}>")
     def handle_data(self, d):
         if not self.skip: self.out.append(E(d, quote=False))
+
+REDIRS = {}
+KNOWN = set()
+
+def internal(path, cur):
+    """An old or new cmcb.org path -> a working link: new page if we build it, else the live site."""
+    p = path.split("#")[0].split("?")[0]
+    if re.search(r"\.[a-z0-9]{2,4}$", p, re.I) or p.startswith("/wp-"):
+        return E("https://cmcb.org" + path)
+    key = "/" + p.strip("/") + "/" if p.strip("/") else "/"
+    if key in KNOWN: return rel(key, cur)
+    if key.rstrip("/") in REDIRS: return rel(REDIRS[key.rstrip("/")], cur)
+    return E("https://cmcb.org" + path)
 
 def clean(h, cur):
     if not h: return ""
@@ -139,12 +174,15 @@ def pill(s):
     return f'<span class="pill {E(s)}">{STATUS.get(s, s)}</span>'
 
 # ---------- layout ----------
+def js(o):
+    return json.dumps(o).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
 def closings_json():
     out = []
     for e in EVENTS.get("events", []):
         if e.get("category") == "closing":
             out.append({"t": e.get("title", ""), "s": e.get("start", ""), "e": e.get("end", "")})
-    return json.dumps(out)
+    return js(out)
 
 def layout(cur, title, body, desc="", section=None, lang="en"):
     r = lambda t: rel(t, cur)
@@ -239,7 +277,7 @@ def program_row(p, cur):
     pr = p.get("price") or {}
     d = ", ".join(days(p)) or ("Scheduled with your teacher" if p.get("format") in ("private", "semi-private") else "Days to be announced")
     ghost = " ghost" if st in ("waitlist", "closed") else ""
-    data = f'data-age="{" ".join(age_keys(p))}" data-inst="{E(" ".join(i.lower() for i in p.get("instruments") or []))}" data-format="{E(p.get("format",""))}" data-day="{E(" ".join(x.lower() for x in days(p)))}" data-open="{1 if st in ("open","few") else 0}"'
+    data = f'data-age="{" ".join(age_keys(p))}" data-inst="{E("|".join(i.lower() for i in p.get("instruments") or []))}" data-format="{E(p.get("format",""))}" data-day="{E(" ".join(x.lower() for x in days(p)))}" data-open="{1 if st in ("open","few") else 0}"'
     return (f'<li class="row{ghost}" {data}><h3><a href="{rel("/learn/" + p["slug"] + "/", cur)}">{E(p["title"])}</a></h3>'
             f'<p class="meta">{E(a)} · {E(FORMATS.get(p.get("format",""), ""))} · {E(d)} · {E(p.get("location",""))}</p>'
             f'<div class="price"><b>{E(pr.get("amount",""))}</b><span class="note">{E(pr.get("unit",""))}</span><br>{pill(st)}</div></li>')
@@ -260,21 +298,23 @@ def page_home():
          [("Ages", "All ages"), ("First visit", "Free assessment"), ("Cost", "Reduced rates on request")],
          "/music-therapy/", "Start here"),
         ("In schools &amp; neighborhoods", "Music in Boston Public Schools, charter and parochial schools, and community centers.",
-         [("Partner sites", "30+" + UNK), ("Each week", "2,000+ people" + UNK), ("Where", "Across Boston")],
+         [("Schools and sites", "30+" + UNK), ("When", "In school, after school, summer"), ("Where", "Across Boston")],
          "/community/", "Partner with us"),
         ("Youth employment", "Paid jobs for teens: teaching assistants, event crew and more, with mentoring and college and career prep.",
          [("Who", "Teens"), ("Pay", "$18.20 an hour" + UNK), ("Includes", "Training, mentoring")],
          "/youth-employment/", "Apply"),
     ]
     hh = ""
-    for t, d, rows, u, cta in houses:
-        hh += (f'<article class="house"><div class="in"><h2>{t}</h2><p>{d}</p>'
+    for i, (t, d, rows, u, cta) in enumerate(houses):
+        no = '<span class="no" aria-hidden="true">34</span>' if i == 0 else ""
+        hh += (f'<article class="house h{i}"><div class="cap"></div><div class="dentil"></div><div class="in"><h2>{t}</h2><p>{d}</p>'
                f'<dl class="plaque">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows) + "</dl>"
-               f'<a class="door" href="{r(u)}">{cta}</a></div><div class="step"></div></article>')
-    hh += (f'<article class="house scaffold"><div class="in"><h2>Roxbury campus</h2><p>A second CMCB home is coming to Nubian Square.</p>'
-           f'<dl class="plaque"><div><dt>Opens</dt><dd>2027{UNK}</dd></div><div><dt>Campaign</dt><dd>Valuing All Voices</dd></div></dl>'
-           f'<a class="door dark" href="{r("/about/roxbury/")}">See the plans</a></div><div class="step"></div></article>')
-    upcoming = sorted([e for e in EVENTS.get("events", []) if e.get("end", e.get("start", ""))[:10] >= TODAY.isoformat()], key=lambda e: e.get("start", ""))[:6]
+               f'{no}<a class="door" href="{r(u)}">{cta}</a></div><div class="step"></div></article>')
+    hh += (f'<article class="house scaffold">{SCAFFOLD}<div class="in"><div class="sign"><h2>Roxbury campus</h2><p>A second CMCB home is going up in Nubian Square. <a href="{r("/about/roxbury/")}">See the plans</a>.</p>'
+           f'<dl class="plaque"><div><dt>Opens</dt><dd>2027{UNK}</dd></div><div><dt>Goal</dt><dd>$20 million{UNK}</dd></div><div><dt>Raised</dt><dd>$17 million+{UNK}</dd></div></dl>'
+           f'<p><a href="{r("/give/volunteer/")}">Or volunteer</a></p></div>'
+           f'<a class="door" href="{r("/give/")}">Give to Roxbury</a></div><div class="step"></div></article>')
+    upcoming = sorted([e for e in EVENTS.get("events", []) if (e.get("end") or e.get("start") or "")[:10] >= TODAY.isoformat()], key=lambda e: e.get("start", ""))[:6]
     wins = "".join(event_window(e, cur) for e in upcoming) or '<li class="empty">No events are listed yet. See the <a href="' + r("/events/") + '">full calendar</a>.</li>'
     stories = NEWS[:5]
     st = "".join(story_card(n, cur, lead=(i == 0)) for i, n in enumerate(stories))
@@ -291,7 +331,7 @@ def page_home():
 <p class="hint">Not sure where to start? Call Student Services at {SITE['phone']} ext 54, or <a href="{r('/register/financial-aid/')}">read about financial aid</a>.</p>
 </form></div>
 </div></section>
-<section class="block" aria-label="Ways into CMCB"><div class="wrap"><div class="houses">{hh}</div></div></section>
+<section class="block" aria-label="Ways into CMCB"><div class="wrap"><div class="houses">{hh}</div></div><div class="sidewalk" aria-hidden="true"></div></section>
 <section class="band iron"><div class="wrap">
 <div class="split" style="align-items:end"><div><h2 style="margin-top:0;color:#fff">This week at CMCB</h2><p>Lit windows are happening today. Recitals and concerts are free unless noted.</p></div>
 <p style="text-align:right"><a class="door" href="{r('/events/')}">Full calendar</a></p></div>
@@ -300,25 +340,24 @@ def page_home():
 <section class="band"><div class="wrap split">
 <div><h2 style="margin-top:0">An ecosystem, not a single class</h2>
 <p>A student who walks into CMCB can stay for life: early childhood classes, then lessons and ensembles, then Pathways for serious teens, a paid job in our Youth Employment Program, and adult bands later on. We are the largest outside provider of arts education to Boston Public Schools.</p>
-<dl class="stats"><div class="stat"><dd>1910</dd><dt>Founded</dt></div><div class="stat"><dd>2,500{UNK}</dd><dt>Students each week</dt></div><div class="stat"><dd>30+{UNK}</dd><dt>Partner sites in Boston</dt></div></dl></div>
+<dl class="plaque wide"><div><dt>Founded</dt><dd>1910</dd></div><div><dt>Students each week</dt><dd>2,500{UNK}</dd></div><div><dt>Schools and sites across Boston</dt><dd>30+{UNK}</dd></div><div><dt>Accredited by</dt><dd>NASM and ACCPAS</dd></div></dl></div>
 <figure class="quote"><div><blockquote>“CMCB’s focus on the joy of music and not necessarily where one ends up with music is really important. Anyone can come here and enjoy music. I think so many music schools eliminate people and CMCB brings together.”</blockquote>
 <figcaption><b>Catherine Infantino</b>, CMCB parent</figcaption></div></figure>
 </div></section>
-<section class="band stone"><div class="wrap">
+<section class="band ruled"><div class="wrap">
 <div class="split" style="align-items:end"><h2 style="margin-top:0">News</h2><p style="text-align:right"><a class="btn" href="{r('/news/')}">All news</a></p></div>
 <div class="stories">{st}</div></div></section>
-<section class="band yellow"><div class="wrap split" style="align-items:center">
-<div><h2 style="margin-top:0">Every student deserves a seat</h2><p>Tuition doesn't cover the cost of teaching. Gifts pay for financial aid, school partnerships and the new Roxbury campus.</p></div>
-<p><a class="door dark" href="{r('/give/')}">Give now</a> <a class="btn ghost" href="{r('/give/volunteer/')}">Volunteer</a></p>
-</div></section>"""
+"""
     write(cur, layout(cur, "Music lessons, classes and therapy in Boston", body))
 
 def story_card(n, cur, lead=False):
     img = f'<img src="{rel(n["image"], cur)}" alt="{E(n.get("image_alt",""))}" loading="lazy">' if n.get("image") else ""
     t = {"story": "Story", "announcement": "Announcement", "press": "In the press"}.get(n.get("type"), "Story")
-    out = f' · {E(n["outlet"])}' if n.get("outlet") else ""
-    return (f'<article class="story{" lead" if lead else ""}">{img}<p class="meta"><span class="type">{t}</span><time datetime="{E(n.get("date",""))}">{fdate(n.get("date",""))}</time>{out}</p>'
-            f'<h3><a href="{rel("/news/" + n["slug"] + "/", cur)}">{E(n["title"])}</a></h3><p>{E(n.get("excerpt",""))}</p></article>')
+    bits = [f'<span class="type">{t}</span>']
+    if n.get("date"): bits.append(f'<time datetime="{E(n["date"])}">{fdate(n["date"])}</time>')
+    if n.get("outlet"): bits.append(E(n["outlet"]))
+    return (f'<article class="story{" lead" if lead else ""}{"" if img else " noimg"}">{img}'
+            f'<h3><a href="{rel("/news/" + n["slug"] + "/", cur)}">{E(n["title"])}</a></h3><p class="meta">{"".join(f"<span>{x}</span>" for x in bits)}</p><p>{E(n.get("excerpt",""))}</p></article>')
 
 def event_window(e, cur):
     s = e.get("start", ""); en = e.get("end", "") or s
@@ -431,7 +470,12 @@ def page_people():
     chips = '<ul class="chips" id="pchips"><li><button type="button" aria-pressed="true" data-g="">Everyone</button></li>' + "".join(f'<li><button type="button" aria-pressed="false" data-g="{k}">{n}</button></li>' for k, n in groups if any(p.get("group") == k for p in PEOPLE)) + "</ul>"
     cards = "".join(person_card(x, cur) for x in sorted(PEOPLE, key=lambda x: ([g for g, _ in groups].index(x.get("group", "staff")) if x.get("group") in [g for g, _ in groups] else 9, x["name"].split()[-1])))
     body = facade(cur, "Our people", "Teachers, therapists, staff and the board who keep CMCB running.", [("Home", "/"), ("About", "/about/")])
-    body += f'<div class="wrap band"><h2 class="sr">Directory</h2>{chips}<ul class="people" id="plist">{cards}</ul></div>'
+    secs = ""
+    for k, n in groups:
+        mine = [x for x in PEOPLE if x.get("group") == k]
+        if mine:
+            secs += f'<section class="pgroup" data-group="{k}"><h2>{n}</h2><ul class="people">' + "".join(person_card(x, cur) for x in sorted(mine, key=lambda x: x["name"].split()[-1])) + "</ul></section>"
+    body += f'<div class="wrap band">{chips}<div id="plist">{secs}</div></div>'
     write(cur, layout(cur, "Our people", body, section="/about/"))
     for x in PEOPLE:
         c2 = f"/about/people/{x['slug']}/"
@@ -453,7 +497,7 @@ def page_events():
     past = [e for e in evs if e not in up][-12:]
     series = EVENTS.get("series", [])
     chips = '<ul class="chips" id="echips"><li><button type="button" aria-pressed="true" data-c="">All</button></li>' + "".join(f'<li><button type="button" aria-pressed="false" data-c="{c}">{n}</button></li>' for c, n in [("concert", "Concerts"), ("recital", "Recitals"), ("community-conversation", "Talks"), ("special", "Special events"), ("closing", "Closings")] if any(e.get("category") == c for e in up)) + "</ul>"
-    def wl(lst): return "".join(event_window(e, cur).replace('<li class="win', f'<li data-cat="{E(e.get("category",""))}" class="win', 1) for e in lst)
+    def wl(lst, here=cur): return "".join(event_window(e, here).replace('<li class="win', f'<li data-cat="{E(e.get("category",""))}" class="win', 1) for e in lst)
     sl = "".join(f'<li><a href="{rel("/events/series/" + s["slug"] + "/", cur)}">{E(s["title"])}</a></li>' for s in series)
     body = facade(cur, "Events", "Recitals, concerts, talks and school closings. Lit windows are today; warm ones are this week.", [("Home", "/")])
     body += f'<section class="band iron"><div class="wrap"><h2 class="sr">Upcoming events</h2>{chips}<ul class="windows" id="ewins">{wl(up) or "<li>No upcoming events are listed.</li>"}</ul></div></section>'
@@ -481,7 +525,7 @@ def page_events():
         c3 = f"/events/series/{s['slug']}/"
         mine = [e for e in evs if e.get("series") == s["slug"]]
         body3 = facade(c3, s["title"], E(s.get("summary", "")), [("Home", "/"), ("Events", "/events/")])
-        body3 += f'<section class="band iron"><div class="wrap"><ul class="windows">{wl(mine) or "<li>No dates are listed right now.</li>"}</ul></div></section>'
+        body3 += f'<section class="band iron"><div class="wrap"><ul class="windows">{wl(mine, c3) or "<li>No dates are listed right now.</li>"}</ul></div></section>'
         write(c3, layout(c3, s["title"], body3, section="/events/"))
 
 def page_news():
@@ -510,7 +554,8 @@ def crumbs_for(path):
     acc = "/"
     for p in parts[:-1]:
         acc += p + "/"
-        out.append((PAGES.get(acc, {}).get("title") or p.replace("-", " ").capitalize(), acc))
+        if acc in PAGES or acc in ("/learn/", "/events/", "/news/", "/about/people/"):
+            out.append((PAGES.get(acc, {}).get("title") or p.replace("-", " ").capitalize(), acc))
     return out
 
 FORM_PAGES = {
@@ -607,7 +652,7 @@ def page_search():
     for it in idx: it["u"] = rel(it["u"], cur)
     (DIST / "search").mkdir(parents=True, exist_ok=True)
     body = facade(cur, "Search", "Classes, people, events, news and pages.", [("Home", "/")])
-    body += f'<div class="wrap band"><form class="form" role="search" id="sform"><div class="field"><label for="q">Search the site</label><input id="q" name="q" type="search" autocomplete="off"></div></form><p class="count" id="scount" aria-live="polite"></p><ul class="results" id="sres"></ul></div><script>window.CMCB_INDEX={json.dumps(idx)};</script>'
+    body += f'<div class="wrap band"><form class="form" role="search" id="sform"><div class="field"><label for="q">Search the site</label><input id="q" name="q" type="search" autocomplete="off"></div></form><p class="count" id="scount" aria-live="polite"></p><ul class="results" id="sres"></ul></div><script>window.CMCB_INDEX={js(idx)};</script>'
     write(cur, layout(cur, "Search", body))
 
 def page_404():
@@ -618,8 +663,7 @@ def page_404():
     write(cur, doc)
     (DIST / "404.html").write_text(doc.replace('href="../', 'href="').replace('src="../', 'src="'), encoding="utf-8")
 
-def redirects():
-    lines = ["# Old cmcb.org URL -> new URL (301 unless noted). Netlify/Cloudflare _redirects format."]
+def redirect_pairs():
     m = [("/programs", "/learn/"), ("/classes-and-ensembles", "/learn/group-classes/"), ("/community-music-school", "/learn/"),
          ("/student-pathways", "/learn/pathways/"), ("/tuition-fees", "/register/tuition/"), ("/financial-aid", "/register/financial-aid/"),
          ("/how-to-register", "/register/"), ("/how-to-register/instrucciones-para-registrarse", "/es/register/"), ("/student-resources", "/families/resources/"),
@@ -652,12 +696,21 @@ def redirects():
     for name in instruments():
         s = re.sub(r"[^a-z0-9]+", "-", name).strip("-")
         m.append(("/instrument/" + s, "/learn/instruments/" + s + "/"))
+    return m
+
+def redirects():
+    lines = ["# Old cmcb.org URL -> new URL (301 unless noted). Netlify/Cloudflare _redirects format."]
+    m = redirect_pairs()
     lines += [f"{a}{'' if a.endswith('*') else '/'}  {b}  301" for a, b in m]
     lines += ["/employee-resources/*  /404.html  410", "/12574-2/  /404.html  410", "/john-kleshinski-luncheon-2021/  /404.html  410"]
     (DIST / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return len(m)
 
 def main():
+    KNOWN.update(["/", "/learn/", "/events/", "/news/", "/about/people/", "/search/"], PAGES.keys(),
+                 ["/learn/" + p["slug"] + "/" for p in PROGRAMS], ["/news/" + n["slug"] + "/" for n in NEWS],
+                 ["/events/" + e["slug"] + "/" for e in EVENTS.get("events", [])], ["/about/people/" + x["slug"] + "/" for x in PEOPLE])
+    REDIRS.update({a.rstrip("/"): b for a, b in redirect_pairs() if "*" not in a})
     if DIST.exists(): shutil.rmtree(DIST)
     DIST.mkdir()
     shutil.copytree(ROOT / "assets", DIST / "assets")

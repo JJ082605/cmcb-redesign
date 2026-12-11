@@ -20,3 +20,8 @@ FIRST VIEWPORT: yellow sky band across the top third with the headline "Music fo
 FORM: Open House on Warren Avenue, position 7 of 7 on my grounded list (assigned by the roll), seed:8474cdc4afaf9f9c. Raises: fixed result slots with ghost Waitlist rows (seven-segment); every filter state is a URL (HyperCard); identical plaque fact band on every record (brine calendar); 8px course module (pastel border); glow only means now (bioluminescent).
 
 SIGNATURE: Windows lit tonight: events render as windows: lit (today/on now), warm (this week), dark (past); always with the written date.
+
+Notes after finish review 1 (2026-12-11):
+- Seed provenance: the roll printed, verbatim, "SEED REFERENCE: seed:8474cdc4afaf9f9c" (concept-seed run from the session scratchpad, key a0ab1d4ec44434d332623872d24ed865; the choice was logged with --kind assigned). --check-seed fails here only because that run's record lives in the scratchpad's .impeccable, not this repo.
+- Adaptation: the header Register door is iron with yellow text, because a yellow door disappears on the yellow masthead. Everywhere else, the primary door is yellow.
+- Giving goes through the Roxbury house on the home page; there's no donate band.

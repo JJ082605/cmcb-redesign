@@ -15,7 +15,9 @@ class _C(HTMLParser):
             self.out.append('<p>'); self.implicit = True; return True
         return True
     def handle_starttag(self, tag, attrs):
-        if tag in DROP: self.skip += 1; return
+        if tag in DROP:
+            if tag != 'input': self.skip += 1
+            return
         if self.skip: return
         if tag == 'br':
             if self.stack and self.stack[-1] == 'p' or self.implicit:
