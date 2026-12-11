@@ -320,3 +320,5 @@ table.data td.r{text-align:right;white-space:nowrap}
 ::-webkit-scrollbar-thumb{background:#bfb5a3;border-radius:8px}
 html{scrollbar-color:#bfb5a3 transparent}
 @media print{.masthead,.utility,.foot,.facets,.toc{display:none}body{font-size:12pt}}
+.band.iron .chips [aria-pressed=true]{background:var(--yellow);color:var(--iron);border-color:var(--yellow)}
+.band.iron .chips button{border-color:#efe6d4}
