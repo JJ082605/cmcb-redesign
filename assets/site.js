@@ -5,6 +5,12 @@ const now = new Date();
 const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const T = k => (window.CMCB_T || {})[k] || k;
 const TF = (k, o) => T(k).replace(/\{(\w+)\}/g, (_, x) => o[x]);
+// language links carry the current filters or search to the same page in the other language
+const langLinks = $$('a[data-lang-link]');
+for (const a of langLinks) a.dataset.base = a.getAttribute('href');
+const syncLang = () => { for (const a of langLinks) a.setAttribute('href', a.dataset.base + location.search); };
+{ const rs = history.replaceState.bind(history); history.replaceState = (...x) => { rs(...x); syncLang(); }; }
+syncLang();
 const setParam = (k, v) => { const p = new URLSearchParams(location.search); if (v) p.set(k, v); else p.delete(k); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash); };
 const parse = s => { if (!s) return null; const d = new Date(s.length <= 10 ? s + 'T00:00' : s); return isNaN(d) ? null : d; };
 
@@ -53,7 +59,7 @@ if (ewins && epast) for (const w of $$('.win.past', ewins)) epast.append(w);
 // finder: filters live in the query string so every view has an address
 const facets = $('#facets'), res = $('#results');
 if (facets && res) {
-  const rows = $$('.row', res), count = $('#count'), none = $('#none');
+  const rows = $$('.row', res), count = $('#count'), none = $('#none'), flexhead = $('#flexhead');
   const q = new URLSearchParams(location.search);
   for (const el of facets.elements) { if (!el.name) continue; const v = q.get(el.name); if (v != null) { if (el.type === 'checkbox') el.checked = v === '1'; else el.value = v; } }
   const apply = push => {
@@ -61,9 +67,14 @@ if (facets && res) {
     let n = 0;
     for (const r of rows) {
       const ok = (!f.age || r.dataset.age.split(' ').includes(f.age)) && (!f.instrument || r.dataset.inst.split('|').includes(f.instrument)) &&
-        (!f.format || r.dataset.format === f.format) && (!f.day || r.dataset.day.split(' ').includes(f.day) || r.dataset.flex === '1') && (!f.open || r.dataset.open === '1');
+        (!f.format || r.dataset.format === f.format) && (!f.day || r.dataset.day.split(' ').includes(f.day) || r.dataset.flex === '1') && (!f.open || r.dataset.open === '1') &&
+        (!f.location || (r.dataset.loc || '').split(' ').includes(f.location));
       r.classList.toggle('dim', !ok); if (ok) n++;
     }
+    // a chosen day: classes that meet that day first, then lessons and therapy set with the teacher on any day
+    const isFlex = r => f.day && r.dataset.flex === '1' && !r.classList.contains('dim');
+    const exact = rows.filter(r => !r.classList.contains('dim') && !isFlex(r)), flex = rows.filter(isFlex);
+    if (flexhead) { for (const r of [...exact, flexhead, ...flex, ...rows.filter(r => r.classList.contains('dim'))]) res.append(r); flexhead.hidden = !flex.length; }
     count.textContent = n === 1 ? T('1 program') : TF('{n} programs', { n });
     none.hidden = n > 0;
     // one-tap recovery: drop a single filter, keep the rest
@@ -78,7 +89,11 @@ if (facets && res) {
         uf.append(b);
       }
     }
-    const fs = $('#fsum'); if (fs) { const k = [...facets.elements].filter(el => el.name && (el.type === 'checkbox' ? el.checked : el.value)).length; fs.textContent = k ? '(' + k + ')' : ''; }
+    // the closed Filters control and the Edit filters button name the active filters, not just how many
+    const act = [...facets.elements].filter(el => el.name && (el.type === 'checkbox' ? el.checked : el.value)).map(el => el.type === 'checkbox' ? (el.dataset.short || el.parentElement.textContent.trim()) : el.selectedOptions[0].textContent);
+    const sum = act.length ? '(' + act.length + '): ' + act.join(', ') : '';
+    const fs = $('#fsum'); if (fs) fs.textContent = sum;
+    const fj = $('#fjsum'); if (fj) fj.textContent = sum;
     const qs = new URLSearchParams(); for (const [k, v] of Object.entries(f)) if (v) qs.set(k, v);
     if (push) history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : ''));
     try { sessionStorage.setItem('cmcb-results-' + document.documentElement.lang, location.pathname + (qs.toString() ? '?' + qs : '')); } catch (e) {}
@@ -92,6 +107,12 @@ if (facets && res) {
   facets.addEventListener('reset', () => setTimeout(() => apply(true)));
   facets.addEventListener('submit', e => e.preventDefault());
   apply(false);
+  // phones: once the filters scroll away, a small button brings them back, open
+  const fjump = $('#fjump');
+  if (fjump && disc && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { fjump.hidden = !mq.matches || e.isIntersecting || e.boundingClientRect.top > 0; }).observe(disc);
+    fjump.addEventListener('click', () => { disc.open = true; disc.scrollIntoView({ block: 'start' }); const s = $('summary', disc); if (s) s.focus(); fjump.hidden = true; });
+  }
 }
 
 // chip filters (people, news, events)
@@ -138,8 +159,12 @@ if (pq && plist) {
 }
 
 // class pages: "Back to all classes" returns to the filtered list the visitor came from
+// only when this visit came straight from the finder in this tab; other entry points keep "Back to all classes"
 for (const a of $$('a[data-back-results]')) {
-  try { const u = sessionStorage.getItem('cmcb-results-' + document.documentElement.lang); if (u && u.includes('?')) { a.href = u; a.textContent = T('Back to your results'); } } catch (e) {}
+  try {
+    const u = sessionStorage.getItem('cmcb-results-' + document.documentElement.lang), ref = document.referrer ? new URL(document.referrer) : null;
+    if (u && u.includes('?') && ref && ref.origin === location.origin && ref.pathname === u.split('?')[0] && ref.search) { a.href = ref.pathname + ref.search; a.textContent = T('Back to your results'); }
+  } catch (e) {}
 }
 
 // search
