@@ -201,6 +201,7 @@
    "Exciting Finale: Each semester concludes with an in-class performance where students showcase their progress in a supportive and celebratory environment."
   ],
   "materials": "Students need at least one violin at home or can rent one through CMCB, and will be sized for the right violin. For rental questions, contact Student Services at registration@cmcb.org.",
+  "rental": true,
   "performance": "Each semester ends with an in-class performance.",
   "location": "South End",
   "price": {
@@ -603,6 +604,7 @@
    "Exciting Finale: Students will perform their favorite music in a Culminating Event, with additional performance opportunities available at CMCB."
   ],
   "materials": "Students should have a personal or rental ukulele at home to practice. CMCB has ukuleles for rent.",
+  "rental": true,
   "performance": "A culminating event at the end of the semester, with other performance chances at CMCB.",
   "location": "South End",
   "price": {
@@ -798,6 +800,7 @@
    "Exciting Finale: Students will perform their favorite music in a Culminating Event, with additional performance opportunities available at CMCB."
   ],
   "materials": "Students need a guitar at home to practice. CMCB has guitars for rent. For rental questions, contact Student Services at registration@cmcb.org.",
+  "rental": true,
   "performance": "A culminating event at the end of the semester, with other performance chances at CMCB.",
   "location": "South End",
   "price": {
@@ -1044,6 +1047,7 @@
    "Exciting Finale: Each semester culminates in a performance showcasing the rhythms and melodies students have mastered, providing a chance to share their progress with family and friends."
   ],
   "materials": "Students should have a drum pad at home to practice. CMCB has instruments for rent.",
+  "rental": true,
   "performance": "The semester ends with a performance for family and friends.",
   "location": "South End",
   "price": {

@@ -81,15 +81,31 @@ const facets = $('#facets'), res = $('#results');
 if (facets && res) {
   const rows = $$('.row', res), count = $('#count'), none = $('#none'), flexhead = $('#flexhead');
   const q = new URLSearchParams(location.search);
-  for (const el of facets.elements) { if (!el.name) continue; const v = q.get(el.name); if (v != null) { if (el.type === 'checkbox') el.checked = v === '1'; else el.value = v; } }
+  // values from a shared link are checked against the real choices; one that can't be used is left out, and the page says so
+  const bad = [];
+  for (const el of facets.elements) {
+    if (!el.name) continue; const v = q.get(el.name); if (v == null || v === '') continue;
+    let ok = true;
+    if (el.type === 'checkbox') { ok = v === '1'; el.checked = ok; }
+    else if (el.tagName === 'SELECT') { ok = [...el.options].some(o => o.value && o.value === v); el.value = ok ? v : ''; }
+    else if (el.type === 'number') { ok = /^\d{1,3}$/.test(v) && +v <= 120; el.value = ok ? v : ''; }
+    else el.value = v;
+    if (!ok) bad.push(v);
+  }
+  const badq = $('#badq');
+  if (badq && bad.length) { badq.textContent = TF('A filter in this link could not be used (“{v}”), so it was left out.', { v: bad.join('”, “') }); badq.hidden = false; }
   const apply = push => {
     const f = Object.fromEntries(new FormData(facets));
+    const years = /^\d{1,3}$/.test(f.years || '') ? f.years : '';
     let n = 0;
     for (const r of rows) {
       const ok = (!f.age || r.dataset.age.split(' ').includes(f.age)) && (!f.instrument || r.dataset.inst.split('|').includes(f.instrument)) &&
         (!f.format || r.dataset.format === f.format) && (!f.day || r.dataset.day.split(' ').includes(f.day) || r.dataset.flex === '1') && (!f.open || r.dataset.open === '1') &&
         (!f.location || (r.dataset.loc || '').split(' ').includes(f.location)) &&
-        (!f.day || !f.location || r.dataset.flex === '1' || !(r.dataset.slots || '') || r.dataset.slots.split(' ').includes(f.day + '@' + f.location));
+        (!f.day || !f.location || r.dataset.flex === '1' || !(r.dataset.slots || '') || r.dataset.slots.split(' ').includes(f.day + '@' + f.location)) &&
+        // day, campus and "with spots" must all hold for the same section
+        (!(f.open && (f.day || f.location)) || r.dataset.flex === '1' || !(r.dataset.secs || '') || r.dataset.secs.split(' ').some(x => { const [d, l, o] = x.split('@'); return o === '1' && (!f.day || d === f.day) && (!f.location || l === f.location); })) &&
+        (!years || (+r.dataset.amin <= +years && +years <= +r.dataset.amax));
       r.classList.toggle('dim', !ok); if (ok) n++;
     }
     // a chosen day: classes that meet that day first, then lessons and therapy set with the teacher on any day
@@ -97,13 +113,17 @@ if (facets && res) {
     const exact = rows.filter(r => !r.classList.contains('dim') && !isFlex(r)), flex = rows.filter(isFlex);
     if (flexhead) { for (const r of [...exact, flexhead, ...flex, ...rows.filter(r => r.classList.contains('dim'))]) res.append(r); flexhead.hidden = !flex.length; }
     count.textContent = n === 1 ? T('1 program') : TF('{n} programs', { n });
+    const fv = $('#fview'); if (fv) fv.textContent = n === 1 ? T('View 1 result') : TF('View {n} results', { n });
+    // a chosen day or campus travels to the class page, which then shows the matching times first
+    const carry = new URLSearchParams(); if (f.day) carry.set('day', f.day); if (f.location) carry.set('location', f.location);
+    for (const r of rows) { const a = $('h3 a', r); if (!a) continue; if (!a.dataset.base) a.dataset.base = a.getAttribute('href'); a.setAttribute('href', a.dataset.base + (carry.toString() && r.dataset.flex !== '1' ? '?' + carry : '')); }
     none.hidden = n > 0;
     // one-tap recovery: drop a single filter, keep the rest
     const uf = $('#unfilter'); if (uf) {
       uf.textContent = '';
       if (!n) for (const el of facets.elements) {
         if (!el.name || !(el.type === 'checkbox' ? el.checked : el.value)) continue;
-        const label = el.type === 'checkbox' ? el.parentElement.textContent.trim() : el.selectedOptions[0].textContent;
+        const label = el.type === 'checkbox' ? el.parentElement.textContent.trim() : el.type === 'number' ? TF('Age {n}', { n: el.value }) : el.selectedOptions[0].textContent;
         const b = document.createElement('button'); b.type = 'button'; b.className = 'btn';
         b.textContent = TF('Remove “{f}”', { f: label });
         b.addEventListener('click', () => { if (el.type === 'checkbox') el.checked = false; else el.value = ''; apply(true); const first = $('#count'); if (first) first.focus(); });
@@ -111,7 +131,7 @@ if (facets && res) {
       }
     }
     // the closed Filters control and the Edit filters button name the active filters, not just how many
-    const act = [...facets.elements].filter(el => el.name && (el.type === 'checkbox' ? el.checked : el.value)).map(el => el.type === 'checkbox' ? (el.dataset.short || el.parentElement.textContent.trim()) : el.selectedOptions[0].textContent);
+    const act = [...facets.elements].filter(el => el.name && (el.type === 'checkbox' ? el.checked : el.value)).map(el => el.type === 'checkbox' ? (el.dataset.short || el.parentElement.textContent.trim()) : el.type === 'number' ? TF('Age {n}', { n: el.value }) : el.selectedOptions[0].textContent);
     const sum = act.length ? '(' + act.length + '): ' + act.join(', ') : '';
     const fs = $('#fsum'); if (fs) fs.textContent = sum;
     const fj = $('#fjsum'); if (fj) fj.textContent = sum;
@@ -124,10 +144,20 @@ if (facets && res) {
   const mq = matchMedia('(max-width: 860px)');
   if (disc) { disc.open = !mq.matches; mq.addEventListener('change', e => { disc.open = !e.matches; }); }
   count.tabIndex = -1;
+  // phones: a button at the end of the open filters closes them and goes to the updated count
+  const fview = $('#fview');
+  if (fview && disc) {
+    const sv = () => { fview.hidden = !mq.matches; }; sv(); mq.addEventListener('change', sv);
+    fview.addEventListener('click', () => { disc.open = false; count.scrollIntoView({ block: 'start' }); count.focus(); });
+  }
+  // F14: remember which result was opened, so "Back to your results" returns to it
+  res.addEventListener('click', e => { const a = e.target.closest('.row h3 a'); if (a) try { sessionStorage.setItem('cmcb-last-' + document.documentElement.lang, a.closest('.row').id); } catch (x) {} });
   facets.addEventListener('change', () => apply(true));
   facets.addEventListener('reset', () => setTimeout(() => apply(true)));
   facets.addEventListener('submit', e => e.preventDefault());
   apply(false);
+  // back from a class page: bring the card the visitor opened back into view and focus its link
+  if (/^#r-[\w-]+$/.test(location.hash)) { const r = document.getElementById(location.hash.slice(1)); const a = r && $('h3 a', r); if (a) { if (disc && mq.matches) disc.open = false; const go = () => { r.scrollIntoView({ block: 'center' }); a.focus({ preventScroll: true }); }; go(); addEventListener('load', () => setTimeout(go, 0), { once: true }); } }
   // phones: once the filters scroll away, a small button brings them back, open
   const fjump = $('#fjump');
   if (fjump && disc && 'IntersectionObserver' in window) {
@@ -202,8 +232,31 @@ if (pq && plist) {
 for (const a of $$('a[data-back-results]')) {
   try {
     const u = sessionStorage.getItem('cmcb-results-' + document.documentElement.lang), ref = document.referrer ? new URL(document.referrer) : null;
-    if (u && u.includes('?') && ref && ref.origin === location.origin && ref.pathname === u.split('?')[0] && ref.search) { a.href = ref.pathname + ref.search; a.textContent = T('Back to your results'); }
+    if (u && u.includes('?') && ref && ref.origin === location.origin && ref.pathname === u.split('?')[0] && ref.search) { let last = ''; try { last = sessionStorage.getItem('cmcb-last-' + document.documentElement.lang) || ''; } catch (x) {} a.href = ref.pathname + ref.search + (/^r-[\w-]+$/.test(last) ? '#' + last : ''); a.textContent = T('Back to your results'); }
   } catch (e) {}
+}
+
+// class pages opened from a filtered list: sections on the chosen day and campus come first, the rest under "Other times and locations"
+{
+  const qp = new URLSearchParams(location.search), wd = qp.get('day') || '', wl = qp.get('location') || '';
+  const cards = $$('li.section[data-day]');
+  const hit = c => (!wd || c.dataset.day === wd) && (!wl || c.dataset.loc === wl);
+  const first = cards.length && $$('ul.sections')[0];
+  if ((wd || wl) && first && cards.some(hit) && !cards.every(hit)) {
+    const multi = $$('.sec-h').length > 0;
+    const h = document.createElement('h3'); h.className = 'sec-h match-h';
+    h.textContent = T('Times that match your search');
+    const ul = document.createElement('ul'); ul.className = 'sections match';
+    for (const c of cards.filter(hit)) {
+      if (multi && c.dataset.course) { const p = document.createElement('p'); p.className = 'sec-course'; p.textContent = c.dataset.course; c.prepend(p); }
+      ul.append(c);
+    }
+    const anchor = first.previousElementSibling && first.previousElementSibling.matches('.sec-h, .sec-pre') ? ($$('.sec-h')[0] || first) : first;
+    const oh = document.createElement('h3'); oh.className = 'sec-h'; oh.textContent = T('Other times and locations');
+    anchor.before(h, ul, oh);
+    // a course whose sections all moved up loses its now-empty heading and list
+    for (const u of $$('ul.sections:not(.match)')) if (!u.children.length) { let p = u.previousElementSibling; while (p && p.matches('.sec-pre, .sec-h') && p !== oh) { const q = p.previousElementSibling; p.remove(); if (!p.matches('.sec-pre')) break; p = q; } u.remove(); }
+  }
 }
 
 // search

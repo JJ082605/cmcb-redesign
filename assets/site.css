@@ -447,7 +447,7 @@ p,li,dd{text-wrap:pretty}
 .demo-note{border-left:6px solid var(--yellow);padding:6px 0 6px 12px;max-width:40rem}
 
 /* class page: one card per section, each with its own action */
-.sections{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:12px}
+.sections{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr));gap:12px}
 .section{display:grid;gap:12px;align-content:start;background:var(--stone);color:var(--iron);border:2px solid var(--limestone-edge);border-radius:4px;padding:12px}
 .section .facts{border:0;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
 .section .facts > div{padding:6px 8px;border:0}
@@ -553,6 +553,36 @@ h1,h2,h3,h4{hyphens:manual}
 @media(max-width:520px){.utility .wrap{row-gap:0}.utility a,.langs a{padding-block:10px;display:inline-block}}
 
 /* == batch A (round 3) == */
+/* finder: dated availability beside the count, fee and private-lesson notes, link problems */
+.countbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 6px}
+.countbar .count{margin:0}
+.countbar .asof{margin:0;font-size:14px;max-width:60ch}
+.badq{border:2px solid var(--iron);border-radius:4px;padding:8px 12px;color:var(--iron);background:var(--stone);max-width:62ch}
+.feeline,.privline{margin:0 0 8px;max-width:65ch}
+.feeline a,.privline a{font-weight:700;color:var(--ivy)}
+.privline{margin-bottom:12px}
+.results .row{scroll-margin-top:120px;scroll-margin-bottom:96px}
+.results .row:target{outline:3px solid var(--yellow);outline-offset:4px}
+/* exact age next to the age groups */
+.facets .years{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.facets input[type=number]{width:100%;font:16px var(--text);min-height:46px;border:2px solid var(--iron);border-radius:4px;padding:8px 10px;background:#fff;color:var(--iron)}
+.facets .fview{display:flex;justify-content:center;width:100%;margin-top:12px}
+.facets .fview[hidden]{display:none}
+/* program guides grouped by how the visitor is deciding */
+.ggroups{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:6px}
+.ggroup .ghead{margin:6px 0 0;font-weight:800;font-size:15px}
+.guides .ggroup ul{margin-top:0}
+/* class pages: rate stays in the facts; itemized rates and the yearly fee get their own full-width line */
+.facade .costline{color:var(--brick-ink);margin:10px 0 0;max-width:65ch;font-size:15px}
+.facade .costline a{color:inherit;font-weight:700}
+.section .snote.pre{font-weight:700}
+.section .acts-row{margin:0}
+.section .sec-course{margin:0;font-weight:800;font-family:var(--display);font-size:1.05rem}
+.section .facts a{color:inherit;font-weight:700}
+.facade .match-h{margin-top:22px}
+/* notes keep a readable measure; sidebar contact links are full-size targets */
+.facade .note,.facade .handoff,.facade .costline{max-width:35em}
+.side-r .toc p a{display:inline-flex;align-items:center;min-height:44px}
 
 /* == batch B (round 3) == */
 
