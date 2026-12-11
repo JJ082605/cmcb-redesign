@@ -19,14 +19,24 @@ Read this first if you are a fresh session. It is the single source of truth for
 
 ## Status
 - [x] Crawl, inventories (research/), plan (PLAN.md), PRODUCT.md, direction contract
-- [ ] Content pipeline: scripts/fetch.py → content/*.json (Sonnet helper)
-- [ ] Design system CSS + layout + home (Opus, me)
-- [ ] Templates: hub, finder, program, instrument, long-read, fee table, events, event, series, news, story, people, person, give, form, campaign, search/404
-- [ ] All pages generated per PLAN.md section 5, plus a redirect map file (dist/_redirects)
-- [ ] impeccable detect + first-viewport captures
-- [ ] Codex code review + impeccable finish review, fixes
-- [ ] DESIGN.md via impeccable-documenter
-- [ ] Morning report for the user
+- [x] Content: pages 48, programs 25, people 130, events 19, news 109, 101 images (scripts/ refresh them; notes in briefs/content-notes.md)
+- [x] Design system assets/site.css, assets/site.js, build.py (home, finder, program, instrument, people, events, news, long-read, forms, give, search, 404, _redirects)
+- [x] Templates all built
+- [x] 371 pages + 262 redirects (dist/_redirects)
+- [x] impeccable detect + first-viewport captures (.impeccable/review/; preview needs Chromium at ~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome via IMPECCABLE_BROWSER; serve dist with python3 -m http.server 8766)
+- [x] Codex review (10 findings, all fixed; link check 0 broken) + finish review 1 (disposition fix, 8 fixes applied)
+- [x] Finish review: disposition SHIP for all scored fixes (2 rounds + verdict); scope = captured pages (home, learn, program, events, people), not a whole-site re-review
+- [x] DESIGN.md + .impeccable/design.json written; merged site-v1 into main (ba92632)
+- [x] Morning report given
+
+## Open / next (for the user to decide)
+- Ask CMCB: the (unknown) facts list in PLAN.md section 12 + briefs/content-notes.md
+- Hosting (never without the user's OK; it uses CMCB's brand)
+- Optional: full-site finish review of uncaptured pages (/give, /register, /learn subpages); human Spanish review; remaining detector notes (dark-glow is the intended lit window)
 
 ## Log
 - 2026-12-11 night: project created, ledger started.
+- 2026-12-11 ~01:30: build.py runs (320 pages before programs.json). Next: programs data, preview, impeccable detect + first-viewport, reviews.
+- 2026-12-11 ~02:15: all content in, reviews launched.
+- 2026-12-11 ~03:00: fix round done and committed; verdict pass + documenter launched.
+- 2026-12-11 ~03:40: done. 371 pages, 0 broken links, reviews passed, merged to main.
