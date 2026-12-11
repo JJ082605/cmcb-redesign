@@ -175,7 +175,7 @@ A three-material palette (painted yellow, brick, iron) on a white ground, with l
 - **White** (white): the page ground and the fill of rows, inputs, chips and secondary buttons.
 - **Stone** (stone) and **Stone 2** (stone-2): limestone. Plaques, the facts band, table headers, row hover, image placeholders, stone bands.
 - **Limestone Edge** (limestone-edge), **Mortar** (mortar), **Brass** (brass), **Pavement** (pavement): the trim of the world. Plaque borders, window frames and dentils, house numbers, the sidewalk and window sills.
-- **Slate** (slate): secondary text (meta lines, help text, waitlist rows, unknown-value markers). **Rule** (rule): hairline table and divider lines.
+- **Slate** (slate): secondary text (meta lines, help text, waitlist rows, dated source notes on unconfirmed values). **Rule** (rule): hairline table and divider lines.
 
 ### Named Rules
 **The Painted Field Rule.** Yellow appears as a whole field or a whole door, with iron on it. It is not used for thin decorative lines, except as the 3px underline of a story type tag and the 8px top bar of a text-only lead story.
@@ -189,13 +189,14 @@ A three-material palette (painted yellow, brick, iron) on a white ground, with l
 **Display Font:** Archivo at its widest stretch (125%), with Arial Narrow fallback
 **Body Font:** Atkinson Hyperlegible Next (with Segoe UI, system-ui)
 **Numeral Font:** Young Serif (with Georgia)
+**Chinese:** Noto Sans SC (400/700/900, from Google Fonts, loaded only on `/zh/` pages), after the Latin fonts so Latin glyphs keep the house look; PingFang SC and Microsoft YaHei as fallbacks.
 
 **Character:** A black, ultra-wide grotesque echoes the CMCB wordmark and reads like painted signage; a legibility-first sans carries every sentence; a soft transom serif sets the numbers on plaques and windows, like house numbers.
 
 ### Hierarchy
 - **Display** (900, 125% wide, clamp(2.1rem, 5.2vw, 4.1rem), 1.04): page H1. The home sky headline runs slightly larger (up to 4.4rem) at 17ch.
 - **Headline** (900, 125% wide, clamp(1.85rem, 3vw, 2.45rem), 1.04): section H2. Long-read prose H2 drops to clamp(1.4rem, 2.4vw, 1.9rem).
-- **Title** (800, 112% wide, 1.45rem): H3 and footer headings. Card and row titles run 1.2 to 1.3rem at 100-105% width.
+- **Title** (800, 112% wide, clamp(1.2rem, 1.6vw, 1.35rem)): H3; footer headings 1.45rem. Card and row titles run 1.2 to 1.3rem at 100-105% width.
 - **Body** (400, 18px, 1.6): all running text, paragraphs capped at 68ch. Ledes run clamp(1.05rem, 1.5vw, 1.35rem).
 - **Label** (700-800, 13.5-16.5px): nav (700, 16.5px), buttons (800, 16.5px), pills and chips (700, 14-15px), plaque and facts terms (700, 13.5-14px). Sentence case, no tracking.
 - **Numeral** (Young Serif 400, lining proportional figures; tabular inside tables): plaque values, facts band values (1.15rem), prices (1.35rem), stats (clamp(2.2rem, 4vw, 3.2rem)), window dates (1.8rem), house numbers and donation amounts.
@@ -276,7 +277,8 @@ Inner pages open on a brick facade: a dentil strip on top, white wide headline, 
 - **Do** put a door-shaped button (999px 999px 4px 4px) on every primary action, yellow on white or dark grounds and iron on yellow grounds.
 - **Do** set record facts (dates, prices, counts, ages) in Young Serif on a stone plaque with limestone-edge borders.
 - **Do** use iron borders at 2px for controls, 3px for buttons, 4px for section rules.
-- **Do** show unknown or unconfirmed values with a small slate "(unknown)" marker rather than inventing a number.
+- **Do** show unconfirmed values with a small slate source note ("per cmcb.org, Dec 2026") rather than inventing a number or hiding it.
+- **Do** let every label grow: doors, chips and cards wrap to two lines so Spanish and Chinese fit. Chinese pages use Noto Sans SC (loaded only on `/zh/`) after the Latin house fonts, with 1.75 line height and no wide stretch on headings.
 - **Do** keep every touch target at least 44px tall and keep the iron-and-yellow double focus ring.
 - **Do** keep motion to short transforms and colour changes on the house easing (cubic-bezier(.16,1,.3,1)) and drop all of it under prefers-reduced-motion.
 

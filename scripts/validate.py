@@ -136,12 +136,14 @@ if N is not None:
         if len(n.get('excerpt', '')) > 220: err(w + f": excerpt {len(n['excerpt'])} > 220")
         if n.get('type') == 'press' and not n.get('external_url'): err(w + ': press without external_url')
         chk_html(w, n.get('body_html')); chk_img(w, n)
-    if sum(1 for n in N[24:] if n.get('image')): err('news: images beyond newest 24')
+    # every post may have its own picture (scripts/news_images.py); the size budget below keeps the site light
 # image budget
 d = os.path.join(ROOT, 'assets', 'img')
 files = [f for f in os.listdir(d)] if os.path.isdir(d) else []
 tot = sum(os.path.getsize(os.path.join(d, f)) for f in files)
-if len(files) >= 120: err(f'assets/img: {len(files)} files (limit < 120)')
+if len(files) >= 250: err(f'assets/img: {len(files)} files (limit < 250)')
+big = [f for f in files if os.path.getsize(os.path.join(d, f)) > 600 * 1024]
+if big: err(f'assets/img: over 600 KB each: {big[:5]}')
 if tot >= 40 * 1024 * 1024: err(f'assets/img: {tot/1e6:.1f} MB (limit < 40)')
 for f in files:
     if f != f.lower() or ' ' in f: err('assets/img: bad filename ' + f)

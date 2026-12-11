@@ -63,13 +63,20 @@ Some prices also appear as text in `content/pages.json`, for example the private
 
 **Cancel or remove an event.** Delete its `{ … }` block and one comma next to it: the comma before it, or the comma after it if it's the first event in the list. If you get this wrong, a red X appears next to the commit and the live site stays as it was.
 
-**Mark a fact as not confirmed.** Write the value like this and a small grey "(unknown)" appears next to it:
+**Mark a fact as not confirmed.** Write the value like this and a small grey source note ("per cmcb.org, Dec 2026") appears next to it, so readers know where the number came from and how old it is:
 
 ```json
 "amount": { "value": "$61", "unknown": true }
 ```
 
 Write the plain value again (`"amount": "$61"`) once it's confirmed.
+
+**Translations (Spanish and Chinese).** The site is built three times: English at `/`, Spanish at `/es/`, Simplified Chinese at `/zh/`. The translations live in `content/i18n/es.json` and `content/i18n/zh.json`:
+
+- `"ui"`: buttons, labels and notes, as `"English text": "translation"`. Keep `{n}`, `{x}`, `{date}` and other words in braces exactly as they are.
+- `"pages"`, `"programs"`, `"events"`, `"series"`: the translated text of each record, keyed by its address or slug. Only the fields that are listed are translated; everything else (prices, dates, links) comes from the English file, so a price change in `programs.json` shows up in all three languages at once.
+
+When you change English wording, the old translation stays until someone updates it. Anything with no translation simply shows in English. To list what needs translating, run `python3 -I scripts/i18n_extract.py` (content) and `python3 -I scripts/i18n_ui_strings.py` (interface). The style rules and glossary for translators are in `briefs/translation-brief.md`. News posts and staff bios stay in English and say so.
 
 **Add a picture.** Upload it to `assets/img/` (Add file → Upload files), then use `"image": "assets/img/your-file.jpg"` and describe the picture in `"image_alt"`.
 
@@ -87,7 +94,7 @@ Then open http://localhost:8000. You only need Python 3, nothing else. Commit an
 
 ## Pulling fresh content from cmcb.org
 
-The scripts in `scripts/` copy the current events, news, classes and people from the live cmcb.org. They overwrite the files in `content/`, so commit any manual edits first. The order is in `briefs/content-notes.md`. Afterwards, set `CONTENT_DATE` near the top of `build.py` to that day. It's the "Facts are from cmcb.org as of" date in the banner.
+The scripts in `scripts/` copy the current events, news, classes and people from the live cmcb.org. They overwrite the files in `content/`, so commit any manual edits first. The order is in `briefs/content-notes.md`. After pulling news, run `python3 -I scripts/news_images.py` to download each post's main picture (it needs ImageMagick's `magick` command). Afterwards, set `CONTENT_DATE` near the top of `build.py` to that day. It's the "Facts are from cmcb.org as of" date in the banner.
 
 ## If CMCB adopted this for real
 
