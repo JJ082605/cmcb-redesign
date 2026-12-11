@@ -637,7 +637,6 @@
   "School calendar and closings": "校历与停课通知",
   "Search needs JavaScript. Browse instead:": "搜索功能需要 JavaScript。您可以改为浏览：",
   "Search results": "搜索结果",
-  "Sections": "上课时段",
   "See the fee table": "查看收费表",
   "Student Services gives you these when they match you with a teacher. Enter them exactly as they wrote them.": "学生服务处为您安排老师时会提供这些信息。请完全按照他们写的内容填写。",
   "The application is a Google Form: you must sign in to a Google account to open it. Its last question lets you upload your documents.": "申请表是 Google 表单（Google Form）：您必须登录 Google 账户才能打开。表单的最后一题可以上传您的文件。",
@@ -657,7 +656,8 @@
   "View 1 result": "查看 1 条结果",
   "{n} people": "{n} 人",
   "{n} people in {group}": "{group}：{n} 人",
-  "Biography available in English.": "简介仅有英文版。"
+  "Biography available in English.": "简介仅有英文版。",
+  "Directory sections": "名录分类"
  },
  "pages": {
   "/learn/": {

@@ -637,7 +637,6 @@
   "School calendar and closings": "Calendario escolar y cierres",
   "Search needs JavaScript. Browse instead:": "La búsqueda necesita JavaScript. En su lugar, explore:",
   "Search results": "Resultados de la búsqueda",
-  "Sections": "Secciones",
   "See the fee table": "Ver la tabla de cuotas",
   "Student Services gives you these when they match you with a teacher. Enter them exactly as they wrote them.": "Servicios Estudiantiles le da estos datos cuando le asigna un docente. Escríbalos exactamente como se los indicaron.",
   "The application is a Google Form: you must sign in to a Google account to open it. Its last question lets you upload your documents.": "La solicitud es un formulario de Google (Google Form): debe iniciar sesión en una cuenta de Google para abrirlo. La última pregunta le permite subir sus documentos.",
@@ -657,7 +656,8 @@
   "View 1 result": "Ver 1 resultado",
   "{n} people": "{n} personas",
   "{n} people in {group}": "{n} personas en {group}",
-  "Biography available in English.": "Biografía disponible en inglés."
+  "Biography available in English.": "Biografía disponible en inglés.",
+  "Directory sections": "Secciones del directorio"
  },
  "pages": {
   "/learn/": {
