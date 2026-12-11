@@ -17,14 +17,28 @@ def load(name, default):
         return default
     return json.loads(p.read_text(encoding="utf-8"))
 
-PROGRAMS = load("programs.json", [])
-PEOPLE = load("people.json", [])
-EVENTS = load("events.json", {"series": [], "events": []})
-NEWS = load("news.json", [])
+UNK = '<span class="unk">(unknown)</span>'
+MARK = "\u2063UNK\u2063"
+PLAIN_KEYS = {"status", "format", "day", "instruments", "min", "max", "slug", "old_slug", "next", "register_url", "start", "end", "category", "group", "image", "photo", "series", "type", "date", "youtube_id", "external_url", "lang"}
+
+def unwrap(o, key=None):
+    """{"value":v,"unknown":true} -> v (+ a marker that becomes a quiet (unknown) note), plain for attribute keys."""
+    if isinstance(o, dict):
+        if "value" in o and set(o) <= {"value", "unknown", "note", "alt", "alternatives", "sources"}:
+            v = unwrap(o["value"], key)
+            if o.get("unknown") and key not in PLAIN_KEYS and isinstance(v, (str, int, float)) and str(v):
+                return f"{v}{MARK}"
+            return v
+        return {k: unwrap(v, k) for k, v in o.items()}
+    if isinstance(o, list):
+        return [unwrap(v, key) for v in o]
+    return o
+PROGRAMS = unwrap(load("programs.json", []))
+PEOPLE = unwrap(load("people.json", []))
+EVENTS = unwrap(load("events.json", {"series": [], "events": []}))
+NEWS = unwrap(load("news.json", []))
 PAGES = load("pages.json", {})
 VIDEOS = load("videos.json", [])
-
-UNK = '<span class="unk">(unknown)</span>'
 SITE = {
     "phone": "617-482-7494", "address": "34 Warren Avenue, Boston, MA 02116",
     "mail": "P.O. Box 171737, Boston, MA 02117",
@@ -191,7 +205,8 @@ def facade(cur, title, lede="", crumbs=None, extra="", cls=""):
 def write(cur, doc):
     p = DIST / cur.strip("/") / "index.html" if cur.strip("/") else DIST / "index.html"
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(doc, encoding="utf-8")
+    doc = re.sub(r'="([^"]*)"', lambda m: '="' + m.group(1).replace(MARK, "") + '"', doc) if MARK in doc else doc
+    p.write_text(doc.replace(MARK, UNK), encoding="utf-8")
     BUILT.append(cur)
 
 BUILT = []
@@ -204,7 +219,8 @@ FORMATS = {"private": "Private lessons", "semi-private": "Semi-private lessons",
 
 def age_keys(p):
     a = p.get("ages") or {}
-    lo, hi = a.get("min", 0) or 0, a.get("max", 120) or 120
+    lo = a.get("min") if isinstance(a.get("min"), int) else 0
+    hi = a.get("max") if isinstance(a.get("max"), int) else 120
     return [k for k, _, mn, mx in AGES if lo <= mx and hi >= mn]
 
 def instruments():
@@ -260,7 +276,7 @@ def page_home():
            f'<a class="door dark" href="{r("/about/roxbury/")}">See the plans</a></div><div class="step"></div></article>')
     upcoming = sorted([e for e in EVENTS.get("events", []) if e.get("end", e.get("start", ""))[:10] >= TODAY.isoformat()], key=lambda e: e.get("start", ""))[:6]
     wins = "".join(event_window(e, cur) for e in upcoming) or '<li class="empty">No events are listed yet. See the <a href="' + r("/events/") + '">full calendar</a>.</li>'
-    stories = NEWS[:4]
+    stories = NEWS[:5]
     st = "".join(story_card(n, cur, lead=(i == 0)) for i, n in enumerate(stories))
     body = f"""
 <section class="sky"><div class="wrap">
@@ -543,7 +559,7 @@ def page_long(path, pg):
         rule = {"/learn/private-lessons/": lambda p: p.get("format") in ("private", "semi-private"),
                 "/learn/group-classes/": lambda p: p.get("format") == "group-class",
                 "/learn/ensembles/": lambda p: p.get("format") in ("ensemble", "seminar"),
-                "/learn/early-childhood/": lambda p: (p.get("ages") or {}).get("min", 99) <= 6,
+                "/learn/early-childhood/": lambda p: ((p.get("ages") or {}).get("min") if isinstance((p.get("ages") or {}).get("min"), int) else 99) <= 6,
                 "/learn/teens/": lambda p: "13-18" in age_keys(p),
                 "/learn/adults/": lambda p: "adult" in age_keys(p),
                 "/learn/summer/": lambda p: "summer" in json.dumps(p).lower()}[path]
