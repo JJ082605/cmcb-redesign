@@ -329,7 +329,7 @@ def page_home():
            f'<dl class="plaque"><div><dt>Opens</dt><dd>2027{UNK}</dd></div><div><dt>Goal</dt><dd>$20 million{UNK}</dd></div><div><dt>Raised</dt><dd>$17 million+{UNK}</dd></div></dl>'
            f'<p><a href="{r("/give/volunteer/")}">Or volunteer</a></p></div>'
            f'<a class="door" href="{r("/give/")}">Give to Roxbury</a></div><div class="step"></div></article>')
-    upcoming = sorted([e for e in EVENTS.get("events", []) if (e.get("end") or e.get("start") or "")[:10] >= TODAY.isoformat()], key=lambda e: e.get("start", ""))[:6]
+    upcoming = sorted([e for e in EVENTS.get("events", []) if (e.get("end") or e.get("start") or "")[:10] >= TODAY.isoformat()], key=lambda e: e.get("start", ""))[:12]  # the page shows the next 6 that are still to come
     wins = "".join(event_window(e, cur) for e in upcoming) or '<li class="empty">No events are listed yet. See the <a href="' + r("/events/") + '">full calendar</a>.</li>'
     stories = NEWS[:5]
     st = "".join(story_card(n, cur, lead=(i == 0)) for i, n in enumerate(stories))
@@ -350,7 +350,7 @@ def page_home():
 <section class="band iron"><div class="wrap">
 <div class="split" style="align-items:end"><div><h2 style="margin-top:0;color:#fff">This week at CMCB</h2><p>Lit windows are happening today. Recitals and concerts are free unless noted.</p></div>
 <p style="text-align:right"><a class="door" href="{r('/events/')}">Full calendar</a></p></div>
-<ul class="windows">{wins}</ul>
+<ul class="windows" data-max="6">{wins}</ul>
 </div></section>
 <section class="band"><div class="wrap split">
 <div><h2 style="margin-top:0">An ecosystem, not a single class</h2>
@@ -727,7 +727,7 @@ def write_vercel_json(pairs):
     red = []
     for a, b in pairs:
         if a.endswith("/*"):
-            red.append({"source": a[:-2] + "/:path*", "destination": b, "permanent": True})
+            red += [{"source": a[:-2] + x, "destination": b, "permanent": True} for x in ("", "/", "/(.*)")]
         else:
             a = a.rstrip("/") or "/"
             red += [{"source": a, "destination": b, "permanent": True}, {"source": a + "/", "destination": b, "permanent": True}]

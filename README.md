@@ -4,7 +4,7 @@
 
 This is a free, unofficial redesign concept for cmcb.org (Community Music Center of Boston). It is not affiliated with CMCB.
 
-- **Live demo:** https://jj082605.github.io/cmcb-redesign/
+- **Live demo:** https://cmcb-redesign.vercel.app
 - **Why it's designed this way (PDF):** [docs/cmcb-redesign-design-decisions.pdf](docs/cmcb-redesign-design-decisions.pdf)
 - **How to change events, prices and other content:** [EDITING.md](EDITING.md)
 
@@ -37,7 +37,7 @@ Then go to http://localhost:8000.
 
 ## Publishing
 
-Every push to `main` rebuilds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). It also rebuilds once a day so the event list stays current. Every page has a `noindex` tag so search engines don't list it next to the real cmcb.org. GitHub Pages ignores `_redirects`, so the build also writes a small forwarding page at each old cmcb.org address.
+The site is hosted on Vercel, set up the way CMCB would host it for real. Every push to `main` rebuilds and publishes it, and other branches get a preview link. `vercel.json` (written by `build.py`; commit it when it changes) holds a real 301 redirect for every old cmcb.org address, including whole groups such as `/age/…`, and an `X-Robots-Tag: noindex` header on every file so search engines don't list the demo next to the real cmcb.org. A failed build never replaces the live site. The homepage hides events that have already happened in the visitor's browser, so it stays right between rebuilds.
 
 The design-decisions PDF is generated from `docs/design-decisions.html` by printing it to PDF in Chrome (Letter size).
 

@@ -24,6 +24,12 @@ for (const w of $$('.win[data-start]')) {
   if (st) st.textContent = label;
 }
 
+// short lists (homepage) show only events still to come, so the page stays right between rebuilds
+for (const ul of $$('ul.windows[data-max]')) {
+  let n = 0;
+  for (const w of $$('.win', ul)) { if (w.classList.contains('past') || n >= +ul.dataset.max) w.hidden = true; else n++; }
+}
+
 // finder: filters live in the query string so every view has an address
 const facets = $('#facets'), res = $('#results');
 if (facets && res) {

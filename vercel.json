@@ -517,57 +517,167 @@
    "permanent": true
   },
   {
-   "source": "/calendar/:path*",
+   "source": "/calendar",
    "destination": "/events/",
    "permanent": true
   },
   {
-   "source": "/wp-event/:path*",
+   "source": "/calendar/",
    "destination": "/events/",
    "permanent": true
   },
   {
-   "source": "/event_category/:path*",
+   "source": "/calendar/(.*)",
    "destination": "/events/",
    "permanent": true
   },
   {
-   "source": "/category/:path*",
+   "source": "/wp-event",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/wp-event/",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/wp-event/(.*)",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/event_category",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/event_category/",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/event_category/(.*)",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/category",
    "destination": "/news/",
    "permanent": true
   },
   {
-   "source": "/news_category/:path*",
+   "source": "/category/",
    "destination": "/news/",
    "permanent": true
   },
   {
-   "source": "/venue/:path*",
+   "source": "/category/(.*)",
+   "destination": "/news/",
+   "permanent": true
+  },
+  {
+   "source": "/news_category",
+   "destination": "/news/",
+   "permanent": true
+  },
+  {
+   "source": "/news_category/",
+   "destination": "/news/",
+   "permanent": true
+  },
+  {
+   "source": "/news_category/(.*)",
+   "destination": "/news/",
+   "permanent": true
+  },
+  {
+   "source": "/venue",
    "destination": "/events/",
    "permanent": true
   },
   {
-   "source": "/age/:path*",
+   "source": "/venue/",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/venue/(.*)",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/age",
    "destination": "/learn/",
    "permanent": true
   },
   {
-   "source": "/class/:path*",
+   "source": "/age/",
    "destination": "/learn/",
    "permanent": true
   },
   {
-   "source": "/department/:path*",
+   "source": "/age/(.*)",
    "destination": "/learn/",
    "permanent": true
   },
   {
-   "source": "/program-category/:path*",
+   "source": "/class",
    "destination": "/learn/",
    "permanent": true
   },
   {
-   "source": "/role/:path*",
+   "source": "/class/",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/class/(.*)",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/department",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/department/",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/department/(.*)",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/program-category",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/program-category/",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/program-category/(.*)",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/role",
+   "destination": "/about/people/",
+   "permanent": true
+  },
+  {
+   "source": "/role/",
+   "destination": "/about/people/",
+   "permanent": true
+  },
+  {
+   "source": "/role/(.*)",
    "destination": "/about/people/",
    "permanent": true
   },
