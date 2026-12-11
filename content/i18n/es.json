@@ -658,7 +658,12 @@
   "{n} people in {group}": "{n} personas en {group}",
   "Biography available in English.": "Biografía disponible en inglés.",
   "Directory sections": "Secciones del directorio",
-  "Enter an age from 0 to 120.": "Escriba una edad de 0 a 120."
+  "Enter an age from 0 to 120.": "Escriba una edad de 0 a 120.",
+  "By type of instruction": "Por tipo de enseñanza",
+  "By stage of life": "Por etapa de la vida",
+  "By season": "Por temporada",
+  "Board & Corporation": "Junta Directiva y Corporación",
+  "Private lessons in 20+ instruments, group classes and ensembles at our South End home.": "Clases particulares de más de 20 instrumentos, clases grupales y conjuntos en nuestra sede del South End."
  },
  "pages": {
   "/learn/": {

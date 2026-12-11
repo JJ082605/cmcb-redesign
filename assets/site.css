@@ -558,6 +558,9 @@ h1,h2,h3,h4{hyphens:manual}
 @media(max-width:520px){.utility .wrap{row-gap:0}.utility a,.langs a{padding-block:10px;display:inline-block}}
 
 /* == batch A (round 3) == */
+.row .meta .unk,.row .price .unk{display:block;margin:2px 0 0;vertical-align:0}
+.facade .section .sec-pre{color:var(--iron);margin:0 0 8px}
+@media(max-width:560px){.section .door,.section .btn{width:100%;justify-content:center;text-align:center}}
 #years-err{margin:6px 0 0;font-size:15px;color:var(--signal);font-weight:700}
 /* finder: dated availability beside the count, fee and private-lesson notes, link problems */
 .countbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 6px}

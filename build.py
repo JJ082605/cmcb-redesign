@@ -424,9 +424,10 @@ def translate_html(doc):
         if core not in T: return m.group(0)
         lead, trail = s[:len(s) - len(s.lstrip())], s[len(s.rstrip()):]
         return ">" + E(lead + T[core] + trail, quote=False) + "<"
-    parts = re.split(r"(<script\b.*?</script>)", doc, flags=re.S)
+    # scripts and the English half of names like 音乐治疗（<span lang="en">Music Therapy</span>） stay as they are
+    parts = re.split(r'(<script\b.*?</script>|<span lang="en">[^<]*</span>)', doc, flags=re.S)
     for i in range(0, len(parts), 2):
-        parts[i] = re.sub(r">([^<]+)<", node, parts[i])
+        parts[i] = re.sub(r">([^<]+)<", node, ">" + parts[i] + "<")[1:-1] if parts[i] else parts[i]
         parts[i] = re.sub(r'\b(aria-label|placeholder|alt|title)="([^"]+)"',
                           lambda m: f'{m.group(1)}="{E(T.get(html.unescape(m.group(2)), html.unescape(m.group(2))))}"', parts[i])
     return "".join(parts)
@@ -596,7 +597,7 @@ def program_row(p, cur):
     st = pstatus(p)
     a = p.get("eligibility") or (p.get("ages") or {}).get("label", "")
     pr = p.get("price") or {}
-    d = ", ".join(t(x) for x in days(p)) or (t("Scheduled with your teacher") if p.get("format") in ("private", "semi-private", "therapy") else t("Days to be announced"))
+    d = ("、" if LANG == "zh" else ", ").join(t(x) for x in days(p)) or (t("Scheduled with your teacher") if p.get("format") in ("private", "semi-private", "therapy") else t("Days to be announced"))
     unit = re.split(r" ?[(（]|[;；]", pr.get("unit") or "")[0].strip()
     ghost = " ghost" if st in ("waitlist", "closed") else ""
     flex = "1" if p.get("format") in ("private", "semi-private", "therapy") and not days(p) else "0"
@@ -605,7 +606,7 @@ def program_row(p, cur):
     data += f' data-amin="{ag["min"] if isinstance(ag.get("min"), int) else 0}" data-amax="{ag["max"] if isinstance(ag.get("max"), int) else 120}"'
     return (f'<li class="row{ghost}" id="r-{E(p["slug"])}" {data}><h3><a href="{rel("/learn/" + p["slug"] + "/", cur)}">{en_bits(E(p["title"]))}</a></h3>'
             + (f'<p class="meta elig">{E(a)}</p>' if p.get("eligibility") else "")
-            + f'<p class="meta">' + ("" if p.get("eligibility") else f'{E(a)} · ') + f'{E(t(FORMATS.get(p.get("format",""), "")))} · {E(d)} · {E(where_text(p))}</p>'
+            + f'<p class="meta">' + ("" if p.get("eligibility") else f'{E(a)} · ') + f'{E(t(FORMATS.get(p.get("format",""), "")))} · {E(d)} · {E(where_text(p))}</p>'
             + f'<div class="price"><b>{E(pr.get("amount",""))}</b><span class="note">{E(unit)}</span>{pill(st)}<span class="aid">{t("Financial aid available")}</span></div></li>')
 
 # ---------- pages ----------
@@ -728,12 +729,14 @@ def event_window(e, cur):
     return (f'<li class="win {cls}" data-start="{E(s)}" data-end="{E(en)}"><div class="when"><span>{mon}</span><b>{day}</b><span>{wk}</span></div>'
             f'<div><h3><a href="{rel("/events/" + e["slug"] + "/", cur)}">{E(e["title"])}{when}</a></h3><p>{E(tm)}{" · " + E(t(v)) if v else ""}{" · " + E(e.get("cost","")) if e.get("cost") else ""}</p><p class="state">{label}</p></div></li>')
 
+EN_TITLE = {p["slug"]: p["title"] for p in EN["programs"]}  # one order for every language
+
 def page_learn():
     cur = "/learn/"
     pg = PAGES.get(cur, {})
     inst = instruments()
     fo_ = lambda p: FORMAT_ORDER.index(p.get("format")) if p.get("format") in FORMAT_ORDER else 9
-    rows = "".join(program_row(p, cur) for p in sorted(PROGRAMS, key=lambda p: (pstatus(p) in ("waitlist", "closed"), not p.get("sections"), fo_(p), p["title"])))
+    rows = "".join(program_row(p, cur) for p in sorted(PROGRAMS, key=lambda p: (pstatus(p) in ("waitlist", "closed"), not p.get("sections"), fo_(p), EN_TITLE.get(p["slug"], p["title"]))))
     ao = "".join(f'<option value="{k}">{E(t(l))}</option>' for k, l, *_ in AGES)
     io = inst_options()
     fo = "".join(f'<option value="{k}">{E(t(v))}</option>' for k, v in FORMATS.items() if any(p.get("format") == k for p in PROGRAMS))
