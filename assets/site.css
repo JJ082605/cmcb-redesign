@@ -663,6 +663,29 @@ figcaption{text-wrap:pretty}
 @media(max-width:860px){.row .rep{display:inline;margin-top:0}}
 
 /* == batch B (round 4) == */
+/* F1: the deadline check sits in a full-bordered box right above the aid application buttons */
+.aid-deadline{margin:0 0 12px;padding:12px 14px;border:2px solid var(--iron);border-radius:4px;background:#fff}
+/* F51: the coverage limit and where to check a date open the calendar page */
+.cal-check{margin:0 0 24px;padding:12px 16px;border:2px solid var(--iron);border-radius:4px;background:#fff}
+.cal-check p{margin:0 0 6px}
+.cal-check ul{margin:0;padding-left:1.2em}
+.cal-check li{margin-bottom:4px}
+/* F33: Board vs Corporation, explained beside the filter */
+.pchips-help{margin:-4px 0 20px;max-width:62ch}
+/* F14/F15/F19: register private-lesson path */
+.reg-paths .after-h{margin:18px 0 6px;font-size:1rem}
+.asap-ready .gloss{color:var(--slate)}
+.ready-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0 0}
+.ready-acts[hidden]{display:none}
+.ready-acts .btn{min-height:44px}
+.ready-acts .note{flex-basis:100%}
+.ready-acts .note:empty{display:none}
+@media print{
+  html.print-ready body *{visibility:hidden}
+  html.print-ready .asap-ready,html.print-ready .asap-ready *{visibility:visible}
+  html.print-ready .asap-ready{position:absolute;left:0;top:0;width:100%;border:0}
+  html.print-ready .ready-acts{display:none}
+}
 
 /* == batch C (round 4) == */
 
