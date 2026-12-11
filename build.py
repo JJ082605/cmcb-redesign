@@ -373,7 +373,18 @@ def layout(cur, title, body, desc="", section=None, lang=None):
 CJK_FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&amp;display=swap">')
 
-JS_STRINGS = ["Already happened", "On now", "Today", "Next 7 days", "No results. Try a shorter word, or call 617-482-7494.",
+JS_STRINGS = [
+    'Showing {shown} of {n} results. Add a word to narrow them.',
+    'No results for “{q}”.',
+    '{n} people in {group}',
+    '{n} people',
+    'View 1 result',
+    'View {n} results',
+    'A filter in this link could not be used (“{v}”), so it was left out.',
+    'Age {n}',
+    'Times that match your search',
+    'Other times and locations',
+"Already happened", "On now", "Today", "Next 7 days", "No results. Try a shorter word, or call 617-482-7494.",
               "Back to your results", "Please fill this in.", "1 answer needs fixing. The message under it says how.", "{n} answers need fixing. The message under each says how.", "Nobody in {group} matches “{q}”.", "Nobody matches “{q}”.",
               "That email doesn’t look complete. Check for an @ and a dot.", "{n} programs", "1 program", "{n} results", "1 result",
               "No upcoming events in this category.", "Show all upcoming events", "Remove “{f}”"]
