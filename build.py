@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """Build the CMCB concept site: content/*.json + templates below -> dist/.
 Usage: python3 -I build.py   (no dependencies)"""
-import json, re, shutil, datetime, html
+import json, re, shutil, datetime, html, os
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from html.parser import HTMLParser
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 C = ROOT / "content"
-TODAY = datetime.date.today()
+TODAY = datetime.datetime.now(ZoneInfo("America/New_York")).date()  # CMCB's clock, not the build server's
+# The day content/ was last copied from cmcb.org. Change it when you refresh content with scripts/.
+CONTENT_DATE = datetime.date(2026, 12, 11)
+# Path the site is served under, e.g. "/cmcb-redesign/" on GitHub Pages. Only the 404 page needs it.
+SITE_BASE = os.environ.get("SITE_BASE", "")
 E = html.escape
 
 def load(name, default):
@@ -207,7 +212,7 @@ def layout(cur, title, body, desc="", section=None, lang="en"):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="concept">Unofficial redesign concept. Not affiliated with or published by CMCB. Facts are from cmcb.org as of {TODAY.strftime('%b %-d, %Y')}. <a href="{r('cmcb-redesign-design-decisions.pdf')}">Why it looks like this (PDF)</a></div>
+<div class="concept">Unofficial redesign concept. Not affiliated with or published by CMCB. Facts are from cmcb.org as of {CONTENT_DATE.strftime('%b %-d, %Y')}. <a href="{r('cmcb-redesign-design-decisions.pdf')}">Why it looks like this (PDF)</a></div>
 <div class="alert" id="closing" role="status" hidden><div class="wrap"><strong>Closed:</strong> <span id="closing-text"></span> <a href="{r('/families/calendar/')}" style="color:#fff">School calendar</a></div></div>
 <div class="utility"><nav class="wrap" aria-label="Utility">
 <a href="{r('/families/')}">Current families</a><a href="{r('/es/register/')}" lang="es">Español</a><a href="{r('/about/contact/')}">Contact</a><a href="{r('/search/')}">Search</a><a class="tel" href="tel:+16174827494">{SITE['phone']}</a>
@@ -666,7 +671,10 @@ def page_404():
     body += f'<div class="wrap band split"><div><h2 style="margin-top:0">Try one of these</h2><ul><li><a href="{rel("/learn/", cur)}">Find a class</a></li><li><a href="{rel("/register/", cur)}">How to register</a></li><li><a href="{rel("/events/", cur)}">Events</a></li><li><a href="{rel("/give/", cur)}">Give</a></li><li><a href="{rel("/about/contact/", cur)}">Contact</a></li></ul></div><div><h2 style="margin-top:0">Or search</h2><p><a class="door" href="{rel("/search/", cur)}">Search the site</a></p></div></div>'
     doc = layout(cur, "Page not found", body)
     write(cur, doc)
-    (DIST / "404.html").write_text(doc.replace('href="../', 'href="').replace('src="../', 'src="'), encoding="utf-8")
+    root = doc.replace('href="../', 'href="').replace('src="../', 'src="')
+    if SITE_BASE:  # 404.html is served at whatever URL was missed, so its links must be absolute
+        root = re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/)', lambda m: f'{m.group(1)}="{SITE_BASE}', root)
+    (DIST / "404.html").write_text(root, encoding="utf-8")
 
 def redirect_pairs():
     m = [("/programs", "/learn/"), ("/classes-and-ensembles", "/learn/group-classes/"), ("/community-music-school", "/learn/"),
@@ -709,6 +717,17 @@ def redirects():
     lines += [f"{a}{'' if a.endswith('*') else '/'}  {b}  301" for a, b in m]
     lines += ["/employee-resources/*  /404.html  410", "/12574-2/  /404.html  410", "/john-kleshinski-luncheon-2021/  /404.html  410"]
     (DIST / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # Hosts that ignore _redirects (GitHub Pages) get a small forwarding page at each old address.
+    for a, b in m:
+        if a.endswith("*"):
+            continue
+        cur = a.rstrip("/") + "/"
+        f = DIST / cur.strip("/") / "index.html"
+        if f.exists():
+            continue
+        t = rel(b, cur)
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved</title><meta http-equiv="refresh" content="0; url={t}"><link rel="canonical" href="{t}"></head><body><p>This page has moved: <a href="{t}">continue</a>.</p></body></html>', encoding="utf-8")
     return len(m)
 
 def main():
@@ -727,7 +746,6 @@ def main():
         if path not in BUILT: page_long(path, pg)
     nr = redirects()
     sm = "".join(f"<url><loc>https://cmcb.org{u}</loc></url>" for u in BUILT)
-    (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     pdf = ROOT / "docs" / "cmcb-redesign-design-decisions.pdf"
     if pdf.exists():
         shutil.copyfile(pdf, DIST / pdf.name)
