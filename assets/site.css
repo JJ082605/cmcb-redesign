@@ -562,6 +562,13 @@ h1,h2,h3,h4{hyphens:manual}
 /* == batch B (round 3) == */
 
 /* == batch C (round 3) == */
+/* section cue for pages inside a nav section; aria-current is kept for the exact page */
+.nav a.here{background:color-mix(in srgb,var(--iron) 12%,transparent);box-shadow:inset 0 -3px 0 var(--iron)}
+.crumbs .cur span{color:inherit}
+ul.acts-row{list-style:none;padding:0;margin:0}
+ul.acts-row li{margin:0}
+.note.on-dark{color:var(--chalk)}
+.pjump .chips{margin-bottom:22px}
 
 /* == batch D (round 3) == */
 

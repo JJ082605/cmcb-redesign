@@ -21,7 +21,14 @@ if (matchMedia('(max-width: 860px)').matches) for (const d of $$('details.tocd')
 
 // menu
 const mb = $('.menu-btn'), nav = $('#nav');
-if (mb && nav) mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+if (mb && nav) {
+  mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  // Escape closes the open menu from the button or any link in it, and puts focus back on Menu
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !nav.classList.contains('open') || !(e.target === mb || nav.contains(e.target))) return;
+    nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.focus();
+  });
+}
 // phones: Give/Register sit next to Menu on screen, so they come right after it in the tab order too (desktop keeps nav first)
 const acts = $('.masthead .acts'), navw = nav && nav.parentElement;
 if (mb && acts && navw) {
@@ -35,10 +42,13 @@ const BOS = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', hou
 const bosParts = d => Object.fromEntries(BOS.formatToParts(d).map(p => [p.type, p.value]));
 const ewins = $('#ewins'), epast = $('#epast');
 let np;
+// whole days from today in Boston to a YYYY-MM-DD date
+const dayDiff = d => (Date.UTC(+d.slice(0, 4), d.slice(5, 7) - 1, +d.slice(8, 10)) - Date.UTC(+np.year, np.month - 1, +np.day)) / 864e5;
 const paint = () => {
 now = new Date(); day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-// closings alert: today or tomorrow
-const cl = (window.CMCB_CLOSINGS || []).find(c => { const s = parse(c.s), e = parse(c.e) || s; if (!s) return false; const end = new Date(e); end.setHours(23, 59); return end >= now && s <= new Date(day0.getTime() + 2 * 864e5); });
+np = bosParts(now);
+// closings alert: a closing that covers today or tomorrow on Boston's calendar, whatever the visitor's timezone
+const cl = (window.CMCB_CLOSINGS || []).find(c => { if (!parse(c.s)) return false; const e = (c.e || c.s).slice(0, 10); return dayDiff(c.s.slice(0, 10)) <= 1 && dayDiff(e) >= 0; });
 const ca = $('#closing'); if (ca) { ca.hidden = !cl; if (cl) $('#closing-text').textContent = cl.t; }
 
 // windows lit tonight: lit = on now or today, warm = within 7 days, past = over.
@@ -48,8 +58,6 @@ const bosInstant = s => { // "2026-12-11T18:00" in Boston -> real Date
   const p = bosParts(guess), asBos = Date.UTC(+p.year, p.month - 1, +p.day, p.hour % 24, +p.minute);
   return new Date(guess.getTime() - (asBos - guess.getTime()));
 };
-np = bosParts(now);
-const dayDiff = d => (Date.UTC(+d.slice(0, 4), d.slice(5, 7) - 1, +d.slice(8, 10)) - Date.UTC(+np.year, np.month - 1, +np.day)) / 864e5;
 for (const w of $$('.win[data-start]')) {
   const ds = w.dataset.start, de = w.dataset.end || ds;
   const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = bosInstant(de.length <= 10 ? de + 'T23:59' : de);
@@ -149,7 +157,7 @@ const chipFilter = (chipSel, listSel, attr, itemSel, announce) => {
     $$('button', chips).forEach(x => x.setAttribute('aria-pressed', x === b));
     const v = b.dataset[attr];
     let shown = 0;
-    $$(itemSel, list).forEach(i => { i.hidden = (!!v && i.dataset[attr === 'c' ? 'cat' : attr === 'g' ? 'group' : 't'] !== v) || i.classList.contains('past'); if (!i.hidden) shown++; });
+    $$(itemSel, list).forEach(i => { i.hidden = (!!v && !(i.dataset[attr === 'c' ? 'cat' : attr === 'g' ? 'group' : 't'] || '').split(' ').includes(v)) || i.classList.contains('past'); if (!i.hidden) shown++; });
     setParam(param, v);
     list.dispatchEvent(new CustomEvent('filtered', { detail: shown }));
     if (live) live.textContent = (shown === 1 ? T('1 result') : TF('{n} results', { n: shown })) + ': ' + b.textContent.trim();
@@ -165,25 +173,30 @@ if (ewins) {
   const chips = $('#echips'), enone = $('#enone');
   window.pruneChips = () => { if (chips) for (const b of $$('button[data-c]', chips)) if (b.dataset.c && !$$('.win', ewins).some(w => w.dataset.cat === b.dataset.c && !w.classList.contains('past'))) { if (b.getAttribute('aria-pressed') === 'true') { const a = $('button[data-c=""]', chips); if (a) a.click(); } b.parentElement.remove(); } };
   pruneChips();
-  ewins.addEventListener('filtered', e => { if (enone) enone.hidden = e.detail > 0; });
-  if (enone) enone.hidden = $$('.win', ewins).some(w => !w.classList.contains('past'));
+  // nothing left at all: say so and point to the school calendar and series; the reset button is only for an emptied category
+  const showNone = (n, cat) => { if (!enone) return; enone.hidden = n > 0; const c = $('#enone-cat'), a = $('#enone-all'); if (c) c.hidden = !cat; if (a) a.hidden = !!cat; };
+  window.eNone = showNone;
+  ewins.addEventListener('filtered', e => { const b = chips && $('button[aria-pressed="true"]', chips); showNone(e.detail, b && b.dataset.c); });
+  showNone($$('.win', ewins).filter(w => !w.classList.contains('past')).length, '');
   const all = $('#eall'); if (all && chips) all.addEventListener('click', () => { const b = $('button[data-c=""]', chips); if (b) { b.click(); b.focus(); } });
 }
 chipFilter('#echips', '#ewins', 'c', '.win', true);
 // a tab left open: relabel windows, and re-apply the chosen chip if events just finished
-const repaint = () => { if (!paint() || !ewins) return; if (window.pruneChips) pruneChips(); const b = $('#echips button[aria-pressed="true"]'); if (b) b.click(); else { const en = $('#enone'); if (en) en.hidden = $$('.win', ewins).some(w => !w.classList.contains('past')); } };
+const repaint = () => { if (!paint() || !ewins) return; if (window.pruneChips) pruneChips(); const b = $('#echips button[aria-pressed="true"]'); if (b) b.click(); else if (window.eNone) eNone($$('.win', ewins).filter(w => !w.classList.contains('past')).length, ''); };
 setInterval(repaint, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) repaint(); });
 
 // people: find by name or instrument, inside the chosen group
 const pq = $('#pq'), plist = $('#plist');
 if (pq && plist) {
-  const run = () => {
-    const v = fold(pq.value.trim()); let n = 0;
-    for (const li of $$('.person', plist)) { li.hidden = !!v && !fold(li.dataset.q).includes(v); if (!li.hidden && !li.closest('.pgroup').hidden) n++; }
+  // each word may match anywhere in the name or instruments ("kavita violin")
+  const run = fromChip => {
+    const v = fold(pq.value.trim()), words = v.split(/\s+/).filter(Boolean); let n = 0;
+    for (const li of $$('.person', plist)) { const q = fold(li.dataset.q); li.hidden = !!v && !words.every(w => q.includes(w)); if (!li.hidden && !li.closest('.pgroup').hidden) n++; }
     for (const g of $$('.pgroup', plist)) g.classList.toggle('nomatch', !$$('.person', g).some(li => !li.hidden));
-    $('#pcount').textContent = v ? (n === 1 ? T('1 result') : TF('{n} results', { n })) : '';
     const none = $('#pnone'), gb = $('#pchips button[aria-pressed="true"]'), scoped = gb && gb.dataset.g;
+    // a group chip on its own also says how many people it shows
+    $('#pcount').textContent = v ? (n === 1 ? T('1 result') : TF('{n} results', { n })) : fromChip === true ? (scoped ? TF('{n} people in {group}', { n, group: gb.textContent.trim() }) : TF('{n} people', { n })) : '';
     none.hidden = !v || n > 0;
     if (!none.hidden) {
       $('#pnone-msg').textContent = scoped ? TF('Nobody in {group} matches “{q}”.', { group: gb.textContent, q: pq.value.trim() }) : TF('Nobody matches “{q}”.', { q: pq.value.trim() });
@@ -191,7 +204,7 @@ if (pq && plist) {
     }
   };
   pq.addEventListener('input', () => { run(); setParam('q', pq.value.trim()); });
-  plist.addEventListener('filtered', run);
+  plist.addEventListener('filtered', () => run(true));
   $('#pnone-all').addEventListener('click', () => { const b = $('#pchips button[data-g=""]'); if (b) b.click(); pq.focus(); });
   $('#pnone-clear').addEventListener('click', () => { pq.value = ''; run(); setParam('q', ''); pq.focus(); });
   pq.value = new URLSearchParams(location.search).get('q') || ''; run();
@@ -212,11 +225,13 @@ if (sf && window.CMCB_INDEX) {
   const inp = $('#q'), out = $('#sres'), sc = $('#scount');
   const run = () => {
     const t = fold(inp.value.trim()); out.textContent = '';
+    const sn = $('#snone'); if (sn) sn.hidden = true;
     if (!t) { sc.textContent = ''; return; }
     const words = t.split(/\s+/);
     const score = i => { const tt = fold(i.t), all = tt + ' ' + fold(i.s); if (!words.every(w => all.includes(w))) return 0; return tt.includes(t) ? 3 : words.every(w => tt.includes(w)) ? 2 : 1; };
-    const hits = window.CMCB_INDEX.map(i => [score(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]).slice(0, 60);
-    sc.textContent = hits.length === 1 ? T('1 result') : hits.length ? TF('{n} results', { n: hits.length }) : T('No results. Try a shorter word, or call 617-482-7494.');
+    const all = window.CMCB_INDEX.map(i => [score(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]), hits = all.slice(0, 60);
+    sc.textContent = all.length > hits.length ? TF('Showing {shown} of {n} results. Add a word to narrow them.', { shown: hits.length, n: all.length }) : all.length === 1 ? T('1 result') : all.length ? TF('{n} results', { n: all.length }) : TF('No results for “{q}”.', { q: inp.value.trim() });
+    if (sn) sn.hidden = all.length > 0;
     for (const h of hits) { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; a.textContent = h.t; h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); out.append(li); }
   };
   inp.value = new URLSearchParams(location.search).get('q') || ''; run();
@@ -228,22 +243,29 @@ if (sf && window.CMCB_INDEX) {
 for (const f of $$('form[data-demo]')) {
   const ok = $('.success', f), sum = $('.form-errs', f);
   const reset = () => { if (ok) ok.hidden = true; };
-  f.addEventListener('input', reset);
+  // one field: show or clear its message; returns true when it needs fixing
+  const check = el => {
+    const err = el.parentElement.querySelector('.err'); if (!err) return false;
+    let msg = '';
+    if (el.required && !el.value.trim()) msg = T('Please fill this in.');
+    else if (el.type === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value)) msg = T('That email doesn’t look complete. Check for an @ and a dot.');
+    err.textContent = msg; err.hidden = !msg;
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    return !!msg;
+  };
+  const summarize = n => { if (sum) { sum.textContent = n ? (n === 1 ? T('1 answer needs fixing. The message under it says how.') : TF('{n} answers need fixing. The message under each says how.', { n })) : ''; sum.hidden = !n; } };
+  const fields = () => $$('input,select,textarea', f).filter(el => el.parentElement.querySelector('.err'));
+  // after a failed check, a field that had an error is re-checked as it is corrected, and the summary count follows
+  const recheck = e => { const el = e.target; if (el.getAttribute && el.getAttribute('aria-invalid') === 'true') { check(el); summarize(fields().filter(x => x.getAttribute('aria-invalid') === 'true').length); } };
+  f.addEventListener('input', e => { reset(); recheck(e); });
+  f.addEventListener('change', recheck);
   f.addEventListener('submit', e => {
     e.preventDefault();
     if (f.dataset.demo !== 'form') return;
     reset();
     let bad = null, n = 0;
-    for (const el of $$('input,select,textarea', f)) {
-      const err = el.parentElement.querySelector('.err'); if (!err) continue;
-      let msg = '';
-      if (el.required && !el.value.trim()) msg = T('Please fill this in.');
-      else if (el.type === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value)) msg = T('That email doesn’t look complete. Check for an @ and a dot.');
-      err.textContent = msg; err.hidden = !msg;
-      if (msg) { el.setAttribute('aria-invalid', 'true'); n++; } else el.removeAttribute('aria-invalid');
-      if (msg && !bad) bad = el;
-    }
-    if (sum) { sum.textContent = n ? (n === 1 ? T('1 answer needs fixing. The message under it says how.') : TF('{n} answers need fixing. The message under each says how.', { n })) : ''; sum.hidden = !n; }
+    for (const el of fields()) { if (check(el)) { n++; if (!bad) bad = el; } }
+    summarize(n);
     if (bad) { bad.focus(); return; }
     // re-insert the confirmation so screen readers announce it again; keep the original text once, so a double submit can't blank it
     if (ok) { if (ok.dataset.html == null) ok.dataset.html = ok.innerHTML; const h = ok.dataset.html; ok.innerHTML = ''; ok.hidden = false; setTimeout(() => { ok.innerHTML = h; }, 50); }
