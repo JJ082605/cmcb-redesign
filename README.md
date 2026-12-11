@@ -1,12 +1,28 @@
 # CMCB redesign concept (unofficial)
 
+![The redesigned homepage: a class finder under a yellow sky, with a brick house for each section of CMCB](docs/img/new-desk.png)
+
 This is a free, unofficial redesign concept for cmcb.org (Community Music Center of Boston). It is not affiliated with CMCB.
 
 - **Live demo:** https://jj082605.github.io/cmcb-redesign/
 - **Why it's designed this way (PDF):** [docs/cmcb-redesign-design-decisions.pdf](docs/cmcb-redesign-design-decisions.pdf)
 - **How to change events, prices and other content:** [EDITING.md](EDITING.md)
 
-## Open it
+## What's different from cmcb.org today
+
+| Today | Redesign |
+|---|---|
+| A "Fall classes" slide still up in December | A class finder first: age, instrument, day |
+| 27 empty archive pages and a buried finder | One Learn page that filters all 25 programs, with shareable links |
+| Three event systems; every event "ends Dec 31" | One events list drawn as windows: lit today, warm this week, dark when past |
+| Six overlapping staff directories | One People page with 130 profiles |
+| Numbers that disagree (2,000 / 2,500 / 4,000 students) | Each fact stored once; unconfirmed ones marked "(unknown)" |
+| Two donation hubs, no form | One Give section, led by the Roxbury campus |
+| Most images without descriptions | Described images, one heading per page, skip link, reduced motion |
+
+The full reasoning, with before/after screenshots, is in the [design-decisions PDF](docs/cmcb-redesign-design-decisions.pdf).
+
+## Open it locally
 
 The quickest way is to open `dist/index.html` in a browser. The links are relative, so it works straight from disk.
 
