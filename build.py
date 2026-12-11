@@ -470,7 +470,7 @@ def lclock(s):
     """'4:30–5:15 pm' -> '下午 4:30–5:15' (zh) or '4:30–5:15 p. m.' (es)."""
     m = re.fullmatch(r"(.*?)\s*(am|pm)", s or "")
     if LANG == "en" or not m: return s
-    if LANG == "zh": return ("上午 " if m.group(2) == "am" else "下午 ") + m.group(1)
+    if LANG == "zh": return ("上午" if m.group(2) == "am" else "下午") + m.group(1)
     return m.group(1) + (" a. m." if m.group(2) == "am" else " p. m.")
 
 def lcap(s):
