@@ -87,7 +87,7 @@ def rel(target, cur):
     frag = ""
     if "#" in t:
         t, frag = t.split("#", 1); frag = "#" + frag
-    if t and not t.startswith("assets/") and not t.endswith((".html", ".xml", ".json")) and not t.endswith("/"):
+    if t and not t.startswith("assets/") and not t.endswith((".html", ".xml", ".json", ".pdf")) and not t.endswith("/"):
         t += "/"
     if t.endswith("/") or t == "":
         t += "index.html"
@@ -198,6 +198,7 @@ def layout(cur, title, body, desc="", section=None, lang="en"):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>{E(title)} | Community Music Center of Boston</title>
 <meta name="description" content="{E(desc or 'Community Music Center of Boston: music lessons, classes, ensembles and music therapy for every age, in Boston since 1910.')}">
 <link rel="preload" href="{r('assets/fonts/archivo-latin.woff2')}" as="font" type="font/woff2" crossorigin>
@@ -206,7 +207,7 @@ def layout(cur, title, body, desc="", section=None, lang="en"):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="concept">Unofficial redesign concept. Not affiliated with or published by CMCB. Facts are from cmcb.org as of {TODAY.strftime('%b %-d, %Y')}.</div>
+<div class="concept">Unofficial redesign concept. Not affiliated with or published by CMCB. Facts are from cmcb.org as of {TODAY.strftime('%b %-d, %Y')}. <a href="{r('cmcb-redesign-design-decisions.pdf')}">Why it looks like this (PDF)</a></div>
 <div class="alert" id="closing" role="status" hidden><div class="wrap"><strong>Closed:</strong> <span id="closing-text"></span> <a href="{r('/families/calendar/')}" style="color:#fff">School calendar</a></div></div>
 <div class="utility"><nav class="wrap" aria-label="Utility">
 <a href="{r('/families/')}">Current families</a><a href="{r('/es/register/')}" lang="es">Español</a><a href="{r('/about/contact/')}">Contact</a><a href="{r('/search/')}">Search</a><a class="tel" href="tel:+16174827494">{SITE['phone']}</a>
@@ -726,6 +727,10 @@ def main():
         if path not in BUILT: page_long(path, pg)
     nr = redirects()
     sm = "".join(f"<url><loc>https://cmcb.org{u}</loc></url>" for u in BUILT)
+    (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    pdf = ROOT / "docs" / "cmcb-redesign-design-decisions.pdf"
+    if pdf.exists():
+        shutil.copyfile(pdf, DIST / pdf.name)
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>', encoding="utf-8")
     print(f"built {len(BUILT)} pages, {nr} redirects -> {DIST}")
 

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMCB redesign: design decisions</title>
+<meta name="claude:search" content="A page-by-page redesign plan for the Community Music Center of Boston website, written from a full crawl of the live site. It covers findings, audiences, a new sitemap drawn as a row of houses, an old-to-new URL map, a content model, templates, a design direction, plugins and phases. It reads like an architect's plan set for a website: a long document with tables and a drawn sitemap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* VOICE document to read: a plan set someone could hand to a web team, calm and exact
+   IDEA the South End block itself: the sitemap drawn as a row of rowhouses, one house per section, its windows the pages
+   PICTURE "The block": nine houses under the CMCB yellow sky band, door = hub, windows = pages, Roxbury drawn as scaffolding
+   COLOUR white ground, iron ink, CMCB yellow fields, brick only on facades, lamp yellow for lit windows
+   TYPE Archivo extended black for headings (the logo's voice), Atkinson Hyperlegible Next for text, Young Serif for numbers
+   LAYOUT laptop: title and verdict across the top, the block full width below; phone: houses wrap 3 then 2 a row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141310);--ink:light-dark(#1b1a17,#f1ece2);--soft:light-dark(#57534c,#bdb6aa);--rule:light-dark(#dcd6cb,#3a3731);--y:#ffcd00;--lamp:light-dark(#ffe27a,#ffd84a);--brick:light-dark(#8a3a2b,#7a3426);--brick2:light-dark(#a24a37,#8f402f);--panel:light-dark(#faf6ee,#1d1b17);--iron:#1b1a17}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.58 "Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;font-stretch:125%;font-weight:900;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:.5em}
+h3{font-size:19px;font-stretch:112%;font-weight:800;margin:1.4em 0 .4em}
+p{margin:.5em 0 .8em;max-width:70ch}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--y)}
+.num{font-family:"Young Serif",Georgia,serif;font-variant-numeric:lining-nums}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sky{background:var(--y);color:var(--iron)}
+.sky a{color:var(--iron)}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lede{font-size:clamp(18px,1.7vw,21px);max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:4px 18px;margin:0;padding:0;list-style:none;border-top:3px solid var(--iron)}
+.facts li{padding:10px 0 6px;border-bottom:1px solid color-mix(in srgb,var(--iron) 30%,transparent)}
+.facts b{display:block;font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.1}
+.facts span{font-size:14px}
+.note{font-size:14px;color:var(--soft)}
+.sky .note{color:#3d3a33}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.scroll{overflow-x:auto}
+.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+.toc a{flex:none;text-decoration:none;font-size:15px;font-weight:600;padding:10px 12px;border-radius:6px;white-space:nowrap}
+.toc a:hover{background:var(--panel)}
+@media(max-width:900px){nav.toc{position:static}}
+/* the block */
+.street{background:linear-gradient(var(--y) 0 62%,var(--bg) 62%);padding-top:0}
+.block{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end;max-width:1240px;margin:0 auto;border-bottom:10px solid var(--iron);padding-bottom:0}
+.house{display:flex;flex-direction:column;background:var(--brick);color:#fff7e8;border-top:8px solid var(--iron);position:relative}
+.house:nth-child(even){background:var(--brick2)}
+.house .cornice{height:10px;background:repeating-linear-gradient(90deg,#f0e6d2 0 6px,transparent 6px 10px);opacity:.85}
+.house h3{color:#fff;font-size:clamp(13px,1.15vw,16px);font-stretch:100%;margin:8px 8px 2px;line-height:1.1}
+.house .path{font-size:12px;margin:0 8px 6px;opacity:.85;overflow-wrap:anywhere}
+.wins{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:4px 8px 8px;list-style:none;margin:0}
+.wins li{background:var(--iron);border:2px solid #efe3cc;font-size:13px;line-height:1.15;padding:5px 6px;min-height:30px;color:#e9e1d1;hyphens:auto;overflow-wrap:break-word}
+.wins li.lit{background:var(--lamp);color:var(--iron);font-weight:700}
+.door{margin:auto 8px 0;align-self:center;width:46%;min-height:58px;background:var(--y);border:3px solid var(--iron);border-bottom:0;border-radius:40px 40px 0 0;display:grid;place-items:center;color:var(--iron);font-weight:700;font-size:12px;text-align:center;padding:8px 2px 2px}
+.stoop{height:8px;background:#cfc6b4;margin:0 4px}
+.house.scaff{background:repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--iron) 35%,transparent) 10px 12px),repeating-linear-gradient(-45deg,transparent 0 10px,color-mix(in srgb,var(--iron) 35%,transparent) 10px 12px),var(--panel);color:var(--ink)}
+.house.scaff h3{color:var(--ink)}
+.house.scaff .wins li{background:transparent;border-style:dashed;border-color:var(--soft);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;margin-top:14px;max-width:1240px;margin-inline:auto}
+.legend i{display:inline-block;width:14px;height:14px;border:2px solid var(--iron);vertical-align:-2px;margin-right:6px}
+@media(max-width:1000px){.block{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px;border-bottom:0}.street{background:linear-gradient(var(--y) 0 120px,var(--bg) 120px)}.house{border-bottom:8px solid var(--iron)}.wins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.block{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:1fr}}
+@media(max-width:800px){.top{grid-template-columns:1fr}}
+/* body */
+.sec{border-top:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 40px}
+ol.find{padding-left:1.3em;margin:0;columns:2 420px;column-gap:40px}
+ol.find li{break-inside:avoid;margin-bottom:.8em}
+ol.find b{font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:700;border-bottom:2px solid var(--ink);font-size:14px}
+td code,li code,p code{font-size:13.5px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap;background:var(--panel);border:1px solid var(--rule)}
+.t-del{background:#f6d6d2;color:#5e1710;border-color:#e6b0a9}
+.t-mrg{background:#fff1b8;color:#4a3b00;border-color:#ecd679}
+.t-new{background:#d8ecdf;color:#173d27;border-color:#a9cfb6}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px;font-size:13.5px;line-height:1.5;margin:0}
+.tpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;list-style:none;padding:0;margin:0;counter-reset:t}
+.tpl li{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;font-size:15px}
+.tpl b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:17px;margin-bottom:4px}
+.dir{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{border:2px solid var(--ink);border-radius:10px;padding:18px 20px}
+.card.lead{border-width:4px;box-shadow:8px 8px 0 var(--y)}
+.card h3{margin-top:0}
+.kick{font-size:14px;font-weight:700;margin:0 0 6px}
+.raise{border-left:4px solid var(--y);padding:4px 0 4px 12px;margin:6px 0}
+.alts{display:grid;gap:14px}
+.declined{font-size:14px;color:var(--soft)}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.sw li{border:1px solid var(--rule);border-radius:8px;overflow:hidden;font-size:14px}
+.sw i{display:block;height:58px}
+.sw span{display:block;padding:8px 10px}
+.check{columns:2 340px;column-gap:40px;padding-left:1.2em}
+.check li{break-inside:avoid;margin-bottom:.4em}
+.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;list-style:none;padding:0;margin:0;border-top:6px solid var(--iron)}
+.phase li{padding:14px 16px 14px 0;border-right:1px solid var(--rule);margin-right:16px}
+.phase b{display:block}
+.phase .num{font-size:28px;display:block;line-height:1}
+footer{background:var(--iron);color:#efe8db}
+footer .note{color:#bdb5a6}
+@media(max-width:860px){.dir{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;width:34%}.stack td>*{text-align:right}}
+
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0 26px}
+.ba.phone{grid-template-columns:repeat(2,minmax(0,260px))}
+.ba figure{margin:0}.ba img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;display:block}
+.ba figcaption{font-size:14px;margin-top:8px}
+@media print{
+ :root{color-scheme:light}
+ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{font-size:13px}
+ nav.toc{display:none}
+ .band{padding-block:20px}
+ figure,tr,.card,.tpl li,.phase li,.check li{break-inside:avoid}
+ h2,h3{break-after:avoid}
+ #why,#built,#block,#findings{break-before:page}
+ a{text-decoration:none}
+ #map table{table-layout:fixed}
+ #map th:nth-child(1),#map th:nth-child(2){width:30%}
+ #map td{padding:5px 6px}
+ #map td code{font-size:11px;overflow-wrap:anywhere;white-space:normal}
+ #map .tag{white-space:normal;font-size:11px}
+}
+@page{size:Letter;margin:12mm 10mm}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band sky">
+ <div class="wrap top">
+  <div>
+   <p class="note" style="margin:0 0 10px">Design decisions · unofficial concept, not affiliated with CMCB · planned 10 Dec 2026, built 11 Dec 2026</p>
+   <p class="note" style="margin:0 0 10px">Live demo: <b>jj082605.github.io/cmcb-redesign</b> · Source and editing guide: <b>github.com/JJ082605/cmcb-redesign</b></p>
+   <h1>Why the new cmcb.org works the way it does</h1>
+   <p class="lede">The site is ~700 URLs. It has three event systems, six people directories and 27 empty archive pages, and its only registration call is a Fall slide in December. This document shows what was wrong, what the redesign does instead, and why. The fix: nine sections in one consistent build, a working class finder on the homepage, and one source of truth for every fact. All of it in a world taken from CMCB's own street.</p>
+  </div>
+  <ul class="facts" aria-label="Crawl totals">
+   <li><b>~700</b><span>URLs in the sitemaps</span></li>
+   <li><b>55</b><span>pages mapped one by one</span></li>
+   <li><b>~200</b><span>URLs that 301 or retire</span></li>
+   <li><b>371</b><span>pages built in the demo</span></li>
+  </ul>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="scroll">
+ <a href="#ba">Before / after</a><a href="#why">What changed</a><a href="#built">Build decisions</a><a href="#upkeep">Updating</a><a href="#block">New sitemap</a><a href="#findings">Findings</a><a href="#audiences">Audiences</a><a href="#tree">URL tree</a><a href="#map">Old → new</a><a href="#model">Content model</a><a href="#templates">Templates</a><a href="#direction">Direction</a><a href="#system">Design system</a><a href="#a11y">Access</a><a href="#plugins">Plugins</a><a href="#confirm">To confirm</a><a href="#phases">Phases</a>
+</div></nav>
+
+
+<section class="band sec" id="ba"><div class="wrap">
+ <h2>Before and after</h2>
+ <p>Screenshots of cmcb.org and of the demo, taken the same day (11 Dec 2026).</p>
+ <div class="ba"><figure><img src="img/old-desk.png" alt="Old cmcb.org homepage: a Fall classes slide and a large photo"><figcaption><b>Today.</b> The main message is "Secure your spot in our Fall Classes Now!", still live in December. Nothing below it helps you choose a class.</figcaption></figure>
+ <figure><img src="img/new-desk.png" alt="New homepage: a class finder on a yellow band, with brick houses for each section below"><figcaption><b>Redesign.</b> The first thing you see is a finder: pick an age, an instrument and a day, then Show classes. Each section of CMCB is a house on the block below.</figcaption></figure></div>
+ <div class="ba"><figure><img src="img/old-events.png" alt="Old events page with checkbox filters and image tiles"><figcaption><b>Today.</b> Events are image tiles with checkbox filters. Three separate event systems run at once, and every event says it ends "Dec 31".</figcaption></figure>
+ <figure><img src="img/new-events.png" alt="New events page: each event is a window, lit for today"><figcaption><b>Redesign.</b> Each event is a window with its date on it. Today's is lit, this week's are warm, and past ones go dark, so you can see at a glance what's on.</figcaption></figure></div>
+ <div class="ba phone"><figure><img src="img/old-mob.png" alt="Old homepage on a phone"><figcaption><b>Today, on a phone.</b></figcaption></figure>
+ <figure><img src="img/new-mob.png" alt="New homepage on a phone"><figcaption><b>Redesign, on a phone.</b> The finder comes first.</figcaption></figure></div>
+</div></section>
+
+<section class="band sec" id="why"><div class="wrap">
+ <h2>What changed, and why</h2>
+ <table class="stack"><thead><tr><th>Area</th><th>cmcb.org today</th><th>Redesign</th><th>Why</th></tr></thead><tbody>
+ <tr><td data-l="Area"><b>Homepage</b></td><td data-l="Today">A rotating slide for Fall classes, still up in December. The page title is literally "Homepage".</td><td data-l="Redesign">A working class finder ("I'm looking for… any age, any instrument, any day") and a Register door.</td><td data-l="Why">Most visitors come to find a class. A finder can't go out of date the way a seasonal slide does.</td></tr>
+ <tr><td data-l="Area"><b>Finding a class</b></td><td data-l="Today">The only finder is buried on another page with three filters. 27 archive pages say "work in progress".</td><td data-l="Redesign">One Learn page that filters 25 programs by age, instrument, day and format. Filters stay in the web address, so a search can be shared.</td><td data-l="Why">A parent can send another parent "violin, ages 7–12" as a link.</td></tr>
+ <tr><td data-l="Area"><b>Classes and prices</b></td><td data-l="Today">Prices, ages and dates are typed into each page's text, so they disagree from page to page.</td><td data-l="Redesign">Each class page shows age, format, where, price and next step in the same plaque, with a Register button to CMCB's real sign-up system (ASAP).</td><td data-l="Why">Each fact is stored once and appears everywhere from that one place, so pages can't contradict each other.</td></tr>
+ <tr><td data-l="Area"><b>Events</b></td><td data-l="Today">Three event systems, 126 duplicate events, every event "ends Dec 31".</td><td data-l="Redesign">One events list. Lit, warm and dark windows, and the date is always written out.</td><td data-l="Why">The house-and-window idea makes "what's on tonight?" visible without reading.</td></tr>
+ <tr><td data-l="Area"><b>People</b></td><td data-l="Today">Six overlapping directories. The faculty list only shows A–J.</td><td data-l="Redesign">One People page, grouped by role, with filters. 130 profiles.</td><td data-l="Why">One place to look, and nobody is missing.</td></tr>
+ <tr><td data-l="Area"><b>Numbers that disagree</b></td><td data-l="Today">Weekly students given as 2,000, 2,500 and 4,000; partners as 20+ or 30+; two phone numbers.</td><td data-l="Redesign">One figure each. Facts CMCB hasn't confirmed carry a small grey "(unknown)".</td><td data-l="Why">Honest about what isn't certain, without shouting about it.</td></tr>
+ <tr><td data-l="Area"><b>Giving</b></td><td data-l="Today">Two donation hubs and a monthly page, none with a form. Performathon over three pages that disagree.</td><td data-l="Redesign">One Give section. On the homepage, giving lives in the Roxbury house, drawn under scaffolding, with a "Give to Roxbury" door.</td><td data-l="Why">Donors respond to a concrete thing being built. The campus isn't open yet, so it's drawn as a building site.</td></tr>
+ <tr><td data-l="Area"><b>Menus and addresses</b></td><td data-l="Today">~700 addresses, many duplicates, and a menu hidden behind a button on desktop.</td><td data-l="Redesign">Five sections in the menu (Learn, Music Therapy, In the Community, Events, About) plus Give and Register. 262 old addresses forward to their new page.</td><td data-l="Why">Old links in emails and on Google keep working.</td></tr>
+ <tr><td data-l="Area"><b>Accessibility</b></td><td data-l="Today">Most images have no description, several pages have more than one main heading, and links say "Click here".</td><td data-l="Redesign">Every meaningful image described, one main heading per page, links that say where they go, a skip link, keyboard-friendly filters, and no motion for people who turn it off.</td><td data-l="Why">CMCB serves people with disabilities through music therapy. Its site should meet the standard it claims.</td></tr>
+ <tr><td data-l="Area"><b>Spanish</b></td><td data-l="Today">One registration page in mixed Spanish and English.</td><td data-l="Redesign">Spanish register and financial aid pages, linked from every page. (A machine draft: needs a fluent speaker to review.)</td><td data-l="Why">Many CMCB families speak Spanish at home.</td></tr>
+ <tr><td data-l="Area"><b>Private material</b></td><td data-l="Today">Staff resource pages expose internal procedures and personal emails.</td><td data-l="Redesign">Left off the public site; no personal emails are shown.</td><td data-l="Why">Privacy and security.</td></tr>
+ <tr><td data-l="Area"><b>Look and feel</b></td><td data-l="Today">A standard template: yellow blocks and big photos.</td><td data-l="Redesign">The brick rowhouse block CMCB actually sits on, at 34 Warren Avenue. Logo and yellow kept.</td><td data-l="Why">It looks like CMCB and nowhere else, while staying recognisable to current families.</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="band sec" id="built"><div class="wrap">
+ <h2>Decisions made while building</h2>
+ <ul class="check">
+  <li><b>Keep the logo and the yellow (#FFCD00).</b> Families already know them. Yellow is kept for the sky and the doors (Register, Show classes), so the things to press stand out.</li>
+  <li><b>Sections are houses.</b> CMCB is a brick rowhouse in the South End. Each section is a house on that block: the door goes to the section, and the windows are its pages.</li>
+  <li><b>One signature: lit windows for events.</b> It is the only glowing thing on the site, so it always means "happening today".</li>
+  <li><b>Three typefaces, each with one job.</b> Archivo, wide and heavy, for headings (it echoes the logo). Atkinson Hyperlegible Next for reading, because it was designed for low-vision readers. Young Serif for dates, prices and addresses, like the numbers over a front door.</li>
+  <li><b>A white page under the yellow sky.</b> Inside pages stay quiet and plain so forms and prices are easy to read. The street scene frames the page but never sits behind text.</li>
+  <li><b>No donate banner.</b> An earlier version had a generic yellow donate strip. The design review cut it: giving now goes through the Roxbury house, which says why the money is needed.</li>
+  <li><b>Music Therapy gets the calmest facade,</b> a quiet slate green instead of brick, because its visitors are often families looking for support.</li>
+  <li><b>Forms in the demo send nothing.</b> They show what would happen on the live site. Register buttons go to CMCB's real ASAP sign-up system.</li>
+  <li><b>The demo is a plain static site.</b> It costs nothing to host and is fast. If CMCB adopted the design, it could be rebuilt as a WordPress theme with the plugins listed below, keeping the same look.</li>
+ </ul>
+</div></section>
+
+<section class="band sec" id="upkeep"><div class="wrap">
+ <h2>Keeping it up to date</h2>
+ <p>Events, classes, prices, people and news are stored as plain text files in the <code>content/</code> folder of the GitHub repository, one file each. Someone technical changes a price or adds an event by editing that file on github.com and pressing Commit. The site rebuilds and goes live in about a minute. If an edit has a mistake, the rebuild stops and the old site stays up, so nothing breaks. Step-by-step instructions with examples are in <code>EDITING.md</code> in the repository.</p>
+ <p>For staff who aren't technical, a free visual editor (Decap CMS or Pages CMS) can sit on top of the same files and give them a simple form instead.</p>
+</div></section>
+
+<section class="band street" id="block" aria-labelledby="blockh">
+ <div class="wrap" style="padding-top:clamp(20px,3vw,40px)">
+  <h2 id="blockh" style="color:var(--iron)">The new site as one block</h2>
+  <p style="color:var(--iron);margin-bottom:22px">One house per main section. The door is the hub page, the windows are the pages behind it, and lit windows are the ones most families need. Roxbury is drawn as scaffolding because the campus isn't open yet.</p>
+ </div>
+ <div class="block" id="houses"></div>
+ <div class="legend"><span><i style="background:var(--lamp)"></i>Top family task</span><span><i style="background:var(--iron)"></i>Page</span><span><i style="background:var(--y);border-radius:8px 8px 0 0"></i>Hub (door)</span><span><i style="background:var(--panel);border-style:dashed"></i>Not open yet</span></div>
+</section>
+
+<section class="band sec" id="findings"><div class="wrap">
+ <h2>What's broken today</h2>
+ <p>Four reviewers read every page they were given against the live site. These are the problems that change the design, worst first.</p>
+ <ol class="find">
+  <li><b>Registering is hard.</b> The one big call to action is a "Fall classes" slide, still live in December. <code>/programs/</code> is an empty H1. The only working finder is buried on <code>/community-music-school/</code> with 3 filters. All 27 <code>/age/ /instrument/ /department/ /class/ /program-category/</code> archives say "Archive – work in progress".</li>
+  <li><b>Facts disagree.</b> Weekly students are given as 2,000, 2,500 and 4,000. Partners are 20+ or 30+. The phone number is 617-482-7494 on most pages and 617-782-7494 on one. Youth wage is $18 or $18.20. The Legacy society has two definitions. Pathways Intensive is "ages 12–18" in one place and "grades 6–12" in another. Ensembles are "non-auditioned", but Chamber Music needs an audition.</li>
+  <li><b>Stale content is live.</b> "Spring 2026" dates, audition windows that have passed, "$20M by 2025", the former ED quoted as current, a 2020 quarantine interview, the FY22 donor list, a 2021 award page, CARES-Act-era copy and a © 2019 footer.</li>
+  <li><b>Three event systems.</b> <code>/event/</code> (363), <code>/wp-event/</code> (32) and <code>/events/</code> all run at once. Every event ends "Dec 31". 126 slugs are -2/-3 copies, one recital has 14, and Allen Hall has 4 venue records.</li>
+  <li><b>Giving is split.</b> <code>/donate/</code> and <code>/support-cmcb/</code> are two hubs plus a separate monthly page, and none has an embedded form. Performathon is spread over 3 pages that disagree. Placeholder pages are live: <code>/12574-2/</code> shows "Front Title Here".</li>
+  <li><b>People pages are a maze.</b> There are six overlapping URLs: <code>/about/staff/</code>, <code>/about/faculty-staff/</code>, <code>/staff/</code>, <code>/staff-faculty/</code> (titled "Leadership"), <code>/role/*</code> and <code>/staff/{name}/</code>. The JS directory shows only A–J.</li>
+  <li><b>Internal material is public.</b> Faculty and staff resources expose an ASAP org ID, finance procedures and personal emails.</li>
+  <li><b>Below the AA standard it claims.</b> Nearly every image has no alt text, including the accessible-restroom map. Some pages have several H1s, the homepage H1 is "Homepage", links say "Click here", and quotes are marked up as headings.</li>
+  <li><b>Page hygiene.</b> A blog sidebar ("Meta / Log in") leaks onto two pages, empty widgets show, and the homepage news images don't load, which leaves a blank white gap. A news strip is pasted onto unrelated pages.</li>
+  <li><b>Aid is gated.</b> The financial aid application can't be opened without logging into a Google account.</li>
+  <li><b>Spanish is half done.</b> One registration page in mixed Spanish and English, with typos. The aid form exists in English, Spanish and Chinese; the pages around it don't.</li>
+ </ol>
+</div></section>
+
+<section class="band sec" id="audiences"><div class="wrap">
+ <h2>Who comes, and the one thing they need</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Audience</th><th>Usually arrives from</th><th>Top task</th><th>Lands on</th></tr></thead>
+  <tbody id="aud"></tbody>
+ </table></div>
+</div></section>
+
+<section class="band sec" id="tree"><div class="wrap">
+ <h2>Nine sections, readable URLs</h2>
+ <p>Primary nav: <b>Learn · Music Therapy · In the Community · Events · About</b>, then two buttons: <b>Give</b> and <b>Register</b>. Utility bar: Families · Español · 中文 · Contact · Search, plus a closings alert when one is active.</p>
+ <div class="scroll"><pre id="treepre"></pre></div>
+ <p class="note">Leaves the public site: <code>/employee-resources/*</code> (to a staff intranet; noindex and password now), the two placeholder pages, every thank-you page (replaced by inline confirmations), the 27 empty archives, and <code>/calendar/category/*</code>, <code>/event_category/*</code>, <code>/wp-event/*</code>, <code>/category/*</code>.</p>
+</div></section>
+
+<section class="band sec" id="map"><div class="wrap">
+ <h2>Every current page and where it goes</h2>
+ <p>All 55 pages in the page sitemap, grouped where they merge. Below the table are the rules for the other ~650 record URLs.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Old URL</th><th>New home</th><th>Action</th></tr></thead>
+  <tbody id="maprows"></tbody>
+ </table></div>
+ <h3>Rules for the records</h3>
+ <ul>
+  <li><b>Programs (25):</b> <code>/programs/{slug}/</code> → <code>/learn/{slug}/</code>. Five slugs are renamed to match their titles: <code>little-notes</code> → <code>tiny-tunes</code>, <code>the-basics-of-beat-making</code> → <code>the-modern-producer</code>, <code>intro-to-music-production</code> → <code>sound-explorers</code>, <code>introduction-to-music-production-and-live-recording</code> → <code>studio-fundamentals</code>, <code>private-and-group-instruction</code> → <code>private-lessons</code>.</li>
+  <li><b>Exceptions that override the program rule:</b> <code>/programs/music-therapy/</code> → <code>/music-therapy/</code> and <code>/programs/cmcb-at-bls/</code> → <code>/community/schools/bls/</code>. Without these, the generic rule would create a second Music Therapy page under Learn.</li>
+  <li><b>Taxonomy archives (27):</b> map to finder URLs, e.g. <code>/age/7-12-years/</code> → <code>/learn/find/?age=7-12</code>. Instruments go to <code>/learn/instruments/{name}/</code>.</li>
+  <li><b>Events (395):</b> <code>/event/{slug}-N/</code> → the canonical event or its series. <code>/wp-event/*</code> → the matching event or series. <code>/calendar/</code> → <code>/events/</code>, and <code>/calendar/category/{x}/</code> → <code>/events/?series={x}</code>.</li>
+  <li><b>Venues (16):</b> the three CMCB records and <code>/venue/34-warren-ave/</code> → <code>/events/venues/allen-hall/</code>. <code>the-record-co-2</code> → <code>the-record-co</code>. <code>/venue/online/</code> is dropped and replaced by an "online" flag. A new record is added for the Roxbury campus, which has none today.</li>
+  <li><b>Staff (35):</b> → <code>/about/people/{name}/</code>. <b>News (109):</b> keeps its slugs. The three <code>/category/*</code> and <code>/news_category/featured/</code> → <code>/news/</code> filters.</li>
+  <li>All of this lives in the Redirection plugin. Before launch, crawl the old sitemap until nothing 404s, then watch the 404 log for 30 days.</li>
+ </ul>
+</div></section>
+
+<section class="band sec" id="model"><div class="wrap">
+ <h2>Structured content, so facts can't drift</h2>
+ <p>Today, prices, ages and dates are typed into prose on each page, which is why they disagree. In the new build, each record has fields, and every number on the site reads from one <b>Global facts</b> page.</p>
+ <div class="cols" id="models"></div>
+ <h3>Simpler taxonomy</h3>
+ <p>Age band (0–3, 4–6, 7–12, 13–18, adult; no shared edges) · Format (private, semi-private, group class, ensemble, seminar, therapy) · Instrument or subject · Department, cut from 14 to 7 (Strings · Winds, Brass &amp; Percussion · Piano &amp; Keys · Voice &amp; Musical Theatre · Jazz, Popular &amp; Technology · Early Childhood &amp; Elementary · Music Therapy) · Location (South End, Roxbury, BLS, partner site) · Term · Pathway. "Program category" is dropped: it only repeated the others.</p>
+ <h3>Tuition, as one table (today's figures, from the live pages)</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Item</th><th>Price</th><th>Notes</th></tr></thead>
+  <tbody id="fees"></tbody>
+ </table></div>
+ <p class="note">Today the aid application opens only after the family logs into a Google account. That's a barrier for exactly the families aid is for, so the new version is a Gravity Forms form with secure upload, with paper and email routes kept. Aid: any age, limited funds, no 100% awards, apply every year within 4 weeks of the first class, forms in English, Spanish and Chinese. Aid recipients get no other discount; CMCB has to confirm how that squares with the Pathways 50% rule.</p>
+</div></section>
+
+<section class="band sec" id="templates"><div class="wrap">
+ <h2>Sixteen templates cover every page</h2>
+ <ol class="tpl" id="tpls"></ol>
+</div></section>
+
+<section class="band sec" id="direction"><div class="wrap">
+ <h2>Design direction: Open House on Warren Avenue</h2>
+ <p>Impeccable's direction round was rolled for this redesign. The CMCB logo and yellow <span class="num">#FFCD00</span> are kept in every option, as you chose. The assigned direction is below, with the cards it was weighed against.</p>
+ <div class="dir">
+  <article class="card lead">
+   <p class="kick">Assigned direction</p>
+   <h3>Open House on Warren Avenue</h3>
+   <p><b>World.</b> The South End brick rowhouse block that 34 Warren Ave really sits on, on a summer block-party evening, doors open and music on the stoop. White and limestone ground, warm brick facades, iron-black railings as rules and borders. CMCB yellow is the painted door and the lit window, and transom-style serif numerals carry dates, times, prices and addresses.</p>
+   <p><b>First viewport.</b> The stoop holds a working finder sentence, "Music for <u>age</u> · <u>instrument or anything</u> · <u>any day</u> → Show classes", and Register is the yellow door. Below are four doorways on one block (Lessons &amp; classes, Music therapy, In schools &amp; neighborhoods, Youth employment), each with a brass plaque: who it's for, where, from-price or free, and the next step. A fifth facade shows Roxbury under scaffolding, with the campaign status.</p>
+   <p><b>Visitor path.</b> Stoop (finder) → door (section) → plaque (facts) → Register. Inside pages keep a slim facade strip at the top, the building they belong to, and quiet, plain content below it. The world frames the page; it never takes over the forms.</p>
+   <p><b>Signature.</b> "Windows lit tonight." Each upcoming event is a window: bright while it's on or today, warm this week, dark once past. The date is always written too.</p>
+   <p><b>Reach.</b> Music Therapy is a quieter door, calmer and with no motion. Community extends the block into a neighborhood map of partner sites. Give is the house under construction. Families is the bulletin board in the front hall.</p>
+   <p class="raise"><b>Raise from the seven-segment display:</b> fixed slots. Finder rows and calendar cells never reflow when filters change, only their state does. A full class stays as a designed "Waitlist" ghost row.</p>
+   <p class="raise"><b>Raise from the HyperCard stack:</b> every state has an address. Each finder query, calendar filter and directory filter is a shareable URL, and Back retraces the path.</p>
+   <p class="raise"><b>Raise from the pickling-brine calendar:</b> the plaque discipline. Every program, event and person carries the same short fact band in the same order, so families compare like with like.</p>
+   <p class="raise"><b>Raise from the pastel character sheet:</b> the whole-unit module. Layout snaps to one brick-course spacing unit, so sections tile in whole units at every width.</p>
+   <p class="raise"><b>Raise from the bioluminescent sea:</b> light means now. Glow marks only live or current things, never decoration.</p>
+   <p><b>Honest risk.</b> The world centres one building, while most of CMCB's work happens in 20+ schools and sites across Boston. The Community map has to carry that truth, or the site undersells CMCB. A literal facade can also become a picture: every door must be a real link with real text.</p>
+  </article>
+  <div class="alts">
+   <article class="card">
+    <p class="kick">Impeccable's pick</p>
+    <h3>Serigraph</h3>
+    <p>The screen-printed poster tradition of joy and justice: flat CMCB yellow with two overprint inks, hot magenta and ultramarine, slightly misregistered. Student and faculty words are set huge as the image, and each page reads like one print.</p>
+    <p><b>Risk:</b> it's familiar. Many arts nonprofits go "bold poster", so it lands where most redesigns in this category land. Its strength is carrying voices and the equity message louder than the rowhouse can.</p>
+   </article>
+   <article class="card">
+    <p class="kick">Competitive challenger</p>
+    <h3>Flyer wall</h3>
+    <p>Events and the Kleshinski Concert Series as a stapled flyer wall. The newest night is on top, and tearing a strip back shows past nights and their recordings. It wins on audience (Boston teens, gigs at The Record Co and Black Market) but loses on clarity for a parent checking a closing.</p>
+   </article>
+   <article class="card">
+    <p class="kick">The standard, always available</p>
+    <h3>Clean nonprofit school</h3>
+    <p>White ground, photo hero, yellow buttons, card grids, done well. If chosen, name 2–3 peer sites and their craft level becomes the bar.</p>
+   </article>
+   <p class="declined"><b>Declined:</b> pastel character sheet (wrong register for children and music therapy), bioluminescent sea (dark and motion-heavy for families), pickling-brine calendar, HyperCard stack and seven-segment display (no tie to this audience). Each one's best discipline is kept above as a named raise.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band sec" id="system"><div class="wrap">
+ <h2>Design system for the assigned direction</h2>
+ <ul class="sw" id="swatches"></ul>
+ <div class="cols" style="margin-top:22px">
+  <div>
+   <h3>Type</h3>
+   <p><span style="font-family:Archivo;font-stretch:125%;font-weight:900;font-size:24px">Archivo Expanded Black</span> for headlines: the logo's heavy extended voice, free and variable.</p>
+   <p><span style="font-weight:700;font-size:19px">Atkinson Hyperlegible Next</span> for text, 18 px minimum, 60–72 characters a line. Pair it with Noto Sans SC for Chinese.</p>
+   <p><span class="num" style="font-size:24px">Sat 10:30 · $480 · 34</span> Young Serif, for numerals in plaques and date blocks only.</p>
+  </div>
+  <div>
+   <h3>Components</h3>
+   <p>Facade strip · door card · plaque (fact band) · status pill (Open, Few spots, Waitlist, Closed, Opens on date) · finder sentence · result row · date block · event window · person card · quote with photo · stat from global facts · fee table · closings banner · language switch · breadcrumb · FAQ accordion · form field set · inline success · footer.</p>
+  </div>
+  <div>
+   <h3>Space, motion, images</h3>
+   <p>One 8 px "course" unit, with sections in whole multiples. A 12-column grid on desktop and 4 on phone. Doors open slightly on hover and focus (120 ms) and windows light once on scroll-in; nothing loops, and everything is off under reduced motion. No sliders or carousels anywhere. Real CMCB photos only, every one with alt text or marked decorative, and consent checked for minors.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band sec" id="a11y"><div class="wrap">
+ <h2>Accessibility, language, speed</h2>
+ <ul class="check">
+  <li>WCAG 2.2 AA, tested, not claimed: one H1, logical headings, a skip link</li>
+  <li>Focus: 3 px iron outline with a yellow halo; 44 px targets</li>
+  <li>Link text names the destination; no "Click here"</li>
+  <li>Captions and transcripts on every video; a text alternative to every map</li>
+  <li>Labelled forms, with errors in words beside the field</li>
+  <li>Equalize Digital checker in the editor, axe in CI, NVDA and VoiceOver passes on the six key templates</li>
+  <li>English, Español and 中文 (human-translated) for Home, Learn, Register, Tuition, Aid, Families and Contact</li>
+  <li>LCP under 2.0 s on 4G, under 150 KB of JS on content pages, WebP with srcset, self-hosted subset fonts, no Instagram embed</li>
+ </ul>
+</div></section>
+
+<section class="band sec" id="plugins"><div class="wrap">
+ <h2>Plugins: keep, add, remove</h2>
+ <p>Stay on WordPress at WP Engine, which staff already know, with a new block theme (tokens in theme.json) replacing <code>/themes/cmcb</code>. These are the plugins found on the live site, and what happens to each.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Plugin</th><th>Decision</th><th>Why</th></tr></thead>
+  <tbody id="plug"></tbody>
+ </table></div>
+ <p class="note">External systems stay: ASAP Connected (a deep link per class section), Givebutter (embedded on Give and Performathon), Constant Contact. Public Monday.com and Google Forms move into Gravity Forms. The staff intranet moves to Google Workspace or SharePoint.</p>
+</div></section>
+
+<section class="band sec" id="confirm"><div class="wrap">
+ <h2>Facts CMCB must confirm</h2>
+ <p>These are marked on the demo with a small grey "(unknown)" until CMCB confirms them.</p>
+ <ul class="check" id="conf"></ul>
+</div></section>
+
+<section class="band sec" id="phases"><div class="wrap">
+ <h2>If CMCB adopted it: eight phases, cleanup first</h2>
+ <ol class="phase" id="ph"></ol>
+ <h3>How to tell it worked</h3>
+ <p>Measure these on the current site before launch, then again after: share of visits that reach an ASAP registration link, time from landing to the register click, donation conversion on Give, Spanish and Chinese page use, 404s per week, accessibility checker errors (target zero), and calls to Student Services asking "are you closed today?"</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p><b>About this document.</b> The plan was written from a crawl of the live cmcb.org sitemaps on 10 Dec 2026 (137 pages read in full, ~700 URLs counted) using the Impeccable design workflow, and the demo was built from it on 11 Dec 2026. A design review and a separate code review were run on the build, and their fixes are in. This is an unofficial concept, not a CMCB document, and every number quoted comes from CMCB's own live pages.</p>
+ <p class="note">Prices and dates are as published today and may change.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const houses=[
+ {n:'Learn',p:'/learn/',d:'Find a class',w:[['Finder',1],['Private lessons',1],['Group classes',0],['Ensembles',0],['Early childhood',1],['Teens & Pathways',0],['Adults',0],['Summer',0],['25 programs',0],['25 instruments',0]]},
+ {n:'Register',p:'/register/',d:'How to',w:[['Tuition',1],['Financial aid',1],['Policies',0],['Gift certificates',0],['Español · 中文',1]]},
+ {n:'Families',p:'/families/',d:'Front hall',w:[['School calendar',1],['Closings',1],['Resources',0],['Rentals',0]]},
+ {n:'Music Therapy',p:'/music-therapy/',d:'Start here',w:[['Individual sessions',0],['Groups & partners',0],['Training',0]]},
+ {n:'In the Community',p:'/community/',d:'Partner',w:[['Schools · BLS',0],['Community partners',0],['Partner map',0],['Bring CMCB',0],['Youth Employment',0]]},
+ {n:'Events',p:'/events/',d:"What's on",w:[['Calendar',1],['Kleshinski Series',0],['Conversations',0],['Recitals',0],['Benefit',0],['Venues',0]]},
+ {n:'News',p:'/news/',d:'Stories',w:[['Stories',0],['Announcements',0],['In the press',0]]},
+ {n:'About',p:'/about/',d:'Who we are',w:[['People',0],['Equity',0],['Reports',0],['Videos',0],['Accessibility',0],['Careers',0],['Contact & visit',1]]},
+ {n:'Give',p:'/give/',d:'Donate',w:[['Monthly',0],['Societies',0],['Foundations',0],['In-kind',0],['Volunteer',0],['Performathon',0],['Roxbury campus',0,1]]}
+];
+document.getElementById('houses').innerHTML=houses.map(h=>`<div class="house${h.n==='Give'?'':''}"><div class="cornice"></div><h3>${esc(h.n)}</h3><p class="path">${esc(h.p)}</p><ul class="wins">${h.w.map(w=>`<li class="${w[1]?'lit':''}"${w[2]?' style="border-style:dashed;background:transparent;color:inherit"':''}>${esc(w[0])}</li>`).join('')}</ul><div class="door">${esc(h.d)}</div><div class="stoop"></div></div>`).join('');
+
+const aud=[['Parent of a child 0–18','Search, a school flyer, word of mouth','Find a class by age, day and price, then register','Home finder → class → ASAP'],['Adult learner','Search, social','Lessons or Adult Band','Finder set to adult'],['Current family','Bookmark, email','Are you closed? When is make-up week or the recital?','Families → school calendar'],['Family needing aid','A teacher or school','Can we afford it, and how do we apply?','Tuition & aid, in ES and ZH'],['Therapy client or referrer','A clinician, search','Is it right for us, and how do we start?','Music Therapy'],['School or community partner','BPS, networks','What do you offer schools, and who do I call?','In the Community'],['Teen job seeker','School, Instagram','Apply to Youth Employment','Youth Employment'],['Donor or foundation','The benefit, email, the annual report','Give now, or see the impact','Give'],['Concert-goer','Instagram, newsletter','What\'s on, and is it free?','Events'],['Job seeker','Job boards','Open roles','Careers'],['Faculty and staff','Bookmarks','Forms and procedures','A staff intranet, off the public site']];
+document.getElementById('aud').innerHTML=aud.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<td><b>${esc(c)}</b></td>`).join('')}</tr>`).join('');
+
+document.getElementById('treepre').textContent=`/                              Home
+/learn/                        Learn hub + full finder
+  find/?age=&instrument=&format=&day=&location=&term=   shareable state
+  private-lessons/  group-classes/  ensembles/
+  early-childhood/  teens/  adults/  summer/
+  instruments/{instrument}/    25 generated landing pages
+  {program}/                   25 program pages, slugs match titles
+  pathways/                    Student Pathways
+/register/                     How to register (EN / ES / ZH)
+  tuition/  financial-aid/  policies/  gift-certificates/
+/families/                     current families
+  calendar/                    terms, closings, make-up weeks
+  resources/                   practice, recitals, forms, rentals
+/music-therapy/
+  individual-sessions/  groups-and-partners/  training/
+/community/                    In the Community
+  schools/ (incl. bls/)  partners/  map/  bring-cmcb/
+/youth-employment/             merges Our Town
+/events/                       list + month, filter by series and audience
+  {event}/  series/{series}/  venues/{venue}/
+/news/                         Stories · Announcements · In the press
+  {story}/
+/about/
+  equity/  people/  people/{person}/  roxbury/  reports/
+  videos/  accessibility/  careers/  contact/
+/give/                         embedded Givebutter form
+  monthly/  societies/  foundations/  in-kind/  volunteer/  performathon/
+/newsletter/  /privacy/  /search/  404
+/es/…  /zh/…                   Polylang language prefixes, same tree`;
+
+const M='t-mrg',D='t-del',N='t-new',K='';
+const map=[
+['/','/','Rebuild',N],['/programs/ (empty)','/learn/','301',M],['/classes-and-ensembles/','/learn/group-classes/ + /learn/ensembles/','Split',M],['/community-music-school/','/learn/','Merge; its finder grows into the main one',M],['/student-pathways/','/learn/pathways/','Move; fix double H1 and leaked sidebar',K],['/tuition-fees/','/register/tuition/','Rewrite as one table',K],['/financial-aid/','/register/financial-aid/','Rewrite; ES and ZH',K],['/how-to-register/','/register/','301; repoint the 6 "aid available" links to /register/financial-aid/',M],['/how-to-register/instrucciones-para-registrarse/','/es/register/','Proper translation',K],['/student-resources/','/families/resources/','Move; drop empty widgets',K],['/cmcb-at-bls/ · /programs/cmcb-at-bls/','/community/schools/bls/','Merge duplicates',M],['/music-therapy-individual-sessions/','/music-therapy/individual-sessions/','Move',K],['/music-therapy-workforce-training/','/music-therapy/training/','Move',K],['/community-engagement-at-cmcb/','/community/','Move',K],['/community-engagement-programs/school-partnerships/','/community/schools/','Move',K],['/community-engagement-programs/community-partnerships/','/community/partners/','Move',K],['/about/youth-employment-program/ · /our-town/','/youth-employment/','Merge; get consent for minors\' details',M],['/about/','/about/','Rewrite with confirmed numbers',K],['/equity-and-inclusion-at-cmcb/','/about/equity/','Move; bring the DEI stats over from Videos',K],['/about/staff/ · /about/faculty-staff/ · /staff/ · /staff-faculty/','/about/people/','Merge into one directory',M],['/about/board-and-corporation/','/about/people/?group=board','Merge; add an "as of" date, explain the †',M],['/about/accessibility/','/about/accessibility/','Rewrite; alt and text version of the map',K],['/about/employment-opportunities/','/about/careers/','Remove the closed CEO search',K],['/research-and-findings/','/about/reports/#research','Merge; add dates',M],['/support-cmcb/annual-report/','/about/reports/','HTML summary + PDF, no flipbook',M],['/fy22-donor-listing/','/about/reports/fy22-donors/','Archive, noindex, check consent',K],['/marilla-macdill-award/','/about/awards/marilla-macdill/','Archive, or update if active',K],['/videos/','/about/videos/','Titles, dates, captions',K],['/valuing-all-voices-campaign/','/about/roxbury/','Rewrite with current status',M],['/contact-us/','/about/contact/','New form; drop the "LinkedIn" honeypot label',K],['/contact-us/thank-you-contact/','inline confirmation','301',D],['/donate/ · /support-cmcb/','/give/','Merge; embedded form',M],['/support-cmcb/donate-monthly/','/give/monthly/','Part of the hub, keeps a URL',M],['/support-cmcb/giving-societies/ · /support-cmcb/legacy-and-innovation-society/','/give/societies/','Merge; one Legacy definition',M],['/support-cmcb/support-from-foundations/','/give/foundations/','Rewrite; drop CARES Act copy',K],['/support-cmcb/gift-certificates/','/register/gift-certificates/','Move; add price and H1',K],['/in-kind-donations/','/give/in-kind/','Shorter form',K],['/volunteer-opportunities/','/give/volunteer/','Shorter form',K],['/performathon-fundraising/ · /performathon-student-participation/ · /23-24-performathon-student-fundraiser-details/','/give/performathon/','Merge into one evergreen hub',M],['/sign-up-for-updates/ · …/thank-you-signup/','/newsletter/ + footer form','Inline confirmation',M],['/news/','/news/','Rebuild: dates, types, excerpts',N],['/events/','/events/','Rebuild on The Events Calendar',N],['/employee-resources/cmcb-faculty/ · …/website-feedback-form/ · …/cmcb-staff-resources/','staff intranet','Off the public site; noindex now',D],['/12574-2/ · /john-kleshinski-luncheon-2021/','none','Delete, 410',D],['/privacy-policy/','/privacy/','Review',K]
+];
+document.getElementById('maprows').innerHTML=map.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td><code>${esc(r[1])}</code></td><td><span class="tag ${r[3]}">${esc(r[2])}</span></td></tr>`).join('');
+
+const models=[['Program','Title (slug matches), 160-character summary, ages min–max, "with caregiver", format, instruments, level and next class in sequence, prerequisite (none, recommended, audition, teacher referral), audition dates, What to Expect, materials and rentals, culminating performance, FAQ, photo + alt, owner, review-by date.'],['Program section','One per class meeting: term, day, time, location, instructor(s), start and end dates, weeks, capacity, status (Open, Few spots, Waitlist, Closed, Opens on date), ASAP deep link, price, mid-year price, drop-in price.'],['Event','On The Events Calendar with real recurrence: title, series, start and validated end, status (scheduled, cancelled, postponed), audience, department, canonical venue or online link, cost or RSVP, performers, accessibility notes, image + alt, recording, related story.'],['Person','Name, optional pronouns, group (leadership, staff, faculty, board, corporation), title, departments, instruments and ages taught, languages spoken, short and long bio, education, photo + alt, role email only, "lessons with" link.'],['Story','Type (Story, Announcement, In the press), date always shown, byline, excerpt, hero + alt, outlet and link for press, tags for program, person and campus.'],['Venue · Global facts','Venue: name, address, neighborhood, map, transit, access, type. Global facts: phone, address, hours, emails, weekly students, partner count, founded 1910, accreditations, term dates, aid deadline, registration fee, closings alert.']];
+document.getElementById('models').innerHTML=models.map(m=>`<div><h3>${esc(m[0])}</h3><p>${esc(m[1])}</p></div>`).join('');
+
+const fees=[['Registration fee','$50 / $65 family','Yearly, non-refundable, not aid-eligible'],['Private lesson 30 min','$61','Per lesson, "effective June 2025"'],['Private lesson 45 min','$88.50','Per lesson'],['Private lesson 60 min','$116.75','Per lesson; music therapy uses the same table'],['Semi-private 45 min','$37.50','Per student per lesson'],['Semi-private 60 min','$50','Per student (BLS page only)'],['Semester class, 16 weeks','$480','Beginning piano, drums, guitar, Tiny Tunes and others'],['Full-year class or ensemble','$685','Orchestra, Una Voce, Adult Band, seminars, Pathways Intensive'],['Join mid-year','$342.50','After February; Una Voce and Adult Band'],['Tiny Tunes drop-in','$30','Per session'],['Instrument rental','$65 / $130','Semester / year; not aid-eligible'],['Family discount','10%','Private lessons, 2+ in one household, ask Student Services'],['Pathways Intensive discount','50%','Off other Saturday group programs']];
+document.getElementById('fees').innerHTML=fees.map(f=>`<tr><td>${esc(f[0])}</td><td class="num" style="white-space:nowrap">${esc(f[1])}</td><td>${esc(f[2])}</td></tr>`).join('');
+
+const tpls=[['Home','Closings alert; header; finder sentence with Register and Give; four doors with plaques; this week (3 events plus any closing); Roxbury feature; 3 confirmed numbers, one real quote with photo, accreditations; 3 dated stories; give and volunteer band; footer with address, hours, phone, transit, newsletter, X not Twitter, current ©.'],['Section hub','Intro, 2–6 doors, a key-facts band, one featured item, the section\'s own contact.'],['Finder','Plain-word facets (age, instrument, format, day, location, term, has spots), fixed result slots, ghost Waitlist rows, shareable URL, an empty state that offers Student Services, server-rendered without JS.'],['Program detail','Breadcrumb, title and summary, plaque band, Register or Waitlist, What to Expect, prerequisites, instructors, sections table, materials, FAQ, next class, related events, registration contact.'],['Instrument landing','Lessons by age, group classes, teachers, rentals, one story. 25 of them.'],['Long read','Tuition, aid, policies, accessibility, privacy, equity, history: contents list, last-updated date, anchors, print style, language switch.'],['Fee table','One table, effective date on each row, aid in the footnote.'],['Events','List first, month toggle, filters (series, audience, free, at CMCB or off-site), add-to-calendar, past archive.'],['Event detail','Date block, true end time, venue with map and transit, cost or RSVP, performers, access notes, series link.'],['Series','What it is, upcoming, past with recordings.'],['News and story','Type chip and date on every card; byline, date and related program on the story; press links out with the outlet\'s name.'],['People','Server-rendered A–Z with filters (group, department, instrument, ages, language); profile with "lessons with" link.'],['Give hub','Embedded Givebutter (one-time or monthly, amounts tied to impact lines CMCB confirms, tribute, employer match), other ways to give, societies, funders, a named contact.'],['Form page','Short fields, inline validation and success, a privacy line. Contact, volunteer, in-kind, partner inquiry.'],['Campaign','Roxbury: progress with an as-of date, photos, timeline, naming opportunities, Give.'],['Utility','Grouped search results, a 404 with the finder and popular links, the closings banner.']];
+document.getElementById('tpls').innerHTML=tpls.map((t,i)=>`<li><b><span class="num">${i+1}</span> · ${esc(t[0])}</b>${esc(t[1])}</li>`).join('');
+
+const sw=[['#FFCD00','CMCB yellow','Doors, primary buttons, lit state. A surface with iron text on it, never text on white.'],['#1B1A17','Iron','Text, rules, railings'],['#FFFFFF','White','Page ground'],['#F4EEE3','Limestone','Panels, plaques'],['#8A3A2B','Brick','Facade strips and footer only'],['#FFE27A','Lamp','Today and live'],['#5E6670','Slate','Secondary text, 4.5:1 or better'],['#2F6B4F','Ivy','Open, success'],['#B3261E','Signal','Closings, errors']];
+document.getElementById('swatches').innerHTML=sw.map(s=>`<li><i style="background:${s[0]};${s[0]==='#FFFFFF'?'border-bottom:1px solid var(--rule)':''}"></i><span><b>${esc(s[1])}</b> <span class="num">${esc(s[0])}</span><br>${esc(s[2])}</span></li>`).join('');
+
+const plug=[['The Events Calendar + Pro','Keep','Migrate legacy events, use real series, fix end dates'],['WP Event Aggregator','Remove','After moving its 32 records'],['Gravity Forms','Keep','Rebuild forms short, with inline confirmation'],['Constant Contact Forms','Keep','Newsletter in the footer'],['Yoast SEO','Keep','Organization, Course and Event schema'],['Mega Menu · Menu Image','Remove','Native block navigation'],['Slider Blocks','Remove','No carousels'],['Flipbox · Melete testimonial block','Remove','Theme block patterns'],['3D FlipBook','Remove','HTML report summary + PDF'],['Instagram Feed','Remove','Link out; speed and privacy'],['Simple Banner','Replace','Closings alert from Global facts'],['Heroic Table of Contents','Keep','Long reads'],['ACF Pro','Add','Program sections, Global facts page'],['FacetWP','Add','Finder with URL state and a no-JS fallback'],['Redirection','Add','Every 301 and 410, plus the 404 log'],['Polylang Pro','Add','Español and 中文'],['Accessibility Checker','Add','Checks in the editor'],['Relevanssi','Add','Grouped site search']];
+const cls={Keep:'',Remove:'t-del',Replace:'t-mrg',Add:'t-new'};
+document.getElementById('plug').innerHTML=plug.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td><span class="tag ${cls[p[1]]}">${esc(p[1])}</span></td><td>${esc(p[2])}</td></tr>`).join('');
+
+const conf=['Weekly participants (2,000, 2,500 or 4,000?)','Number of partner sites (20+ or 30+?)','The correct phone number','One definition of the Legacy society','Youth wage ($18 or $18.20?)','Roxbury campus status and opening date','Campaign total, with an as-of date','Pathways Intensive: ages or grades?','Is the Marilla MacDill award active?','Which faculty appear publicly','Photo and name consent for minors on Our Town','Consent for the FY22 donor list','Current term dates and audition windows','How the aid "no other discounts" rule meets the Pathways 50% rule'];
+document.getElementById('conf').innerHTML=conf.map(c=>`<li>${esc(c)}</li>`).join('');
+
+const ph=[['Clean up and confirm','2–3 weeks. An owner and a review-by date for every page; fill in Global facts; remove stale items now.'],['Structure','IA, content model and wireframes for the 16 templates. Test the finder with 5 parents on phones, Spanish speakers included.'],['Visual design','In the chosen direction: Home, Program, Finder, Event, Give, People first.'],['Build','Block theme, ACF, FacetWP; enter programs as structured sections.'],['Events','Move to series, remove duplicates, merge venues, write redirects.'],['The rest','People, News, Give, About.'],['QA','Accessibility audit, translation review, crawl of all ~700 old URLs, performance budget.'],['Launch','30 days watching the 404 log, register clicks, donations and empty searches.']];
+document.getElementById('ph').innerHTML=ph.map((p,i)=>`<li><span class="num">${i}</span><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join('');
+}
+</script>
+</body>
+</html>
