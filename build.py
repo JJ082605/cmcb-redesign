@@ -739,10 +739,8 @@ def write_vercel_json(pairs):
     }
     out = json.dumps(cfg, indent=1, ensure_ascii=False) + "\n"
     f = ROOT / "vercel.json"
-    if ON_VERCEL and (not f.exists() or f.read_text(encoding="utf-8") != out):
-        import difflib
-        old = f.read_text(encoding="utf-8").splitlines() if f.exists() else []
-        print("\n".join(list(difflib.unified_diff(old, out.splitlines(), "committed", "generated", n=1, lineterm=""))[:20]))
+    # Vercel reformats vercel.json in its build machine, so compare the settings, not the text.
+    if ON_VERCEL and (not f.exists() or json.loads(f.read_text(encoding="utf-8")) != cfg):
         raise SystemExit("vercel.json is out of date: run python3 -I build.py on your computer and commit vercel.json")
     if not f.exists() or f.read_text(encoding="utf-8") != out:
         f.write_text(out, encoding="utf-8")
