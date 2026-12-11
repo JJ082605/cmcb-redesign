@@ -153,7 +153,7 @@ def layout(cur, title, body, desc="", section=None, lang="en"):
 <div class="concept">Unofficial redesign concept. Not affiliated with or published by CMCB. Facts are from cmcb.org as of {TODAY.strftime('%b %-d, %Y')}.</div>
 <div class="alert" id="closing" role="status" hidden><div class="wrap"><strong>Closed:</strong> <span id="closing-text"></span> <a href="{r('/families/calendar/')}" style="color:#fff">School calendar</a></div></div>
 <div class="utility"><nav class="wrap" aria-label="Utility">
-<a href="{r('/families/')}">Current families</a><a href="{r('/es/register/')}" lang="es">Español</a><a href="{r('/about/contact/')}">Contact</a><a href="{r('/search/')}">Search</a><a href="tel:+16174827494">{SITE['phone']}</a>
+<a href="{r('/families/')}">Current families</a><a href="{r('/es/register/')}" lang="es">Español</a><a href="{r('/about/contact/')}">Contact</a><a href="{r('/search/')}">Search</a><a class="tel" href="tel:+16174827494">{SITE['phone']}</a>
 </nav></div>
 <header class="masthead"><div class="wrap">
 <a class="brand" href="{r('/')}"><img src="{r('assets/img/cmcb-logo-black.svg')}" alt="Community Music Center of Boston home" width="353" height="71"></a>
@@ -339,7 +339,7 @@ def page_learn():
 <label class="check"><input type="checkbox" name="open" value="1" id="f-open"> Only show classes with spots</label>
 <button class="btn" type="reset" id="f-reset">Clear filters</button>
 </form>
-<section aria-labelledby="count"><p class="count" id="count" aria-live="polite">{len(PROGRAMS)} programs</p>
+<section aria-labelledby="count"><h2 class="sr">Results</h2><p class="count" id="count" aria-live="polite">{len(PROGRAMS)} programs</p>
 <ul class="results" id="results">{rows}</ul>
 <div class="empty" id="none" hidden><h3 style="margin-top:0">Nothing matches all of that</h3><p>Try fewer filters, or ask Student Services: {SITE['phone']} ext 54, <a href="mailto:{SITE['registration']}">{SITE['registration']}</a>. Private lessons can be scheduled around almost any week.</p></div>
 <p class="note" style="margin-top:18px">Prices are per student. Financial aid is available for every program. <a href="{rel('/register/financial-aid/', cur)}">How aid works</a>.</p>
@@ -440,7 +440,7 @@ def page_events():
     def wl(lst): return "".join(event_window(e, cur).replace('<li class="win', f'<li data-cat="{E(e.get("category",""))}" class="win', 1) for e in lst)
     sl = "".join(f'<li><a href="{rel("/events/series/" + s["slug"] + "/", cur)}">{E(s["title"])}</a></li>' for s in series)
     body = facade(cur, "Events", "Recitals, concerts, talks and school closings. Lit windows are today; warm ones are this week.", [("Home", "/")])
-    body += f'<section class="band iron"><div class="wrap">{chips}<ul class="windows" id="ewins">{wl(up) or "<li>No upcoming events are listed.</li>"}</ul></div></section>'
+    body += f'<section class="band iron"><div class="wrap"><h2 class="sr">Upcoming events</h2>{chips}<ul class="windows" id="ewins">{wl(up) or "<li>No upcoming events are listed.</li>"}</ul></div></section>'
     body += f'<div class="wrap band split"><div><h2 style="margin-top:0">Series</h2><ul>{sl}</ul></div><div><h2 style="margin-top:0">Recently</h2><ul class="windows">{wl(past)}</ul></div></div>'
     write(cur, layout(cur, "Events", body, section="/events/"))
     for e in evs:
@@ -550,7 +550,7 @@ def page_long(path, pg):
         lst = [p for p in PROGRAMS if rule(p)]
         content += "<h2>Programs</h2>" + (f'<ul class="results">{"".join(program_row(p, cur) for p in lst)}</ul>' if lst else "<p>Nothing is listed for this yet. Call Student Services at " + SITE["phone"] + " ext 54.</p>")
     sec = "/" + path.strip("/").split("/")[0] + "/"
-    cls = "therapy" if sec == "/music-therapy/" else ("yellow" if sec == "/give/" else "")
+    cls = "therapy" if sec == "/music-therapy/" else ""
     upd = f'<p>Last updated {fdate(pg.get("updated", TODAY.isoformat()), "%B %-d, %Y")}</p>'
     tocb = f'<aside class="toc" aria-label="On this page"><ol>{toc}</ol>{upd}</aside>' if toc else f'<aside class="toc">{upd}</aside>'
     body = facade(cur, pg.get("title", ""), E(pg.get("lede", "")).replace("&lt;span data-unknown&gt;&lt;/span&gt;", UNK), crumbs_for(path), cls=cls)
@@ -565,7 +565,7 @@ def hub_children(path, cur):
         return ""
     h = '<div class="houses" style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));border:0;margin-bottom:28px">'
     for p, v in kids:
-        h += f'<article class="house"><div class="in"><h2 style="font-size:1.15rem">{E(v.get("title",""))}</h2><p>{E((v.get("lede") or "")[:150]).replace("&lt;span data-unknown&gt;&lt;/span&gt;", "")}</p><a class="door" href="{rel(p, cur)}">Open</a></div><div class="step"></div></article>'
+        h += f'<article class="house"><div class="in"><h2 style="font-size:1.15rem">{E(v.get("title",""))}</h2><p>{E((v.get("lede") or "")[:150]).replace("&lt;span data-unknown&gt;&lt;/span&gt;", "")}</p><a class="door" href="{rel(p, cur)}">Go in<span class="sr"> to {E(v.get("title",""))}</span></a></div><div class="step"></div></article>'
     return h + "</div>"
 
 def give_block(cur):
