@@ -657,7 +657,8 @@
   "{n} people": "{n} personas",
   "{n} people in {group}": "{n} personas en {group}",
   "Biography available in English.": "Biografía disponible en inglés.",
-  "Directory sections": "Secciones del directorio"
+  "Directory sections": "Secciones del directorio",
+  "Enter an age from 0 to 120.": "Escriba una edad de 0 a 120."
  },
  "pages": {
   "/learn/": {

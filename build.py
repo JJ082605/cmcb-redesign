@@ -9,7 +9,15 @@ from html.parser import HTMLParser
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 C = ROOT / "content"
-TODAY = datetime.datetime.now(ZoneInfo("America/New_York")).date()  # CMCB's clock, not the build server's
+NOW = datetime.datetime.now(ZoneInfo("America/New_York")).replace(tzinfo=None)  # CMCB's clock, not the build server's
+TODAY = NOW.date()
+
+def ev_over(e):
+    """Finished as of the build, in Boston time: a timed event once its end time passes, an all-day one after its date."""
+    en = e.get("end") or e.get("start") or ""
+    if len(en) <= 10 or e.get("all_day"): return en[:10] < TODAY.isoformat()
+    try: return datetime.datetime.fromisoformat(en).replace(tzinfo=None) < NOW
+    except ValueError: return en[:10] < TODAY.isoformat()
 # The day content/ was last copied from cmcb.org. Change it when you refresh content with scripts/.
 CONTENT_DATE = datetime.date(2026, 12, 11)
 # Path the site is served under, e.g. "/cmcb-redesign/" on GitHub Pages. Only the 404 page needs it.
@@ -226,9 +234,15 @@ def internal(path, cur):
     if key == "/learn/find/": key = "/learn/"
     if key.startswith("/es/"):  # cmcb.org's few Spanish pages -> the same page in our Spanish build
         sub = key[3:]
-        return rel(sub if sub in KNOWN else "/register/", cur, lang="es")
+        return rel(sub if sub in KNOWN else "/register/", cur, lang="es") + (E(tail) if sub in KNOWN else "")
     if key in KNOWN: return rel(key, cur) + E(tail)
-    if key.rstrip("/") in REDIRS: return rel(REDIRS[key.rstrip("/")], cur) + E(tail)
+    if key.rstrip("/") in REDIRS:
+        # a redirect target may carry its own query (e.g. ?group=leadership): merge it with the link's, keep the fragment
+        tgt = REDIRS[key.rstrip("/")]
+        tp, _, tq = tgt.partition("?")
+        lq, _, frag = tail.partition("#")
+        q = "&".join(x for x in (tq, lq.lstrip("?")) if x)
+        return rel(tp, cur) + E(("?" + q if q else "") + ("#" + frag if frag else ""))
     return E("https://cmcb.org" + path)
 
 def clean(h, cur):
@@ -379,6 +393,7 @@ JS_STRINGS = [
     '{n} people in {group}',
     '{n} people',
     'View 1 result',
+    'Enter an age from 0 to 120.',
     'View {n} results',
     'A filter in this link could not be used (“{v}”), so it was left out.',
     'Age {n}',
@@ -544,16 +559,21 @@ def sec_locs(p):
 def locs(p):
     return sec_locs(p) or ([plain(p.get("location"))] if plain(p.get("location")) else [])
 
+def day_key(sec):
+    """'tuesday' from 'Tuesdays 4:30', or '' while a section's day isn't set."""
+    d = (sec.get("day") or "").split()
+    return d[0].lower() if d else ""
+
 def slots(p):
     """'day@campus' for each section, so a day and a campus filter must match the same section."""
     fb = plain(p.get("location"))
-    return sorted({(sec.get("day") or "").split()[0].lower() + "@" + loc_key(plain(sec.get("location")) or fb)
-                   for sec in p.get("sections") or [] if sec.get("day") and (plain(sec.get("location")) or fb)})
+    return sorted({day_key(sec) + "@" + loc_key(plain(sec.get("location")) or fb)
+                   for sec in p.get("sections") or [] if day_key(sec) and (plain(sec.get("location")) or fb)})
 
 def sec_tokens(p):
     """'day@campus@open' for each section, so day, campus and 'with spots' are all tested against the same section."""
     fb = plain(p.get("location"))
-    return sorted({(sec.get("day") or "").split()[0].lower() + "@" + loc_key(plain(sec.get("location")) or fb) + "@" + ("1" if sec.get("status", "open") in ("open", "few") else "0")
+    return sorted({day_key(sec) + "@" + loc_key(plain(sec.get("location")) or fb) + "@" + ("1" if sec.get("status", "open") in ("open", "few") else "0")
                    for sec in p.get("sections") or []})
 
 def loc_key(l):
@@ -623,7 +643,7 @@ def page_home():
            f'<div class="meter-row"><dt class="sr">{t("Progress")}</dt><dd><span class="meter" role="img" aria-label="{t("Roughly 85% of the goal, per cmcb.org, December 2026")}"><i style="width:85%"></i></span><small class="approx">{t("About 85%, per cmcb.org Dec 2026")}</small></dd></div>'
            f'<div><dt>{t("Opens")}</dt><dd>{t("2027, planned")}{UNK}</dd></div></dl>'
            f'<a class="door" href="{r("/about/roxbury/")}">{t("See the Roxbury plans")}</a></div><div class="step"></div></article>')
-    upcoming = sorted([e for e in EVENTS.get("events", []) if (e.get("end") or e.get("start") or "")[:10] >= TODAY.isoformat()], key=lambda e: e.get("start", ""))  # the browser hides ones that have finished and shows the next 6
+    upcoming = sorted([e for e in EVENTS.get("events", []) if not ev_over(e)], key=lambda e: e.get("start", ""))  # the browser hides ones that have finished and shows the next 6
     wins = "".join(event_window(e, cur).replace('<li class="win', '<li hidden class="win', 1) if i >= 6 else event_window(e, cur) for i, e in enumerate(upcoming)) + '<li class="empty"' + (" hidden" if upcoming else "") + '>' + t("No events are listed yet.") + ' <a href="' + r("/events/") + '">' + t("All events") + '</a></li>'
     stories = news_lead_first(NEWS)[:5]
     st = "".join(story_card(n, cur, lead=(i == 0)) for i, n in enumerate(stories))
@@ -699,7 +719,7 @@ def event_window(e, cur):
     st = ""
     if d:
         dd = (d.date() - TODAY).days; last = (d2 or d).date()
-        if last < TODAY and not (dd == 0 and cls): st = "past"
+        if (last < TODAY or ev_over(e)) and not (dd == 0 and cls): st = "past"
         elif dd <= 0 <= (last - TODAY).days: st = "lit"
         elif 0 < dd <= 7: st = "warm"
     label = {"past": t("Already happened"), "lit": t("Today"), "warm": t("Next 7 days")}.get(st, "")
@@ -838,8 +858,8 @@ def section_card(p, sec, cur, shared=False):
     if plain(loc) == "Roxbury": where += ROX_ADDR(cur)
     rows = plaque([("Term", E(lterm(sec.get("term", "")))), ("When", E(when)), ("Where", where),
                    ("Dates", E(dates)), ("Teacher", teacher_link(sec.get("instructor", ""), cur) if sec.get("instructor") else ""), ("Status", status)], cls="facts sec")
-    dkey = (sec.get("day") or "").split()[0].lower()
-    return (f'<li class="section" data-day="{E(dkey)}" data-loc="{E(loc_key(plain(loc)))}" data-course="{E(sec.get("course") or "")}">{rows}'
+    dkey = day_key(sec)
+    return (f'<li class="section" data-day="{E(dkey)}" data-loc="{E(loc_key(plain(loc)))}" data-course="{E(sec.get("course") or "")}" data-open="{1 if st in ("open", "few") else 0}"{(' data-req="' + E((p.get("course_notes") or {}).get(sec.get("course") or "", "")) + '"') if (p.get("course_notes") or {}).get(sec.get("course") or "") else ""}>{rows}'
             + "".join(f'<p class="note snote pre">{E(x)}</p>' for x in pre) + btn + "".join(f'<p class="note snote">{E(x)}</p>' for x in notes) + '</li>')
 
 def page_program(p):
@@ -956,7 +976,7 @@ def page_people():
     search = f'<p class="psearch"><label for="pq">{t("Find a person by name or instrument")}</label><input id="pq" type="search" autocomplete="off"><span id="pcount" class="note" aria-live="polite"></span></p>'
     # Board and Corporation share one plainly named chip (the board chip key keeps old ?group=board links working)
     cg = [(k, n) for k, n in groups if k in ("leadership", "staff", "faculty")] + [("board", "Board & Corporation")]
-    chips = '<ul class="chips" id="pchips"><li><button type="button" aria-pressed="true" data-g="">Everyone</button></li>' + "".join(f'<li><button type="button" aria-pressed="false" data-g="{k}">{n}</button></li>' for k, n in cg if any(p.get("group") == k or (k == "board" and p.get("group") == "corporation") for p in PEOPLE)) + "</ul>"
+    chips = '<ul class="chips" id="pchips"><li><button type="button" aria-pressed="true" data-g="">Everyone</button></li>' + "".join(f'<li><button type="button" aria-pressed="false" data-g="{k}"{' data-also="corporation"' if k == "board" else ""}>{n}</button></li>' for k, n in cg if any(p.get("group") == k or (k == "board" and p.get("group") == "corporation") for p in PEOPLE)) + "</ul>"
     cards = "".join(person_card(x, cur) for x in sorted(PEOPLE, key=lambda x: ([g for g, _ in groups].index(x.get("group", "staff")) if x.get("group") in [g for g, _ in groups] else 9, x["name"].split()[-1])))
     body = facade(cur, "Our people", "Teachers, therapists, staff and the board who keep CMCB running.", [("Home", "/"), ("About", "/about/")])
     secs = ""
@@ -986,7 +1006,7 @@ def page_people():
 def page_events():
     cur = "/events/"
     evs = sorted(EVENTS.get("events", []), key=lambda e: e.get("start", ""))
-    up = [e for e in evs if (e.get("end") or e.get("start", ""))[:10] >= TODAY.isoformat()]
+    up = [e for e in evs if not ev_over(e)]
     past = [e for e in evs if e not in up][-12:][::-1]  # newest first
     series = EVENTS.get("series", [])
     chips = '<ul class="chips" id="echips"><li><button type="button" aria-pressed="true" data-c="">All</button></li>' + "".join(f'<li><button type="button" aria-pressed="false" data-c="{c}">{n}</button></li>' for c, n in [("concert", "Concerts"), ("recital", "Recitals"), ("community-conversation", "Talks"), ("special", "Special events"), ("closing", "Closings")] if any(e.get("category") == c for e in up)) + "</ul>"
@@ -1125,7 +1145,7 @@ def page_long(path, pg):
     if path == "/families/calendar/":
         # same source and date logic as the events page: built from events.json, finished ones hidden in the browser
         evs = sorted(EVENTS.get("events", []), key=lambda e: e.get("start", ""))
-        live = [e for e in evs if (e.get("end") or e.get("start", ""))[:10] >= TODAY.isoformat()]
+        live = [e for e in evs if not ev_over(e)]
         up = [e for e in live if e.get("category") not in ("closing", "make-up-week")]
         cl = [e for e in live if e.get("category") in ("closing", "make-up-week")]
         toc += f'<li><a href="#s-up">{t("Coming up")}</a></li><li><a href="#s-closed">{t("Closings and make-up weeks")}</a></li>'

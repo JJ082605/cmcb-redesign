@@ -657,7 +657,8 @@
   "{n} people": "{n} 人",
   "{n} people in {group}": "{group}：{n} 人",
   "Biography available in English.": "简介仅有英文版。",
-  "Directory sections": "名录分类"
+  "Directory sections": "名录分类",
+  "Enter an age from 0 to 120.": "请输入 0 到 120 之间的年龄。"
  },
  "pages": {
   "/learn/": {

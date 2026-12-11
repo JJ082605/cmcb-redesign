@@ -558,6 +558,7 @@ h1,h2,h3,h4{hyphens:manual}
 @media(max-width:520px){.utility .wrap{row-gap:0}.utility a,.langs a{padding-block:10px;display:inline-block}}
 
 /* == batch A (round 3) == */
+#years-err{margin:6px 0 0;font-size:15px;color:var(--signal);font-weight:700}
 /* finder: dated availability beside the count, fee and private-lesson notes, link problems */
 .countbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 6px}
 .countbar .count{margin:0}
