@@ -421,6 +421,14 @@ CJK_FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link re
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&amp;display=swap">')
 
 JS_STRINGS = [
+    'Enter a whole number of years from 0 to 120, like 7. For a baby under 1, enter 0.',
+    'Age filter on: {n}. The age group is set aside.',
+    'Age filter removed.',
+    'Matches your search: {x}',
+    'Only age {n} in this group',
+    'Copied. Paste it into a note or message and fill it in.',
+    'Couldn’t copy. Select the list and copy it instead.',
+    'Back to filtered results',
     'Showing {shown} of {n} results. Add a word to narrow them.',
     'No results for “{q}”.',
     '{n} people in {group}',
