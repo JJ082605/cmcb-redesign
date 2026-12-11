@@ -19,7 +19,7 @@ for (const w of $$('.win[data-start]')) {
   const st = $('.state', w); let label = '';
   const sd = new Date(s.getFullYear(), s.getMonth(), s.getDate());
   if (e < now && !(sd.getTime() === day0.getTime() && w.classList.contains('closing'))) { w.classList.add('past'); label = 'Already happened'; }
-  else if (sd.getTime() === day0.getTime() || (s <= now && e >= now)) { label = s <= now ? 'On now' : 'Today'; w.classList.add('warm'); requestAnimationFrame(() => setTimeout(() => { w.classList.remove('warm'); w.classList.add('lit'); }, 450)); }
+  else if (sd.getTime() === day0.getTime() || (s <= now && e >= now)) { label = s <= now ? 'On now' : 'Today'; w.classList.add('lit'); }
   else if (sd - day0 <= 7 * 864e5) { w.classList.add('warm'); label = 'This week'; }
   if (st) st.textContent = label;
 }

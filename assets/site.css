@@ -348,3 +348,5 @@ html{scrollbar-color:#bfb5a3 transparent}
 .band.iron .chips [aria-pressed=true]{background:var(--iron);color:var(--yellow);border-color:var(--yellow)}
 .band.iron .chips button{border-color:#efe6d4}
 [hidden]{display:none!important}
+@keyframes switchon{0%{background-color:#7a5a22;box-shadow:none;color:#efe3cb}40%{background-color:#ffe9a0}55%{background-color:#a88536}100%{}}
+.win.lit .when{animation:switchon 1.1s var(--ease) .3s backwards}
