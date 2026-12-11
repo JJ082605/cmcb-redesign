@@ -114,11 +114,24 @@ if (facets && res) {
   }
   const badq = $('#badq');
   if (badq && bad.length) { badq.textContent = TF('A filter in this link could not be used (“{v}”), so it was left out.', { v: bad.join('”, “') }); badq.hidden = false; }
+  // F20: the years each age group covers, so a class that only touches a group at its edge can say so
+  const band = k => { const m = /^(\d+)-(\d+)$/.exec(k || ''); return m ? [+m[1], +m[2]] : k === 'adult' ? [18, 120] : null; };
+  const optText = (sel, v) => { const o = sel && [...sel.options].find(o => o.value === v); return o ? o.textContent.trim() : v; };
+  let lastYears = null;
   const apply = push => {
     const f = Object.fromEntries(new FormData(facets));
-    const years = okAge(f.years || '') ? f.years : '';
-    const yel = facets.elements.years; if (yel) { let ye = $('#years-err'); if (!ye) { ye = document.createElement('p'); ye.id = 'years-err'; ye.className = 'err'; ye.hidden = true; yel.after(ye); yel.setAttribute('aria-describedby', (yel.getAttribute('aria-describedby') || '') + ' years-err'); }
-      if (f.years && !years) { yel.setAttribute('aria-invalid', 'true'); ye.textContent = T('Enter an age from 0 to 120.'); ye.hidden = false; delete f.years; } else { yel.removeAttribute('aria-invalid'); ye.hidden = true; } }
+    const yel = facets.elements.years, asel = facets.elements.age;
+    let years = okAge(f.years || '') ? f.years : '';
+    if (yel) { let ye = $('#years-err'); if (!ye) { ye = document.createElement('p'); ye.id = 'years-err'; ye.className = 'err'; ye.hidden = true; yel.after(ye); yel.setAttribute('aria-describedby', (yel.getAttribute('aria-describedby') || '') + ' years-err'); }
+      // F22: say what the field takes; while the entry can't be used, the last working age stays applied
+      if (f.years && !years) { yel.setAttribute('aria-invalid', 'true'); ye.textContent = T('Enter a whole number of years from 0 to 120, like 7. For a baby under 1, enter 0.'); ye.hidden = false; years = lastYears || ''; }
+      else { yel.removeAttribute('aria-invalid'); ye.hidden = true; }
+      if (years) f.years = years; else delete f.years; }
+    // F6: an exact age replaces the age group, which is set aside until the age is cleared
+    if (asel) { asel.disabled = !!years; if (years) { asel.value = ''; delete f.age; } }
+    const al = $('#age-live');
+    if (al && lastYears !== null && (years || '') !== (lastYears || '')) al.textContent = years ? TF('Age filter on: {n}. The age group is set aside.', { n: years }) : T('Age filter removed.');
+    lastYears = years || '';
     let n = 0;
     for (const r of rows) {
       const ok = (!f.age || r.dataset.age.split(' ').includes(f.age)) && (!f.instrument || r.dataset.inst.split('|').includes(f.instrument)) &&
@@ -129,6 +142,18 @@ if (facets && res) {
         (!(f.open && (f.day || f.location)) || r.dataset.flex === '1' || !(r.dataset.secs || '') || r.dataset.secs.split(' ').some(x => { const [d, l, o] = x.split('@'); return o === '1' && (!f.day || d === f.day) && (!f.location || l === f.location); })) &&
         (!years || (+r.dataset.amin <= +years && +years <= +r.dataset.amax));
       r.classList.toggle('dim', !ok); if (ok) n++;
+      // F16/F20: a filtered card says which of its times and places match, and when it only touches an age group at the edge
+      const bits = [];
+      if (ok && (f.day || f.location) && r.dataset.flex !== '1' && r.dataset.secs) {
+        const m = [...new Set(r.dataset.secs.split(' ').filter(x => { const [d, l, o] = x.split('@'); return (!f.day || d === f.day) && (!f.location || l === f.location) && (!f.open || o === '1'); })
+          .map(x => { const [d, l] = x.split('@'); return [d && optText(facets.elements.day, d), l && optText(facets.elements.location, l)].filter(Boolean).join(', '); }))].filter(Boolean);
+        if (m.length) bits.push(TF('Matches your search: {x}', { x: m.join('; ') }));
+      }
+      const bd = ok && f.age && band(f.age);
+      if (bd) { const lo = Math.max(bd[0], +r.dataset.amin), hi = Math.min(bd[1], +r.dataset.amax); if (lo === hi && bd[1] > bd[0]) bits.push(TF('Only age {n} in this group', { n: lo })); }
+      let fm = $('.fmatch', r);
+      if (bits.length && !fm) { fm = document.createElement('p'); fm.className = 'meta fmatch'; $('.price', r).before(fm); }
+      if (fm) { fm.textContent = bits.join(' · '); fm.hidden = !bits.length; }
     }
     // a chosen day: classes that meet that day first, then lessons and therapy set with the teacher on any day
     const isFlex = r => f.day && r.dataset.flex === '1' && !r.classList.contains('dim');
@@ -259,7 +284,8 @@ if (pq && plist) {
 for (const a of $$('a[data-back-results]')) {
   try {
     const u = sessionStorage.getItem('cmcb-results-' + document.documentElement.lang), ref = document.referrer ? new URL(document.referrer) : null;
-    if (u && u.includes('?') && ref && ref.origin === location.origin && ref.pathname === u.split('?')[0] && ref.search) { let last = ''; try { last = sessionStorage.getItem('cmcb-last-' + document.documentElement.lang) || ''; } catch (x) {} a.href = ref.pathname + ref.search + (/^r-[\w-]+$/.test(last) ? '#' + last : ''); a.textContent = T('Back to your results'); }
+    // F18: unfiltered visits get their row back too; only a filtered list changes the link's words
+    if (u && ref && ref.origin === location.origin && ref.pathname === u.split('?')[0]) { let last = ''; try { last = sessionStorage.getItem('cmcb-last-' + document.documentElement.lang) || ''; } catch (x) {} a.href = ref.pathname + ref.search + (/^r-[\w-]+$/.test(last) ? '#' + last : ''); if (ref.search) a.textContent = T('Back to your results'); }
   } catch (e) {}
 }
 
