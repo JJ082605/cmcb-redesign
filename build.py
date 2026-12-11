@@ -368,7 +368,7 @@ CJK_FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link re
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&amp;display=swap">')
 
 JS_STRINGS = ["Already happened", "On now", "Today", "Next 7 days", "No results. Try a shorter word, or call 617-482-7494.",
-              "Back to your results", "Please fill this in.",
+              "Back to your results", "Please fill this in.", "1 answer needs fixing. The message under it says how.", "{n} answers need fixing. The message under each says how.", "Nobody in {group} matches “{q}”.", "Nobody matches “{q}”.",
               "That email doesn’t look complete. Check for an @ and a dot.", "{n} programs", "1 program", "{n} results", "1 result",
               "No upcoming events in this category.", "Show all upcoming events", "Remove “{f}”"]
 
@@ -607,7 +607,7 @@ def page_home():
 <section class="band"><div class="wrap split">
 <div><h2 style="margin-top:0">An ecosystem, not a single class</h2>
 <p>A student who walks into CMCB can stay for life: early childhood classes, then lessons and ensembles, then Pathways for serious teens, a paid job in our Youth Employment Program, and adult bands later on. We are the largest outside provider of arts education to Boston Public Schools.</p>
-<dl class="plaque wide"><div><dt>Founded</dt><dd>1910</dd></div><div><dt>Students each week</dt><dd>2,500{UNK}</dd></div><div><dt>Schools and sites across Boston</dt><dd>30+{UNK}</dd></div><div><dt>Accredited by</dt><dd>NASM and ACCPAS</dd></div></dl></div>
+<dl class="plaque wide"><div><dt>Founded</dt><dd>1910</dd></div><div><dt>{t("Students each week, all programs")}</dt><dd>2,500{UNK}</dd></div><div><dt>Schools and sites across Boston</dt><dd>30+{UNK}</dd></div><div><dt>Accredited by</dt><dd>NASM and ACCPAS</dd></div></dl></div>
 <figure class="quote"><div><blockquote>“CMCB’s focus on the joy of music and not necessarily where one ends up with music is really important. Anyone can come here and enjoy music. I think so many music schools eliminate people and CMCB brings together.”</blockquote>
 <figcaption><b>Catherine Infantino</b>, CMCB parent</figcaption></div></figure>
 </div></section>
