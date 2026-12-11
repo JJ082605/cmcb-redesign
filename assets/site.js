@@ -12,6 +12,8 @@ const syncLang = () => { for (const a of langLinks) a.setAttribute('href', a.dat
 { const rs = history.replaceState.bind(history); history.replaceState = (...x) => { rs(...x); syncLang(); }; }
 syncLang();
 const setParam = (k, v) => { const p = new URLSearchParams(location.search); if (v) p.set(k, v); else p.delete(k); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash); };
+// matching ignores case and accents ("Jose" finds "José"); displayed text keeps its spelling
+const fold = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const parse = s => { if (!s) return null; const d = new Date(s.length <= 10 ? s + 'T00:00' : s); return isNaN(d) ? null : d; };
 
 // long pages: the contents list folds away on phones so the page itself comes first
@@ -20,6 +22,13 @@ if (matchMedia('(max-width: 860px)').matches) for (const d of $$('details.tocd')
 // menu
 const mb = $('.menu-btn'), nav = $('#nav');
 if (mb && nav) mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+// phones: Give/Register sit next to Menu on screen, so they come right after it in the tab order too (desktop keeps nav first)
+const acts = $('.masthead .acts'), navw = nav && nav.parentElement;
+if (mb && acts && navw) {
+  const mq = matchMedia('(max-width: 1060px)');
+  const place = () => { if (mq.matches) mb.after(acts); else navw.after(acts); };
+  place(); mq.addEventListener('change', place);
+}
 
 // time-dependent labels are worked out on load, every minute and when the tab comes back, so a tab left open stays right
 const BOS = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -165,14 +174,21 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) repa
 const pq = $('#pq'), plist = $('#plist');
 if (pq && plist) {
   const run = () => {
-    const v = pq.value.trim().toLowerCase(); let n = 0;
-    for (const li of $$('.person', plist)) { li.hidden = !!v && !li.dataset.q.includes(v); if (!li.hidden && !li.closest('.pgroup').hidden) n++; }
+    const v = fold(pq.value.trim()); let n = 0;
+    for (const li of $$('.person', plist)) { li.hidden = !!v && !fold(li.dataset.q).includes(v); if (!li.hidden && !li.closest('.pgroup').hidden) n++; }
     for (const g of $$('.pgroup', plist)) g.classList.toggle('nomatch', !$$('.person', g).some(li => !li.hidden));
     $('#pcount').textContent = v ? (n === 1 ? T('1 result') : TF('{n} results', { n })) : '';
-    $('#pnone').hidden = !v || n > 0;
+    const none = $('#pnone'), gb = $('#pchips button[aria-pressed="true"]'), scoped = gb && gb.dataset.g;
+    none.hidden = !v || n > 0;
+    if (!none.hidden) {
+      $('#pnone-msg').textContent = scoped ? TF('Nobody in {group} matches “{q}”.', { group: gb.textContent, q: pq.value.trim() }) : TF('Nobody matches “{q}”.', { q: pq.value.trim() });
+      $('#pnone-all').hidden = !scoped;
+    }
   };
   pq.addEventListener('input', () => { run(); setParam('q', pq.value.trim()); });
   plist.addEventListener('filtered', run);
+  $('#pnone-all').addEventListener('click', () => { const b = $('#pchips button[data-g=""]'); if (b) b.click(); pq.focus(); });
+  $('#pnone-clear').addEventListener('click', () => { pq.value = ''; run(); setParam('q', ''); pq.focus(); });
   pq.value = new URLSearchParams(location.search).get('q') || ''; run();
 }
 
@@ -190,10 +206,10 @@ const sf = $('#sform');
 if (sf && window.CMCB_INDEX) {
   const inp = $('#q'), out = $('#sres'), sc = $('#scount');
   const run = () => {
-    const t = inp.value.trim().toLowerCase(); out.textContent = '';
+    const t = fold(inp.value.trim()); out.textContent = '';
     if (!t) { sc.textContent = ''; return; }
     const words = t.split(/\s+/);
-    const score = i => { const tt = i.t.toLowerCase(), all = tt + ' ' + (i.s || ''); if (!words.every(w => all.includes(w))) return 0; return tt.includes(t) ? 3 : words.every(w => tt.includes(w)) ? 2 : 1; };
+    const score = i => { const tt = fold(i.t), all = tt + ' ' + fold(i.s); if (!words.every(w => all.includes(w))) return 0; return tt.includes(t) ? 3 : words.every(w => tt.includes(w)) ? 2 : 1; };
     const hits = window.CMCB_INDEX.map(i => [score(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]).slice(0, 60);
     sc.textContent = hits.length === 1 ? T('1 result') : hits.length ? TF('{n} results', { n: hits.length }) : T('No results. Try a shorter word, or call 617-482-7494.');
     for (const h of hits) { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; a.textContent = h.t; h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); out.append(li); }

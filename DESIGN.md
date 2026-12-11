@@ -17,6 +17,19 @@ colors:
   mortar: "#efe3cb"
   pavement: "#cfc6b4"
   brass: "#c9a35a"
+  plaque-rule: "#b9a983"
+  plaque-ink: "#5c4a2a"
+  window-glass: "#1c2326"
+  ember: "#7a5a22"
+  therapy-slate: "#3f4a48"
+  chalk: "#efe6d4"
+  util-ink: "#efe7d8"
+  util-rule: "#4a463e"
+  foot-ink: "#ece4d5"
+  foot-muted: "#bdb4a4"
+  foot-rule: "#3d3a34"
+  muted-on-dark: "#b9b09f"
+  scrollbar: "#bfb5a3"
   white: "#ffffff"
   slate: "#55524b"
   rule: "#d9d1c2"
@@ -40,7 +53,7 @@ typography:
     fontVariation: "'wdth' 125"
   title:
     fontFamily: "Archivo, Arial Narrow, sans-serif"
-    fontSize: "1.45rem"
+    fontSize: "clamp(1.3rem, 1.9vw, 1.6rem)"
     fontWeight: 800
     lineHeight: 1.04
     letterSpacing: "-0.02em"
@@ -50,6 +63,15 @@ typography:
     fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.6
+  body-zh:
+    fontFamily: "Atkinson Hyperlegible Next, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.75
+  display-zh:
+    fontFamily: "Archivo, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
+    fontWeight: 800
+    lineHeight: 1.25
   label:
     fontFamily: "Atkinson Hyperlegible Next, Segoe UI, system-ui, sans-serif"
     fontSize: "15px"
@@ -175,6 +197,9 @@ A three-material palette (painted yellow, brick, iron) on a white ground, with l
 - **White** (white): the page ground and the fill of rows, inputs, chips and secondary buttons.
 - **Stone** (stone) and **Stone 2** (stone-2): limestone. Plaques, the facts band, table headers, row hover, image placeholders, stone bands.
 - **Limestone Edge** (limestone-edge), **Mortar** (mortar), **Brass** (brass), **Pavement** (pavement): the trim of the world. Plaque borders, window frames and dentils, house numbers, the sidewalk and window sills.
+- **Plaque Rule** (plaque-rule) and **Plaque Ink** (plaque-ink): the dotted dividers and the brown term labels inside plaques.
+- **Window Glass** (window-glass) and **Ember** (ember): the dark pane of an event window and the warm pane of one within seven days. **Therapy Slate** (therapy-slate): the music therapy facade.
+- **Dark-band neutrals**: **Util Ink** / **Util Rule** (utility bar text and dividers), **Foot Ink** / **Foot Muted** / **Foot Rule** (footer text, small print and its rule), **Chalk** (outlines of buttons and chips on dark bands), **Muted on Dark** (quiet notes on iron), **Scrollbar** (the scrollbar thumb). These are CSS custom properties in `:root`; no raw hex outside it.
 - **Slate** (slate): secondary text (meta lines, help text, waitlist rows, dated source notes on unconfirmed values). **Rule** (rule): hairline table and divider lines.
 
 ### Named Rules
@@ -183,6 +208,8 @@ A three-material palette (painted yellow, brick, iron) on a white ground, with l
 **The Glow Means Now Rule.** Lamp yellow and the window glow mark only live or current things (today's events, the hovered door you are about to enter). Nothing static glows.
 
 **The White Ground Rule.** The page ground is white. Stone is for plaques and occasional bands, not for the page.
+
+**The Named Colour Rule.** Every colour in `site.css` is a token from `:root`. Borders that look black use `var(--iron)`, never `#000`.
 
 ## Typography
 
@@ -196,13 +223,15 @@ A three-material palette (painted yellow, brick, iron) on a white ground, with l
 ### Hierarchy
 - **Display** (900, 125% wide, clamp(2.1rem, 5.2vw, 4.1rem), 1.04): page H1. The home sky headline runs slightly larger (up to 4.4rem) at 17ch.
 - **Headline** (900, 125% wide, clamp(1.85rem, 3vw, 2.45rem), 1.04): section H2. Long-read prose H2 drops to clamp(1.4rem, 2.4vw, 1.9rem).
-- **Title** (800, 112% wide, clamp(1.2rem, 1.6vw, 1.35rem)): H3; footer headings 1.45rem. Card and row titles run 1.2 to 1.3rem at 100-105% width.
-- **Body** (400, 18px, 1.6): all running text, paragraphs capped at 68ch. Ledes run clamp(1.05rem, 1.5vw, 1.35rem).
+- **Title** (800, 112% wide, clamp(1.3rem, 1.9vw, 1.6rem), a clear step above body): H3; house titles on the home block are H3 under a visually hidden H2 (clamp(1.12rem, 1.45vw, 1.35rem)); footer headings 1.45rem. Card and row titles run 1.2 to 1.3rem at 100-105% width.
+- **Body** (400, 18px, 1.6): all running text, paragraphs capped at 34em (about 70 characters of Atkinson per line), footer small print at 36em. Ledes run clamp(1.05rem, 1.5vw, 1.35rem).
 - **Label** (700-800, 13.5-16.5px): nav (700, 16.5px), buttons (800, 16.5px), pills and chips (700, 14-15px), plaque and facts terms (700, 13.5-14px). Sentence case, no tracking.
 - **Numeral** (Young Serif 400, lining proportional figures; tabular inside tables): plaque values, facts band values (1.15rem), prices (1.35rem), stats (clamp(2.2rem, 4vw, 3.2rem)), window dates (1.8rem), house numbers and donation amounts.
 
 ### Named Rules
 **The House Number Rule.** A number, date or price that is a fact of a record is set in Young Serif. Running prose keeps its numbers in the text face.
+
+**The Whole-Word Rule.** Headings never auto-hyphenate (`hyphens: manual`); a heading that does not fit at its column width gets a smaller size or a wider column, not a break inside a word. Heading levels never skip: the build clamps any heading inside `<main>` to one level below the one before it.
 
 **The Wide-Black Rule.** Headlines are Archivo 800-900 between 100% and 125% stretch, tightened to -0.02em, balanced wrap. No other display face.
 
@@ -221,7 +250,7 @@ Responsive: the nav collapses behind a Menu button at 1060px (the masthead stops
 Flat. Depth is made by material change (a yellow field ending in a 4px iron rule, a brick facade with a 10px iron base), by thick borders, and by the architectural silhouettes of the block. There are no card shadows.
 
 ### Shadow Vocabulary
-- **Window glow** (`box-shadow: 0 0 26px 6px rgba(255,214,90,.55)`): only on a lit event window.
+- **Window glow** (`box-shadow: 0 0 26px 6px rgba(255,214,90,.55)`): only on a lit event window. When a window lights up, only the glow animates (the `switchon` keyframes); the pane switches to lamp yellow with iron text at once, so the date stays readable through the whole animation. Reduced motion removes the animation.
 - **Focus halo** (`outline: 3px solid iron; outline-offset: 3px; box-shadow: 0 0 0 7px cmcb-yellow`): every focusable element; an iron ring inside a yellow ring, visible on both yellow and dark grounds.
 - **Pressed inset** (`box-shadow: inset 0 0 0 2px iron`): a selected donation amount. The current nav item uses an inset 3px iron underline.
 

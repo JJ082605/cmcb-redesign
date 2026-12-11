@@ -318,6 +318,71 @@
           "#ffad9f",
           "#ffd9cd"
         ]
+      },
+      "plaque-rule": {
+        "role": "neutral",
+        "displayName": "Plaque Rule",
+        "canonical": "#b9a983"
+      },
+      "plaque-ink": {
+        "role": "neutral",
+        "displayName": "Plaque Ink",
+        "canonical": "#5c4a2a"
+      },
+      "window-glass": {
+        "role": "neutral",
+        "displayName": "Window Glass",
+        "canonical": "#1c2326"
+      },
+      "ember": {
+        "role": "neutral",
+        "displayName": "Ember",
+        "canonical": "#7a5a22"
+      },
+      "therapy-slate": {
+        "role": "neutral",
+        "displayName": "Therapy Slate",
+        "canonical": "#3f4a48"
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#efe6d4"
+      },
+      "util-ink": {
+        "role": "neutral",
+        "displayName": "Util Ink",
+        "canonical": "#efe7d8"
+      },
+      "util-rule": {
+        "role": "neutral",
+        "displayName": "Util Rule",
+        "canonical": "#4a463e"
+      },
+      "foot-ink": {
+        "role": "neutral",
+        "displayName": "Foot Ink",
+        "canonical": "#ece4d5"
+      },
+      "foot-muted": {
+        "role": "neutral",
+        "displayName": "Foot Muted",
+        "canonical": "#bdb4a4"
+      },
+      "foot-rule": {
+        "role": "neutral",
+        "displayName": "Foot Rule",
+        "canonical": "#3d3a34"
+      },
+      "muted-on-dark": {
+        "role": "neutral",
+        "displayName": "Muted on Dark",
+        "canonical": "#b9b09f"
+      },
+      "scrollbar": {
+        "role": "neutral",
+        "displayName": "Scrollbar",
+        "canonical": "#bfb5a3"
       }
     },
     "typographyMeta": {
