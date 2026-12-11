@@ -604,7 +604,7 @@ def page_home():
            f'<a class="door" href="{r("/about/roxbury/")}">{t("See the Roxbury plans")}</a></div><div class="step"></div></article>')
     upcoming = sorted([e for e in EVENTS.get("events", []) if (e.get("end") or e.get("start") or "")[:10] >= TODAY.isoformat()], key=lambda e: e.get("start", ""))  # the browser hides ones that have finished and shows the next 6
     wins = "".join(event_window(e, cur) for e in upcoming) + '<li class="empty"' + (" hidden" if upcoming else "") + '>No events are listed yet. See the <a href="' + r("/events/") + '">full calendar</a>.</li>'
-    stories = NEWS[:5]
+    stories = news_lead_first(NEWS)[:5]
     st = "".join(story_card(n, cur, lead=(i == 0)) for i, n in enumerate(stories))
     body = f"""
 <section class="sky"><div class="wrap">
@@ -644,6 +644,11 @@ def EN_ATTR():
 
 def EN_NOTE():
     return f'<p class="note">{t("This page is only available in English.")}</p>' if LANG != "en" else ""
+
+def news_lead_first(items):
+    """The lead story is an editorial choice: the record marked "lead": true in news.json, else the newest."""
+    lead = next((n for n in items if n.get("lead")), items[0] if items else None)
+    return ([lead] + [n for n in items if n is not lead]) if lead else []
 
 def story_card(n, cur, lead=False):
     img = f'<img src="{rel(n["image"], cur)}" alt="{E(n.get("image_alt",""))}" loading="lazy">' if n.get("image") else ""
@@ -936,7 +941,7 @@ def page_events():
 def page_news():
     cur = "/news/"
     chips = '<ul class="chips" id="nchips"><li><button type="button" aria-pressed="true" data-t="">All</button></li><li><button type="button" aria-pressed="false" data-t="story">Stories</button></li><li><button type="button" aria-pressed="false" data-t="announcement">Announcements</button></li><li><button type="button" aria-pressed="false" data-t="press">In the press</button></li></ul>'
-    cards = "".join(story_card(n, cur, lead=(i == 0)).replace('<article class="story', f'<article data-t="{E(n.get("type","story"))}" class="story', 1) for i, n in enumerate(NEWS))
+    cards = "".join(story_card(n, cur, lead=(i == 0)).replace('<article class="story', f'<article data-t="{E(n.get("type","story"))}" class="story', 1) for i, n in enumerate(news_lead_first(NEWS)))
     body = facade(cur, "News", "Stories from our students and teachers, announcements, and CMCB in the press.", [("Home", "/")])
     body += f'<div class="wrap band"><h2 class="sr">{t("All stories")}</h2>{chips}<div class="stories" id="nlist">{cards}</div></div>'
     write(cur, layout(cur, "News", body))
@@ -1012,7 +1017,12 @@ def page_long(path, pg):
     if pg.get("image"):
         content += f'<img src="{rel(pg["image"], cur)}" alt="{E(pg.get("image_alt",""))}" style="margin-bottom:24px">'
     me = re.escape(PFX + path)  # a sentence that only sends readers to the page they are on is dropped
+    hub = hub_children(path, cur)
     for i, s in enumerate(secs):
+        if path == "/give/" and hub and re.fullmatch(r'<ul>(<li><a href="/give/[^"]+">[^<]*</a></li>)+</ul>', s.get("body_html", "").strip()):
+            content += (f'<h2 id="s{i}">{E(s.get("h",""))}</h2>' if s.get("h") else "") + hub  # "Go further": the directory replaces the bare link list
+            hub = ""
+            continue
         bh = re.sub(rf'(?<=[.。]\s)[^.。<]*<a href="{me}">[^<]*</a>[.。]\s*', "", s.get("body_html", "")) if PFX else s.get("body_html", "")
         content += (f'<h2 id="s{i}">{E(s.get("h",""))}</h2>' if s.get("h") else "") + clean(bh, cur)
     if path in FORM_PAGES:
@@ -1046,7 +1056,6 @@ def page_long(path, pg):
             return f'<li><a href="{u}" rel="noopener">{E(label)}</a> <span class="note">{"PDF" if u.endswith(".pdf") else t("Google Drive")}</span></li>' if u else m.group(0)
         content = re.sub(r"<li>\s*(?:FY\s?|AF\s?)?(\d{4})(?:\s*财年)?\s*</li>", rep_link, content)
         content += f'<p class="note">{t("The research reports are not posted online. To ask for a copy,")} <a href="{rel("/about/contact/", cur)}">{t("contact CMCB")}</a>.</p>'
-    hub = hub_children(path, cur)
     if path == "/register/":
         kids = [(p, v) for p, v in PAGES.items() if p.startswith(path) and p.count("/") == 3]
         content += f'<h2>{t("Prices, aid and policies")}</h2><ul class="hub-list">' + "".join(f'<li><a href="{rel(p, cur)}">{E(v.get("title",""))}</a> <span>{E(v.get("lede") or "").replace("&lt;span data-unknown&gt;&lt;/span&gt;", "")}</span></li>' for p, v in kids) + "</ul>"
@@ -1130,6 +1139,8 @@ def hub_children(path, cur):
                 ("/news/", {"title": t("News"), "lede": t("Stories from our students and teachers, announcements, and CMCB in the press.")})] + kids
     if not kids or path == "/":
         return ""
+    if path == "/give/":  # the yellow band already holds both online gifts (once, monthly); the rest is one compact directory
+        return '<ul class="hub-list give-dir">' + "".join(f'<li><a href="{rel(p, cur)}">{E(v.get("title",""))}</a> <span>{E((v.get("lede") or "")[:150]).replace("&lt;span data-unknown&gt;&lt;/span&gt;", "")}</span></li>' for p, v in kids if p != "/give/monthly/") + "</ul>"
     rest = kids[3:] if path == "/about/" else []
     kids = kids[:3] if path == "/about/" else kids
     h = f'<h2 class="sr">{t("In this section")}</h2>' if path != "/about/" else f'<h2>{t("Find your way around")}</h2>'
