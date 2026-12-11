@@ -602,7 +602,62 @@
   "Story": "Historia",
   "Page not found": "Página no encontrada",
   "Starts {date}; end date to be confirmed": "Empieza el {date}; fecha de cierre por confirmar",
-  "Any instrument or subject": "Cualquier instrumento o materia"
+  "Any instrument or subject": "Cualquier instrumento o materia",
+  "About the campus": "Sobre el campus",
+  "After you apply, watch for a confirmation email from {email}. The decision comes from the same address; allow at least 2 weeks.": "Después de presentar su solicitud, espere un correo electrónico de confirmación de {email}. La decisión llega desde la misma dirección; espere al menos 2 semanas.",
+  "Age groups overlap at the edges. An exact age shows only classes that accept it.": "Los grupos de edad se superponen en los límites. Si indica una edad exacta, solo verá las clases que la aceptan.",
+  "Aid covers tuition only, not the registration fee or instrument rental. CMCB does not give 100% awards.": "La ayuda cubre solo la matrícula, no la cuota de inscripción ni el alquiler de instrumentos. CMCB no otorga ayudas del 100%.",
+  "All fees": "Todas las cuotas",
+  "As reported on cmcb.org": "Según cmcb.org",
+  "Ask Student Services about dates": "Pregunte las fechas a Servicios Estudiantiles",
+  "Ask about your preferred day": "Pregunte por el día que prefiere",
+  "Call {phone}": "Llame al {phone}",
+  "Confirm dates before registering.": "Confirme las fechas antes de inscribirse.",
+  "Dates aren’t posted yet. Ask Student Services: {phone} ext 54.": "Las fechas aún no están publicadas. Pregunte a Servicios Estudiantiles: {phone} ext. 54.",
+  "Deadline:": "Fecha límite:",
+  "Have ready for ASAP": "Tenga a mano para ASAP",
+  "In ASAP, choose {when}, {where}.": "En ASAP, elija {when}, {where}.",
+  "In ASAP, choose {when}.": "En ASAP, elija {when}.",
+  "Jump to the steps for:": "Ir a los pasos para:",
+  "Labels as of {date}.": "Etiquetas vigentes al {date}.",
+  "Lesson length": "Duración de la clase",
+  "No Google account? Call {phone} ext 54 or email {email} and ask how to apply another way.": "¿No tiene cuenta de Google? Llame al {phone} ext. 54 o escriba a {email} y pregunte cómo presentar su solicitud de otra forma.",
+  "No events are listed yet.": "Todavía no hay eventos anunciados.",
+  "No reply? Call Student Services at {phone} ext 54.": "¿No recibió respuesta? Llame a Servicios Estudiantiles al {phone} ext. 54.",
+  "No upcoming events are listed right now.": "En este momento no hay próximos eventos anunciados.",
+  "Open {x} in ASAP": "Abrir {x} en ASAP",
+  "Open, Few spots and Waitlist are as reported on cmcb.org on {date}. ASAP Connected shows what is open now.": "Abierto, Pocos cupos y Lista de espera son según cmcb.org el {date}. ASAP Connected muestra lo que está abierto ahora.",
+  "Or exact age": "O edad exacta",
+  "Prices shown are tuition. Every student also pays a {a} yearly registration fee ({b} per family).": "Los precios que se muestran son de matrícula. Cada estudiante también paga una cuota de inscripción anual de {a} ({b} por familia).",
+  "Private lessons and music therapy are arranged with a teacher. Student Services will confirm which days a teacher has open.": "Las clases particulares y la musicoterapia se coordinan con un docente. Servicios Estudiantiles le confirmará qué días tiene disponibles cada docente.",
+  "Questions about a gift? Development Office:": "¿Preguntas sobre una donación? Oficina de Desarrollo:",
+  "Register opens ASAP Connected, the system CMCB uses for sign-up and payment. Sign in or create a family account and check the class in your cart. At checkout, choose Please Bill Me Later: you pay afterwards in ASAP, under My Billing Info. A window confirms your registration.": "Inscribirse abre ASAP Connected, el sistema que CMCB usa para inscripciones y pagos. Inicie sesión o cree una cuenta familiar y revise la clase en su carrito. Al finalizar la compra, elija Please Bill Me Later (facturarme después): usted paga después en ASAP, en My Billing Info. Una ventana confirma su inscripción.",
+  "Rental: {a} a semester or {b} a year (not covered by aid).": "Alquiler: {a} por semestre o {b} por año (no lo cubre la ayuda financiera).",
+  "Scheduled classes come first. Private lessons are arranged with a teacher:": "Primero aparecen las clases con horario fijo. Las clases particulares se coordinan con un docente:",
+  "School calendar and closings": "Calendario escolar y cierres",
+  "Search needs JavaScript. Browse instead:": "La búsqueda necesita JavaScript. En su lugar, explore:",
+  "Search results": "Resultados de la búsqueda",
+  "Sections": "Secciones",
+  "See the fee table": "Ver la tabla de cuotas",
+  "Student Services gives you these when they match you with a teacher. Enter them exactly as they wrote them.": "Servicios Estudiantiles le da estos datos cuando le asigna un docente. Escríbalos exactamente como se los indicaron.",
+  "The application is a Google Form: you must sign in to a Google account to open it. Its last question lets you upload your documents.": "La solicitud es un formulario de Google (Google Form): debe iniciar sesión en una cuenta de Google para abrirlo. La última pregunta le permite subir sus documentos.",
+  "Try a shorter word, or go straight to:": "Pruebe una palabra más corta, o vaya directamente a:",
+  "Use the New Student Inquiry Form; a music therapist will contact you about a free assessment.": "Use el formulario para nuevos estudiantes (New Student Inquiry Form); un musicoterapeuta se comunicará con usted para una evaluación gratuita.",
+  "View {n} results": "Ver {n} resultados",
+  "cmcb.org says within four weeks of your first day of programming. Starting after the fall? Before you register, ask": "cmcb.org indica que es dentro de las cuatro semanas siguientes a su primer día de programación. ¿Empieza después del otoño? Antes de inscribirse, pregunte a",
+  "how private lessons work": "cómo funcionan las clases particulares",
+  "opens January 2027": "abre en enero de 2027",
+  "“Can I still apply for aid this school year?”": "“¿Todavía puedo solicitar ayuda financiera este año escolar?”",
+  "A filter in this link could not be used (“{v}”), so it was left out.": "No se pudo usar un filtro de este enlace (“{v}”), así que se omitió.",
+  "Age {n}": "Edad: {n}",
+  "No results for “{q}”.": "No hay resultados para “{q}”.",
+  "Other times and locations": "Otros horarios y sedes",
+  "Showing {shown} of {n} results. Add a word to narrow them.": "Se muestran {shown} de {n} resultados. Agregue una palabra para reducirlos.",
+  "Times that match your search": "Horarios que coinciden con su búsqueda",
+  "View 1 result": "Ver 1 resultado",
+  "{n} people": "{n} personas",
+  "{n} people in {group}": "{n} personas en {group}",
+  "Biography available in English.": "Biografía disponible en inglés."
  },
  "pages": {
   "/learn/": {
@@ -755,11 +810,11 @@
    "sections": [
     {
      "h": "Banda para adultos principiantes (Adult Beginner Band)",
-     "body_html": "<p>Miércoles, 6:00-7:30 pm, con Mark Perez. Del 9 de septiembre de 2026 al 9 de junio de 2027. No se necesita experiencia musical. Pruebe teclado, guitarra, bajo, instrumentos de viento o voz principal. Oportunidades de presentarse cada semestre.</p>"
+     "body_html": "<p>Miércoles, 6:00-7:30 pm, con Mark Perez. Del 9 de septiembre de 2026 al 9 de junio de 2027. No se necesita experiencia musical. Pruebe teclado, guitarra, bajo, instrumentos de viento o voz principal. Oportunidades de presentarse cada semestre.</p><p><strong>Estado:</strong> figura como cerrada en cmcb.org el 11 de diciembre de 2026<span data-unknown></span>. Pregunte por el próximo ingreso, o por unirse después de febrero: <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> o 617-482-7494 ext. 54.</p>"
     },
     {
      "h": "Banda para adultos de nivel intermedio (Adult Intermediate Band)",
-     "body_html": "<p>Jueves, 6:00-7:30 pm, con Mark Perez. Del 10 de septiembre de 2026 al 10 de junio de 2027. Para adultos con algo de experiencia tocando, incluidos quienes toman clases particulares. Todos los instrumentos y voces. La banda toca versiones de otros artistas y canciones originales.</p>"
+     "body_html": "<p>Jueves, 6:00-7:30 pm, con Mark Perez. Del 10 de septiembre de 2026 al 10 de junio de 2027. Para adultos con algo de experiencia tocando, incluidos quienes toman clases particulares. Todos los instrumentos y voces. La banda toca versiones de otros artistas y canciones originales.</p><p><strong>Estado:</strong> figura como cerrada en cmcb.org el 11 de diciembre de 2026<span data-unknown></span>. Pregunte por el próximo ingreso, o por unirse después de febrero: <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> o 617-482-7494 ext. 54.</p>"
     },
     {
      "h": "Una Voce",
@@ -825,7 +880,7 @@
   },
   "/register/": {
    "title": "Cómo inscribirse",
-   "lede": "Inscríbase en clases en línea a través de ASAP, o pida ayuda a Servicios Estudiantiles.",
+   "lede": "Inscríbase en clases particulares y clases grupales en línea a través de ASAP, o pida ayuda a Servicios Estudiantiles.",
    "paths": {
     "class": "<ol><li>Busque la clase en el <a href=\"/learn/\">buscador de clases</a> y ábrala.</li><li>Elija Inscribirse. Se abre ASAP Connected.</li><li>Inicie sesión o cree una cuenta familiar, y agregue la clase a su carrito.</li><li>Finalice la compra: vea <a href=\"#s1\">Finalizar la compra en ASAP</a> más abajo.</li></ol>",
     "private": "<ol><li>Llene el formulario para nuevos estudiantes (New Student Inquiry Form).</li><li>Servicios Estudiantiles le asigna un docente y un horario.</li><li>En ASAP, vaya a Register / Class Search (inscripción / búsqueda de clases), elija la clase (por ejemplo, \"30 Min Private Lessons\", clases particulares de 30 minutos) y agréguela a su carrito.</li><li>Escriba el instrumento o materia (Instrument/Subject), el docente solicitado (Requested Teacher) y el horario solicitado (Requested Time) que le indicaron, y luego finalice la compra.</li></ol>",
@@ -842,7 +897,7 @@
     },
     {
      "h": "Pagos",
-     "body_html": "<p>Puede pagar el total o en cuotas mensuales. Vea las formas de pago en <a href=\"/register/tuition/\">matrícula</a>.</p>"
+     "body_html": "<p>Al finalizar la compra, usted elige Please Bill Me Later (facturarme después), así que paga más tarde. En ASAP, abra su nombre, luego My Billing Info, elija la factura y elija Pay Now. ASAP le envía un correo electrónico cuando recibe el pago. Puede pagar el total o en cuotas mensuales. Vea otras formas de pago en <a href=\"/register/tuition/\">matrícula</a>.</p>"
     },
     {
      "h": "Ayuda",
@@ -880,7 +935,7 @@
     },
     {
      "h": "Año escolar 2026-2027",
-     "body_html": "<p>Presente una solicitud nueva cada año escolar. Las solicitudes para 2026-27 se revisan a medida que llegan.</p><p><strong>Fecha límite: dentro de las cuatro semanas siguientes a su primer día de programación.</strong> cmcb.org también dice que las solicitudes se aceptan hasta la cuarta semana después de que empieza la programación en el otoño. Si empieza más tarde en el año, escriba a <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a> para confirmar que todavía puede presentar su solicitud.</p>"
+     "body_html": "<p>Presente una solicitud nueva cada año escolar. Las solicitudes para 2026-27 se revisan a medida que llegan.</p><p><strong>¿Empieza después del otoño? Pregunte antes de inscribirse.</strong> CMCB indica la fecha límite de tres maneras: cmcb.org dice que es dentro de las cuatro semanas siguientes a su primer día de programación, y también que las solicitudes se cierran cuatro semanas después de que empieza la programación en el otoño; el Manual para estudiantes y familias 2026-27 (Student &amp; Family Handbook) dice que es dentro de las cuatro semanas siguientes a la inscripción. Escriba a <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a> o llame al 617-482-7494 ext. 54 y pregunte: “¿Todavía puedo solicitar ayuda financiera este año escolar?” La ayuda no se otorga de forma retroactiva.</p>"
     },
     {
      "h": "Qué necesita",
@@ -888,7 +943,7 @@
     },
     {
      "h": "Cómo presentar la solicitud",
-     "body_html": "<p>Llene el formulario de solicitud en línea, en inglés, español o chino: use los botones al principio de esta página. Es un formulario de Google, y debe iniciar sesión en una cuenta de Google para abrirlo. La última pregunta le permite subir sus documentos.</p><p>También puede enviar los documentos de otra forma:</p><ul><li>Por correo postal: Community Music Center of Boston, ATTN: Financial Aid Committee, P.O. Box 171737, Boston, MA 02117.</li><li>Por correo electrónico: imágenes claras de sus documentos a <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>.</li><li>En persona: llévelos a la recepción en 34 Warren Avenue, Boston, MA 02116.</li></ul><p>Si no puede usar una cuenta de Google, llame al 617-482-7494 ext. 54 o escriba a <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a> para preguntar cómo presentar su solicitud.</p>"
+     "body_html": "<p>Llene el formulario de solicitud en línea, en inglés, español o chino: use los botones al principio de esta página. Es un formulario de Google (Google Form), y debe iniciar sesión en una cuenta de Google para abrirlo. La última pregunta le permite subir sus documentos.</p><p>También puede enviar los documentos de otra forma:</p><ul><li>Por correo postal: Community Music Center of Boston, ATTN: Financial Aid Committee, P.O. Box 171737, Boston, MA 02117.</li><li>Por correo electrónico: imágenes claras de sus documentos a <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>.</li><li>En persona: llévelos a la recepción en 34 Warren Avenue, Boston, MA 02116.</li></ul><p>Si no puede usar una cuenta de Google, llame al 617-482-7494 ext. 54 o escriba a <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a> para preguntar cómo presentar su solicitud.</p>"
     },
     {
      "h": "Qué pasa después",
@@ -960,7 +1015,7 @@
    "sections": [
     {
      "h": "Enlaces rápidos",
-     "body_html": "<ul><li><a href=\"/families/calendar/\">Calendario escolar</a>: períodos, cierres, recitales.</li><li><a href=\"/families/resources/\">Recursos</a>: manual, guía de ASAP, lista de espera de instrumentos.</li><li><a href=\"/register/tuition/\">Matrícula</a> y <a href=\"/register/financial-aid/\">ayuda financiera</a>.</li><li><a href=\"/events/\">Eventos</a>: recitales y conciertos.</li></ul>"
+     "body_html": "<ul><li><a href=\"https://go.asapconnected.com/?org=5521\">Abrir mi cuenta de ASAP</a>: pague, vea su horario y sus documentos, o vuelva a inscribirse.</li><li><a href=\"/families/calendar/\">Calendario escolar</a>: períodos, cierres, recitales.</li><li><a href=\"/families/resources/\">Recursos</a>: manual, guía de ASAP, lista de espera de instrumentos.</li><li><a href=\"/register/tuition/\">Matrícula</a> y <a href=\"/register/financial-aid/\">ayuda financiera</a>.</li><li><a href=\"/events/\">Eventos</a>: recitales y conciertos.</li></ul>"
     },
     {
      "h": "Contacto",
@@ -1036,7 +1091,7 @@
     },
     {
      "h": "Cómo empezar",
-     "body_html": "<p>Los padres y tutores pueden llenar el formulario para nuevos estudiantes (New Student Inquiry Form). Nuestros musicoterapeutas hablarán con usted sobre las necesidades de su familia y programarán una evaluación gratuita.</p>"
+     "body_html": "<p>Las sesiones son para cualquier edad. Para empezar, llene el formulario para nuevos estudiantes (New Student Inquiry Form):</p><ul><li><strong>Para usted</strong>: las personas adultas pueden llenarlo para sí mismas.</li><li><strong>Para alguien a quien cuida</strong>: madres, padres, tutores y cuidadores lo llenan en nombre del participante.</li><li><strong>Para una escuela o agencia de servicios sociales</strong>: para referir participantes o asociarse con CMCB, comuníquese con Rachel Chao, a cargo de Programación y Participación Comunitaria (Director of Programming, Community Engagement), en <a href=\"mailto:rchao@cmcb.org\">rchao@cmcb.org</a> o al 617-482-7494 ext. 26.</li></ul><p>Un musicoterapeuta hablará con usted sobre sus necesidades y programará una evaluación gratuita. ¿No recibió respuesta? Llame a Servicios Estudiantiles al 617-482-7494 ext. 54.</p>"
     },
     {
      "h": "Costo",
@@ -1285,11 +1340,11 @@
    "sections": [
     {
      "h": "El nuevo campus",
-     "body_html": "<p>CMCB abrirá una segunda sede en Roxbury, en Nubian Square, cerca de 2164 Washington Street. La fecha de apertura no está confirmada<span data-unknown></span>. Algunas clases ya indican Roxbury como su sede: Piano para principiantes I y II (Beginning Piano I and II), Piano elemental (Elementary Piano), Exploradores Musicales: ¡Cuerdas y canto! (Musical Explorers: String and Sing!), Exploradores del sonido (Sound Explorers), El productor moderno (The Modern Producer) y Fundamentos de estudio (Studio Fundamentals). Vea el <a href=\"/learn/find/\">buscador de clases</a>.</p><p>Nuestra escuela del South End en 34 Warren Avenue sigue abierta. Ian Saunders, nuestro director general (CEO), supervisa la apertura y el cierre de la campaña de capital.</p>"
+     "body_html": "<p>CMCB abrirá un segundo campus en 2164 Washington Street, en Roxbury, en Nubian Square. El Manual para estudiantes y familias 2026-27 (Student &amp; Family Handbook) de CMCB dice que todas las clases particulares, clases grupales y conjuntos empiezan el otoño en el campus del South End, y que la programación en Roxbury empieza en enero de 2027. Algunas clases ya indican Roxbury como su sede: Piano para principiantes I y II (Beginning Piano I and II), Piano elemental (Elementary Piano), Exploradores Musicales: ¡Cuerdas y canto! (Musical Explorers: String and Sing!), Exploradores del sonido (Sound Explorers), El productor moderno (The Modern Producer) y Fundamentos de estudio (Studio Fundamentals). Véalas en el <a href=\"/learn/?location=roxbury\">buscador de clases</a>. Para confirmar el salón o el primer día de una clase en Roxbury, llame a Servicios Estudiantiles al 617-482-7494 ext. 54.</p><p>Nuestra escuela del South End en 34 Warren Avenue sigue abierta. Ian Saunders, nuestro director general (CEO), supervisa la apertura y el cierre de la campaña de capital.</p>"
     },
     {
      "h": "Campaña Valuing All Voices",
-     "body_html": "<p>Nuestra campaña de capital financia:</p><ul><li>Programas nuevos y ampliados.</li><li>Un Marco Educativo centrado en el estudiante y culturalmente inclusivo, creado con estudiantes y maestros.</li><li>Las trayectorias estudiantiles (Student Pathways).</li><li>Empleo juvenil, liderazgo y empoderamiento económico.</li><li>La compra y renovación de un edificio accesible: mantener nuestro espacio del South End y sumar una segunda sede principal.</li></ul><p>La campaña se fijó una meta de $20 millones para 2025. Total informado hasta ahora: más de $17 millones<span data-unknown></span>. La campaña no figura como cerrada.</p><p>Para ayudar, vea <a href=\"/give/\">Donar</a>, o escríbanos a <a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>.</p>"
+     "body_html": "<p>Nuestra campaña de capital financia:</p><ul><li>Programas nuevos y ampliados.</li><li>Un Marco Educativo centrado en el estudiante y culturalmente inclusivo, creado con estudiantes y docentes.</li><li>Las trayectorias estudiantiles (Student Pathways).</li><li>Empleo juvenil, liderazgo y empoderamiento económico.</li><li>La compra y renovación de un edificio accesible: mantener nuestro espacio del South End y sumar una segunda sede principal.</li></ul><p>La campaña se fijó una meta de $20 millones para 2025. Total informado hasta ahora: más de $17 millones<span data-unknown></span>. La campaña no figura como cerrada.</p><p>Para ayudar, vea <a href=\"/give/\">Donar</a>, o escríbanos a <a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>.</p>"
     },
     {
      "h": "Donaciones para el nuevo espacio",
@@ -1344,7 +1399,7 @@
    "sections": [
     {
      "h": "Entradas",
-     "body_html": "<p>CMCB tiene una entrada accesible, en 537 Tremont Street. La comparte con otras organizaciones del Boston Center for the Arts. Puede usar las escaleras o un ascensor. En el ascensor, presione \"B\" para la planta baja. La puerta está cerrada con llave: el timbre está en la pared derecha al acercarse. Para llegar al vestíbulo, al área de inscripción o a Allen Hall, siga por el pasillo.</p><p>Un mapa del edificio muestra los baños accesibles. Todavía no hay una descripción escrita de dónde están<span data-unknown></span>.</p>"
+     "body_html": "<p>CMCB tiene una entrada accesible, en 537 Tremont Street. La comparte con otras organizaciones del Boston Center for the Arts. Puede usar las escaleras o un ascensor. En el ascensor, presione \"B\" para la planta baja. La puerta está cerrada con llave: el timbre está en la pared derecha al acercarse. Para llegar al vestíbulo, al área de inscripción o a Allen Hall, siga por el pasillo.</p><p>El <a href=\"https://cmcb.org/wp-content/uploads/2020/09/ChrisCMCBAccessibleMap-1.png\">mapa del edificio</a> de CMCB (imagen, en cmcb.org) muestra los baños accesibles. La <a href=\"https://cmcb.org/wp-content/uploads/2023/04/CMCB-Accessible-Entrance-Description.pdf\">descripción de la entrada</a> de CMCB (PDF) explica la ruta por escrito.</p><p>Desde la entrada de Tremont Street: baje un piso en el ascensor, al salir del ascensor gire a la izquierda por el pasillo corto, y la puerta de CMCB está a su derecha. Adentro, siga derecho por las puertas dobles. Después de la entrada a Allen Hall, que queda a su izquierda, pase por dos juegos más de puertas dobles. El baño de mujeres está a su izquierda, junto a un sofá negro de dos plazas. Siga hacia la derecha por otro juego de puertas dobles: hay dos baños más a su izquierda, y luego la sala de espera principal y la recepción al final del pasillo.</p>"
     },
     {
      "h": "Estacionamiento",
@@ -1440,7 +1495,7 @@
     },
     {
      "h": "Información fiscal",
-     "body_html": "<p>CMCB es una organización sin fines de lucro registrada bajo la sección 501(c)(3). Su donación es deducible de impuestos. EIN: 04-2437973.</p><p>Oficina de Desarrollo: <a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>, 617-482-7494<span data-unknown></span>.</p>"
+     "body_html": "<p>CMCB es una organización sin fines de lucro registrada bajo la sección 501(c)(3). Su donación es deducible de impuestos. EIN: 04-2437973.</p><p>Oficina de Desarrollo: <a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>, 617-482-7494.</p>"
     }
    ]
   },
@@ -1576,15 +1631,19 @@
   },
   "/privacy/": {
    "title": "Política de privacidad",
-   "lede": "Cómo manejamos la información de este sitio.",
+   "lede": "La política de privacidad de CMCB para cmcb.org, y lo que hace este sitio de concepto.",
    "sections": [
+    {
+     "h": "Este sitio de concepto",
+     "body_html": "<p>Este es un concepto de rediseño no oficial, no el sitio web de CMCB. La política de las secciones siguientes es la política de privacidad de CMCB para cmcb.org, tal como aparecería aquí.</p><p>Este sitio de concepto no usa herramientas de análisis ni instala cookies. Sus formularios son de demostración y no envían nada. Recuerda su última búsqueda de clases en la pestaña de su navegador (almacenamiento de sesión) para que funcione el enlace Volver a sus resultados; esa información se queda en su dispositivo y se borra cuando cierra la pestaña. Las páginas en chino cargan una fuente de Google Fonts, así que Google recibe esas solicitudes. Como cualquier sitio web, el servidor recibe información básica de cada solicitud, como su dirección IP. Los enlaces a cmcb.org, ASAP Connected y otros servicios se rigen por las políticas propias de esos servicios.</p>"
+    },
     {
      "h": "Resumen",
      "body_html": "<p>Puede navegar por las páginas principales sin dar ninguna información personal. Funciones como donar, suscribirse al boletín o llenar un formulario pueden pedirle su nombre o correo electrónico. Usamos esos datos solo para atender su solicitud o para comunicarnos con usted. Nunca vendemos ni intercambiamos su información con terceros. Es posible que le pidamos información demográfica. Darla es voluntario.</p>"
     },
     {
      "h": "Cookies y análisis",
-     "body_html": "<p>Usamos cookies para mejorar el sitio. Puede desactivarlas en su navegador, y todas las funciones principales seguirán funcionando. Usamos Google Analytics, que recopila direcciones IP, horas de visita, tipo de navegador y páginas visitadas para medir el uso y corregir errores. Google Analytics tiene su propia política de privacidad.</p>"
+     "body_html": "<p>En cmcb.org usamos cookies para mejorar el sitio. Puede desactivarlas en su navegador, y todas las funciones principales seguirán funcionando. Usamos Google Analytics, que recopila direcciones IP, horas de visita, tipo de navegador y páginas visitadas para medir el uso y corregir errores. Google Analytics tiene su propia política de privacidad.</p>"
     },
     {
      "h": "Pagos",
@@ -2062,7 +2121,7 @@
   "private-lessons": {
    "title": "Clases particulares (Private Lessons)",
    "summary": "Clases individuales de más de 20 instrumentos para mayores de 5 años, de todos los niveles. Servicios Estudiantiles le asigna el docente adecuado.",
-   "description_html": "<h3>Hay clases particulares para estudiantes mayores de 5 años y de todos los niveles. </h3>\n<p>En CMCB, puede tomar clases que apoyen su camino musical, ¡sin importar en qué trayectoria (Pathway) esté! Tenemos profesores que pueden ayudarle a seguir una formación de piano rigurosa, con calidad de conservatorio; que pueden guiarle en la exploración de hasta 20 instrumentos diferentes; que pueden ayudarle a prepararse para formar su propia banda de rock o escribir su propia canción de protesta, ¡y mucho más! Nuestro amable equipo de Servicios Estudiantiles se encarga de encontrar el docente adecuado para sus metas y necesidades particulares.</p>\n<p>¿Es nuevo en CMCB? Llene el formulario para nuevos estudiantes (New Student Inquiry Form) con el botón “Pida un horario de clase” al principio de esta página. Es la forma más rápida de hacer llegar su información a nuestro equipo de Servicios Estudiantiles, que podrá asignarle un docente particular. Vea la <a href=\"/register/tuition/\">matrícula de las clases particulares</a> y <a href=\"/register/financial-aid/\">cómo solicitar ayuda financiera</a>.</p>\n<p>Al inscribirse en clases particulares, ¡se une al ecosistema de oportunidades y beneficios de CMCB! Estos incluyen:</p>\n<ul><li>Acceso a talleres y eventos especiales los sábados</li><li>Recitales de departamento y de estudio cada semestre</li><li>Muchas oportunidades de presentarse durante el año, incluidos Performathon y nuestro concurso anual Lapin Competition</li><li>Invitaciones para tocar en eventos externos por todo Boston (¡y que le paguen por hacer música!)</li><li>Acceso gratuito a salas de ensayo cuando estén disponibles</li><li>Entrada gratuita a Community Conversations, los conciertos Kleshinski, el Young Composers Festival ¡y más!</li><li>¡Descuento para familiares cuando inscribe a otros niños o adultos en nuestros programas!</li></ul>\n<p>Los estudiantes actuales pueden solicitar clases particulares de verano: vea <a href=\"/learn/summer/\">Verano</a>, o escriba a <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> o llame al 617-482-7494 ext. 54. Los estudiantes nuevos deben usar “Pida un horario de clase” al principio de esta página.</p>\n<p>Para conocer más sobre nuestros profesores y su formación musical, visite nuestra <a href=\"/about/people/\">página de profesores.</a></p>",
+   "description_html": "<h3>Hay clases particulares para estudiantes mayores de 5 años y de todos los niveles. </h3>\n<p>En CMCB, puede tomar clases que apoyen su camino musical, ¡sean cuales sean sus metas musicales! Tenemos profesores que pueden ayudarle a seguir una formación de piano rigurosa, con calidad de conservatorio; que pueden guiarle en la exploración de hasta 20 instrumentos diferentes; que pueden ayudarle a prepararse para formar su propia banda de rock o escribir su propia canción de protesta, ¡y mucho más! Nuestro amable equipo de Servicios Estudiantiles se encarga de encontrar el docente adecuado para sus metas y necesidades particulares.</p>\n<p>¿Es nuevo en CMCB? Llene el formulario para nuevos estudiantes (New Student Inquiry Form) con el botón “Pida un horario de clase” al principio de esta página. Es la forma más rápida de hacer llegar su información a nuestro equipo de Servicios Estudiantiles, que podrá asignarle un docente particular. Vea la <a href=\"/register/tuition/\">matrícula de las clases particulares</a> y <a href=\"/register/financial-aid/\">cómo solicitar ayuda financiera</a>.</p>\n<p>Al inscribirse en clases particulares, ¡se une al ecosistema de oportunidades y beneficios de CMCB! Estos incluyen:</p>\n<ul><li>Acceso a talleres y eventos especiales los sábados</li><li>Recitales de departamento y de estudio cada semestre</li><li>Muchas oportunidades de presentarse durante el año, incluidos Performathon y nuestro concurso anual Lapin Competition</li><li>Invitaciones para tocar en eventos externos por todo Boston (¡y que le paguen por hacer música!)</li><li>Acceso gratuito a salas de ensayo cuando estén disponibles</li><li>Entrada gratuita a Community Conversations, los conciertos Kleshinski, el Young Composers Festival ¡y más!</li><li>¡Descuento para familiares cuando inscribe a otros niños o adultos en nuestros programas!</li></ul>\n<p>Los estudiantes actuales pueden solicitar clases particulares de verano: vea <a href=\"/learn/summer/\">Verano</a>, o escriba a <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> o llame al 617-482-7494 ext. 54. Los estudiantes nuevos deben usar “Pida un horario de clase” al principio de esta página.</p>\n<p>Para conocer más sobre nuestros profesores y su formación musical, visite nuestra <a href=\"/about/people/\">página de profesores.</a></p>",
    "ages": {
     "label": "Mayores de 5 años"
    },
