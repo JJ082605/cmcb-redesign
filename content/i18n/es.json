@@ -707,7 +707,11 @@
   "see the school-year rules": "vea las reglas del año escolar",
   "the instrument or subject": "el instrumento o la materia",
   "the lesson day and time you were given": "el día y la hora de clase que le indicaron",
-  "the teacher Student Services matched you with": "el docente que le asignó Servicios Estudiantiles"
+  "the teacher Student Services matched you with": "el docente que le asignó Servicios Estudiantiles",
+  "Beginning Piano I": "Piano para principiantes I (Beginning Piano I)",
+  "Beginning Piano II": "Piano para principiantes II (Beginning Piano II)",
+  "Adult Beginner Band": "Banda para adultos principiantes (Adult Beginner Band)",
+  "Adult Intermediate Band": "Banda para adultos de nivel intermedio (Adult Intermediate Band)"
  },
  "pages": {
   "/learn/": {

@@ -681,14 +681,14 @@ figcaption{text-wrap:pretty}
 .ready-acts .note{flex-basis:100%}
 .ready-acts .note:empty{display:none}
 @media print{
-  html.print-ready body *{visibility:hidden}
-  html.print-ready .asap-ready,html.print-ready .asap-ready *{visibility:visible}
-  html.print-ready .asap-ready{position:absolute;left:0;top:0;width:100%;border:0}
+  /* everything except the checklist and the boxes that hold it leaves the page, so the printout is one short sheet */
+  html.print-ready body *:not(:has(.asap-ready)):not(.asap-ready):not(.asap-ready *){display:none!important}
+  html.print-ready .asap-ready{width:100%;border:0;margin:0}
   html.print-ready .ready-acts{display:none}
 }
 
 /* == batch C (round 4) == */
-/* F4: the menu folds away only once site.js runs (the head script sets .navjs and takes it back if site.js never arrives) */
+/* F4: the menu folds away only once site.js has wired the Menu button (it sets .navjs) */
 html:not(.navjs) .menu-btn{display:none!important}
 @media(max-width:1060px){html:not(.navjs) .nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 /* F40: phones keep Give in view, as a plain link beside Menu, so Register stays the one strong door */
@@ -773,3 +773,8 @@ html:not(.navjs) .menu-btn{display:none!important}
 /* portraits: the photo fills its square frame exactly, so photo_focus picks the crop (tall photos used to spill and show their top) */
 .person .ph{position:relative}
 .person .ph img{position:absolute;inset:0}
+
+/* == round 4 visual pass == */
+/* home events header: the three links keep one row on desktop; the intro takes what is left */
+@media(min-width:861px){.split.ev-head{grid-template-columns:minmax(0,1fr) auto}.split.ev-head .acts-row{flex-wrap:nowrap}}
+@media(min-width:861px) and (max-width:1100px){.split.ev-head .acts-row{flex-wrap:wrap}}

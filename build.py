@@ -101,6 +101,8 @@ for _n in NEWS:
     _n["excerpt"] = _x
     if _n.get("type") == "press":
         _n["image"] = ""
+    # cmcb.org's generic "Featured image for the story …" alt only repeats the headline beside it: the picture is decoration
+    if (_n.get("image_alt") or "").startswith("Featured image for the story"): _n["image_alt"] = ""
     if _n.get("slug") == "a-j-gaudreau-featured-on-mix-104-1-good-vibe-tribe":
         _n["image"], _n["image_alt"] = "assets/img/a-j-gaudreau-mt-bc.jpg", "A.J. Gaudreau, CMCB clinical lead and music therapist, smiling in a checked shirt"
 PAGES = {k: v for k, v in load("pages.json", {}).items() if not k.startswith("/es/")}
@@ -322,8 +324,8 @@ STATUS = {"open": "Open", "few": "Few spots", "waitlist": "Waitlist", "closed": 
           "confirm": "Dates to confirm", "past": "Ended"}
 
 def sec_past(sec):
-    """F23: a section whose end date is before the content date has finished; it no longer counts as open."""
-    try: return datetime.date.fromisoformat(str(sec.get("end") or "")[:10]) < CONTENT_DATE
+    """F23: a section whose end date is before the build day (Boston) has finished; it no longer counts as open."""
+    try: return datetime.date.fromisoformat(str(sec.get("end") or "")[:10]) < TODAY
     except Exception: return False
 
 def sec_live_open(sec):
@@ -382,7 +384,6 @@ def layout(cur, title, body, desc="", section=None, lang=None):
 <link rel="preload" href="{r('assets/fonts/archivo-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r('assets/site.css')}">{CJK_FONT if LANG == "zh" else ""}
 <link rel="icon" href="{r('assets/img/cmcb-mark.svg')}" type="image/svg+xml">
-<script>(function(d){{d.classList.add("navjs");addEventListener("load",function(){{if(!window.CMCB_MENU)d.classList.remove("navjs")}})}})(document.documentElement)</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -466,12 +467,12 @@ def translate_html(doc):
         lead, trail = s[:len(s) - len(s.lstrip())], s[len(s.rstrip()):]
         return ">" + E(lead + T[core] + trail, quote=False) + "<"
     # scripts and the English half of names like 音乐治疗（<span lang="en">Music Therapy</span>） stay as they are
-    parts = re.split(r'(<script\b.*?</script>|<span lang="en">[^<]*</span>)', doc, flags=re.S)
+    parts = re.split(r'(<script\b.*?</script>|<span lang="en">[^<]*</span>|<!--keep-->.*?<!--/keep-->)', doc, flags=re.S)
     for i in range(0, len(parts), 2):
         parts[i] = re.sub(r">([^<]+)<", node, ">" + parts[i] + "<")[1:-1] if parts[i] else parts[i]
         parts[i] = re.sub(r'\b(aria-label|placeholder|alt|title)="([^"]+)"',
                           lambda m: f'{m.group(1)}="{E(T.get(html.unescape(m.group(2)), html.unescape(m.group(2))))}"', parts[i])
-    return "".join(parts)
+    return re.sub(r"<!--/?keep-->", "", "".join(parts))
 
 PHONE_RE = re.compile(r"617-482-7494(?:,? (?:ext\.?|ext|extensión|分机|转)\s?(\d+))?|[\w.+-]+@cmcb\.org")
 def linkify(doc):
@@ -718,7 +719,7 @@ def page_home():
 </div></section>
 <section class="block" aria-labelledby="ways-h"><div class="wrap"><h2 class="sr" id="ways-h">Ways into CMCB</h2>{jump}<div class="houses">{hh}</div></div><div class="sidewalk" aria-hidden="true"></div></section>
 <section class="band iron"><div class="wrap">
-<div class="split" style="align-items:end"><div><h2 style="margin-top:0;color:#fff">Coming up at CMCB</h2><p>{t("Lit windows are happening today. Each event shows its cost, or says when CMCB hasn’t listed one.")}</p><noscript><p class="note on-dark">{E(tf("Labels as of {date}.", date=ldate(TODAY)))}</p></noscript></div>
+<div class="split ev-head" style="align-items:end"><div><h2 style="margin-top:0;color:#fff">Coming up at CMCB</h2><p>{t("Lit windows are happening today. Each event shows its cost, or says when CMCB hasn’t listed one.")}</p><noscript><p class="note on-dark">{E(tf("Labels as of {date}.", date=ldate(TODAY)))}</p></noscript></div>
 <p class="acts-row" style="justify-content:flex-end"><a class="door" href="{r('/events/')}">All events</a><a class="btn on-dark" href="{r('/families/calendar/')}">School calendar and closings</a><a class="btn on-dark" href="{r('/news/')}">News</a></p></div>
 <ul class="windows" data-max="6">{wins}</ul>
 </div></section>
@@ -734,6 +735,13 @@ def page_home():
 <div class="stories">{st}</div></div></section>
 """
     write(cur, layout(cur, "Music lessons, classes and therapy in Boston", body))
+
+CJK_RUN = re.compile(r"[\u3400-\u9fff\uf900-\ufaff][\u3000-\u303f\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]*")
+def keep_en(h):
+    """An English-only block (article body, biography): Chinese lines CMCB wrote inside it are tagged as Chinese, and on a
+    translated page the block is fenced so translate_html leaves its words alone (a "Questions?" stays English mid-article)."""
+    h = re.sub(r">([^<]+)<", lambda m: ">" + CJK_RUN.sub(lambda c: f'<span lang="zh-Hans">{c.group(0)}</span>', m.group(1)) + "<", ">" + h + "<")[1:-1]
+    return h if LANG == "en" else "<!--keep-->" + h + "<!--/keep-->"
 
 def EN_ATTR():
     """Mark text that stays in English on a translated page, so screen readers pronounce it right."""
@@ -782,7 +790,7 @@ def event_window(e, cur):
     label = {"past": t("Already happened"), "lit": t("Today"), "warm": t("Next 7 days")}.get(st, "")
     cls = " ".join(x for x in (cls, st) if x)
     when = f'<span class="sr">, {E(ldate(d.date(), "full"))}</span>' if d else ""  # the date is part of the link's name, so two same-titled events stay distinct
-    return (f'<li class="win {cls}" data-start="{E(s)}" data-end="{E(en)}"><div class="when"><span>{mon}</span><b>{day}</b><span>{wk}</span></div>'
+    return (f'<li class="win {cls}" data-start="{E(s)}" data-end="{E(en)}"{' data-allday="1"' if e.get("all_day") else ""}><div class="when"><span>{mon}</span><b>{day}</b><span>{wk}</span></div>'
             f'<div><h3><a href="{rel("/events/" + e["slug"] + "/", cur)}">{E(e["title"])}{when}</a></h3><p>{E(tm)}{" · " + E(t(v)) if v else ""}{" · " + E(e.get("cost","")) if e.get("cost") else ("" if e.get("category") in ("closing", "make-up-week") else " · " + t("Cost not listed"))}</p><p class="state">{label}</p></div></li>')
 
 EN_TITLE = {p["slug"]: p["title"] for p in EN["programs"]}  # one order for every language
@@ -900,7 +908,7 @@ def section_card(p, sec, cur, shared=False):
     unsure = "status" in sec.get("_unk", ())
     dates, dok = sec_dates(sec)
     url = sec.get("register_url") or SITE["asap"]
-    course = sec.get("course") or p["title"]
+    course = t(sec["course"]) if sec.get("course") else p["title"]
     loc = sec.get("location") or p.get("location") or ""
     when = " ".join(x for x in [lday(sec.get("day", "")), lclock(sec.get("time", ""))] if x)
     label = " · ".join(x for x in [course, lterm(sec.get("term", "")), when, t(plain(loc))] if x)
@@ -982,7 +990,7 @@ def page_program(p):
             if c not in courses: courses.append(c)
         cn = p.get("course_notes") or {}
         if len(courses) > 1:
-            lists = "".join(f'<h3 class="sec-h">{E(c)}</h3>' + (f'<p class="note sec-pre">{E(cn[c])}</p>' if cn.get(c) else "")
+            lists = "".join(f'<h3 class="sec-h">{en_bits(E(t(c)))}</h3>' + (f'<p class="note sec-pre">{E(cn[c])}</p>' if cn.get(c) else "")
                             + '<ul class="sections">' + "".join(card(x) for x in secs if (x.get("course") or "") == c) + "</ul>" for c in courses)
         else:
             lists = '<ul class="sections">' + "".join(card(x) for x in secs) + "</ul>"
@@ -1095,7 +1103,7 @@ def page_people():
         pl = ("<h2>Classes</h2><ul>" + "".join(f'<li><a href="{rel("/learn/" + p["slug"] + "/", c2)}">{E(p["title"])}</a></li>' for p in progs) + "</ul>") if progs else ""
         side = ph + (f'<p style="margin-top:14px"><a href="mailto:{E(x["email"])}">{E(x["email"])}</a></p>' if x.get("email") else "")
         body2 = facade(c2, x["name"], E(x.get("title", "")), [("Home", "/"), ("About", "/about/"), ("People", "/about/people/")], extra=rows)
-        body2 += f'<div class="wrap read"><aside class="toc" style="border:0">{side}</aside><div class="prose">{EN_NOTE("Biography available in English.")}<div{EN_ATTR()}>{bio}{edu}</div>{pl}</div></div>'
+        body2 += f'<div class="wrap read"><aside class="toc" style="border:0">{side}</aside><div class="prose">{EN_NOTE("Biography available in English.")}<div{EN_ATTR()}>{keep_en(bio + edu)}</div>{pl}</div></div>'
         write(c2, layout(c2, x["name"], body2, x.get("bio", ""), section="/about/"))
 
 def page_events():
@@ -1130,7 +1138,7 @@ def page_events():
         over = ev_over(e)
         dd = (d.date() - TODAY).days if d else None
         st = "past" if over else "lit" if d and dd <= 0 <= ((d2 or d).date() - TODAY).days else "warm" if d and 0 < dd <= 7 else ""
-        stat = f'<p class="evstat {st}" data-start="{E(e.get("start",""))}" data-end="{E(e.get("end","") or e.get("start",""))}"{" hidden" if not st else ""}>{ {"past": t("This event has already happened."), "lit": t("Today"), "warm": t("Next 7 days")}.get(st, "") }</p>'
+        stat = f'<p class="evstat {st}" data-start="{E(e.get("start",""))}" data-end="{E(e.get("end","") or e.get("start",""))}"{' data-allday="1"' if e.get("all_day") else ""}{" hidden" if not st else ""}>{ {"past": t("This event has already happened."), "lit": t("Today"), "warm": t("Next 7 days")}.get(st, "") }</p>'
         if e.get("register_url"): x += f'<p class="ev-tix"{" hidden" if over else ""}><a class="door" href="{E(e["register_url"])}" rel="noopener">Register or get tickets</a></p>'
         if ser: x += f'<p>Part of <a href="{rel("/events/series/" + ser["slug"] + "/", c2)}">{E(ser["title"])}</a>.</p>'
         if v.get("address") and not v.get("online"):
@@ -1170,7 +1178,9 @@ def page_news():
         ext = f'<p><a class="door" href="{E(n["external_url"])}" rel="noopener">{E(tf("Read it at {x}", x=n.get("outlet") or t("the source")))}</a></p>' if n.get("external_url") else ""
         meta = f'<p class="lede">{kind} · <time datetime="{E(n.get("date",""))}">{fdate(n.get("date",""), "%B %-d, %Y")}</time>{(" · " + E(n["outlet"])) if n.get("outlet") else ""}</p>'
         body2 = facade(c2, n["title"], "", [("Home", "/"), ("News", "/news/")], extra=meta).replace("<h1>", f"<h1{'' if n.get('_loc_title') else EN_ATTR()}>", 1)
-        body2 += f'<div class="wrap read"><aside class="toc"><p><a href="{rel("/news/", c2)}" data-back-index>{t("All news")}</a></p></aside><div class="prose">{EN_NOTE()}<div{EN_ATTR()}>{img}{clean(n.get("body_html",""), c2) or "<p>" + E(n.get("excerpt","")) + "</p>"}</div>{ext}</div></div>'
+        # with no article body the excerpt is the text shown: when it is translated, drop the English note and lang marker
+        loc_body = not n.get("body_html") and n.get("_loc_excerpt")
+        body2 += f'<div class="wrap read"><aside class="toc"><p><a href="{rel("/news/", c2)}" data-back-index>{t("All news")}</a></p></aside><div class="prose">{"" if loc_body else EN_NOTE()}<div{"" if loc_body else EN_ATTR()}>{img}{(keep_en(clean(n["body_html"], c2)) if n.get("body_html") else "<p>" + E(n.get("excerpt","")) + "</p>")}</div>{ext}</div></div>'
         write(c2, layout(c2, n["title"], body2, n.get("excerpt", "")))
 
 SECTION_OF = {"learn": "/learn/", "register": "/learn/", "families": None, "music-therapy": "/music-therapy/", "community": "/community/",
@@ -1425,7 +1435,8 @@ def page_search():
     cur = "/search/"
     kw = lambda xs: " ".join(set(" ".join(xs).lower().split()))
     insts = lambda o: [i for i in o.get("instruments") or []] + [lcap(i) for i in o.get("instruments") or []]
-    idx = [{"t": p["title"], "u": "/learn/" + p["slug"] + "/", "k": t("Class"), "s": kw(insts(p) + [p.get("summary", ""), t(FORMATS.get(p.get("format", ""), ""))])} for p in PROGRAMS]
+    pwords = lambda p: " ".join(sorted(plain_words(p.get("description_html", "") or "") | set(" ".join([sec.get("instructor", "") or "" for sec in p.get("sections") or []] + [sec.get("course", "") or "" for sec in p.get("sections") or []]).lower().split())))
+    idx = [{"t": p["title"], "u": "/learn/" + p["slug"] + "/", "k": t("Class"), "s": kw(insts(p) + [p.get("summary", ""), t(FORMATS.get(p.get("format", ""), ""))]), "b": pwords(p)} for p in PROGRAMS]
     shown = {"/learn/": t("Find a class"), "/about/people/": t("Our people"), "/events/": t("Events"), "/news/": t("News")}
     # pages: title and lede, plus section headings ("h", ranked above body text) and the distinct words of the body ("b")
     secs = lambda v: v.get("sections") if isinstance(v.get("sections"), list) else []

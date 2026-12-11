@@ -707,7 +707,11 @@
   "see the school-year rules": "查看学年规定",
   "the instrument or subject": "乐器或科目",
   "the lesson day and time you were given": "工作人员告诉您的上课日和时间",
-  "the teacher Student Services matched you with": "学生服务处为您安排的老师"
+  "the teacher Student Services matched you with": "学生服务处为您安排的老师",
+  "Beginning Piano I": "钢琴入门 I（Beginning Piano I）",
+  "Beginning Piano II": "钢琴入门 II（Beginning Piano II）",
+  "Adult Beginner Band": "成人初级乐队（Adult Beginner Band）",
+  "Adult Intermediate Band": "成人中级乐队（Adult Intermediate Band）"
  },
  "pages": {
   "/learn/": {

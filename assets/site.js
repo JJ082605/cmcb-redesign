@@ -34,8 +34,8 @@ if (matchMedia('(max-width: 860px)').matches) for (const d of $$('details.tocd')
 const mb = $('.menu-btn'), nav = $('#nav');
 if (mb && nav) {
   mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
-  // the page's head script folds the menu away only while this is set; without it (script failed) the links stay visible
-  window.CMCB_MENU = 1;
+  // the menu folds away only now that the button works; without this script the links stay visible
+  document.documentElement.classList.add('navjs');
   // Escape closes the open menu from the button or any link in it, and puts focus back on Menu
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !nav.classList.contains('open') || !(e.target === mb || nav.contains(e.target))) return;
@@ -66,6 +66,8 @@ const ca = $('#closing'); if (ca) { ca.hidden = !cl; if (cl) $('#closing-text').
 
 // windows lit tonight: lit = on now or today, warm = within 7 days, past = over.
 // Event times are Boston wall-clock times, so compare them in Boston time whatever the visitor's timezone.
+// an all-day or date-only event lasts until midnight after its last Boston date
+const endOf = (de, allday) => { if (de.length > 10 && !allday) return bosInstant(de); const x = bosInstant(de.slice(0, 10) + 'T23:59'); return x && new Date(+x + 60000); };
 const bosInstant = s => { // "2026-12-11T18:00" in Boston -> real Date
   const guess = new Date(s + 'Z'); if (isNaN(guess)) return null;
   const p = bosParts(guess), asBos = Date.UTC(+p.year, p.month - 1, +p.day, p.hour % 24, +p.minute);
@@ -73,7 +75,7 @@ const bosInstant = s => { // "2026-12-11T18:00" in Boston -> real Date
 };
 for (const w of $$('.win[data-start]')) {
   const ds = w.dataset.start, de = w.dataset.end || ds;
-  const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = bosInstant(de.length <= 10 ? de + 'T23:59' : de);
+  const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = endOf(de, w.dataset.allday);
   if (!s || !e) continue;
   w.classList.remove('past', 'lit', 'warm');
   const st = $('.state', w); let label = ''; const dd = dayDiff(ds.slice(0, 10));
@@ -84,7 +86,7 @@ for (const w of $$('.win[data-start]')) {
 }
 for (const p of $$('.evstat[data-start]')) {
   const ds = p.dataset.start, de = p.dataset.end || ds;
-  const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = bosInstant(de.length <= 10 ? de + 'T23:59' : de);
+  const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = endOf(de, p.dataset.allday);
   if (!s || !e) continue;
   const dd = dayDiff(ds.slice(0, 10)), over = e < now;
   const st = over ? 'past' : (dd <= 0 && s <= now) || dd === 0 ? 'lit' : dd <= 7 ? 'warm' : '';
@@ -140,7 +142,7 @@ if (facets && res) {
       else { yel.removeAttribute('aria-invalid'); ye.hidden = true; }
       if (years) f.years = years; else delete f.years; }
     // F6: an exact age replaces the age group, which is set aside until the age is cleared
-    if (asel) { asel.disabled = !!years; if (years) { asel.value = ''; delete f.age; } }
+    if (asel) { asel.disabled = !!years; if (years) delete f.age; else if (asel.value) f.age = asel.value; }
     const al = $('#age-live');
     if (al && lastYears !== null && (years || '') !== (lastYears || '')) al.textContent = years ? TF('Age filter on: {n}. The age group is set aside.', { n: years }) : T('Age filter removed.');
     lastYears = years || '';
@@ -252,19 +254,18 @@ chipFilter('#nchips', '#nlist', 't', '.story', true);
 // events: a category whose events have all moved to Recently loses its chip; an empty view says so and offers a way back
 if (ewins) {
   const chips = $('#echips'), enone = $('#enone');
-  const asked = new URLSearchParams(location.search).get('category');
-  window.pruneChips = () => { if (chips) for (const b of $$('button[data-c]', chips)) if (b.dataset.c && b.getAttribute('aria-pressed') !== 'true' && b.dataset.c !== asked && !$$('.win', ewins).some(w => w.dataset.cat === b.dataset.c && !w.classList.contains('past'))) {
+  window.pruneChips = () => { if (chips) for (const b of $$('button[data-c]', chips)) if (b.dataset.c && b.getAttribute('aria-pressed') !== 'true' && !$$('.win', ewins).some(w => w.dataset.cat === b.dataset.c && !w.classList.contains('past'))) {
     if (document.activeElement === b) { const on = $('button[aria-pressed="true"]', chips); if (on) on.focus(); }
     b.parentElement.remove(); } };
-  pruneChips();
   // nothing left at all: say so and point to the school calendar and series; the reset button is only for an emptied category
   const showNone = (n, cat) => { if (!enone) return; enone.hidden = n > 0; const c = $('#enone-cat'), a = $('#enone-all'); if (c) c.hidden = !cat; if (a) a.hidden = !!cat; };
   window.eNone = showNone;
-  ewins.addEventListener('filtered', e => { const b = chips && $('button[aria-pressed="true"]', chips); showNone(e.detail, b && b.dataset.c); });
+  ewins.addEventListener('filtered', e => { const b = chips && $('button[aria-pressed="true"]', chips); showNone(e.detail, b && b.dataset.c); setTimeout(pruneChips); });
   showNone($$('.win', ewins).filter(w => !w.classList.contains('past')).length, '');
   const all = $('#eall'); if (all && chips) all.addEventListener('click', () => { const b = $('button[data-c=""]', chips); if (b) { b.click(); b.focus(); } });
 }
 chipFilter('#echips', '#ewins', 'c', '.win', true);
+if (window.pruneChips) pruneChips();
 // a tab left open: relabel windows, and re-apply the chosen chip if events just finished
 const repaint = () => { if (!paint() || !ewins) return; if (window.pruneChips) pruneChips(); const b = $('#echips button[aria-pressed="true"]'); if (b) b.click(); else if (window.eNone) eNone($$('.win', ewins).filter(w => !w.classList.contains('past')).length, ''); };
 setInterval(repaint, 60000);
@@ -307,6 +308,9 @@ const twFit = () => { for (const w of $$('.tw[data-label]')) { const o = w.scrol
   if (o) { w.setAttribute('role', 'region'); w.setAttribute('aria-label', w.dataset.label); w.tabIndex = 0; } else { w.removeAttribute('role'); w.removeAttribute('aria-label'); w.removeAttribute('tabindex'); }
   w.classList.toggle('over', o); } };
 twFit(); addEventListener('resize', twFit);
+// web fonts and late layout change table widths: check again once they settle
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(twFit);
+if (window.ResizeObserver) { const ro = new ResizeObserver(() => twFit()); for (const w of $$('.tw[data-label]')) { ro.observe(w); if (w.firstElementChild) ro.observe(w.firstElementChild); } }
 
 // news: a year heading hides when the chosen type has nothing that year, and so does its jump link
 const nl2 = $('#nlist');
@@ -370,9 +374,9 @@ if (sf && window.CMCB_INDEX) {
     if (near && nl) {
       nl.textContent = ''; let sug = [];
       if (!all.length) {
-        const part = i => { const f = F(i), x = f.t + ' ' + f.h + ' ' + f.s; return words.filter(w => w.length > 2 && x.includes(w)).length; };
+        const part = i => { const f = F(i), x = f.t + ' ' + f.h + ' ' + f.s; return words.reduce((n, w) => n + (w.length < 3 ? 0 : x.includes(w) ? 2 : f.b.includes(w) ? 1 : 0), 0); };
         if (words.length > 1) sug = window.CMCB_INDEX.map(i => [part(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-        else for (let n = t.length - 1; n >= 4 && !sug.length; n--) { const w = t.slice(0, n); sug = window.CMCB_INDEX.filter(i => { const f = F(i); return (f.t + ' ' + f.h + ' ' + f.s).includes(w); }); }
+        else for (let n = t.length - 1; n >= 4 && !sug.length; n--) { const w = t.slice(0, n); const key = i => { const f = F(i); return (f.t + ' ' + f.h + ' ' + f.s).includes(w) ? 2 : f.b.includes(w) ? 1 : 0; }; sug = window.CMCB_INDEX.map(i => [key(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]); }
       }
       for (const h of sug.slice(0, 5)) row(h, nl);
       near.hidden = !nl.children.length;
