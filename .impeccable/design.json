@@ -455,7 +455,7 @@
       },
       "body": {
         "displayName": "Body",
-        "purpose": "All running text, 68ch measure."
+        "purpose": "All running text, 32em measure (about 70 characters of Atkinson)."
       },
       "label": {
         "displayName": "Label",
@@ -486,6 +486,11 @@
         "name": "nav-current",
         "value": "inset 0 -3px 0 #1b1a17",
         "purpose": "Current masthead nav item."
+      },
+      {
+        "name": "ledge-shade",
+        "value": "0 3px 0 rgba(0,0,0,.18) (inset in the facade cornice); token --ledge-shade",
+        "purpose": "Cornice ledge line under a house cap and inside the facade cornice. Architecture, never elevation."
       }
     ],
     "motion": [
