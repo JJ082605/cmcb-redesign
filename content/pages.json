@@ -203,11 +203,11 @@
   "sections": [
    {
     "h": "Adult Beginner Band",
-    "body_html": "<p>Wednesdays, 6:00-7:30 pm, with Mark Perez. September 9, 2026 to June 9, 2027. No music experience needed. Try keys, guitar, bass, horns or lead vocals. Performance chances each semester.</p>"
+    "body_html": "<p>Wednesdays, 6:00-7:30 pm, with Mark Perez. September 9, 2026 to June 9, 2027. No music experience needed. Try keys, guitar, bass, horns or lead vocals. Performance chances each semester.</p><p><strong>Status:</strong> listed as closed on cmcb.org on December 11, 2026<span data-unknown></span>. Ask about the next intake, or about joining after February: <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> or 617-482-7494 ext. 54.</p>"
    },
    {
     "h": "Adult Intermediate Band",
-    "body_html": "<p>Thursdays, 6:00-7:30 pm, with Mark Perez. September 10, 2026 to June 10, 2027. For adults with some playing experience, including those taking private lessons. All instruments and voices. The band plays covers and original songs.</p>"
+    "body_html": "<p>Thursdays, 6:00-7:30 pm, with Mark Perez. September 10, 2026 to June 10, 2027. For adults with some playing experience, including those taking private lessons. All instruments and voices. The band plays covers and original songs.</p><p><strong>Status:</strong> listed as closed on cmcb.org on December 11, 2026<span data-unknown></span>. Ask about the next intake, or about joining after February: <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> or 617-482-7494 ext. 54.</p>"
    },
    {
     "h": "Una Voce",
@@ -317,7 +317,7 @@
    },
    {
     "h": "Paying",
-    "body_html": "<p>You can pay in full or in monthly installments. See <a href=\"/register/tuition/\">tuition</a> for payment methods.</p>"
+    "body_html": "<p>At checkout you choose Please Bill Me Later, so you pay afterwards. In ASAP, open your name, then My Billing Info, choose the invoice and choose Pay Now. ASAP emails you when the payment is received. You can pay in full or in monthly installments. See <a href=\"/register/tuition/\">tuition</a> for other payment methods.</p>"
    },
    {
     "h": "Help",
@@ -377,7 +377,7 @@
    },
    {
     "h": "2026-2027 school year",
-    "body_html": "<p>Submit a new application every school year. Applications for 2026-27 are reviewed on a rolling basis.</p><p><strong>Deadline: within four weeks of your first day of programming.</strong> cmcb.org also says applications are accepted until the fourth week after programming starts in the fall. If you start later in the year, email <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a> to confirm you can still apply.</p>"
+    "body_html": "<p>Submit a new application every school year. Applications for 2026-27 are reviewed on a rolling basis.</p><p><strong>Starting after the fall? Ask before you register.</strong> CMCB states the deadline in three ways: cmcb.org says within four weeks of your first day of programming, and also that applications close four weeks after programming starts in the fall; the 2026-27 Student &amp; Family Handbook says within four weeks of registration. Email <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a> or call 617-482-7494 ext. 54 and ask: “Can I still apply for aid this school year?” Aid is not given retroactively.</p>"
    },
    {
     "h": "What you need",
@@ -398,7 +398,8 @@
   ],
   "updated": "2026-12-11",
   "source": [
-   "/financial-aid/"
+   "/financial-aid/",
+   "https://cmcb.org/wp-content/uploads/2026/09/FY27-CMCB-Student-Family-Handbook-1.pdf"
   ],
   "image": "",
   "image_alt": "",
@@ -481,7 +482,7 @@
   "sections": [
    {
     "h": "Quick links",
-    "body_html": "<ul><li><a href=\"/families/calendar/\">School calendar</a>: terms, closings, recitals.</li><li><a href=\"/families/resources/\">Resources</a>: handbook, ASAP guide, instrument wait list.</li><li><a href=\"/register/tuition/\">Tuition</a> and <a href=\"/register/financial-aid/\">financial aid</a>.</li><li><a href=\"/events/\">Events</a>: recitals and concerts.</li></ul>"
+    "body_html": "<ul><li><a href=\"https://go.asapconnected.com/?org=5521\">Open my ASAP account</a>: pay, see your schedule and documents, or sign up again.</li><li><a href=\"/families/calendar/\">School calendar</a>: terms, closings, recitals.</li><li><a href=\"/families/resources/\">Resources</a>: handbook, ASAP guide, instrument wait list.</li><li><a href=\"/register/tuition/\">Tuition</a> and <a href=\"/register/financial-aid/\">financial aid</a>.</li><li><a href=\"/events/\">Events</a>: recitals and concerts.</li></ul>"
    },
    {
     "h": "Contact",
@@ -593,7 +594,7 @@
    },
    {
     "h": "Getting started",
-    "body_html": "<p>Parents and guardians can fill out the New Student Inquiry Form. Our music therapists will talk with you about your family's needs and schedule a free assessment.</p>"
+    "body_html": "<p>Sessions are for any age. To start, fill out the New Student Inquiry Form:</p><ul><li><strong>For yourself</strong>: adults can fill it out for themselves.</li><li><strong>For someone you care for</strong>: parents, guardians and caregivers fill it out for the participant.</li><li><strong>For a school or social services agency</strong>: to refer participants or partner with CMCB, contact Rachel Chao, Director of Programming, Community Engagement, at <a href=\"mailto:rchao@cmcb.org\">rchao@cmcb.org</a> or 617-482-7494 ext. 26.</li></ul><p>A music therapist will talk with you about your needs and schedule a free assessment. No reply? Call Student Services at 617-482-7494 ext. 54.</p>"
    },
    {
     "h": "Cost",
@@ -958,7 +959,7 @@
   "sections": [
    {
     "h": "The new campus",
-    "body_html": "<p>CMCB is opening a second location in Roxbury, in Nubian Square, near 2164 Washington Street. The opening date is not confirmed<span data-unknown></span>. Some classes already list Roxbury as their location: Beginning Piano I and II, Elementary Piano, Musical Explorers: String and Sing!, Sound Explorers, The Modern Producer and Studio Fundamentals. See the <a href=\"/learn/find/\">class finder</a>.</p><p>Our South End school at 34 Warren Avenue stays open. Ian Saunders, our CEO, oversees the opening and the end of the capital campaign.</p>"
+    "body_html": "<p>CMCB is opening a second campus at 2164 Washington Street in Roxbury, in Nubian Square. CMCB’s 2026-27 Student &amp; Family Handbook says all lessons, classes and ensembles begin the fall at the South End campus, and programming in Roxbury starts in January 2027. Some classes already list Roxbury as their location: Beginning Piano I and II, Elementary Piano, Musical Explorers: String and Sing!, Sound Explorers, The Modern Producer and Studio Fundamentals. See them in the <a href=\"/learn/?location=roxbury\">class finder</a>. To check the room or the first day of a Roxbury class, call Student Services at 617-482-7494 ext. 54.</p><p>Our South End school at 34 Warren Avenue stays open. Ian Saunders, our CEO, oversees the opening and the end of the capital campaign.</p>"
    },
    {
     "h": "Valuing All Voices campaign",
@@ -974,7 +975,8 @@
    "/valuing-all-voices-campaign/",
    "/in-kind-donations/",
    "/home/",
-   "/news/"
+   "/news/",
+   "https://cmcb.org/wp-content/uploads/2026/09/FY27-CMCB-Student-Family-Handbook-1.pdf"
   ],
   "image": "",
   "image_alt": "",
@@ -1050,7 +1052,7 @@
   "sections": [
    {
     "h": "Entrances",
-    "body_html": "<p>CMCB has one accessible entrance, at 537 Tremont Street. It is shared with other Boston Center for the Arts organizations. You can use stairs or an elevator. In the elevator, press \"B\" for the ground level. The door is locked: the buzzer is on the right wall as you approach. To reach the lobby, registration area or Allen Hall, continue down the hallway.</p><p>A map of the building shows the accessible restrooms. A text description of where they are is not published yet<span data-unknown></span>.</p>"
+    "body_html": "<p>CMCB has one accessible entrance, at 537 Tremont Street. It is shared with other Boston Center for the Arts organizations. You can use stairs or an elevator. In the elevator, press \"B\" for the ground level. The door is locked: the buzzer is on the right wall as you approach. To reach the lobby, registration area or Allen Hall, continue down the hallway.</p><p>CMCB’s <a href=\"https://cmcb.org/wp-content/uploads/2020/09/ChrisCMCBAccessibleMap-1.png\">building map</a> (image, on cmcb.org) shows the accessible restrooms. CMCB’s <a href=\"https://cmcb.org/wp-content/uploads/2023/04/CMCB-Accessible-Entrance-Description.pdf\">entrance description</a> (PDF) gives the route in words.</p><p>From the Tremont Street entrance: take the elevator down one floor, turn left out of the elevator down the short hall, and the CMCB door is on your right. Inside, go straight through the double doors. Past the Allen Hall entrance on your left, continue through two more sets of double doors. The women’s restroom is on your left, next to a black loveseat. Bear right through another set of double doors: two more restrooms are on your left, then the main waiting area and front office at the end of the hall.</p>"
    },
    {
     "h": "Parking",
@@ -1071,7 +1073,8 @@
   ],
   "updated": "2026-12-11",
   "source": [
-   "/about/accessibility/"
+   "/about/accessibility/",
+   "https://cmcb.org/wp-content/uploads/2023/04/CMCB-Accessible-Entrance-Description.pdf"
   ],
   "image": "",
   "image_alt": "",
@@ -1185,7 +1188,7 @@
    },
    {
     "h": "Tax information",
-    "body_html": "<p>CMCB is a registered 501(c)(3) nonprofit. Your gift is tax deductible. EIN: 04-2437973.</p><p>Development Office: <a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>, 617-482-7494<span data-unknown></span>.</p>"
+    "body_html": "<p>CMCB is a registered 501(c)(3) nonprofit. Your gift is tax deductible. EIN: 04-2437973.</p><p>Development Office: <a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>, 617-482-7494.</p>"
    }
   ],
   "updated": "2026-12-11",
@@ -1402,15 +1405,19 @@
  },
  "/privacy/": {
   "title": "Privacy policy",
-  "lede": "How we handle information from this site.",
+  "lede": "CMCB’s privacy policy for cmcb.org, and what this concept site does.",
   "sections": [
+   {
+    "h": "This concept site",
+    "body_html": "<p>This is an unofficial redesign concept, not CMCB’s website. The policy in the sections below is CMCB’s privacy policy for cmcb.org, shown as it would appear here.</p><p>This concept site itself runs no analytics and sets no cookies. Its forms are demos and send nothing. It remembers your last class search in your browser tab (session storage) so the Back to results link works; that stays on your device and is cleared when you close the tab. The Chinese pages load a font from Google Fonts, so Google receives those requests. Like any website, the host receives basic request information such as your IP address. Links to cmcb.org, ASAP Connected and other services follow those services’ own policies.</p>"
+   },
    {
     "h": "Summary",
     "body_html": "<p>You can browse the main pages without giving any personal information. Features such as donating, signing up for the newsletter or filling out a form may ask for your name or email. We use that only to handle your request or to contact you. We never sell or exchange your information with third parties. We may ask for demographic information. It is voluntary.</p>"
    },
    {
     "h": "Cookies and analytics",
-    "body_html": "<p>We use cookies to improve the site. You can turn them off in your browser, and all main features still work. We use Google Analytics, which collects IP addresses, visit times, browser type and pages visited to measure use and fix errors. Google Analytics has its own privacy policy.</p>"
+    "body_html": "<p>On cmcb.org, we use cookies to improve the site. You can turn them off in your browser, and all main features still work. We use Google Analytics, which collects IP addresses, visit times, browser type and pages visited to measure use and fix errors. Google Analytics has its own privacy policy.</p>"
    },
    {
     "h": "Payments",

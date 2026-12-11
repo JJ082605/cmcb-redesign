@@ -11,6 +11,17 @@ for (const a of langLinks) a.dataset.base = a.getAttribute('href');
 const syncLang = () => { for (const a of langLinks) a.setAttribute('href', a.dataset.base + location.search); };
 { const rs = history.replaceState.bind(history); history.replaceState = (...x) => { rs(...x); syncLang(); }; }
 syncLang();
+// keep the reader's place: if the page in the other language has the same section id, go there with the #fragment
+for (const a of langLinks) a.addEventListener('click', e => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id || !document.getElementById(id) || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const go = h => { location.href = a.href.split('#')[0] + h; };
+  fetch(a.href.split('#')[0]).then(r => r.ok ? r.text() : '').then(t => {
+    const d = new DOMParser().parseFromString(t, 'text/html');
+    go(d.getElementById(id) ? '#' + encodeURIComponent(id) : '');
+  }).catch(() => go(''));
+});
 const setParam = (k, v) => { const p = new URLSearchParams(location.search); if (v) p.set(k, v); else p.delete(k); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash); };
 // matching ignores case and accents ("Jose" finds "José"); displayed text keeps its spelling
 const fold = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

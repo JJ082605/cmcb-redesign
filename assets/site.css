@@ -555,6 +555,17 @@ h1,h2,h3,h4{hyphens:manual}
 /* == batch A (round 3) == */
 
 /* == batch B (round 3) == */
+/* register, phones: the path row reads as jump links (they scroll this page), not as a mode switch */
+.path-jump{align-items:center;column-gap:18px;row-gap:0}
+.path-jump .pj-l{flex-basis:100%;margin:0;font-weight:700}
+.path-jump a{padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.path-jump a:hover{background:none;text-decoration-color:var(--brick)}
+.asap-ready{margin:0 0 14px;padding:12px 14px;border:2px solid var(--iron);border-radius:4px;background:#fff}
+.asap-ready h3{margin:0 0 6px;font-size:1rem}
+.asap-ready ul{margin:0 0 8px;padding-left:1.2em}
+.asap-ready li{margin-bottom:2px}
+.asap-ready .note{margin:0}
+.aid-apply .aid-covers{margin:0 0 14px}
 
 /* == batch C (round 3) == */
 
