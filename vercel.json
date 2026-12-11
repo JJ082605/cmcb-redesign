@@ -1,0 +1,2675 @@
+{
+ "buildCommand": "python3 -I scripts/validate.py && python3 -I build.py",
+ "outputDirectory": "dist",
+ "installCommand": "",
+ "framework": null,
+ "trailingSlash": true,
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
+  }
+ ],
+ "redirects": [
+  {
+   "source": "/programs",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/classes-and-ensembles",
+   "destination": "/learn/group-classes/",
+   "permanent": true
+  },
+  {
+   "source": "/classes-and-ensembles/",
+   "destination": "/learn/group-classes/",
+   "permanent": true
+  },
+  {
+   "source": "/community-music-school",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/community-music-school/",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/student-pathways",
+   "destination": "/learn/pathways/",
+   "permanent": true
+  },
+  {
+   "source": "/student-pathways/",
+   "destination": "/learn/pathways/",
+   "permanent": true
+  },
+  {
+   "source": "/tuition-fees",
+   "destination": "/register/tuition/",
+   "permanent": true
+  },
+  {
+   "source": "/tuition-fees/",
+   "destination": "/register/tuition/",
+   "permanent": true
+  },
+  {
+   "source": "/financial-aid",
+   "destination": "/register/financial-aid/",
+   "permanent": true
+  },
+  {
+   "source": "/financial-aid/",
+   "destination": "/register/financial-aid/",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-register",
+   "destination": "/register/",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-register/",
+   "destination": "/register/",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-register/instrucciones-para-registrarse",
+   "destination": "/es/register/",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-register/instrucciones-para-registrarse/",
+   "destination": "/es/register/",
+   "permanent": true
+  },
+  {
+   "source": "/student-resources",
+   "destination": "/families/resources/",
+   "permanent": true
+  },
+  {
+   "source": "/student-resources/",
+   "destination": "/families/resources/",
+   "permanent": true
+  },
+  {
+   "source": "/cmcb-at-bls",
+   "destination": "/community/schools/bls/",
+   "permanent": true
+  },
+  {
+   "source": "/cmcb-at-bls/",
+   "destination": "/community/schools/bls/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/cmcb-at-bls",
+   "destination": "/community/schools/bls/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/cmcb-at-bls/",
+   "destination": "/community/schools/bls/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/music-therapy",
+   "destination": "/music-therapy/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/music-therapy/",
+   "destination": "/music-therapy/",
+   "permanent": true
+  },
+  {
+   "source": "/music-therapy-individual-sessions",
+   "destination": "/music-therapy/individual-sessions/",
+   "permanent": true
+  },
+  {
+   "source": "/music-therapy-individual-sessions/",
+   "destination": "/music-therapy/individual-sessions/",
+   "permanent": true
+  },
+  {
+   "source": "/music-therapy-workforce-training",
+   "destination": "/music-therapy/training/",
+   "permanent": true
+  },
+  {
+   "source": "/music-therapy-workforce-training/",
+   "destination": "/music-therapy/training/",
+   "permanent": true
+  },
+  {
+   "source": "/community-engagement-at-cmcb",
+   "destination": "/community/",
+   "permanent": true
+  },
+  {
+   "source": "/community-engagement-at-cmcb/",
+   "destination": "/community/",
+   "permanent": true
+  },
+  {
+   "source": "/community-engagement-programs/school-partnerships",
+   "destination": "/community/schools/",
+   "permanent": true
+  },
+  {
+   "source": "/community-engagement-programs/school-partnerships/",
+   "destination": "/community/schools/",
+   "permanent": true
+  },
+  {
+   "source": "/community-engagement-programs/community-partnerships",
+   "destination": "/community/partners/",
+   "permanent": true
+  },
+  {
+   "source": "/community-engagement-programs/community-partnerships/",
+   "destination": "/community/partners/",
+   "permanent": true
+  },
+  {
+   "source": "/about/youth-employment-program",
+   "destination": "/youth-employment/",
+   "permanent": true
+  },
+  {
+   "source": "/about/youth-employment-program/",
+   "destination": "/youth-employment/",
+   "permanent": true
+  },
+  {
+   "source": "/our-town",
+   "destination": "/youth-employment/",
+   "permanent": true
+  },
+  {
+   "source": "/our-town/",
+   "destination": "/youth-employment/",
+   "permanent": true
+  },
+  {
+   "source": "/equity-and-inclusion-at-cmcb",
+   "destination": "/about/equity/",
+   "permanent": true
+  },
+  {
+   "source": "/equity-and-inclusion-at-cmcb/",
+   "destination": "/about/equity/",
+   "permanent": true
+  },
+  {
+   "source": "/about/staff",
+   "destination": "/about/people/",
+   "permanent": true
+  },
+  {
+   "source": "/about/staff/",
+   "destination": "/about/people/",
+   "permanent": true
+  },
+  {
+   "source": "/about/faculty-staff",
+   "destination": "/about/people/",
+   "permanent": true
+  },
+  {
+   "source": "/about/faculty-staff/",
+   "destination": "/about/people/",
+   "permanent": true
+  },
+  {
+   "source": "/staff",
+   "destination": "/about/people/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/",
+   "destination": "/about/people/",
+   "permanent": true
+  },
+  {
+   "source": "/staff-faculty",
+   "destination": "/about/people/?group=leadership",
+   "permanent": true
+  },
+  {
+   "source": "/staff-faculty/",
+   "destination": "/about/people/?group=leadership",
+   "permanent": true
+  },
+  {
+   "source": "/about/board-and-corporation",
+   "destination": "/about/people/?group=board",
+   "permanent": true
+  },
+  {
+   "source": "/about/board-and-corporation/",
+   "destination": "/about/people/?group=board",
+   "permanent": true
+  },
+  {
+   "source": "/about/employment-opportunities",
+   "destination": "/about/careers/",
+   "permanent": true
+  },
+  {
+   "source": "/about/employment-opportunities/",
+   "destination": "/about/careers/",
+   "permanent": true
+  },
+  {
+   "source": "/research-and-findings",
+   "destination": "/about/reports/",
+   "permanent": true
+  },
+  {
+   "source": "/research-and-findings/",
+   "destination": "/about/reports/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/annual-report",
+   "destination": "/about/reports/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/annual-report/",
+   "destination": "/about/reports/",
+   "permanent": true
+  },
+  {
+   "source": "/fy22-donor-listing",
+   "destination": "/about/reports/",
+   "permanent": true
+  },
+  {
+   "source": "/fy22-donor-listing/",
+   "destination": "/about/reports/",
+   "permanent": true
+  },
+  {
+   "source": "/marilla-macdill-award",
+   "destination": "/about/awards/marilla-macdill/",
+   "permanent": true
+  },
+  {
+   "source": "/marilla-macdill-award/",
+   "destination": "/about/awards/marilla-macdill/",
+   "permanent": true
+  },
+  {
+   "source": "/videos",
+   "destination": "/about/videos/",
+   "permanent": true
+  },
+  {
+   "source": "/videos/",
+   "destination": "/about/videos/",
+   "permanent": true
+  },
+  {
+   "source": "/valuing-all-voices-campaign",
+   "destination": "/about/roxbury/",
+   "permanent": true
+  },
+  {
+   "source": "/valuing-all-voices-campaign/",
+   "destination": "/about/roxbury/",
+   "permanent": true
+  },
+  {
+   "source": "/contact-us",
+   "destination": "/about/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/contact-us/",
+   "destination": "/about/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/contact-us/thank-you-contact",
+   "destination": "/about/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/contact-us/thank-you-contact/",
+   "destination": "/about/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/donate",
+   "destination": "/give/",
+   "permanent": true
+  },
+  {
+   "source": "/donate/",
+   "destination": "/give/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb",
+   "destination": "/give/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/",
+   "destination": "/give/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/donate-monthly",
+   "destination": "/give/monthly/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/donate-monthly/",
+   "destination": "/give/monthly/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/giving-societies",
+   "destination": "/give/societies/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/giving-societies/",
+   "destination": "/give/societies/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/legacy-and-innovation-society",
+   "destination": "/give/societies/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/legacy-and-innovation-society/",
+   "destination": "/give/societies/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/support-from-foundations",
+   "destination": "/give/foundations/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/support-from-foundations/",
+   "destination": "/give/foundations/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/gift-certificates",
+   "destination": "/register/gift-certificates/",
+   "permanent": true
+  },
+  {
+   "source": "/support-cmcb/gift-certificates/",
+   "destination": "/register/gift-certificates/",
+   "permanent": true
+  },
+  {
+   "source": "/in-kind-donations",
+   "destination": "/give/in-kind/",
+   "permanent": true
+  },
+  {
+   "source": "/in-kind-donations/",
+   "destination": "/give/in-kind/",
+   "permanent": true
+  },
+  {
+   "source": "/volunteer-opportunities",
+   "destination": "/give/volunteer/",
+   "permanent": true
+  },
+  {
+   "source": "/volunteer-opportunities/",
+   "destination": "/give/volunteer/",
+   "permanent": true
+  },
+  {
+   "source": "/performathon-fundraising",
+   "destination": "/give/performathon/",
+   "permanent": true
+  },
+  {
+   "source": "/performathon-fundraising/",
+   "destination": "/give/performathon/",
+   "permanent": true
+  },
+  {
+   "source": "/performathon-student-participation",
+   "destination": "/give/performathon/",
+   "permanent": true
+  },
+  {
+   "source": "/performathon-student-participation/",
+   "destination": "/give/performathon/",
+   "permanent": true
+  },
+  {
+   "source": "/23-24-performathon-student-fundraiser-details",
+   "destination": "/give/performathon/",
+   "permanent": true
+  },
+  {
+   "source": "/23-24-performathon-student-fundraiser-details/",
+   "destination": "/give/performathon/",
+   "permanent": true
+  },
+  {
+   "source": "/sign-up-for-updates",
+   "destination": "/newsletter/",
+   "permanent": true
+  },
+  {
+   "source": "/sign-up-for-updates/",
+   "destination": "/newsletter/",
+   "permanent": true
+  },
+  {
+   "source": "/sign-up-for-updates/thank-you-signup",
+   "destination": "/newsletter/",
+   "permanent": true
+  },
+  {
+   "source": "/sign-up-for-updates/thank-you-signup/",
+   "destination": "/newsletter/",
+   "permanent": true
+  },
+  {
+   "source": "/privacy-policy",
+   "destination": "/privacy/",
+   "permanent": true
+  },
+  {
+   "source": "/privacy-policy/",
+   "destination": "/privacy/",
+   "permanent": true
+  },
+  {
+   "source": "/calendar",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/calendar/",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/calendar",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/calendar/",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/calendar/(.*)",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/wp-event",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/wp-event/",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/wp-event/(.*)",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/event_category",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/event_category/",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/event_category/(.*)",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/category",
+   "destination": "/news/",
+   "permanent": true
+  },
+  {
+   "source": "/category/",
+   "destination": "/news/",
+   "permanent": true
+  },
+  {
+   "source": "/category/(.*)",
+   "destination": "/news/",
+   "permanent": true
+  },
+  {
+   "source": "/news_category",
+   "destination": "/news/",
+   "permanent": true
+  },
+  {
+   "source": "/news_category/",
+   "destination": "/news/",
+   "permanent": true
+  },
+  {
+   "source": "/news_category/(.*)",
+   "destination": "/news/",
+   "permanent": true
+  },
+  {
+   "source": "/venue",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/venue/",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/venue/(.*)",
+   "destination": "/events/",
+   "permanent": true
+  },
+  {
+   "source": "/age",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/age/",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/age/(.*)",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/class",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/class/",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/class/(.*)",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/department",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/department/",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/department/(.*)",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/program-category",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/program-category/",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/program-category/(.*)",
+   "destination": "/learn/",
+   "permanent": true
+  },
+  {
+   "source": "/role",
+   "destination": "/about/people/",
+   "permanent": true
+  },
+  {
+   "source": "/role/",
+   "destination": "/about/people/",
+   "permanent": true
+  },
+  {
+   "source": "/role/(.*)",
+   "destination": "/about/people/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/pathways-intensive",
+   "destination": "/learn/pathways-intensive/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/pathways-intensive/",
+   "destination": "/learn/pathways-intensive/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/musical-explorers-string-and-sing",
+   "destination": "/learn/musical-explorers-string-and-sing/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/musical-explorers-string-and-sing/",
+   "destination": "/learn/musical-explorers-string-and-sing/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/beginning-violin",
+   "destination": "/learn/beginning-violin/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/beginning-violin/",
+   "destination": "/learn/beginning-violin/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/adult-beginner-band",
+   "destination": "/learn/adult-beginner-band/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/adult-beginner-band/",
+   "destination": "/learn/adult-beginner-band/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/musicianship-essentials-for-explorers",
+   "destination": "/learn/musicianship-essentials-for-explorers/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/musicianship-essentials-for-explorers/",
+   "destination": "/learn/musicianship-essentials-for-explorers/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/introduction-to-music-production-and-live-recording",
+   "destination": "/learn/studio-fundamentals/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/introduction-to-music-production-and-live-recording/",
+   "destination": "/learn/studio-fundamentals/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/the-basics-of-beat-making",
+   "destination": "/learn/the-modern-producer/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/the-basics-of-beat-making/",
+   "destination": "/learn/the-modern-producer/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/elementary-piano",
+   "destination": "/learn/elementary-piano/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/elementary-piano/",
+   "destination": "/learn/elementary-piano/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/chamber-music",
+   "destination": "/learn/chamber-music/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/chamber-music/",
+   "destination": "/learn/chamber-music/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/beginning-ukulele",
+   "destination": "/learn/beginning-ukulele/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/beginning-ukulele/",
+   "destination": "/learn/beginning-ukulele/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/beginning-piano",
+   "destination": "/learn/beginning-piano/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/beginning-piano/",
+   "destination": "/learn/beginning-piano/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/beginning-guitar",
+   "destination": "/learn/beginning-guitar/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/beginning-guitar/",
+   "destination": "/learn/beginning-guitar/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/beginning-drums-1",
+   "destination": "/learn/beginning-drums-1/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/beginning-drums-1/",
+   "destination": "/learn/beginning-drums-1/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/intro-to-music-production",
+   "destination": "/learn/sound-explorers/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/intro-to-music-production/",
+   "destination": "/learn/sound-explorers/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/string-seminar",
+   "destination": "/learn/string-seminar/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/string-seminar/",
+   "destination": "/learn/string-seminar/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/beginning-drums-2",
+   "destination": "/learn/beginning-drums-2/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/beginning-drums-2/",
+   "destination": "/learn/beginning-drums-2/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/wind-seminar",
+   "destination": "/learn/wind-seminar/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/wind-seminar/",
+   "destination": "/learn/wind-seminar/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/musical-theatre-performance",
+   "destination": "/learn/musical-theatre-performance/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/musical-theatre-performance/",
+   "destination": "/learn/musical-theatre-performance/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/una-voce",
+   "destination": "/learn/una-voce/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/una-voce/",
+   "destination": "/learn/una-voce/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/cmcb-orchestra",
+   "destination": "/learn/cmcb-orchestra/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/cmcb-orchestra/",
+   "destination": "/learn/cmcb-orchestra/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/private-and-group-instruction",
+   "destination": "/learn/private-lessons/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/private-and-group-instruction/",
+   "destination": "/learn/private-lessons/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/intermediate-musicianship-harmony-through-history",
+   "destination": "/learn/intermediate-musicianship-harmony-through-history/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/intermediate-musicianship-harmony-through-history/",
+   "destination": "/learn/intermediate-musicianship-harmony-through-history/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/little-notes",
+   "destination": "/learn/tiny-tunes/",
+   "permanent": true
+  },
+  {
+   "source": "/programs/little-notes/",
+   "destination": "/learn/tiny-tunes/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ian-saunders",
+   "destination": "/about/people/ian-saunders/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ian-saunders/",
+   "destination": "/about/people/ian-saunders/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/charles-bent",
+   "destination": "/about/people/charles-bent/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/charles-bent/",
+   "destination": "/about/people/charles-bent/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/cori-bodley",
+   "destination": "/about/people/cori-bodley/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/cori-bodley/",
+   "destination": "/about/people/cori-bodley/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/zachary-sheets",
+   "destination": "/about/people/zachary-sheets/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/zachary-sheets/",
+   "destination": "/about/people/zachary-sheets/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/michelle-bozzi",
+   "destination": "/about/people/michelle-bozzi/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/michelle-bozzi/",
+   "destination": "/about/people/michelle-bozzi/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/elizabeth-cai",
+   "destination": "/about/people/elizabeth-cai/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/elizabeth-cai/",
+   "destination": "/about/people/elizabeth-cai/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/rachel-chao",
+   "destination": "/about/people/rachel-chao/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/rachel-chao/",
+   "destination": "/about/people/rachel-chao/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jordan-chrispin",
+   "destination": "/about/people/jordan-chrispin/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jordan-chrispin/",
+   "destination": "/about/people/jordan-chrispin/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/june-chung",
+   "destination": "/about/people/june-chung/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/june-chung/",
+   "destination": "/about/people/june-chung/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/julia-fan",
+   "destination": "/about/people/julia-fan/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/julia-fan/",
+   "destination": "/about/people/julia-fan/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jared-field",
+   "destination": "/about/people/jared-field/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jared-field/",
+   "destination": "/about/people/jared-field/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/saralyn-klepaczyk",
+   "destination": "/about/people/saralyn-klepaczyk/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/saralyn-klepaczyk/",
+   "destination": "/about/people/saralyn-klepaczyk/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/rena-marthaler",
+   "destination": "/about/people/rena-marthaler/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/rena-marthaler/",
+   "destination": "/about/people/rena-marthaler/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/taylor-hope-rogers",
+   "destination": "/about/people/taylor-hope-rogers/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/taylor-hope-rogers/",
+   "destination": "/about/people/taylor-hope-rogers/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/sahomi-santana",
+   "destination": "/about/people/sahomi-santana/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/sahomi-santana/",
+   "destination": "/about/people/sahomi-santana/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/hannah-elizabeth-tobias",
+   "destination": "/about/people/hannah-elizabeth-tobias/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/hannah-elizabeth-tobias/",
+   "destination": "/about/people/hannah-elizabeth-tobias/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/julia-williams",
+   "destination": "/about/people/julia-williams/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/julia-williams/",
+   "destination": "/about/people/julia-williams/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/kenneth-wilson",
+   "destination": "/about/people/kenneth-wilson/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/kenneth-wilson/",
+   "destination": "/about/people/kenneth-wilson/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/a-j-gaudreau-mt-bc",
+   "destination": "/about/people/a-j-gaudreau-mt-bc/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/a-j-gaudreau-mt-bc/",
+   "destination": "/about/people/a-j-gaudreau-mt-bc/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/alexander-morollo",
+   "destination": "/about/people/alexander-morollo/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/alexander-morollo/",
+   "destination": "/about/people/alexander-morollo/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/andrew-gretzinger",
+   "destination": "/about/people/andrew-gretzinger/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/andrew-gretzinger/",
+   "destination": "/about/people/andrew-gretzinger/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/anthony-douglass",
+   "destination": "/about/people/anthony-douglass/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/anthony-douglass/",
+   "destination": "/about/people/anthony-douglass/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/brenda-herrera",
+   "destination": "/about/people/brenda-herrera/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/brenda-herrera/",
+   "destination": "/about/people/brenda-herrera/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/carlos-herrand-pou",
+   "destination": "/about/people/carlos-herrand-pou/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/carlos-herrand-pou/",
+   "destination": "/about/people/carlos-herrand-pou/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/dominic-glaude",
+   "destination": "/about/people/dominic-glaude/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/dominic-glaude/",
+   "destination": "/about/people/dominic-glaude/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/earl-grant-lawrence",
+   "destination": "/about/people/earl-grant-lawrence/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/earl-grant-lawrence/",
+   "destination": "/about/people/earl-grant-lawrence/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/hannah-campeau",
+   "destination": "/about/people/hannah-campeau/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/hannah-campeau/",
+   "destination": "/about/people/hannah-campeau/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/hsin-hao-vincent-yang",
+   "destination": "/about/people/hsin-hao-vincent-yang/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/hsin-hao-vincent-yang/",
+   "destination": "/about/people/hsin-hao-vincent-yang/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/janet-underhill",
+   "destination": "/about/people/janet-underhill/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/janet-underhill/",
+   "destination": "/about/people/janet-underhill/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/javier-rosario",
+   "destination": "/about/people/javier-rosario/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/javier-rosario/",
+   "destination": "/about/people/javier-rosario/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jenna-mcquade-mt-bc",
+   "destination": "/about/people/jenna-mcquade-mt-bc/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jenna-mcquade-mt-bc/",
+   "destination": "/about/people/jenna-mcquade-mt-bc/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jimena-zubieta",
+   "destination": "/about/people/jimena-zubieta/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jimena-zubieta/",
+   "destination": "/about/people/jimena-zubieta/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/john-ray",
+   "destination": "/about/people/john-ray/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/john-ray/",
+   "destination": "/about/people/john-ray/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/katedavison",
+   "destination": "/about/people/katedavison/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/katedavison/",
+   "destination": "/about/people/katedavison/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/katie-oreilly",
+   "destination": "/about/people/katie-oreilly/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/katie-oreilly/",
+   "destination": "/about/people/katie-oreilly/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/kavita-shankar",
+   "destination": "/about/people/kavita-shankar/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/kavita-shankar/",
+   "destination": "/about/people/kavita-shankar/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/kevin-mclean-sullivan",
+   "destination": "/about/people/kevin-mclean-sullivan/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/kevin-mclean-sullivan/",
+   "destination": "/about/people/kevin-mclean-sullivan/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/lucy-sollogub",
+   "destination": "/about/people/lucy-sollogub/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/lucy-sollogub/",
+   "destination": "/about/people/lucy-sollogub/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/manuel-garcia-baro",
+   "destination": "/about/people/manuel-garcia-baro/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/manuel-garcia-baro/",
+   "destination": "/about/people/manuel-garcia-baro/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/mark-perez",
+   "destination": "/about/people/mark-perez/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/mark-perez/",
+   "destination": "/about/people/mark-perez/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/miguel-landestoy",
+   "destination": "/about/people/miguel-landestoy/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/miguel-landestoy/",
+   "destination": "/about/people/miguel-landestoy/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/paulius-pancekauskas",
+   "destination": "/about/people/paulius-pancekauskas/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/paulius-pancekauskas/",
+   "destination": "/about/people/paulius-pancekauskas/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/rosario-rivas",
+   "destination": "/about/people/rosario-rivas/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/rosario-rivas/",
+   "destination": "/about/people/rosario-rivas/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/santiago-diaz",
+   "destination": "/about/people/santiago-diaz/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/santiago-diaz/",
+   "destination": "/about/people/santiago-diaz/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/seth-campbell",
+   "destination": "/about/people/seth-campbell/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/seth-campbell/",
+   "destination": "/about/people/seth-campbell/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ting-chang",
+   "destination": "/about/people/ting-chang/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ting-chang/",
+   "destination": "/about/people/ting-chang/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/travis-rowland",
+   "destination": "/about/people/travis-rowland/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/travis-rowland/",
+   "destination": "/about/people/travis-rowland/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/travis-wickline",
+   "destination": "/about/people/travis-wickline/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/travis-wickline/",
+   "destination": "/about/people/travis-wickline/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/vinh-pham",
+   "destination": "/about/people/vinh-pham/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/vinh-pham/",
+   "destination": "/about/people/vinh-pham/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/william-shipley",
+   "destination": "/about/people/william-shipley/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/william-shipley/",
+   "destination": "/about/people/william-shipley/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/yj-jeon",
+   "destination": "/about/people/yj-jeon/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/yj-jeon/",
+   "destination": "/about/people/yj-jeon/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/yunwen-chen",
+   "destination": "/about/people/yunwen-chen/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/yunwen-chen/",
+   "destination": "/about/people/yunwen-chen/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/george-blount",
+   "destination": "/about/people/george-blount/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/george-blount/",
+   "destination": "/about/people/george-blount/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/evelyn-tate",
+   "destination": "/about/people/evelyn-tate/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/evelyn-tate/",
+   "destination": "/about/people/evelyn-tate/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/dawn-petersen",
+   "destination": "/about/people/dawn-petersen/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/dawn-petersen/",
+   "destination": "/about/people/dawn-petersen/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/edwine-alphonse",
+   "destination": "/about/people/edwine-alphonse/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/edwine-alphonse/",
+   "destination": "/about/people/edwine-alphonse/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ann-marie-pucillo",
+   "destination": "/about/people/ann-marie-pucillo/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ann-marie-pucillo/",
+   "destination": "/about/people/ann-marie-pucillo/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/lucas-m-blackadar",
+   "destination": "/about/people/lucas-m-blackadar/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/lucas-m-blackadar/",
+   "destination": "/about/people/lucas-m-blackadar/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/c-thomas-brown",
+   "destination": "/about/people/c-thomas-brown/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/c-thomas-brown/",
+   "destination": "/about/people/c-thomas-brown/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/pauline-dufresne",
+   "destination": "/about/people/pauline-dufresne/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/pauline-dufresne/",
+   "destination": "/about/people/pauline-dufresne/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/matt-farmer",
+   "destination": "/about/people/matt-farmer/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/matt-farmer/",
+   "destination": "/about/people/matt-farmer/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/eric-gould",
+   "destination": "/about/people/eric-gould/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/eric-gould/",
+   "destination": "/about/people/eric-gould/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/tom-kuo",
+   "destination": "/about/people/tom-kuo/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/tom-kuo/",
+   "destination": "/about/people/tom-kuo/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/sarah-patrick",
+   "destination": "/about/people/sarah-patrick/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/sarah-patrick/",
+   "destination": "/about/people/sarah-patrick/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/gregory-paul",
+   "destination": "/about/people/gregory-paul/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/gregory-paul/",
+   "destination": "/about/people/gregory-paul/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/lorraine-payne-wheeler",
+   "destination": "/about/people/lorraine-payne-wheeler/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/lorraine-payne-wheeler/",
+   "destination": "/about/people/lorraine-payne-wheeler/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/barry-reaves",
+   "destination": "/about/people/barry-reaves/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/barry-reaves/",
+   "destination": "/about/people/barry-reaves/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/brenda-s-ross",
+   "destination": "/about/people/brenda-s-ross/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/brenda-s-ross/",
+   "destination": "/about/people/brenda-s-ross/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ellen-e-sheets",
+   "destination": "/about/people/ellen-e-sheets/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ellen-e-sheets/",
+   "destination": "/about/people/ellen-e-sheets/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/martin-thomson",
+   "destination": "/about/people/martin-thomson/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/martin-thomson/",
+   "destination": "/about/people/martin-thomson/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/beverly-l-arsem",
+   "destination": "/about/people/beverly-l-arsem/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/beverly-l-arsem/",
+   "destination": "/about/people/beverly-l-arsem/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/janet-m-bailey",
+   "destination": "/about/people/janet-m-bailey/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/janet-m-bailey/",
+   "destination": "/about/people/janet-m-bailey/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/allyson-bloom",
+   "destination": "/about/people/allyson-bloom/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/allyson-bloom/",
+   "destination": "/about/people/allyson-bloom/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/barney-carney",
+   "destination": "/about/people/barney-carney/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/barney-carney/",
+   "destination": "/about/people/barney-carney/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/mary-carney",
+   "destination": "/about/people/mary-carney/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/mary-carney/",
+   "destination": "/about/people/mary-carney/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/mary-cerulli",
+   "destination": "/about/people/mary-cerulli/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/mary-cerulli/",
+   "destination": "/about/people/mary-cerulli/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/fallon-chipidza",
+   "destination": "/about/people/fallon-chipidza/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/fallon-chipidza/",
+   "destination": "/about/people/fallon-chipidza/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/leslie-j-colburn",
+   "destination": "/about/people/leslie-j-colburn/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/leslie-j-colburn/",
+   "destination": "/about/people/leslie-j-colburn/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/barbara-corey",
+   "destination": "/about/people/barbara-corey/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/barbara-corey/",
+   "destination": "/about/people/barbara-corey/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/don-crawford",
+   "destination": "/about/people/don-crawford/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/don-crawford/",
+   "destination": "/about/people/don-crawford/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/liane-crawford",
+   "destination": "/about/people/liane-crawford/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/liane-crawford/",
+   "destination": "/about/people/liane-crawford/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ginger-dagli",
+   "destination": "/about/people/ginger-dagli/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ginger-dagli/",
+   "destination": "/about/people/ginger-dagli/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/david-desroches",
+   "destination": "/about/people/david-desroches/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/david-desroches/",
+   "destination": "/about/people/david-desroches/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/karen-k-dimit",
+   "destination": "/about/people/karen-k-dimit/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/karen-k-dimit/",
+   "destination": "/about/people/karen-k-dimit/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/dick-dougherty",
+   "destination": "/about/people/dick-dougherty/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/dick-dougherty/",
+   "destination": "/about/people/dick-dougherty/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/nicole-dufauchard",
+   "destination": "/about/people/nicole-dufauchard/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/nicole-dufauchard/",
+   "destination": "/about/people/nicole-dufauchard/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/rachel-esch",
+   "destination": "/about/people/rachel-esch/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/rachel-esch/",
+   "destination": "/about/people/rachel-esch/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/gerard-fong",
+   "destination": "/about/people/gerard-fong/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/gerard-fong/",
+   "destination": "/about/people/gerard-fong/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/kaia-goldstein",
+   "destination": "/about/people/kaia-goldstein/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/kaia-goldstein/",
+   "destination": "/about/people/kaia-goldstein/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/milica-golubovic",
+   "destination": "/about/people/milica-golubovic/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/milica-golubovic/",
+   "destination": "/about/people/milica-golubovic/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/betsy-hall",
+   "destination": "/about/people/betsy-hall/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/betsy-hall/",
+   "destination": "/about/people/betsy-hall/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/robin-hanley",
+   "destination": "/about/people/robin-hanley/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/robin-hanley/",
+   "destination": "/about/people/robin-hanley/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jill-hatton",
+   "destination": "/about/people/jill-hatton/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jill-hatton/",
+   "destination": "/about/people/jill-hatton/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/george-hein",
+   "destination": "/about/people/george-hein/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/george-hein/",
+   "destination": "/about/people/george-hein/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/james-heskett",
+   "destination": "/about/people/james-heskett/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/james-heskett/",
+   "destination": "/about/people/james-heskett/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/richard-a-johnson",
+   "destination": "/about/people/richard-a-johnson/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/richard-a-johnson/",
+   "destination": "/about/people/richard-a-johnson/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/andrea-kaiser",
+   "destination": "/about/people/andrea-kaiser/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/andrea-kaiser/",
+   "destination": "/about/people/andrea-kaiser/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/sari-kalin",
+   "destination": "/about/people/sari-kalin/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/sari-kalin/",
+   "destination": "/about/people/sari-kalin/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/pam-kimball",
+   "destination": "/about/people/pam-kimball/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/pam-kimball/",
+   "destination": "/about/people/pam-kimball/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/daniel-n-krulewitch",
+   "destination": "/about/people/daniel-n-krulewitch/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/daniel-n-krulewitch/",
+   "destination": "/about/people/daniel-n-krulewitch/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/taneshia-laird",
+   "destination": "/about/people/taneshia-laird/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/taneshia-laird/",
+   "destination": "/about/people/taneshia-laird/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/margaret-lam",
+   "destination": "/about/people/margaret-lam/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/margaret-lam/",
+   "destination": "/about/people/margaret-lam/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/david-lapin",
+   "destination": "/about/people/david-lapin/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/david-lapin/",
+   "destination": "/about/people/david-lapin/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/virginia-m-lawrence",
+   "destination": "/about/people/virginia-m-lawrence/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/virginia-m-lawrence/",
+   "destination": "/about/people/virginia-m-lawrence/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/sarah-leggat",
+   "destination": "/about/people/sarah-leggat/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/sarah-leggat/",
+   "destination": "/about/people/sarah-leggat/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/john-loder",
+   "destination": "/about/people/john-loder/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/john-loder/",
+   "destination": "/about/people/john-loder/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/joanna-s-lu",
+   "destination": "/about/people/joanna-s-lu/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/joanna-s-lu/",
+   "destination": "/about/people/joanna-s-lu/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/timothy-r-mangin",
+   "destination": "/about/people/timothy-r-mangin/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/timothy-r-mangin/",
+   "destination": "/about/people/timothy-r-mangin/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/michael-mccord",
+   "destination": "/about/people/michael-mccord/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/michael-mccord/",
+   "destination": "/about/people/michael-mccord/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ruth-mercado-zizzo",
+   "destination": "/about/people/ruth-mercado-zizzo/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ruth-mercado-zizzo/",
+   "destination": "/about/people/ruth-mercado-zizzo/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/marilyn-morrissey",
+   "destination": "/about/people/marilyn-morrissey/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/marilyn-morrissey/",
+   "destination": "/about/people/marilyn-morrissey/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/william-murphy",
+   "destination": "/about/people/william-murphy/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/william-murphy/",
+   "destination": "/about/people/william-murphy/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/claire-newton",
+   "destination": "/about/people/claire-newton/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/claire-newton/",
+   "destination": "/about/people/claire-newton/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/myran-parker-brass",
+   "destination": "/about/people/myran-parker-brass/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/myran-parker-brass/",
+   "destination": "/about/people/myran-parker-brass/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/james-piatt",
+   "destination": "/about/people/james-piatt/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/james-piatt/",
+   "destination": "/about/people/james-piatt/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/emily-pierce",
+   "destination": "/about/people/emily-pierce/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/emily-pierce/",
+   "destination": "/about/people/emily-pierce/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/huguens-pierre-charles",
+   "destination": "/about/people/huguens-pierre-charles/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/huguens-pierre-charles/",
+   "destination": "/about/people/huguens-pierre-charles/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ted-pietras",
+   "destination": "/about/people/ted-pietras/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/ted-pietras/",
+   "destination": "/about/people/ted-pietras/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/deborah-rambo",
+   "destination": "/about/people/deborah-rambo/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/deborah-rambo/",
+   "destination": "/about/people/deborah-rambo/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/barbara-roberts",
+   "destination": "/about/people/barbara-roberts/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/barbara-roberts/",
+   "destination": "/about/people/barbara-roberts/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/emily-romney",
+   "destination": "/about/people/emily-romney/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/emily-romney/",
+   "destination": "/about/people/emily-romney/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jo-ann-ross",
+   "destination": "/about/people/jo-ann-ross/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jo-ann-ross/",
+   "destination": "/about/people/jo-ann-ross/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/abria-m-smith",
+   "destination": "/about/people/abria-m-smith/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/abria-m-smith/",
+   "destination": "/about/people/abria-m-smith/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/janet-spitz",
+   "destination": "/about/people/janet-spitz/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/janet-spitz/",
+   "destination": "/about/people/janet-spitz/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/chia-ming-sze",
+   "destination": "/about/people/chia-ming-sze/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/chia-ming-sze/",
+   "destination": "/about/people/chia-ming-sze/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/marie-tai",
+   "destination": "/about/people/marie-tai/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/marie-tai/",
+   "destination": "/about/people/marie-tai/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/milos-veljkovic",
+   "destination": "/about/people/milos-veljkovic/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/milos-veljkovic/",
+   "destination": "/about/people/milos-veljkovic/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/karen-wacks",
+   "destination": "/about/people/karen-wacks/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/karen-wacks/",
+   "destination": "/about/people/karen-wacks/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/devon-wilson-hill",
+   "destination": "/about/people/devon-wilson-hill/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/devon-wilson-hill/",
+   "destination": "/about/people/devon-wilson-hill/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jordan-wolkon",
+   "destination": "/about/people/jordan-wolkon/",
+   "permanent": true
+  },
+  {
+   "source": "/staff/jordan-wolkon/",
+   "destination": "/about/people/jordan-wolkon/",
+   "permanent": true
+  },
+  {
+   "source": "/event/william-shipley-winter-2026-showcase",
+   "destination": "/events/william-shipley-winter-2026-showcase/",
+   "permanent": true
+  },
+  {
+   "source": "/event/william-shipley-winter-2026-showcase/",
+   "destination": "/events/william-shipley-winter-2026-showcase/",
+   "permanent": true
+  },
+  {
+   "source": "/event/music-therapy-department-concert",
+   "destination": "/events/music-therapy-department-concert/",
+   "permanent": true
+  },
+  {
+   "source": "/event/music-therapy-department-concert/",
+   "destination": "/events/music-therapy-department-concert/",
+   "permanent": true
+  },
+  {
+   "source": "/event/kavita-shankar-studio-recital-6",
+   "destination": "/events/kavita-shankar-studio-recital-6/",
+   "permanent": true
+  },
+  {
+   "source": "/event/kavita-shankar-studio-recital-6/",
+   "destination": "/events/kavita-shankar-studio-recital-6/",
+   "permanent": true
+  },
+  {
+   "source": "/event/musical-explorers-concert",
+   "destination": "/events/musical-explorers-concert/",
+   "permanent": true
+  },
+  {
+   "source": "/event/musical-explorers-concert/",
+   "destination": "/events/musical-explorers-concert/",
+   "permanent": true
+  },
+  {
+   "source": "/event/paulius-studio-recital",
+   "destination": "/events/paulius-studio-recital/",
+   "permanent": true
+  },
+  {
+   "source": "/event/paulius-studio-recital/",
+   "destination": "/events/paulius-studio-recital/",
+   "permanent": true
+  },
+  {
+   "source": "/event/voice-department-recital-3",
+   "destination": "/events/voice-department-recital-3/",
+   "permanent": true
+  },
+  {
+   "source": "/event/voice-department-recital-3/",
+   "destination": "/events/voice-department-recital-3/",
+   "permanent": true
+  },
+  {
+   "source": "/event/cmcb-gala",
+   "destination": "/events/cmcb-gala/",
+   "permanent": true
+  },
+  {
+   "source": "/event/cmcb-gala/",
+   "destination": "/events/cmcb-gala/",
+   "permanent": true
+  },
+  {
+   "source": "/event/a-winter-celebration-by-vinh-phams-studio",
+   "destination": "/events/a-winter-celebration-by-vinh-phams-studio/",
+   "permanent": true
+  },
+  {
+   "source": "/event/a-winter-celebration-by-vinh-phams-studio/",
+   "destination": "/events/a-winter-celebration-by-vinh-phams-studio/",
+   "permanent": true
+  },
+  {
+   "source": "/event/piano-department-recital-4",
+   "destination": "/events/piano-department-recital-4/",
+   "permanent": true
+  },
+  {
+   "source": "/event/piano-department-recital-4/",
+   "destination": "/events/piano-department-recital-4/",
+   "permanent": true
+  },
+  {
+   "source": "/event/ensembles-event",
+   "destination": "/events/ensembles-event/",
+   "permanent": true
+  },
+  {
+   "source": "/event/ensembles-event/",
+   "destination": "/events/ensembles-event/",
+   "permanent": true
+  },
+  {
+   "source": "/event/yj-jeon-studio-recital-2",
+   "destination": "/events/yj-jeon-studio-recital-2/",
+   "permanent": true
+  },
+  {
+   "source": "/event/yj-jeon-studio-recital-2/",
+   "destination": "/events/yj-jeon-studio-recital-2/",
+   "permanent": true
+  },
+  {
+   "source": "/event/ech-elem-culminating-event-1-2",
+   "destination": "/events/ech-elem-culminating-event-1-2/",
+   "permanent": true
+  },
+  {
+   "source": "/event/ech-elem-culminating-event-1-2/",
+   "destination": "/events/ech-elem-culminating-event-1-2/",
+   "permanent": true
+  },
+  {
+   "source": "/event/adult-salon-3",
+   "destination": "/events/adult-salon-3/",
+   "permanent": true
+  },
+  {
+   "source": "/event/adult-salon-3/",
+   "destination": "/events/adult-salon-3/",
+   "permanent": true
+  },
+  {
+   "source": "/event/ech-elem-culminating-event-2-2",
+   "destination": "/events/ech-elem-culminating-event-2-2/",
+   "permanent": true
+  },
+  {
+   "source": "/event/ech-elem-culminating-event-2-2/",
+   "destination": "/events/ech-elem-culminating-event-2-2/",
+   "permanent": true
+  },
+  {
+   "source": "/event/alexander-morollo-studio-recital-3",
+   "destination": "/events/alexander-morollo-studio-recital-3/",
+   "permanent": true
+  },
+  {
+   "source": "/event/alexander-morollo-studio-recital-3/",
+   "destination": "/events/alexander-morollo-studio-recital-3/",
+   "permanent": true
+  },
+  {
+   "source": "/event/janet-underhill-studio-recital",
+   "destination": "/events/janet-underhill-studio-recital/",
+   "permanent": true
+  },
+  {
+   "source": "/event/janet-underhill-studio-recital/",
+   "destination": "/events/janet-underhill-studio-recital/",
+   "permanent": true
+  },
+  {
+   "source": "/event/performathon/2027-01-29",
+   "destination": "/events/performathon-2027-01-29/",
+   "permanent": true
+  },
+  {
+   "source": "/event/performathon/2027-01-29/",
+   "destination": "/events/performathon-2027-01-29/",
+   "permanent": true
+  },
+  {
+   "source": "/event/lapin-competition-preliminary-round-2",
+   "destination": "/events/lapin-competition-preliminary-round-2/",
+   "permanent": true
+  },
+  {
+   "source": "/event/lapin-competition-preliminary-round-2/",
+   "destination": "/events/lapin-competition-preliminary-round-2/",
+   "permanent": true
+  },
+  {
+   "source": "/event/performathon/2028-01-28",
+   "destination": "/events/performathon-2028-01-28/",
+   "permanent": true
+  },
+  {
+   "source": "/event/performathon/2028-01-28/",
+   "destination": "/events/performathon-2028-01-28/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/bass",
+   "destination": "/learn/instruments/bass/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/bass/",
+   "destination": "/learn/instruments/bass/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/bassoon",
+   "destination": "/learn/instruments/bassoon/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/bassoon/",
+   "destination": "/learn/instruments/bassoon/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/brass",
+   "destination": "/learn/instruments/brass/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/brass/",
+   "destination": "/learn/instruments/brass/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/cello",
+   "destination": "/learn/instruments/cello/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/cello/",
+   "destination": "/learn/instruments/cello/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/clarinet",
+   "destination": "/learn/instruments/clarinet/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/clarinet/",
+   "destination": "/learn/instruments/clarinet/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/composition",
+   "destination": "/learn/instruments/composition/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/composition/",
+   "destination": "/learn/instruments/composition/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/drums",
+   "destination": "/learn/instruments/drums/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/drums/",
+   "destination": "/learn/instruments/drums/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/flute",
+   "destination": "/learn/instruments/flute/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/flute/",
+   "destination": "/learn/instruments/flute/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/guitar",
+   "destination": "/learn/instruments/guitar/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/guitar/",
+   "destination": "/learn/instruments/guitar/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/harp",
+   "destination": "/learn/instruments/harp/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/harp/",
+   "destination": "/learn/instruments/harp/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/horns",
+   "destination": "/learn/instruments/horns/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/horns/",
+   "destination": "/learn/instruments/horns/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/keyboard",
+   "destination": "/learn/instruments/keyboard/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/keyboard/",
+   "destination": "/learn/instruments/keyboard/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/music-production",
+   "destination": "/learn/instruments/music-production/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/music-production/",
+   "destination": "/learn/instruments/music-production/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/music-theory",
+   "destination": "/learn/instruments/music-theory/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/music-theory/",
+   "destination": "/learn/instruments/music-theory/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/music-therapy",
+   "destination": "/learn/instruments/music-therapy/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/music-therapy/",
+   "destination": "/learn/instruments/music-therapy/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/oboe",
+   "destination": "/learn/instruments/oboe/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/oboe/",
+   "destination": "/learn/instruments/oboe/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/percussion",
+   "destination": "/learn/instruments/percussion/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/percussion/",
+   "destination": "/learn/instruments/percussion/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/piano",
+   "destination": "/learn/instruments/piano/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/piano/",
+   "destination": "/learn/instruments/piano/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/saxophone",
+   "destination": "/learn/instruments/saxophone/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/saxophone/",
+   "destination": "/learn/instruments/saxophone/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/songwriting",
+   "destination": "/learn/instruments/songwriting/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/songwriting/",
+   "destination": "/learn/instruments/songwriting/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/trombone",
+   "destination": "/learn/instruments/trombone/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/trombone/",
+   "destination": "/learn/instruments/trombone/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/trumpet",
+   "destination": "/learn/instruments/trumpet/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/trumpet/",
+   "destination": "/learn/instruments/trumpet/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/ukulele",
+   "destination": "/learn/instruments/ukulele/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/ukulele/",
+   "destination": "/learn/instruments/ukulele/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/viola",
+   "destination": "/learn/instruments/viola/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/viola/",
+   "destination": "/learn/instruments/viola/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/violin",
+   "destination": "/learn/instruments/violin/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/violin/",
+   "destination": "/learn/instruments/violin/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/voice",
+   "destination": "/learn/instruments/voice/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/voice/",
+   "destination": "/learn/instruments/voice/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/woodwinds",
+   "destination": "/learn/instruments/woodwinds/",
+   "permanent": true
+  },
+  {
+   "source": "/instrument/woodwinds/",
+   "destination": "/learn/instruments/woodwinds/",
+   "permanent": true
+  }
+ ]
+}

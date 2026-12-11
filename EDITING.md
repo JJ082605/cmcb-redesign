@@ -1,6 +1,6 @@
 # How to update the site
 
-You don't need to edit HTML. Every event, class, price, person and news post is stored as plain text in the `content/` folder. When you save a change to the `main` branch, GitHub rebuilds the site and publishes it in about a minute.
+You don't need to edit HTML. Every event, class, price, person and news post is stored as plain text in the `content/` folder. When you save a change to the `main` branch, Vercel rebuilds the site and publishes it in about a minute.
 
 | To change… | Edit this file |
 |---|---|
@@ -18,7 +18,7 @@ You don't need to edit HTML. Every event, class, price, person and news post is 
 2. Click the pencil icon ("Edit this file").
 3. Make the change (see the examples below).
 4. Click **Commit changes…**, write a short note such as "Spring recital date", and commit to `main`.
-5. Open the **Actions** tab. A green check means the site is updated. A red X means the change has a mistake (usually a missing comma or quote). When that happens the live site keeps the old version, so nothing breaks. Click the red X to see which line is wrong.
+5. Go back to the repository's front page. After about a minute, a green check next to your commit means the site is updated. A red X means the change has a mistake (usually a missing comma or quote). When that happens the live site keeps the old version, so nothing breaks. Click the red X, then "Details", to see which line is wrong.
 
 ## Examples
 
@@ -61,7 +61,7 @@ Some prices also appear as text in `content/pages.json`, for example the private
 - `series` must match a `"slug"` in the `"series"` list at the top of the file, or be `""`.
 - The site works out by itself whether an event is today (lit window), this week or past.
 
-**Cancel or remove an event.** Delete its `{ … }` block and one comma next to it: the comma before it, or the comma after it if it's the first event in the list. If you get this wrong, the Actions tab shows a red X and the live site stays as it was.
+**Cancel or remove an event.** Delete its `{ … }` block and one comma next to it: the comma before it, or the comma after it if it's the first event in the list. If you get this wrong, a red X appears next to the commit and the live site stays as it was.
 
 **Mark a fact as not confirmed.** Write the value like this and a small grey "(unknown)" appears next to it:
 

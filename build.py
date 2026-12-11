@@ -13,7 +13,10 @@ TODAY = datetime.datetime.now(ZoneInfo("America/New_York")).date()  # CMCB's clo
 # The day content/ was last copied from cmcb.org. Change it when you refresh content with scripts/.
 CONTENT_DATE = datetime.date(2026, 12, 11)
 # Path the site is served under, e.g. "/cmcb-redesign/" on GitHub Pages. Only the 404 page needs it.
-SITE_BASE = os.environ.get("SITE_BASE", "")
+ON_VERCEL = os.environ.get("VERCEL") == "1"  # Vercel sets this during its builds
+SITE_BASE = os.environ.get("SITE_BASE", "/" if ON_VERCEL else "")
+# On a web host, link to /learn/ like the real site; on disk (file://) links need /learn/index.html.
+CLEAN_URLS = ON_VERCEL or os.environ.get("CLEAN_URLS") == "1"
 E = html.escape
 
 def load(name, default):
@@ -94,7 +97,7 @@ def rel(target, cur):
         t, frag = t.split("#", 1); frag = "#" + frag
     if t and not t.startswith("assets/") and not t.endswith((".html", ".xml", ".json", ".pdf")) and not t.endswith("/"):
         t += "/"
-    if t.endswith("/") or t == "":
+    if (t.endswith("/") or t == "") and not CLEAN_URLS:
         t += "index.html"
     return E((pre + t + q + frag) or "./")
 
@@ -250,6 +253,8 @@ def facade(cur, title, lede="", crumbs=None, extra="", cls=""):
     ld = f'<p class="lede">{lede}</p>' if lede else ""
     return f'<section class="facade {cls}"><div class="wrap"><nav aria-label="Breadcrumb">{cr}</nav><h1>{E(title)}</h1>{ld}{extra}</div></section>'
 
+LEARN_UP = "../" if CLEAN_URLS else "../index.html"
+
 def write(cur, doc):
     p = DIST / cur.strip("/") / "index.html" if cur.strip("/") else DIST / "index.html"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -324,8 +329,8 @@ def page_home():
            f'<dl class="plaque"><div><dt>Opens</dt><dd>2027{UNK}</dd></div><div><dt>Goal</dt><dd>$20 million{UNK}</dd></div><div><dt>Raised</dt><dd>$17 million+{UNK}</dd></div></dl>'
            f'<p><a href="{r("/give/volunteer/")}">Or volunteer</a></p></div>'
            f'<a class="door" href="{r("/give/")}">Give to Roxbury</a></div><div class="step"></div></article>')
-    upcoming = sorted([e for e in EVENTS.get("events", []) if (e.get("end") or e.get("start") or "")[:10] >= TODAY.isoformat()], key=lambda e: e.get("start", ""))[:6]
-    wins = "".join(event_window(e, cur) for e in upcoming) or '<li class="empty">No events are listed yet. See the <a href="' + r("/events/") + '">full calendar</a>.</li>'
+    upcoming = sorted([e for e in EVENTS.get("events", []) if (e.get("end") or e.get("start") or "")[:10] >= TODAY.isoformat()], key=lambda e: e.get("start", ""))  # the browser hides ones that have finished and shows the next 6
+    wins = "".join(event_window(e, cur) for e in upcoming) + '<li class="empty"' + (" hidden" if upcoming else "") + '>No events are listed yet. See the <a href="' + r("/events/") + '">full calendar</a>.</li>'
     stories = NEWS[:5]
     st = "".join(story_card(n, cur, lead=(i == 0)) for i, n in enumerate(stories))
     body = f"""
@@ -345,7 +350,7 @@ def page_home():
 <section class="band iron"><div class="wrap">
 <div class="split" style="align-items:end"><div><h2 style="margin-top:0;color:#fff">This week at CMCB</h2><p>Lit windows are happening today. Recitals and concerts are free unless noted.</p></div>
 <p style="text-align:right"><a class="door" href="{r('/events/')}">Full calendar</a></p></div>
-<ul class="windows">{wins}</ul>
+<ul class="windows" data-max="6">{wins}</ul>
 </div></section>
 <section class="band"><div class="wrap split">
 <div><h2 style="margin-top:0">An ecosystem, not a single class</h2>
@@ -410,7 +415,7 @@ def page_learn():
 <p class="note" style="margin-top:18px">Prices are per student. Financial aid is available for every program. <a href="{rel('/register/financial-aid/', cur)}">How aid works</a>.</p>
 </section></div>"""
     write(cur, layout(cur, "Find a class", body, section="/learn/"))
-    write("/learn/find/", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Find a class</title><meta http-equiv="refresh" content="0; url=../index.html"><script>location.replace("../index.html"+location.search)</script></head><body><a href="../index.html">Find a class</a></body></html>')
+    write("/learn/find/", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Find a class</title><meta http-equiv="refresh" content="0; url={LEARN_UP}"><script>location.replace("{LEARN_UP}"+location.search)</script></head><body><a href="{LEARN_UP}">Find a class</a></body></html>')
 
 def page_program(p):
     cur = f"/learn/{p['slug']}/"
@@ -511,7 +516,7 @@ def page_events():
     sl = "".join(f'<li><a href="{rel("/events/series/" + s["slug"] + "/", cur)}">{E(s["title"])}</a></li>' for s in series)
     body = facade(cur, "Events", "Recitals, concerts, talks and school closings. Lit windows are today; warm ones are this week.", [("Home", "/")])
     body += f'<section class="band iron"><div class="wrap"><h2 class="sr">Upcoming events</h2>{chips}<ul class="windows" id="ewins">{wl(up) or "<li>No upcoming events are listed.</li>"}</ul></div></section>'
-    body += f'<div class="wrap band split"><div><h2 style="margin-top:0">Series</h2><ul>{sl}</ul></div><div><h2 style="margin-top:0">Recently</h2><ul class="windows">{wl(past)}</ul></div></div>'
+    body += f'<div class="wrap band split"><div><h2 style="margin-top:0">Series</h2><ul>{sl}</ul></div><div><h2 style="margin-top:0">Recently</h2><ul class="windows" id="epast">{wl(past)}</ul></div></div>'
     write(cur, layout(cur, "Events", body, section="/events/"))
     for e in evs:
         c2 = f"/events/{e['slug']}/"
@@ -700,7 +705,7 @@ def redirect_pairs():
          ("/news_category/*", "/news/"), ("/venue/*", "/events/"), ("/age/*", "/learn/"), ("/class/*", "/learn/"), ("/department/*", "/learn/"),
          ("/program-category/*", "/learn/"), ("/role/*", "/about/people/")]
     for p in PROGRAMS:
-        m.append(("/programs/" + p.get("old_slug", p["slug"]), "/learn/" + p["slug"] + "/"))
+        m.append(("/programs/" + (p.get("old_slug") or p["slug"]), "/learn/" + p["slug"] + "/"))
     for x in PEOPLE:
         m.append(("/staff/" + x["slug"], "/about/people/" + x["slug"] + "/"))
     for e in EVENTS.get("events", []):
@@ -709,7 +714,36 @@ def redirect_pairs():
     for name in instruments():
         s = re.sub(r"[^a-z0-9]+", "-", name).strip("-")
         m.append(("/instrument/" + s, "/learn/instruments/" + s + "/"))
-    return m
+    seen, out = set(), []
+    for a, b in m:  # first rule wins, so the hand-written exceptions above beat the generated ones
+        k = a.rstrip("/")
+        if k not in seen:
+            seen.add(k); out.append((a, b))
+    return out
+
+def write_vercel_json(pairs):
+    """vercel.json: real 301s for every old cmcb.org address (wildcards too), and noindex on every file.
+    Vercel reads it before building, so commit it whenever it changes."""
+    red = []
+    for a, b in pairs:
+        if a.endswith("/*"):
+            red += [{"source": a[:-2] + x, "destination": b, "permanent": True} for x in ("", "/", "/(.*)")]
+        else:
+            a = a.rstrip("/") or "/"
+            red += [{"source": a, "destination": b, "permanent": True}, {"source": a + "/", "destination": b, "permanent": True}]
+    cfg = {
+        "buildCommand": "python3 -I scripts/validate.py && python3 -I build.py",
+        "outputDirectory": "dist", "installCommand": "", "framework": None, "trailingSlash": True,
+        "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}],
+        "redirects": red,
+    }
+    out = json.dumps(cfg, indent=1, ensure_ascii=False) + "\n"
+    f = ROOT / "vercel.json"
+    # Vercel reformats vercel.json in its build machine, so compare the settings, not the text.
+    if ON_VERCEL and (not f.exists() or json.loads(f.read_text(encoding="utf-8")) != cfg):
+        raise SystemExit("vercel.json is out of date: run python3 -I build.py on your computer and commit vercel.json")
+    if not f.exists() or f.read_text(encoding="utf-8") != out:
+        f.write_text(out, encoding="utf-8")
 
 def redirects():
     lines = ["# Old cmcb.org URL -> new URL (301 unless noted). Netlify/Cloudflare _redirects format."]
@@ -718,8 +752,9 @@ def redirects():
     lines += ["/employee-resources/*  /404.html  410", "/12574-2/  /404.html  410", "/john-kleshinski-luncheon-2021/  /404.html  410"]
     (DIST / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
     # Hosts that ignore _redirects (GitHub Pages) get a small forwarding page at each old address.
+    write_vercel_json(m)
     for a, b in m:
-        if a.endswith("*"):
+        if a.endswith("*") or ON_VERCEL:  # Vercel uses real redirects from vercel.json instead
             continue
         cur = a.rstrip("/") + "/"
         f = DIST / cur.strip("/") / "index.html"

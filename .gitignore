@@ -4,3 +4,5 @@ research/raw/
 .impeccable/mocks/
 .impeccable/questions/
 __pycache__/
+.vercel
+.env*
