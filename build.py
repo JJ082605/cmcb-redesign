@@ -431,7 +431,7 @@ def page_people():
     chips = '<ul class="chips" id="pchips"><li><button type="button" aria-pressed="true" data-g="">Everyone</button></li>' + "".join(f'<li><button type="button" aria-pressed="false" data-g="{k}">{n}</button></li>' for k, n in groups if any(p.get("group") == k for p in PEOPLE)) + "</ul>"
     cards = "".join(person_card(x, cur) for x in sorted(PEOPLE, key=lambda x: ([g for g, _ in groups].index(x.get("group", "staff")) if x.get("group") in [g for g, _ in groups] else 9, x["name"].split()[-1])))
     body = facade(cur, "Our people", "Teachers, therapists, staff and the board who keep CMCB running.", [("Home", "/"), ("About", "/about/")])
-    body += f'<div class="wrap band">{chips}<ul class="people" id="plist">{cards}</ul></div>'
+    body += f'<div class="wrap band"><h2 class="sr">Directory</h2>{chips}<ul class="people" id="plist">{cards}</ul></div>'
     write(cur, layout(cur, "Our people", body, section="/about/"))
     for x in PEOPLE:
         c2 = f"/about/people/{x['slug']}/"
