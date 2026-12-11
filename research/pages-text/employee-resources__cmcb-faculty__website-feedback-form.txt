@@ -1,0 +1,30 @@
+TITLE: Website Feedback Form - Community Music Center of Boston
+[H1] Website Feedback Form 
+Name * 
+ [field:text:input_1.3:] 
+First [field:text:input_1.6:] 
+Last 
+Email * 
+ [field:email:input_2:] 
+Pronouns 
+ [field:text:input_4:] 
+Department / Instrument 
+ [field:text:input_5:] 
+Feedback * 
+ [field:checkbox:input_7.1:] 
+Suggestion 
+ [field:checkbox:input_7.2:] 
+Concern 
+ [field:checkbox:input_7.3:] 
+Website Edit 
+ [field:checkbox:input_7.4:] 
+Other 
+Feedback * 
+Please be specific! If you would like to update your bio, please paste it in this box. Use the upload tool to upload your photo. 
+ [field::input_8:] 
+Upload your headshot 
+ [field:hidden:MAX_FILE_SIZE:] [field:file:input_3:] Max. file size: 256 MB. 
+Something to Share? 
+Recent appearances, videos of performances, new albums! Let us know so we can promote your work 
+ [field::input_6:] 
+Submit [field:hidden:gform_submission_method:] [field:hidden:gform_theme:] [field:hidden:gform_style_settings:] [field:hidden:is_submit_1:] [field:hidden:gform_submit:] [field:hidden:gform_currency:] [field:hidden:gform_unique_id:] [field:hidden:state_1:] [field:hidden:gform_target_page_number_1:] [field:hidden:gform_source_page_number_1:] [field:hidden:gform_field_values:] 

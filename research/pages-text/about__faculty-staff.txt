@@ -1,0 +1,83 @@
+TITLE: Faculty - Community Music Center of Boston
+ [img:] 
+[H1] Faculty 
+Home Faculty 
+[H2] Explore Faculty 
+Search [field:text:faculty_text_search:] 
+Instrument Instrument Filter [field:checkbox:instrumentfilter[]:] 
+Bass [field:checkbox:instrumentfilter[]:] 
+Bassoon [field:checkbox:instrumentfilter[]:] 
+Cello [field:checkbox:instrumentfilter[]:] 
+Clarinet [field:checkbox:instrumentfilter[]:] 
+Community Engagement Programs [field:checkbox:instrumentfilter[]:] 
+Dulcimer [field:checkbox:instrumentfilter[]:] 
+Early Childhood/Elementary Group Classes [field:checkbox:instrumentfilter[]:] 
+Ensembles [field:checkbox:instrumentfilter[]:] 
+Flute [field:checkbox:instrumentfilter[]:] 
+Guitar [field:checkbox:instrumentfilter[]:] 
+Harp [field:checkbox:instrumentfilter[]:] 
+Music Production [field:checkbox:instrumentfilter[]:] 
+Music Theory [field:checkbox:instrumentfilter[]:] 
+Music Therapy [field:checkbox:instrumentfilter[]:] 
+Percussion [field:checkbox:instrumentfilter[]:] 
+Piano [field:checkbox:instrumentfilter[]:] 
+Recorder [field:checkbox:instrumentfilter[]:] 
+Saxophone [field:checkbox:instrumentfilter[]:] 
+Songwriting [field:checkbox:instrumentfilter[]:] 
+Trombone [field:checkbox:instrumentfilter[]:] 
+Trumpet [field:checkbox:instrumentfilter[]:] 
+Ukulele [field:checkbox:instrumentfilter[]:] 
+Viola [field:checkbox:instrumentfilter[]:] 
+Violin [field:checkbox:instrumentfilter[]:] 
+Voice [field:hidden:action:] [field:hidden:count:] 
+ [img:Headshot of Seth Campbell] 
+[H3] Seth Campbell 
+[H4] Piano 
+Learn More 
+ [img:] 
+[H3] Ting Chang 
+[H4] Clarinet 
+Learn More 
+ [img:] 
+[H3] Yunwen Chen 
+[H4] Cello 
+Learn More 
+ [img:] 
+[H3] Kate Davison 
+[H4] Flute 
+Learn More 
+ [img:] 
+[H3] Santiago Diaz 
+[H4] Guitar 
+Learn More 
+ [img:] 
+[H3] Anthony Douglass 
+[H4] Community Engagement Faculty 
+Learn More 
+ [img:] 
+[H3] Manuel García-Baró 
+[H4] Piano & Technology/Theory Faculty Instructional Lead 
+Learn More 
+ [img:] 
+[H3] Dominic Glaude 
+[H4] Community Engagement Faculty, Percussion, Music Production 
+Learn More 
+ [img:] 
+[H3] Earl Grant-Lawrence 
+[H4] Saxophone, Flute, Clarinet 
+Learn More 
+ [img:] 
+[H3] Andrew Gretzinger 
+[H4] Violin, Viola 
+Learn More 
+ [img:] 
+[H3] Brenda Herrera 
+[H4] Community Engagement Instructional Lead 
+Learn More 
+ [img:] 
+[H3] YJ Jeon 
+[H4] Piano 
+Learn More 
+Load More Faculty 
+[H4] REGISTER 
+Register for Classes 

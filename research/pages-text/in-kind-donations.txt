@@ -1,0 +1,74 @@
+TITLE: In-Kind Donations - Community Music Center of Boston
+ [img:] 
+[H1] In-Kind Donations 
+Home In-Kind Donations 
+Thank you for your interest in making an in-kind donation to CMCB! 
+[H3] Instrument Donations 
+CMCB is currently accepting the following new or gently used instrument donations: 
+Brass instruments 
+Digital Keyboards/Keyboard Stands 
+Guitars 
+Percussion instruments 
+String instruments 
+Ukuleles 
+Woodwinds 
+Unfortunately, we are unable to accept instruments that need significant repair. 
+As we prepare to open our Nubian Square campus, we are accepting a limited number of donations of grand pianos! 
+CMCB is proud to provide well-maintained and high-quality instruments for our students, so we are only accepting pianos in very fine condition. 
+If you are interested in donating your piano, please fill out the form below. If viable, please note that a CMCB piano faculty member would visit to evaluate the piano before we can accept. 
+[H3] How to Donate 
+If you are interested in donating your instrument, please fill out the form below (scroll to the bottom). Please note that CMCB is not responsible for donation transportation or support. 
+Instrument donations are 100% tax deductible at the value estimated. Under IRS regulations, it is up to the donor to attest to the value of the donated item. 
+If you would like to receive a tax receipt, then please follow the below instructions based on the estimated value: 
+$5000+ estimated value 
+Provide an appraisal for the donation to CMCB by a qualified appraiser, arranged and paid for by the donor , and signed and dated no earlier than 60 days before you contribute the property. You must receive the appraisal before the due date of the return on which you claim it. 
+File 
+IRS form 8283 (It generally takes minimal time to complete!) 
+If the value of your donation is less than $5,000 or you do not need a tax receipt for your donation, then you can contact CMCB using the instrument donation form in order to arrange a time to drop off your instrument. 
+[H3] Other Goods and Services 
+CMCB may accept in-kind donations of other goods or services on an as-needed basis. If you are interested in making an in-kind donation, please fill out the form and we will respond to your inquiry. 
+If you have any questions, please contact the Development Office at 
+development@cmcb.org . 
+[H2] Make an In-Kind Donation Today 
+Item Name (Required) 
+ [field:text:input_15:] 
+Item Description (Required) 
+ [field::input_16:] 
+Please provide a brief description of the item you wish to donate. For instruments, please include the make and model, age, size. Does the item need repairs? (Required) 
+ [field:checkbox:input_28.1:] 
+Yes 
+ [field:checkbox:input_28.2:] 
+No 
+ [field:checkbox:input_28.3:] 
+Unsure 
+If yes, please detail any necessary repairs or imperfections. 
+ [field::input_29:] 
+Upload 
+Drop files here or 
+Select files Accepted file types: jpg, png, pdf, Max. file size: 512 MB, Max. files: 5. 
+Please upload a photo of your item or a copy of an appraisal, if possible. 
+Estimated Value of the Donation (Required) 
+ [field:text:input_5:] 
+Would you like to receive a tax receipt for this donation? (Required) 
+ [field:text:input_26:] 
+[H3] 
+[H3] Contact Information Name (Required) 
+ [field:text:input_11.3:] 
+First [field:text:input_11.6:] 
+Last 
+Email (Required) 
+ [field:email:input_12:] 
+Phone (Required) 
+ [field:tel:input_13:(999) 999-9999] Address 
+ [field:text:input_14.1:] 
+Street Address [field:text:input_14.2:] 
+Address Line 2 [field:text:input_14.3:] 
+City [field:text:input_14.4:] 
+State / Province / Region [field:text:input_14.5:] 
+ZIP / Postal Code [field::input_14.6:] Afghanistan Åland Islands Albania Algeria American Samoa Andorra Angola Anguilla Antarctica Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahamas Bahrain Bangladesh Barbados Belarus Belgium Belize Benin Bermuda Bhutan Bolivia Bonaire, Sint Eustatius and Saba Bosnia and Herzegovina Botswana Bouvet Island Brazil British Indian Ocean Territory Brunei Darussalam Bulgaria Burkina Faso Burundi Cabo Verde Cambodia Cameroon Canada Cayman Islands Central African Republic Chad Chile China Christmas Island Cocos Islands Colombia Comoros Congo Congo, Democratic Republic of the Cook Islands Costa Rica Côte d'Ivoire Croatia Cuba Curaçao Cyprus Czechia Denmark Djibouti Dominica Dominican Republic Ecuador Egypt El Salvador Equatorial Guinea Eritrea Estonia Eswatini Ethiopia Falkland Islands Faroe Islands Fiji Finland France French Guiana French Polynesia French Southern Territories Gabon Gambia Georgia Germany Ghana Gibraltar Greece Greenland Grenada Guadeloupe Guam Guatemala Guernsey Guinea Guinea-Bissau Guyana Haiti Heard Island and McDonald Islands Holy See Honduras Hong Kong Hungary Iceland India Indonesia Iran Iraq Ireland Isle of Man Israel Italy Jamaica Japan Jersey Jordan Kazakhstan Kenya Kiribati Korea, Democratic People's Republic of Korea, Republic of Kuwait Kyrgyzstan Lao People's Democratic Republic Latvia Lebanon Lesotho Liberia Libya Liechtenstein Lithuania Luxembourg Macao Madagascar Malawi Malaysia Maldives Mali Malta Marshall Islands Martinique Mauritania Mauritius Mayotte Mexico Micronesia Moldova Monaco Mongolia Montenegro Montserrat Morocco Mozambique Myanmar Namibia Nauru Nepal Netherlands New Caledonia New Zealand Nicaragua Niger Nigeria Niue Norfolk Island North Macedonia Northern Mariana Islands Norway Oman Pakistan Palau Palestine, State of Panama Papua New Guinea Paraguay Peru Philippines Pitcairn Poland Portugal Puerto Rico Qatar Réunion Romania Russian Federation Rwanda Saint Barthélemy Saint Helena, Ascension and Tristan da Cunha Saint Kitts and Nevis Saint Lucia Saint Martin Saint Pierre and Miquelon Saint Vincent and the Grenadines Samoa San Marino Sao Tome and Principe Saudi Arabia Senegal Serbia Seychelles Sierra Leone Singapore Sint Maarten Slovakia Slovenia Solomon Islands Somalia South Africa South Georgia and the South Sandwich Islands South Sudan Spain Sri Lanka Sudan Suriname Svalbard and Jan Mayen Sweden Switzerland Syria Arab Republic Taiwan Tajikistan Tanzania, the United Republic of Thailand Timor-Leste Togo Tokelau Tonga Trinidad and Tobago Tunisia Türkiye Turkmenistan Turks and Caicos Islands Tuvalu Uganda Ukraine United Arab Emirates United Kingdom United States Uruguay US Minor Outlying Islands Uzbekistan Vanuatu Venezuela Viet Nam Virgin Islands, British Virgin Islands, U.S. Wallis and Futuna Western Sahara Yemen Zambia Zimbabwe 
+Country 
+This section is required if you would like a tax receipt. 
+Annual Report Listing (Required) 
+ [field:text:input_7:] 
+How I want my name listed in the Annual Report 
+Submit [field:hidden:gform_submission_method:] [field:hidden:gform_theme:] [field:hidden:gform_style_settings:] [field:hidden:is_submit_13:] [field:hidden:gform_submit:] [field:hidden:gform_currency:] [field:hidden:gform_unique_id:] [field:hidden:state_13:] [field:hidden:gform_target_page_number_13:] [field:hidden:gform_source_page_number_13:] [field:hidden:gform_field_values:] [field:hidden:gform_uploaded_files:] 

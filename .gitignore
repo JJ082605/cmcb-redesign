@@ -1,0 +1,6 @@
+dist/
+research/raw/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+__pycache__/

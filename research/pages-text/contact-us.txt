@@ -1,0 +1,48 @@
+TITLE: Contact Us - Community Music Center of Boston
+ [img:] 
+[H1] Contact Us 
+Home Contact Us 
+Thanks for your interest in CMCB! For more information about our lessons and classes , visit: 
+cmcb.org/community-music-school , or call our student services team 617-482-7494×54. For all registration-related questions, please email 
+registration@cmcb.org . 
+For press inquiries, please contact Chief Advancement Officer Zach Sheets at 
+sheets@cmcb.org or 617-482-7494×33. 
+Our hours of operation and mailing address are located below. We are located in the South End, in the BCA complex, which means that parking is limited. 
+Our accessibility page details entrances and parking . 
+Want to get the latest from CMCB? 
+Sign up for our newsletter here . 
+[H2] Address and Hours 
+Our Address 
+Community Music Center of Boston 
+34 Warren Ave. 
+537 Tremont St. (elevator) 
+Boston, MA 02116 
+Our EIN: 04-2437973 
+Phone: 617-482-7494 
+Fax: 617-482-6267 
+Operation Hours 
+Sunday: CLOSED 
+Monday: 10:00 AM – 8:00 PM 
+Tuesday: 10:00 AM – 8:00 PM 
+Wednesday: 10:00 AM – 8:00 PM 
+Thursday: 10:00 AM – 8:00 PM 
+Friday: 10:00 AM – 8:00 PM 
+Saturday: 9:00 AM – 5:30 PM 
+You can contact our staff by using the form below. Please specify your reason for contact using the dropdown, so that the message can be routed to the correct person. 
+[H2] Contact Form 
+LinkedIn 
+ [field:text:input_10:] 
+This field is for validation purposes and should be left unchanged. 
+Name * 
+ [field:text:input_7.3:] 
+First [field:text:input_7.6:] 
+Last 
+Email * 
+ [field:email:input_2:] 
+Reason for Contact * 
+ [field::input_4:] Registration Question (Classes / Lessons) Music Therapy Donation Question / Comment Media Request Interested in joining Board / Corporation Interested in volunteering Interested in school or community partnerships Interested in sponsorship General Comment 
+Message * 
+ [field::input_3:] 
+CAPTCHA 
+Submit [field:hidden:gform_submission_method:] [field:hidden:gform_theme:] [field:hidden:gform_style_settings:] [field:hidden:is_submit_5:] [field:hidden:gform_submit:] [field:hidden:gform_currency:] [field:hidden:gform_unique_id:] [field:hidden:state_5:] [field:hidden:gform_target_page_number_5:] [field:hidden:gform_source_page_number_5:] [field:hidden:gform_field_values:] 
+We are conveniently located just a few blocks from the Back Bay Station (Orange Line) in the South End. 

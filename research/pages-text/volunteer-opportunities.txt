@@ -1,0 +1,76 @@
+TITLE: Volunteer Opportunities - Community Music Center of Boston
+[H1] Volunteer Opportunities 
+ [img:] 
+[H2] Interested in getting 
+involved at CMCB? 
+Become A CMCB Volunteer 
+[H2] Volunteer Opportunities 
+We extend a warm welcome to you! We are so grateful you are looking to share your time and talents with us. 
+You can volunteer directly with people in our programs or work behind the scenes to make a difference! Your skills and experience are valuable, and we are grateful for your interest. 
+Please fill out the form below to get involved, or contact 
+development@cmcb.org with any questions. 
+ [img:] 
+“I have been involved at CMCB for thirty years as a parent, board and corporation member, and volunteer because I believe in the mission. Music and arts experiences should be accessible to everyone! Arts organizations like CMCB depend on volunteer support in ways large and small. Being a volunteer has enabled me to stay engaged with and connected to the dynamic CMCB community, working with great people and having fun while helping to further its consequential work and mission.” 
+– Leslie, CMCB Corporation Member and Alumni Parent 
+“I’ve been a part of the CMCB community for a while as a parent, but being involved as a volunteer has been especially gratifying. Working with the staff and other volunteers has been such a warm and welcoming experience, and a great opportunity to meet fascinating people who all love music. And it’s a pleasure to engage with such dedicated students and their families. CMCB just brims with joy and creativity, and it’s a contagious feeling.” 
+– Allyson, CMCB Parent and Corporation Member [img:] 
+At CMCB, we are dedicated to transforming lives throughout Greater Boston by providing equitable access to excellent music education and arts experiences. We provide a range of programs to support neighborhoods in Boston, including in-school, after-school, and summer programs. With three main divisions, CMCB operates innovative Community Music School Programs at our headquarters in Boston’s South End; Community Engagement Programs with over 30 partners throughout Boston; and a Youth Employment Program that provides paid employment at $18/hr, workforce training, and college/career mentorship. 
+Don’t see a space for you, but still want to get involved? Please fill out the form below, and we will work to find a way for you to volunteer with CMCB. Your skills and experience are valuable, and we are grateful for your interest! 
+CMCB does not offer unpaid internships for students. If you are a high school or college aged student interested in sustained volunteering, please do not fill out to this form, and instead reach out to Taylor Rogers at 
+trogers@cmcb.org . 
+[H3] Volunteer Form 
+Name * 
+ [field:text:input_1.3:] 
+First [field:text:input_1.6:] 
+Last 
+Email * 
+ [field:email:input_4:] 
+Reasons for volunteering at CMCB. Why are you interested? * 
+ [field::input_13:] 
+In a few sentences, tell us about yourself: 
+ [field::input_11:] 
+What age range do you fall in? * 
+ [field:checkbox:input_23.1:] 
+High School or Younger 
+ [field:checkbox:input_23.2:] 
+College/Early Career 
+ [field:checkbox:input_23.3:] 
+Adult 
+ [field:checkbox:input_23.4:] 
+Senior 
+Eligibility Check * 
+ [field:checkbox:input_26.1:] 
+I am a student seeking an unpaid internship 
+ [field:checkbox:input_26.2:] 
+I am a student looking for more than 20 hours of volunteer work 
+ [field:checkbox:input_26.3:] 
+None of these 
+Please indicate anything we should know about your schedule (including your interested time commitment): * 
+ [field::input_10:] 
+What volunteer opportunities are you interested in? * 
+ [field:checkbox:input_15.1:] 
+Event Assistance: Helping with event set-up/breakdown, greeting patrons with program books, taking pictures, or hanging up signage 
+ [field:checkbox:input_15.2:] 
+Community Music School Assistance: Re-Enrollment calls to current families, lesson inquiry follow up communications to potential new students, management of our lobby space, and help students fill out a survey about their experiences 
+ [field:checkbox:input_15.3:] 
+Physical Assistance: Help us send our annual reports and other mailings, transporting items with your car, cleaning/organizing shared spaces, sorting our music library, and more 
+ [field:checkbox:input_15.4:] 
+Community Engagement: Welcoming families, tabling at community events, transporting instruments/equipment to partner sites, or participating in focus groups 
+ [field:checkbox:input_15.5:] 
+Translation Assistance: Help with translating emails, calls, posters, etc. (languages needed: Spanish, Mandarin, Haitian, Vietnamese, and more) 
+ [field:checkbox:input_15.6:] 
+Instrument Inventory: If skilled with specific instrument knowledge, providing assessment on the quality of our instruments and helping organize the instruments 
+ [field:checkbox:input_15.7:] 
+Mentorship: Your unique skills matter! Consider becoming a mentor. Whether you want to share your expertise in a workshop or commit to an ongoing relationship, we appreciate your help in creating a positive support system by inspiring youth to become the best version of themselves. 
+ [field:checkbox:input_15.8:] 
+Other: 
+If you selected "other", what opportunities are you interested in? 
+ [field::input_14:] 
+Please indicate your fluency in any languages. 
+ [field::input_31:] 
+Any questions? 
+ [field::input_12:] 
+Thank you for your interest in volunteering at CMCB. Based on your answers, CMCB Youth Employment Program would be best aligned with your goals. If you are still interested in getting involved with CMCB, please contact Taylor Rogers, our Youth Development Manager, at trogers@cmcb.org. 
+Thank you for your interest in volunteering at CMCB. Based on your answers, CMCB Youth Employment Program would be best aligned with your goals. If you are still interested in getting involved with CMCB, please contact Taylor Rogers, our Youth Development Manager, at trogers@cmcb.org. 
+ [field:text:input_29:] 
+Submit [field:hidden:gform_submission_method:] [field:hidden:gform_theme:] [field:hidden:gform_style_settings:] [field:hidden:is_submit_2:] [field:hidden:gform_submit:] [field:hidden:gform_currency:] [field:hidden:gform_unique_id:] [field:hidden:state_2:] [field:hidden:gform_target_page_number_2:] [field:hidden:gform_source_page_number_2:] [field:hidden:gform_field_values:] 

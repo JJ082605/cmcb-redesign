@@ -1,0 +1,51 @@
+TITLE: Events | Community Music Center of Boston
+[H2] Events 
+Search [field:text:text_search:] 
+Month [field:checkbox:month_search[]:] 
+December 2026 [field:checkbox:month_search[]:] 
+January 2027 [field:checkbox:month_search[]:] 
+February 2027 [field:checkbox:month_search[]:] 
+January 2028 
+Category [field:checkbox:category_search[]:] 
+Community Conversations [field:checkbox:category_search[]:] 
+Community Engagement Programs [field:checkbox:category_search[]:] 
+Community Music School [field:checkbox:category_search[]:] 
+John Kleshinski Concert Series [field:checkbox:category_search[]:] 
+Make-Up Week [field:checkbox:category_search[]:] 
+Recitals/Workshops [field:checkbox:category_search[]:] 
+Special Events 
+[H2] 
+Performathon 
+January 29, 2027 - February 1, 2027 
+Community Music School 
+ [img:] 
+ [img:] 
+A Winter Celebration by Vinh Pham’s Studio 
+December 10, 2026 6:30 - December 31, 2026 8:00pm 
+ [img:] 
+Piano Department Recital 
+December 11, 2026 6:00 - December 31, 2026 7:30pm 
+ [img:] 
+Ensembles Event 
+December 12, 2026 3:30 - December 31, 2026 5:00pm 
+ [img:] 
+YJ Jeon Studio Recital 
+December 14, 2026 6:30 - December 31, 2026 8:00pm 
+ [img:] 
+ECH/ELEM Culminating Event 1 
+December 15, 2026 5:00 - December 31, 2026 6:30pm 
+ [img:] 
+Adult Salon 
+December 16, 2026 6:30 - December 31, 2026 8:00pm 
+ [img:] 
+ECH/ELEM Culminating Event 2 
+December 17, 2026 5:00 - December 31, 2026 6:30pm 
+ [img:] 
+Alexander Morollo Studio Recital 
+December 18, 2026 6:00 - December 31, 2026 7:30pm 
+ [img:] 
+Janet Underhill Studio Recital 
+December 19, 2026 3:30 - December 31, 2026 5:00pm 
+ [img:] 
+Lapin Competition Preliminary Round 
+February 27, 2027 9:00am 

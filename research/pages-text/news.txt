@@ -1,0 +1,101 @@
+TITLE: News - Community Music Center of Boston
+ [img:] 
+[H1] News 
+Home News 
+ [field:hidden:action:] [field:hidden:count:] 
+Month Month Filter [field:checkbox:monthfilter[]:] 
+November 2026 [field:checkbox:monthfilter[]:] 
+October 2026 [field:checkbox:monthfilter[]:] 
+July 2026 [field:checkbox:monthfilter[]:] 
+June 2026 [field:checkbox:monthfilter[]:] 
+May 2026 [field:checkbox:monthfilter[]:] 
+January 2026 [field:checkbox:monthfilter[]:] 
+November 2025 [field:checkbox:monthfilter[]:] 
+August 2025 [field:checkbox:monthfilter[]:] 
+May 2025 [field:checkbox:monthfilter[]:] 
+September 2024 [field:checkbox:monthfilter[]:] 
+June 2024 [field:checkbox:monthfilter[]:] 
+April 2024 [field:checkbox:monthfilter[]:] 
+March 2024 [field:checkbox:monthfilter[]:] 
+May 2023 [field:checkbox:monthfilter[]:] 
+April 2023 [field:checkbox:monthfilter[]:] 
+January 2023 [field:checkbox:monthfilter[]:] 
+October 2022 [field:checkbox:monthfilter[]:] 
+September 2022 [field:checkbox:monthfilter[]:] 
+August 2022 [field:checkbox:monthfilter[]:] 
+May 2022 [field:checkbox:monthfilter[]:] 
+March 2022 [field:checkbox:monthfilter[]:] 
+February 2022 [field:checkbox:monthfilter[]:] 
+December 2021 [field:checkbox:monthfilter[]:] 
+October 2021 [field:checkbox:monthfilter[]:] 
+September 2021 [field:checkbox:monthfilter[]:] 
+August 2021 [field:checkbox:monthfilter[]:] 
+July 2021 [field:checkbox:monthfilter[]:] 
+June 2021 [field:checkbox:monthfilter[]:] 
+May 2021 [field:checkbox:monthfilter[]:] 
+April 2021 [field:checkbox:monthfilter[]:] 
+March 2021 [field:checkbox:monthfilter[]:] 
+February 2021 [field:checkbox:monthfilter[]:] 
+January 2021 [field:checkbox:monthfilter[]:] 
+December 2020 [field:checkbox:monthfilter[]:] 
+November 2020 [field:checkbox:monthfilter[]:] 
+October 2020 [field:checkbox:monthfilter[]:] 
+September 2020 [field:checkbox:monthfilter[]:] 
+August 2020 [field:checkbox:monthfilter[]:] 
+July 2020 [field:checkbox:monthfilter[]:] 
+June 2020 [field:checkbox:monthfilter[]:] 
+April 2020 [field:checkbox:monthfilter[]:] 
+May 2020 [field:checkbox:monthfilter[]:] 
+February 2020 [field:checkbox:monthfilter[]:] 
+December 2019 [field:checkbox:monthfilter[]:] 
+November 2019 [field:checkbox:monthfilter[]:] 
+October 2019 [field:checkbox:monthfilter[]:] 
+September 2019 [field:checkbox:monthfilter[]:] 
+August 2019 [field:checkbox:monthfilter[]:] 
+July 2019 [field:checkbox:monthfilter[]:] 
+June 2019 [field:checkbox:monthfilter[]:] 
+May 2019 [field:checkbox:monthfilter[]:] 
+April 2019 [field:checkbox:monthfilter[]:] 
+March 2019 [field:checkbox:monthfilter[]:] 
+February 2019 [field:checkbox:monthfilter[]:] 
+January 2019 [field:checkbox:monthfilter[]:] 
+December 2018 [field:checkbox:monthfilter[]:] 
+August 2018 [field:checkbox:monthfilter[]:] 
+April 2018 
+ [img:] 
+[H3] A.J. Gaudreau featured on Mix 104.1 Good Vibe Tribe 
+Learn More 
+ [img:] 
+[H3] Saunders profiled in Bay State Banner 
+Learn More 
+ [img:] 
+[H3] CEO Dr. Saunders featured in the Globe 
+Learn More 
+ [img:] 
+[H3] COMMUNITY MUSIC CENTER OF BOSTON ANNOUNCES NEW CHIEF EXECUTIVE OFFICER DR. IAN SAUNDERS 
+Learn More 
+ [img:] 
+[H3] CMCB seeks new CEO 
+Learn More 
+ [img:] 
+[H3] The Boston Guardian: Community Music Center Is Moving HQ to Roxbury 
+Learn More 
+ [img:] 
+[H3] Boston Business Journal: Community music center receives $22 million in investments for new facility 
+Learn More 
+ [img:] 
+[H3] WBZ: Bostonians Heal, Grow, and Learn Through Music at the Community Music Center of Boston 
+Learn More 
+ [img:] 
+[H3] Boston Globe: Lecolion Washington Jr. appointed Handel and Haydn Society president and CEO 
+Learn More 
+ [img:] 
+[H3] CMCB Leadership Transition 
+Learn More 
+ [img:] 
+[H3] Fall Building Updates 
+Learn More 
+ [img:] 
+[H3] Then, Now, and Next: 50 Years of Community Music Therapy at CMCB 
+Learn More 
+Load More News 

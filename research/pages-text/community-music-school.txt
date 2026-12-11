@@ -1,0 +1,126 @@
+TITLE: Community Music School | Community Music Center of Boston
+[H1] Community Music School 
+ [img:] 
+ [img:] 
+In our Community Music School, we work across all ages and genres supporting music instruction, leadership development, and skill building. 
+Click on one of the boxes below to learn more and 
+register! 
+[H3] Private Lessons 
+Enjoy 1:1 weekly instruction on our 20+ different instruments with one of our great teachers. 
+Learn More 
+[H3] Classes and Ensembles 
+Students of all ages can participate in our wide selection of group classes, from early childhood and elementary classes to adult ensembles. 
+Learn More 
+[H3] Music Therapy 
+Individual sessions are tailored to meet the needs of each participant. Through a client-centered approach, we focus on empowering participants to explore their musicianship and personal goals. 
+Learn More 
+[H2] Learn more about our Student Pathways! 
+Visit our Student Pathways page! 
+Want to explore our Community Music School lessons and classes in a brochure with information about the Pathways? 
+[H2] Tuition and Financial Aid 
+For more information on tuition and fees please visit our 
+Tuition Information page . 
+For more information about how to apply for financial aid, please visit our 
+Financial Aid page . 
+[H2] Student Resources 
+If you are a current student, please visit our 
+Student Resources page . 
+[H2] Questions? 
+Questions about our CMS programs? Email our Student Services Team at 
+registration@cmcb.org | Or, call 617-482-7494 ext 54. 
+New to CMCB? Ready to make the jump and sign up for private lessons or a class?  Please fill out the New Student Inquiry Form linked via the button below! 
+New Student Inquiry Form 
+[H2] Explore Programs 
+Search [field:text:program_text_search:] 
+Age Range [field:checkbox:age_range[]:] 
+0-4 years [field:checkbox:age_range[]:] 
+4-7 years [field:checkbox:age_range[]:] 
+7-12 years [field:checkbox:age_range[]:] 
+12-18 years [field:checkbox:age_range[]:] 
+18+ 
+Class Type [field:checkbox:class_type[]:] 
+Ensemble [field:checkbox:class_type[]:] 
+Group Class [field:checkbox:class_type[]:] 
+Private Lesson 
+Program Category [field:checkbox:program_category[]:] 
+Community Music School [field:checkbox:program_category[]:] 
+Early Childhood - Elementary [field:checkbox:program_category[]:] 
+Music Therapy [field:checkbox:program_category[]:] 
+Summer Programs [field:hidden:action:] [field:hidden:count:] 
+ [img:An adult student playing the drums.] 
+[H3] Adult Beginner & Intermediate Band 
+Learn More 
+ [img:] 
+[H3] Beginning Drums I 
+Learn More 
+ [img:] 
+[H3] Beginning Drums II 
+Learn More 
+ [img:] 
+[H3] Beginning Guitar 
+Learn More 
+ [img:] 
+[H3] Beginning Piano 
+Learn More 
+ [img:] 
+[H3] Beginning Ukulele 
+Learn More 
+ [img:] 
+[H3] Beginning Violin 
+Learn More 
+ [img:two elementary age students playing violin] 
+[H3] Chamber Music, Pop & Rock Bands 
+Learn More 
+ [img:] 
+[H3] CMCB at BLS 
+Learn More 
+ [img:] 
+[H3] CMCB Orchestra 
+Learn More 
+ [img:] 
+[H3] Elementary Piano 
+Learn More 
+ [img:CMCB instructor writing music on a white board] 
+[H3] Intermediate Musicianship: Harmony Through History 
+Learn More 
+ [img:] 
+[H3] Music Therapy 
+Learn More 
+ [img:] 
+[H3] Musical Explorers: String and Sing! 
+Learn More 
+ [img:] 
+[H3] Musical Theatre Performance 
+Learn More 
+ [img:] 
+[H3] Musicianship Essentials for Explorers 
+Learn More 
+ [img:] 
+[H3] Pathways Intensive 
+Learn More 
+ [img:] 
+[H3] Private Lessons 
+Learn More 
+ [img:] 
+[H3] Sound Explorers: Studio Discovery 
+Learn More 
+ [img:] 
+[H3] String Seminar 
+Learn More 
+ [img:] 
+[H3] Studio Fundamentals: Track Creation from Start to Finish 
+Learn More 
+ [img:] 
+[H3] The Modern Producer: Beats & Vocal Recording 
+Learn More 
+ [img:] 
+[H3] Tiny Tunes 
+Learn More 
+ [img:A group of people singing outside] 
+[H3] Una Voce 
+Learn More 
+ [img:] 
+[H3] Wind Seminar 
+Learn More 
+[H4] REGISTER 
+Register for Classes 
