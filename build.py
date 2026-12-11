@@ -219,14 +219,16 @@ KNOWN = set()
 def internal(path, cur):
     """An old or new cmcb.org path -> a working link: new page if we build it, else the live site."""
     p = path.split("#")[0].split("?")[0]
+    tail = path[len(p):]  # ?query and #fragment travel with the link
     if re.search(r"\.[a-z0-9]{2,4}$", p, re.I) or p.startswith("/wp-"):
         return E("https://cmcb.org" + path)
     key = "/" + p.strip("/") + "/" if p.strip("/") else "/"
+    if key == "/learn/find/": key = "/learn/"
     if key.startswith("/es/"):  # cmcb.org's few Spanish pages -> the same page in our Spanish build
         sub = key[3:]
         return rel(sub if sub in KNOWN else "/register/", cur, lang="es")
-    if key in KNOWN: return rel(key, cur)
-    if key.rstrip("/") in REDIRS: return rel(REDIRS[key.rstrip("/")], cur)
+    if key in KNOWN: return rel(key, cur) + E(tail)
+    if key.rstrip("/") in REDIRS: return rel(REDIRS[key.rstrip("/")], cur) + E(tail)
     return E("https://cmcb.org" + path)
 
 def clean(h, cur):
@@ -584,7 +586,7 @@ def page_home():
     ao = "".join(f'<option value="{k}">{E(t(l))}</option>' for k, l, *_ in AGES)
     dayo = "".join(f'<option value="{d.lower()}">{t(d)}</option>' for d in ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"])
     houses = [
-        ("Lessons &amp; classes", "Private lessons in 30+ instruments, group classes and ensembles at our South End home.",
+        ("Lessons &amp; classes", "Private lessons in 20+ instruments, group classes and ensembles at our South End home.",
          [("Ages", "5 months to adult"), ("Lessons from", "$61"), ("Classes from", "$480 / semester"), ("Aid", "Every program")],
          "/learn/", "Find a class"),
         ("Music therapy", "Board-certified music therapists working toward goals like communication, movement and well-being.",
@@ -748,8 +750,12 @@ def page_learn():
     write(cur, layout(cur, "Find a class", body, section="/learn/"))
     write("/learn/find/", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Find a class</title><meta http-equiv="refresh" content="0; url={LEARN_UP}"><script>location.replace("{LEARN_UP}"+location.search)</script></head><body><a href="{LEARN_UP}">Find a class</a></body></html>')
 
+def inq_note():
+    """On translated pages: the inquiry form is in English, and who helps."""
+    return (f'<p class="note">{t("The New Student Inquiry Form is in English.")} {tf("For help filling it in, call Student Services at {phone} ext 54.", phone=SITE["phone"])}</p>') if LANG != "en" else ""
+
 def handoff_note():
-    return (f'<p class="note handoff">{t("Register opens ASAP Connected, the system CMCB uses for sign-up and payment. You sign in or create a family account, check the class in your cart, and pay or choose to be billed. ASAP emails a confirmation.")}'
+    return (f'<p class="note handoff">{t("Register opens ASAP Connected, the system CMCB uses for sign-up and payment. Sign in or create a family account and check the class in your cart. At checkout, choose Please Bill Me Later: you pay afterwards in ASAP, under My Billing Info. A window confirms your registration.")}'
             + (f' {t("ASAP’s screens are in English.")}' if LANG != "en" else "")
             + f' {tf("Need help? Student Services: {phone} ext 54.", phone=SITE["phone"])}</p>')
 
@@ -786,6 +792,10 @@ def rental_bit(cur):
     txt = tf("Rental: {a} a semester or {b} a year (not covered by aid).", a=rp[0], b=rp[1]) if rp else t("Rental prices")
     return f' {E(txt) if rp else ""} <a href="{rel("/register/tuition/", cur)}#fee-rental">{t("Rental prices") if not rp else t("See the fee table")}</a>'
 
+def ROX_ADDR(cur):
+    """The Roxbury campus address and opening, as CMCB's 2026-27 Student & Family Handbook gives them."""
+    return f'<br><small>2164 Washington St · {t("opens January 2027")} · <a href="{rel("/about/roxbury/", cur)}">{t("About the campus")}</a></small>'
+
 def section_card(p, sec, cur, shared=False):
     st = sec.get("status", "open")
     unsure = "status" in sec.get("_unk", ())
@@ -814,6 +824,7 @@ def section_card(p, sec, cur, shared=False):
             btn = f'<p class="acts-row"><a class="door" href="mailto:{SITE["registration"]}">{t("Ask Student Services about dates")}<span class="sr"> · {E(label)}</span></a>' + btn.replace('class="door"', 'class="btn"', 1) + "</p>"
     status = pill(st) + (f' <small class="unsure">{E(tf("Listed as “{x}” on cmcb.org, not confirmed", x=t(STATUS.get(st, st))))}</small>' if unsure else f' <small class="unsure">{E(t("As reported on cmcb.org"))}</small>')
     where = E(t(plain(loc))) + (MARK if MARK in str(loc) else "")
+    if plain(loc) == "Roxbury": where += ROX_ADDR(cur)
     rows = plaque([("Term", E(lterm(sec.get("term", "")))), ("When", E(when)), ("Where", where),
                    ("Dates", E(dates)), ("Teacher", teacher_link(sec.get("instructor", ""), cur) if sec.get("instructor") else ""), ("Status", status)], cls="facts sec")
     dkey = (sec.get("day") or "").split()[0].lower()
@@ -828,6 +839,8 @@ def page_program(p):
     where = E(where_text(p))
     if locs(p) == ["South End"]:
         where = f'<a href="{rel("/about/contact/", cur)}#s1">{where}</a><br><small>34 Warren Ave</small>'
+    elif locs(p) == ["Roxbury"]:
+        where += ROX_ADDR(cur)
     unit = pr.get("unit") or ""
     m = re.match(r"\s*([^(（;；]*?)\s*(?:[(（](.*)[)）]|[;；]\s*(.*))?\s*$", unit)
     core, extra = (m.group(1), m.group(2) or m.group(3) or "") if m else (unit, "")
@@ -858,15 +871,15 @@ def page_program(p):
     elif p.get("format") == "therapy":
         cta = (f'<p class="acts-row"><a class="door" href="{SITE["inquiry"]}" rel="noopener">{t("Request a free assessment")}</a>'
                f'<a class="btn" href="{rel("/music-therapy/", cur)}">{t("About music therapy")}</a></p>'
-               f'<p class="note handoff">{t("Use the New Student Inquiry Form; a music therapist will call you back.")}</p>')
+               f'<p class="note handoff">{t("Use the New Student Inquiry Form; a music therapist will contact you about a free assessment.")} {tf("No reply? Call Student Services at {phone} ext 54.", phone=SITE["phone"])}</p>' + inq_note())
     elif st == "inquire":
         cta = (f'<p class="acts-row"><a class="door" href="{SITE["inquiry"]}" rel="noopener">{t("Ask for a lesson time")}</a>'
                f'<a class="btn" href="{rel("/register/financial-aid/", cur)}">{t("Financial aid")}</a></p>'
-               f'<p class="note handoff">{t("The New Student Inquiry Form goes to Student Services, who match you with a teacher and a time, then send you the ASAP sign-up link.")}</p>')
+               f'<p class="note handoff">{t("The New Student Inquiry Form goes to Student Services, who match you with a teacher and a time, then send you the ASAP sign-up link.")}</p>' + inq_note())
     elif (p.get("prerequisite") or {}).get("type") == "audition":
         cta = (f'<p class="acts-row"><a class="door" href="{SITE["inquiry"]}" rel="noopener">{t("Ask about placement")}</a>'
                f'<a class="btn" href="mailto:{SITE["registration"]}">{t("Already in a group? Email us")}</a></p>'
-               f'<p class="note handoff">{t("New students send the New Student Inquiry Form. Student Services places you in a group after a short audition with a teacher.")}</p>')
+               f'<p class="note handoff">{t("New students send the New Student Inquiry Form. Student Services places you in a group after a short audition with a teacher.")}</p>' + inq_note())
     else:
         reg = p.get("register_url") or ""
         cta = ((f'<p class="acts-row"><a class="door" href="{E(reg)}" rel="noopener">{t("Register")}</a></p>' + handoff_note()) if reg else
@@ -1161,32 +1174,40 @@ def page_actions(path, cur):
         steps = (PAGES.get(path) or {}).get("paths") or {}
         eng = (f'<p class="note handoff">{t("ASAP Connected and the New Student Inquiry Form are in English.")} '
                f'{tf("For help, call Student Services at {phone} ext 54 or email", phone=f'<span class="nw">{SITE["phone"]}</span>')} <a href="mailto:{SITE["registration"]}">{SITE["registration"]}</a>.</p>') if LANG != "en" else ""
+        ready = (f'<div class="asap-ready"><h3>{t("Have ready for ASAP")}</h3><ul>'
+                 f'<li>{t("Lesson length")}: <span lang="en">30 / 45 / 60 Min Private Lessons</span></li>'
+                 + "".join(f'<li><span lang="en">{x}</span></li>' for x in ("Instrument/Subject", "Requested Teacher", "Requested Time"))
+                 + f'</ul><p class="note">{t("Student Services gives you these when they match you with a teacher. Enter them exactly as they wrote them.")}</p></div>')
         def card(i, key, h, intro, act):
-            return (f'<div class="path" id="path-{key}"><h2>{h}</h2><p>{intro}</p>{clean(steps.get(key, ""), cur)}<p>{act}</p></div>')
-        jump = (f'<nav class="path-jump" aria-label="{t("Choose your path")}"><a href="#path-class">{t("A class or ensemble")}</a>'
+            return (f'<div class="path" id="path-{key}"><h2>{h}</h2><p>{intro}</p>{clean(steps.get(key, ""), cur)}{ready if key == "private" else ""}<p>{act}</p></div>')
+        jump = (f'<nav class="path-jump" aria-label="{t("Choose your path")}"><p class="pj-l">{t("Jump to the steps for:")}</p><a href="#path-class">{t("A class or ensemble")}</a>'
                 f'<a href="#path-private">{t("Private lessons")}</a><a href="#path-returning">{t("Returning family")}</a></nav>')
         return (f'<section class="band stone actions reg-paths"><div class="wrap">{jump}{eng}<div class="cols3">'
                 + card(0, "class", t("Joining a class or ensemble"), t("Find the class, then register for it in ASAP Connected."), f'<a class="door" href="{rel("/learn/", cur)}">{t("Find a class")}</a>')
                 + card(1, "private", t("New to private lessons"), t("Tell Student Services what you’d like to learn; they match you with a teacher and a time."), inq.format(t("New Student Inquiry Form")))
                 + card(2, "returning", t("Already a CMCB family"), t("Sign in to ASAP Connected to re-enroll, pay or see your schedule."), f'<a class="btn" href="{SITE["asap"]}" rel="noopener">{t("Open ASAP Connected")}</a>')
                 + '</div></div></section>')
-    inq_lang = (f'<p class="note">{t("The New Student Inquiry Form is in English.")} {tf("For help filling it in, call Student Services at {phone} ext 54.", phone=SITE["phone"])}</p>') if LANG != "en" else ""
+    inq_lang = inq_note()
     if path in ("/learn/private-lessons/",):
         return f'<section class="band stone actions"><div class="wrap"><p class="acts-row">{inq.format(t("Request private lessons"))}<span>{t("Student Services matches you with a teacher and a time.")}</span></p>{inq_lang}</div></section>'
     if path in ("/music-therapy/", "/music-therapy/individual-sessions/"):
-        return f'<section class="band stone actions"><div class="wrap"><p class="acts-row">{inq.format(t("Request a free assessment"))}<span>{t("Use the New Student Inquiry Form; a music therapist will call you back.")}</span></p>{inq_lang}</div></section>'
+        return f'<section class="band stone actions"><div class="wrap"><p class="acts-row">{inq.format(t("Request a free assessment"))}<span>{t("Use the New Student Inquiry Form; a music therapist will contact you about a free assessment.")} {tf("No reply? Call Student Services at {phone} ext 54.", phone=SITE["phone"])}</span></p>{inq_lang}</div></section>'
     if path == "/register/financial-aid/":
         order = [LANG] + [k for k in ("en", "es", "zh") if k != LANG]
         names = {"en": "Apply in English", "es": "Solicitar en español", "zh": "中文申请表"}
         btns = "".join(f'<a class="{"door" if i == 0 else "btn"}" href="{SITE["aid_forms"][k]}" rel="noopener" lang="{LANGS[k][1]}">{names[k]}</a>' for i, k in enumerate(order))
-        prep = (f'<div><h3>{t("Have these ready")}</h3><ul><li>{t("The first two pages of your most recent 1040 tax return, and any supplemental schedules.")}</li>'
+        prep = (f'<div><p class="aid-covers"><strong>{t("Aid covers tuition only, not the registration fee or instrument rental. CMCB does not give 100% awards.")}</strong></p>'
+                f'<h3>{t("Have these ready")}</h3><ul><li>{t("The first two pages of your most recent 1040 tax return, and any supplemental schedules.")}</li>'
                 f'<li>{t("Optional: a letter about extra expenses or special circumstances.")}</li></ul>'
                 f'<p><strong>{t("Black out your Social Security number before you send any document.")}</strong></p></div>')
         aid_mail = f'<a href="mailto:{SITE["aid"]}">{SITE["aid"]}</a>'
         aid_tel = f'<a href="tel:+16174827494,54">{SITE["phone"]}</a>'
-        how = (f'<div><p class="acts-row">{btns}</p><p>{t("The application is a Google Form. You must sign in to a Google account to open it; its last question lets you upload your documents.")}</p>'
-               f'<p>{t("You can also send documents by mail, email or in person:")} <a href="#s3">{t("see How to apply")}</a>. '
-               + tf("Questions: {email} or {phone} ext 54.", email=aid_mail, phone=aid_tel) + '</p></div>')
+        how = (f'<div><p>{t("The application is a Google Form: you must sign in to a Google account to open it. Its last question lets you upload your documents.")}</p>'
+               f'<p class="acts-row">{btns}</p>'
+               f'<p>{tf("No Google account? Call {phone} ext 54 or email {email} and ask how to apply another way.", phone=aid_tel, email=aid_mail)} '
+               f'{t("You can also send documents by mail, email or in person:")} <a href="#s3">{t("see How to apply")}</a>.</p>'
+               f'<p><strong>{t("Deadline:")}</strong> {t("cmcb.org says within four weeks of your first day of programming. Starting after the fall? Before you register, ask")} {aid_mail}: {t("“Can I still apply for aid this school year?”")}</p>'
+               f'<p>{tf("After you apply, watch for a confirmation email from {email}. The decision comes from the same address; allow at least 2 weeks.", email=aid_mail)}</p></div>')
         return f'<section class="band stone actions aid-apply"><div class="wrap"><h2 style="margin-top:0">{t("Apply for financial aid")}</h2><div class="split">{prep}{how}</div></div></section>'
     if path == "/give/monthly/":
         return (f'<section class="band stone actions"><div class="wrap"><p class="acts-row"><a class="door" href="{E(SITE["monthly_live"])}" rel="noopener">{t("Give monthly")}</a>'
@@ -1225,7 +1246,8 @@ def give_block(cur):
     return f"""<section class="band yellow"><div class="wrap split">
 <div><h2 style="margin-top:0">{t("Give online")}</h2>
 <p>{t("Giving opens CMCB’s secure giving page, where you choose the amount and whether to give once or every month. Gifts are tax-deductible; CMCB is a 501(c)(3) nonprofit.")}</p>
-<p class="acts-row"><a class="door dark" href="{SITE['donate_live']}" rel="noopener">{t("Give now")}</a><a class="btn" href="{rel('/give/monthly/', cur)}">{t("About monthly giving")}</a></p></div>
+<p class="acts-row"><a class="door dark" href="{SITE['donate_live']}" rel="noopener">{t("Give now")}</a><a class="btn" href="{rel('/give/monthly/', cur)}">{t("About monthly giving")}</a></p>
+<p class="note">{t("Questions about a gift? Development Office:")} <a href="mailto:development@cmcb.org">development@cmcb.org</a>, <a href="tel:+16174827494" class="nw">617-482-7494</a>.</p></div>
 <div><h2 style="margin-top:0">{t("Where a gift goes")}</h2><ul><li>{t("Financial aid for students who couldn’t pay full tuition")}</li><li>{t("Music in Boston Public Schools and community centers")}</li><li>{t("Paid jobs for teens in the Youth Employment Program")}</li><li>{t("The new Roxbury campus")}</li></ul></div>
 </div></section>"""
 
