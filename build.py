@@ -43,12 +43,16 @@ for _n in NEWS:
     _n["title"] = FIX_TITLES.get(_n.get("title", ""), _n.get("title", ""))
     _x = re.sub(r"\s+([.,;:])", r"\1", (_n.get("excerpt") or "").strip())
     _x = re.sub(r"(\.{2,}|…)+$", "…", _x)
+    _x = re.sub(r"\s+(Dr|Mr|Ms|Mrs|St|Jr)\.$", "", _x)
     if _x and not _x.endswith((".", "!", "?", "”", '"', "…")):
-        _cut = max(_x.rfind(". "), _x.rfind("? "), _x.rfind("! "))
+        _ends = [m.end() - 1 for m in re.finditer(r"(?<!\bDr)(?<!\bMr)(?<!\bMs)(?<!\bMrs)(?<!\bSt)(?<!\bJr)(?<!\b[A-Z])[.?!](?=\s)", _x)]
+        _cut = _ends[-1] if _ends else -1
         _x = _x[:_cut + 1] if _cut > 60 else _x.rstrip(" .,;:…") + "…"
     _n["excerpt"] = _x
     if _n.get("type") == "press":
         _n["image"] = ""
+    if _n.get("slug") == "a-j-gaudreau-featured-on-mix-104-1-good-vibe-tribe":
+        _n["image"], _n["image_alt"] = "assets/img/a-j-gaudreau-mt-bc.jpg", "A.J. Gaudreau, CMCB clinical lead and music therapist, smiling in a checked shirt"
 PAGES = load("pages.json", {})
 VIDEOS = load("videos.json", [])
 SCAFFOLD = ('<svg class="scaf" viewBox="0 0 200 520" preserveAspectRatio="none" aria-hidden="true">'
