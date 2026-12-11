@@ -301,14 +301,19 @@
  "/register/": {
   "title": "How to register",
   "lede": "Register for lessons and classes online in ASAP, or ask Student Services to help.",
+  "paths": {
+   "class": "<ol><li>Find the class in the <a href=\"/learn/\">class finder</a> and open it.</li><li>Choose Register. ASAP Connected opens.</li><li>Log in, or create a family account, and add the class to your cart.</li><li>Check out: see <a href=\"#s1\">Checking out in ASAP</a> below.</li></ol>",
+   "private": "<ol><li>Fill out the New Student Inquiry Form.</li><li>Student Services matches you with a teacher and a time.</li><li>In ASAP, go to Register / Class Search, pick the lesson (for example \"30 Min Private Lessons\") and add it to your cart.</li><li>Fill in the Instrument/Subject, Requested Teacher and Requested Time you were given, then check out.</li></ol>",
+   "returning": "<ol><li>Open ASAP Connected and log in.</li><li>Go to Register / Class Search and add your class or lesson to your cart. For lessons, fill in your instrument, teacher and time.</li><li>Check out: see <a href=\"#s1\">Checking out in ASAP</a> below.</li></ol>"
+  },
   "sections": [
    {
     "h": "Before you start",
     "body_html": "<p>CMCB uses <a href=\"https://go.asapconnected.com/?org=5521\">ASAP</a> to enroll students. Browse classes in the <a href=\"/learn/find/\">class finder</a>. For private lessons, fill out the New Student Inquiry Form first so Student Services can match you with a teacher.</p><p>There is an annual registration fee of $50 for individuals or $65 for families. See <a href=\"/register/tuition/\">tuition</a>.</p>"
    },
    {
-    "h": "Steps in ASAP",
-    "body_html": "<ol><li>Go to Register / Class Search.</li><li>Pick a class or lesson, for example \"30 Min Private Lessons\", and choose add to cart.</li><li>Log in if the site asks. Then fill in the Instrument/Subject, Requested Teacher and Requested Time.</li><li>Choose view cart. Check that you picked the right class, then choose the yellow Checkout button.</li><li>Choose the gray Please Bill Me Later button. You do not need to enter payment information here.</li><li>Choose Agree, then agree to the CMCB policies.</li><li>Say whether CMCB may use the student's image in advertising and marketing materials.</li><li>Choose Place Order, then Submit. A window confirms your registration.</li><li>Stay on the site until a window thanks you for registering. Choose OK to finish.</li></ol>"
+    "h": "Checking out in ASAP",
+    "body_html": "<p>Every path ends the same way once your class or lesson is in your cart:</p><ol><li>Choose view cart. Check that you picked the right class, then choose the yellow Checkout button.</li><li>Choose the gray Please Bill Me Later button. You do not need to enter payment information here.</li><li>Choose Agree, then agree to the CMCB policies.</li><li>Say whether CMCB may use the student's image in advertising and marketing materials.</li><li>Choose Place Order, then Submit. A window confirms your registration.</li><li>Stay on the site until a window thanks you for registering. Choose OK to finish.</li></ol>"
    },
    {
     "h": "Paying",
@@ -316,7 +321,7 @@
    },
    {
     "h": "Help",
-    "body_html": "<p>Email <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> or call 617-482-7494 ext. 54. Spanish speakers: see <a href=\"/es/register/\">Cómo registrarse</a>. Financial aid: <a href=\"/register/financial-aid/\">apply here</a>. Families already enrolled: the <a href=\"/families/resources/\">ASAP user guide</a> is on the resources page.</p>"
+    "body_html": "<p>Email <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> or call Student Services at 617-482-7494 ext. 54. Financial aid: <a href=\"/register/financial-aid/\">apply here</a>. Families already enrolled: download the <a href=\"https://cmcb.org/wp-content/uploads/2022/09/ASAP-Guide-for-Registered-Families.pdf\">ASAP user guide</a> (PDF, 7 pages, in English).</p>"
    }
   ],
   "updated": "2026-12-11",
@@ -372,7 +377,7 @@
    },
    {
     "h": "2026-2027 school year",
-    "body_html": "<p>Submit a new application every school year. Applications for 2026-27 are reviewed on a rolling basis. We accept them until the fourth week after programming starts in the fall. Submit yours within four weeks of your first day of programming.</p>"
+    "body_html": "<p>Submit a new application every school year. Applications for 2026-27 are reviewed on a rolling basis.</p><p><strong>Deadline: within four weeks of your first day of programming.</strong> cmcb.org also says applications are accepted until the fourth week after programming starts in the fall. If you start later in the year, email <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a> to confirm you can still apply.</p>"
    },
    {
     "h": "What you need",
@@ -380,11 +385,11 @@
    },
    {
     "h": "How to apply",
-    "body_html": "<p>Fill out the online application form. The last question lets you upload your documents. The form is a Google Form in English, Spanish and Chinese: use the buttons at the top of this page. Because it asks you to upload files, Google asks you to sign in; if you would rather not, send your documents one of the ways below.</p><p>You can also send documents another way:</p><ul><li>Mail: Community Music Center of Boston, ATTN: Financial Aid Committee, P.O. Box 171737, Boston, MA 02117.</li><li>Email: clear images of your documents to <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>.</li><li>In person: bring them to the front office at 34 Warren Avenue, Boston, MA 02116.</li></ul>"
+    "body_html": "<p>Fill out the online application form, in English, Spanish or Chinese: use the buttons at the top of this page. It is a Google Form, and you must sign in to a Google account to open it. The last question lets you upload your documents.</p><p>You can also send documents another way:</p><ul><li>Mail: Community Music Center of Boston, ATTN: Financial Aid Committee, P.O. Box 171737, Boston, MA 02117.</li><li>Email: clear images of your documents to <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>.</li><li>In person: bring them to the front office at 34 Warren Avenue, Boston, MA 02116.</li></ul><p>If you can't use a Google account, call 617-482-7494 ext. 54 or email <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a> to ask how to apply.</p>"
    },
    {
     "h": "What happens next",
-    "body_html": "<ol><li>You get a confirmation from financialaid@cmcb.org that your application arrived.</li><li>The Financial Aid Committee reviews applications in the order received.</li><li>You get the decision by email from financialaid@cmcb.org. Allow at least 2 weeks.</li><li>Once you are registered, the decision is applied to your invoice.</li></ol>"
+    "body_html": "<ol><li>You get a confirmation from financialaid@cmcb.org that your application arrived.</li><li>The Financial Aid Committee reviews applications in the order received.</li><li>You get the decision by email from financialaid@cmcb.org. Allow at least 2 weeks.</li><li>Once you are registered, the decision is applied to your invoice.</li></ol><p>No confirmation, or no decision after 2 weeks? Check your spam folder, then call 617-482-7494 ext. 54 or email <a href=\"mailto:financialaid@cmcb.org\">financialaid@cmcb.org</a>.</p>"
    },
    {
     "h": "Questions",
@@ -409,7 +414,7 @@
   "sections": [
    {
     "h": "What this page covers",
-    "body_html": "<p>The full Student and Family Handbook has the complete rules on billing, registration and attendance. Download the current handbook from <a href=\"/families/resources/\">Family resources</a>. The basics are below.</p>"
+    "body_html": "<p>The full Student and Family Handbook has the complete rules on billing, registration and attendance. Download the <a href=\"https://cmcb.org/wp-content/uploads/2026/09/FY27-CMCB-Student-Family-Handbook-1.pdf\">FY27 handbook</a> (PDF, 21 pages, in English) or find it on <a href=\"/families/resources/\">Family resources</a>. The basics are below.</p>"
    },
    {
     "h": "Registration fee",
@@ -496,28 +501,21 @@
   "sections": [
    {
     "h": "Terms",
-    "body_html": "<p>Fall semester: September to January. Spring semester: February to May or June. Full-year classes run September to June. The last day of programming in 2026-27 is Thursday, June 17.</p><p>Download the 26-27 Academic Calendar from <a href=\"/families/resources/\">Resources</a> for holiday closings and make-up weeks.</p>"
-   },
-   {
-    "h": "Coming up",
-    "body_html": "<table><thead><tr><th>Date</th><th>Event</th></tr></thead><tbody><tr><td>Sat, Dec 12, 3:30 pm</td><td>Ensembles Event</td></tr><tr><td>Mon, Dec 14, 6:30 pm</td><td>YJ Jeon Studio Recital</td></tr><tr><td>Tue, Dec 15, 5:00 pm</td><td>ECH/ELEM Culminating Event 1</td></tr><tr><td>Wed, Dec 16, 6:30 pm</td><td>Adult Salon</td></tr><tr><td>Thu, Dec 17, 5:00 pm</td><td>ECH/ELEM Culminating Event 2</td></tr><tr><td>Fri, Dec 18, 6:00 pm</td><td>Alexander Morollo Studio Recital</td></tr><tr><td>Sat, Dec 19, 3:30 pm</td><td>Janet Underhill Studio Recital</td></tr><tr><td>Jan 29-Feb 1, 2027</td><td>Performathon</td></tr><tr><td>Sat, Feb 27, 2027, 9:00 am</td><td>Lapin Competition Preliminary Round</td></tr></tbody></table><p>All of these take place at CMCB. See the <a href=\"/events/\">full events list</a> for end times and more.</p>"
-   },
-   {
-    "h": "Closings",
-    "body_html": "<p>Holiday closings and make-up weeks are listed in the academic calendar and on the events list. Dates for 2027 make-up weeks are not in the old page text<span data-unknown></span>.</p>"
+    "body_html": "<p>Fall semester: September to January. Spring semester: February to May or June. Full-year classes run September to June. The last day of programming in 2026-27 is Thursday, June 17.</p><p>Important dates from the academic calendar (updated July 2026, dates are subject to change):</p><ul><li>September 9-15: all programming begins (private and semi-private lessons, ensembles, full-year classes, fall semester classes).</li><li>January 11-12, 14-16 and 20: fall semester classes end.</li><li>February 1-6: spring semester classes begin.</li><li>May 26-28, June 1 and June 5: spring semester classes end.</li><li>June 11-17: make-up week for private and semi-private lessons, ensembles and full-year classes.</li></ul><p>The closed days are marked on the <a href=\"https://cmcb.org/wp-content/uploads/2026/08/26-27-Academic-Calendar.pdf\">26-27 Academic Calendar</a> (PDF, 1 page).</p>"
    }
   ],
   "updated": "2026-12-11",
   "source": [
    "/events/",
    "/student-resources/",
-   "/tuition-fees/"
+   "/tuition-fees/",
+   "/wp-content/uploads/2026/08/26-27-Academic-Calendar.pdf"
   ],
   "image": "",
   "image_alt": "",
   "dropped": [
    "Event end dates (the old site ended every event on Dec 31).",
-   "Past December events."
+   "Hand-written \"Coming up\" table (now built from the events list)."
   ]
  },
  "/families/resources/": {
@@ -526,19 +524,19 @@
   "sections": [
    {
     "h": "Student and Family Handbook",
-    "body_html": "<p>The handbook covers billing and registration policies, student resources, CMCB events and terms. It is updated often, so download the latest version. The FY27 handbook is current.</p>"
+    "body_html": "<p>The handbook covers billing and registration policies, student resources, CMCB events and terms. It is updated often, so download it again when you need it.</p><p><a href=\"https://cmcb.org/wp-content/uploads/2026/09/FY27-CMCB-Student-Family-Handbook-1.pdf\">Download the FY27 Student and Family Handbook (2026-27)</a>: PDF, 21 pages, 700 KB, in English, last updated August 2026.</p>"
    },
    {
     "h": "26-27 Academic Calendar",
-    "body_html": "<p>Holiday closings, recitals, concerts and special events. See also the <a href=\"/families/calendar/\">school calendar</a>.</p>"
+    "body_html": "<p>One page with holiday closings, make-up weeks and important dates for 2026-27.</p><p><a href=\"https://cmcb.org/wp-content/uploads/2026/08/26-27-Academic-Calendar.pdf\">Download the 26-27 Academic Calendar</a>: PDF, 1 page, 800 KB, in English, updated July 2026. For help in Spanish or Mandarin, email <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>.</p><p>See also the <a href=\"/families/calendar/\">school calendar</a> on this site.</p>"
    },
    {
     "h": "ASAP guide for registered families",
-    "body_html": "<p>This guide shows how to view documents, update your information, see your schedule and make a payment. Questions: <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a>.</p>"
+    "body_html": "<p>This guide shows how to view documents, update your information, see your schedule and make a payment in ASAP.</p><p><a href=\"https://cmcb.org/wp-content/uploads/2022/09/ASAP-Guide-for-Registered-Families.pdf\">Download the ASAP Guide for Registered Families</a>: PDF, 7 pages, 425 KB, in English.</p><p>Questions: <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> or 617-482-7494 ext. 54.</p>"
    },
    {
     "h": "Instrument donation wait list",
-    "body_html": "<p>CMCB often gets offers of donated instruments but cannot accept all of them. If you want an instrument, join the wait list. When a donation matches your request, we will arrange to get it to you.</p>"
+    "body_html": "<p>CMCB often gets offers of donated instruments but cannot accept all of them. If you want an instrument, <a href=\"https://docs.google.com/forms/d/e/1FAIpQLScVLBXewB3yyaLP5T_6iZWcMCRd0jmQ7mdnx91_ClOXzHw92A/viewform\">fill out the wait list form</a> (a Google Form). If a donated instrument matches your request, CMCB will contact you and arrange to get it to you. To ask about your request, call Student Services at 617-482-7494 ext. 54.</p>"
    },
    {
     "h": "Follow us",
@@ -850,7 +848,7 @@
    },
    {
     "h": "How to apply",
-    "body_html": "<p>See current positions and apply at <a href=\"https://cmcb.isolvedhire.com\">cmcb.isolvedhire.com</a>. Send:</p><ol><li>A current resume that lists your work or volunteer experience.</li><li>Optional: a cover letter addressed to Taylor Rogers, Youth Development Manager.</li></ol><p>Questions: Taylor Hope Rogers, Youth Development Manager, <a href=\"mailto:trogers@cmcb.org\">trogers@cmcb.org</a>. There is no posted application deadline<span data-unknown></span>.</p>"
+    "body_html": "<p>See current positions and apply on <a href=\"https://cmcb.isolvedhire.com/jobs/\">CMCB's jobs site</a>. Send:</p><ol><li>A current resume that lists your work or volunteer experience.</li><li>Optional: a cover letter addressed to Taylor Rogers, Youth Development Manager.</li></ol><p>Questions: Taylor Hope Rogers, Youth Development Manager, <a href=\"mailto:trogers@cmcb.org\">trogers@cmcb.org</a>. There is no posted application deadline<span data-unknown></span>.</p>"
    },
    {
     "h": "Program history",
@@ -1064,7 +1062,7 @@
    },
    {
     "h": "Website",
-    "body_html": "<p>Our website supports users with visual, cognitive, mobility and dexterity disabilities. It follows the Web Content Accessibility Guidelines (WCAG) 2.1 level AA and works in all modern browsers.</p>"
+    "body_html": "<p>CMCB’s accessibility statement on cmcb.org says its website supports users with visual, cognitive, mobility and dexterity disabilities, follows the Web Content Accessibility Guidelines (WCAG) 2.1 level AA, and works in all modern browsers.</p><p>This redesign concept aims to meet WCAG 2.1 AA too, but it has not been independently tested. If anything here is hard to use, please tell the Accessibility Coordinator.</p>"
    },
    {
     "h": "Accessibility Coordinator",
@@ -1127,7 +1125,7 @@
    },
    {
     "h": "Send a message",
-    "body_html": "<p>Use the contact form: your name, email, a reason for contact and your message. Reasons: registration question, music therapy, donation question or comment, media request, joining the Board or Corporation, volunteering, school or community partnerships, sponsorship, or general comment. The reason sends your message to the right person. You will see a confirmation on this page when it is sent.</p><p>Get news by email: <a href=\"/newsletter/\">sign up for the newsletter</a>.</p>"
+    "body_html": "<p>Use the <a data-live href=\"https://cmcb.org/contact-us/\">contact form on cmcb.org</a>: your name, email, a reason for contact and your message. Reasons: registration question, music therapy, donation question or comment, media request, joining the Board or Corporation, volunteering, school or community partnerships, sponsorship, or general comment. The reason sends your message to the right person, and cmcb.org shows a confirmation when it is sent. The form below on this concept site is only a preview and sends nothing.</p><p>Get news by email: <a href=\"/newsletter/\">sign up for the newsletter</a>.</p>"
    }
   ],
   "updated": "2026-12-11",
@@ -1175,7 +1173,7 @@
   "sections": [
    {
     "h": "Why give",
-    "body_html": "<p>CMCB brings music instruction to Boston in schools, after school and in the summer. We work with over 2,000 students every week through Boston Public Schools partnerships<span data-unknown></span>. Your gift supports students, faculty and programs.</p>"
+    "body_html": "<p>CMCB brings music instruction to Boston in schools, after school and in the summer. Over 2,500 students take part in CMCB programs every week<span data-unknown></span>, including over 2,000 through Boston Public Schools partnerships<span data-unknown></span>. Your gift supports students, faculty and programs.</p>"
    },
    {
     "h": "Ways to give",
@@ -1211,7 +1209,7 @@
    },
    {
     "h": "Give monthly",
-    "body_html": "<p>Use the monthly option on the <a href=\"/give/\">giving form</a>. Questions: <a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>.</p>"
+    "body_html": "<p>Use <a data-live href=\"https://host.nxt.blackbaud.com/donor-form?formId=7c227d56-7d17-4f57-b790-b5ef6c606de1&amp;envid=p-6DSS7il6T0W_blQpT_5oHg\">CMCB's monthly donation form</a>. Questions: <a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>.</p>"
    }
   ],
   "updated": "2026-12-11",
@@ -1288,11 +1286,11 @@
    },
    {
     "h": "How to donate",
-    "body_html": "<p>Use the in-kind form: item name, description (for instruments, make, model, age and size), whether it needs repair, estimated value, and your contact information. You can add photos or an appraisal. CMCB cannot move or support donated items.</p><p>Instrument gifts are tax deductible at the estimated value. Under IRS rules, the donor states the value.</p><ul><li>Over $5,000: you need a written appraisal from a qualified appraiser (arranged and paid by you), signed and dated no earlier than 60 days before the gift, and IRS Form 8283.</li><li>Under $5,000, or no tax receipt needed: use the form to arrange a drop-off time.</li></ul>"
+    "body_html": "<p>Use the <a data-live href=\"https://cmcb.org/in-kind-donations/\">in-kind form on cmcb.org</a>: item name, description (for instruments, make, model, age and size), whether it needs repair, estimated value, and your contact information. That form lets you upload photos or an appraisal (jpg, png or pdf). CMCB cannot move or support donated items.</p><p>Instrument gifts are tax deductible at the estimated value. Under IRS rules, the donor states the value.</p><ul><li>Over $5,000: you need a written appraisal from a qualified appraiser (arranged and paid by you), signed and dated no earlier than 60 days before the gift, and IRS Form 8283.</li><li>Under $5,000, or no tax receipt needed: use the form to arrange a drop-off time.</li></ul>"
    },
    {
     "h": "Other goods and services",
-    "body_html": "<p>We may accept other in-kind gifts or services as needed. Tell us what you have through the form.</p>"
+    "body_html": "<p>We may accept other in-kind gifts or services as needed. Tell us what you have through the <a data-live href=\"https://cmcb.org/in-kind-donations/\">in-kind form on cmcb.org</a>.</p>"
    },
    {
     "h": "Questions",
@@ -1319,7 +1317,7 @@
    },
    {
     "h": "Sign up",
-    "body_html": "<p>Fill out the volunteer form: name, email, why you are interested, your age group, your schedule and what you want to do. Questions: <a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>.</p>"
+    "body_html": "<p>Fill out the <a data-live href=\"https://cmcb.org/volunteer-opportunities/\">volunteer form on cmcb.org</a>: name, email, why you are interested, your age group, your schedule and what you want to do. Questions: <a href=\"mailto:development@cmcb.org\">development@cmcb.org</a>.</p>"
    },
    {
     "h": "Students",
@@ -1387,7 +1385,7 @@
   "sections": [
    {
     "h": "Sign up",
-    "body_html": "<p>Enter your email to hear about events, news and class registration. We use your email only to send you CMCB updates, and you can opt out at any time. When you sign up, you will see a confirmation on this page.</p>"
+    "body_html": "<p>CMCB sends email about events, news and class registration. You can opt out at any time.</p><p>Sign-up happens on CMCB’s own website, cmcb.org, not on this concept site.</p>"
    }
   ],
   "updated": "2026-12-11",
@@ -1398,7 +1396,8 @@
   "image": "",
   "image_alt": "",
   "dropped": [
-   "Separate thank-you page (now inline)."
+   "Separate thank-you page (cmcb.org shows it after you sign up).",
+   "Demo sign-up form (it could not send anything)."
   ]
  },
  "/privacy/": {

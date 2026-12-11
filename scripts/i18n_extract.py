@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 C = ROOT / "content"
 TEXT = {"title", "lede", "h", "body_html", "image_alt", "note", "summary", "description_html", "expect",
         "label", "unit", "midyear", "dropin", "text", "materials", "performance", "audition", "next",
-        "q", "a", "cost", "sections", "faq", "ages", "price", "prerequisite"}
+        "q", "a", "cost", "sections", "faq", "ages", "price", "prerequisite", "eligibility", "paths", "course_notes"}
+ALLTEXT = {"paths", "course_notes"}  # dicts whose every value is text (their keys stay English)
 CONTAINERS = {"sections", "faq", "ages", "price", "prerequisite"}
 
 
@@ -22,10 +23,14 @@ def pick(o, key=None):
             return {"value": o["value"]} if isinstance(o["value"], str) and o["value"].strip() else None
         out = {}
         for k, v in o.items():
-            if k in TEXT:
+            if k in ALLTEXT and isinstance(v, dict):
+                p = {kk: vv for kk, vv in v.items() if isinstance(vv, str) and vv.strip()}
+            elif k in TEXT:
                 p = pick(v, k)
-                if p not in (None, "", [], {}):
-                    out[k] = p
+            else:
+                continue
+            if p not in (None, "", [], {}):
+                out[k] = p
         return out
     if isinstance(o, list):
         return [pick(v, key) if isinstance(v, (dict, list)) else v for v in o]
