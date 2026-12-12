@@ -931,3 +931,20 @@ html:not(.copyjs) .copysec{display:none}
 /* program-guide tags and the ASAP date check are full-size targets in every language */
 .guides a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .snote.chk a{display:inline-flex;align-items:center;min-height:44px}
+
+/* == polish: visual pass round 5 == */
+/* hub cards (music therapy, community, families): each card is a column with its door standing on the stoop at the bottom,
+   so doors line up across the row whatever their label length; two-line height for every door keeps the arches level */
+.hub-houses{align-items:stretch}
+.hub-houses .house .in{padding-bottom:0}
+.hub-houses .house .in > .door{margin-top:auto;align-self:stretch;min-width:0;padding:20px 12px 10px;min-height:calc(2.4em + 29px);border-bottom:0;border-radius:999px 999px 0 0;text-wrap:balance}
+.hub-houses .house .in > p{margin-bottom:6px}
+.hub-houses .house .step{margin-inline:12%}
+/* home block on desktop: doors take the house width so long labels wrap to two balanced lines, all at one height */
+@media(min-width:1001px){
+ .houses:not(.hub-houses) .house .in > .door{align-self:stretch;min-width:0;padding-inline:12px;min-height:calc(2.4em + 29px);text-wrap:balance}
+}
+/* 44px targets: short breadcrumb and directory links (zh "首页", "规定") and the "All people" back link on profiles */
+.crumbs a{min-width:44px;justify-content:center}
+.hub-list a{min-width:44px}
+a[data-back-index]{display:inline-flex;align-items:center;min-height:44px}
