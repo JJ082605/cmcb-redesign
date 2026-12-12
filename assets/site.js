@@ -205,8 +205,8 @@ if (facets && res) {
       const bits = [];
       if (ok && (f.day || f.location) && r.dataset.flex !== '1' && r.dataset.secs) {
         const m = [...new Set(r.dataset.secs.split(' ').filter(x => { const [d, l, o] = x.split('@'); return (!f.day || d === f.day) && (!f.location || l === f.location) && (!f.open || o === '1'); })
-          .map(x => { const [d, l] = x.split('@'); return [d && optText(facets.elements.day, d), l && optText(facets.elements.location, l)].filter(Boolean).join(', '); }))].filter(Boolean);
-        if (m.length) bits.push(TF('Matches your search: {x}', { x: m.join('; ') }));
+          .map(x => { const [d, l] = x.split('@'); return [d && optText(facets.elements.day, d), l && optText(facets.elements.location, l)].filter(Boolean).join(document.documentElement.lang.startsWith('zh') ? '、' : ', '); }))].filter(Boolean);
+        if (m.length) bits.push(TF('Matches your search: {x}', { x: m.join(document.documentElement.lang.startsWith('zh') ? '；' : '; ') }));
       }
       const bd = ok && f.age && band(f.age);
       if (bd) { const lo = Math.max(bd[0], +r.dataset.amin), hi = Math.min(bd[1], +r.dataset.amax); if (lo === hi && bd[1] > bd[0]) bits.push(TF('Only age {n} in this group', { n: lo })); }
@@ -244,7 +244,8 @@ if (facets && res) {
     }
     // the closed Filters control and the Edit filters button name the active filters, not just how many
     const act = [...facets.elements].filter(el => el.name && (el.type === 'checkbox' ? el.checked : el.type === 'number' ? years : el.value)).map(el => el.type === 'checkbox' ? (el.dataset.short || el.parentElement.textContent.trim()) : el.type === 'number' ? TF('Age {n}', { n: el.value }) : el.selectedOptions[0].textContent);
-    const sum = act.length ? '(' + act.length + '): ' + act.join(', ') : '';
+    const zhp = document.documentElement.lang.startsWith('zh');
+    const sum = act.length ? '(' + act.length + ')' + (zhp ? '：' : ': ') + act.join(zhp ? '、' : ', ') : '';
     const fs = $('#fsum'); if (fs) fs.textContent = sum;
     // F10: the floating button stays short; the active filters show as removable chips by the count
     const fj = $('#fjsum'); if (fj) fj.textContent = act.length ? '(' + act.length + ')' : '';

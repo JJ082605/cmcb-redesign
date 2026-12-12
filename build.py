@@ -428,6 +428,9 @@ CJK_FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link re
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&amp;display=swap">')
 
 JS_STRINGS = [
+    'Couldn’t copy. Select your answers above and copy them instead.',
+    'Show {n} programs',
+    'This event has already happened.',
     'Ended',
     'Dates to come',
     'This session has ended. Ask Student Services when the next one starts.',
@@ -676,7 +679,7 @@ def program_row(p, cur):
     return (f'<li class="row{ghost}" id="r-{E(p["slug"])}" {data}><h3><a href="{rel("/learn/" + p["slug"] + "/", cur)}">{en_bits(E(p["title"]))}</a></h3>'
             + (f'<p class="meta elig">{E(a)}</p>' if p.get("eligibility") else "")
             + f'<p class="meta">' + ("" if p.get("eligibility") else f'{E(a)} · ') + f'{E(t(FORMATS.get(p.get("format",""), "")))} · {E(d)} · {E(where_text(p))}</p>'
-            + f'<div class="price"><b>{E(pr.get("amount",""))}</b><span class="note">{E(unit)}</span>{row_status(p, st)}<span class="aid">{t("Financial aid available")}</span></div></li>')
+            + f'<div class="price"><b>{E(pr.get("amount",""))}</b><span class="note">{E(unit)}</span>{row_status(p, st)}</div></li>')
 
 def row_status(p, st):
     """F7/F55: the pill carries its own 'reported' date; open classes whose dates aren't confirmed get their own state."""

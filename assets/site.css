@@ -482,7 +482,6 @@ p,li,dd{text-wrap:pretty}
 .row .price{max-width:15rem}
 .row .price .note{display:block;font-size:14px;line-height:1.3}
 .row .price .pill{margin-top:6px}
-.row .aid{display:block;font-size:13.5px;color:var(--slate);font-weight:400;margin-top:6px}
 .count:focus{outline:3px solid var(--iron);outline-offset:4px;box-shadow:0 0 0 7px var(--yellow);border-radius:2px}
 @media(max-width:860px){
  .fdisc{position:static}
@@ -497,7 +496,6 @@ p,li,dd{text-wrap:pretty}
  .row .price b{display:inline;font-size:1.2rem}
  .row .price .note{display:inline}
  .row .price .pill{margin-top:0}
- .row .aid{margin-top:0}
 }
 
 /* long pages: contents folds on phones */
@@ -923,3 +921,13 @@ html:lang(zh) .utility .langs{padding-inline:10px;column-gap:10px}
 /* == round 5 code review == */
 /* the copy button needs site.js; without it the session details and the ASAP link still show */
 html:not(.copyjs) .copysec{display:none}
+
+/* == polish: /learn/ == */
+/* the row details sit under the title, not floated to the middle of a tall price column */
+.row .meta{align-self:start}
+.row h3 + .meta{margin-top:4px}
+/* the sticky "Show N programs" bar never hides the last hint of the open panel */
+@media(max-width:860px){.facets input,.facets select{scroll-margin-bottom:150px}.facets .fview-bar{margin-top:16px}}
+/* program-guide tags and the ASAP date check are full-size targets in every language */
+.guides a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.snote.chk a{display:inline-flex;align-items:center;min-height:44px}
