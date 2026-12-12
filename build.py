@@ -963,8 +963,11 @@ def section_card(p, sec, cur, shared=False):
         if not dok:
             # F2: no Register button until the dates are confirmed; ASAP is offered only as a place to check them
             # F22 (round 5): the email names the course, term and time so nobody has to retype them; still editable before sending
-            subj = tf("Dates for {course}", course=course) + (f" · {lterm(sec.get('term', ''))}" if sec.get("term") else "")
-            mbody = tf("Hello, I would like to know the confirmed dates for {x}.", x=label) + "\r\n\r\n" + t("Student name:") + "\r\n" + t("Phone:") + "\r\n"
+            # the email goes to CMCB staff, so it is written in English on every language's page (the family can add their own words)
+            en_course = sec.get("course") or EN_TITLE.get(p["slug"], p["title"])
+            en_label = " · ".join(x for x in [en_course, sec.get("term", ""), " ".join(x for x in [sec.get("day", ""), sec.get("time", "")] if x), plain(loc)] if x)
+            subj = f"Dates for {en_course}" + (f" · {sec['term']}" if sec.get("term") else "")
+            mbody = f"Hello, I would like to know the confirmed dates for {en_label}.\r\n\r\nStudent name:\r\nPhone:\r\n"
             mhref = f'mailto:{SITE["registration"]}?subject={urlq(subj, safe="")}&body={urlq(mbody, safe="")}'
             btn = (f'<p class="acts-row"><a class="door" href="{E(mhref)}">{t("Ask Student Services about dates")}<span class="sr"> · {E(label)}</span></a></p>'
                    f'<p class="snote chk"><a href="{E(url)}" rel="noopener">{t("Check current dates in ASAP")}<span class="sr"> · {E(label)}</span></a></p>')
@@ -1441,8 +1444,9 @@ def page_actions(path, cur):
         summ = (f'<ul class="mt-sum"><li><strong>{t("Who:")}</strong> {t("children, adults and seniors.")}</li>'
                 f'<li><strong>{t("First step:")}</strong> {t("a free assessment.")}</li>'
                 f'<li><strong>{t("Cost:")}</strong> {tf("the same as private lessons, from {price} for 30 minutes.", price="$61")} <a href="{rel("/register/financial-aid/", cur)}">{t("Financial aid can help.")}</a></li></ul>') if path == "/music-therapy/" else ""
-        rsubj = t("Music therapy referral")
-        rbody = "\r\n".join([t("Organization:"), t("Your name and role:"), t("Phone or email:"), t("Participant’s age:"), t("What support are you looking for?"), ""])
+        # the referral email goes to CMCB staff, so its template stays in English on every language's page
+        rsubj = "Music therapy referral"
+        rbody = "\r\n".join(["Organization:", "Your name and role:", "Phone or email:", "Participant’s age:", "What support are you looking for?", ""])
         rhref = f"mailto:rchao@cmcb.org?subject={urlq(rsubj, safe='')}&body={urlq(rbody, safe='')}"
         ref = (f'<div class="mt-ref"><h2>{t("Referring someone from a school or agency?")}</h2>'
                f'<p class="acts-row"><a class="btn" href="{E(rhref)}">{t("Refer a participant")}</a>'
