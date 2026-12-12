@@ -109,10 +109,45 @@ return moved;
 };
 paint();
 
+// F03: class sessions end on Boston time, checked when the page is viewed, not when it was built
+const bostonDay = () => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } };
+const today = bostonDay();
+// availability copied from cmcb.org more than three weeks ago is too old to lean on
+const staleSnap = d => d && /^\d{4}-\d{2}-\d{2}$/.test(d) && (Date.parse(today) - Date.parse(d)) / 864e5 > 21;
+for (const c of $$('li.section[data-end]')) {
+  if (!c.dataset.end || c.dataset.end >= today || $('.facts .pill.past', c)) continue;
+  c.classList.add('ended'); c.dataset.open = '0';
+  const pl = $('.facts .pill', c), sm = pl && pl.parentElement.querySelector('small.unsure');
+  if (pl) { pl.className = 'pill past'; pl.textContent = T('Ended'); }
+  if (sm) sm.textContent = '';
+  for (const x of $$('.door, .copysec, .copied, .snote, .acts-row', c)) x.remove();
+  const n = document.createElement('p'); n.className = 'note snote'; n.textContent = T('This session has ended. Ask Student Services when the next one starts.'); c.append(n);
+}
+{ const ra = $('.regarea'), d = ra && ra.dataset.asof;
+  if (staleSnap(d)) for (const sm of $$('li.section:not(.ended) small.unsure')) sm.textContent = T('Check current availability in ASAP'); }
+// F12: several sessions share one ASAP course link: copy this session's details to paste or read back there
+for (const b of $$('button.copysec')) b.addEventListener('click', async () => {
+  const txt = b.dataset.copy, live = b.closest('li') && $('.copied', b.closest('li'));
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+    const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (x) {} ta.remove(); b.focus(); }
+  if (live) live.textContent = ok ? TF('Copied: {x}', { x: txt }) : TF('Could not copy. The session is: {x}', { x: txt });
+});
+
 // finder: filters live in the query string so every view has an address
 const facets = $('#facets'), res = $('#results');
 if (facets && res) {
-  const rows = $$('.row', res), count = $('#count'), none = $('#none'), flexhead = $('#flexhead');
+  const rows = $$('.row', res), count = $('#count'), none = $('#none'), flexhead = $('#flexhead'), askhead = $('#askhead');
+  // F03: sessions that have ended since the build no longer count as open; a class whose sessions have all ended waits for new dates
+  const stale = staleSnap(res.dataset.asof);
+  for (const r of rows) {
+    if (r.dataset.secs) { r.dataset.secs = r.dataset.secs.split(' ').map(x => { const [d, l, o, e] = x.split('@'); return [d, l, e && e < today ? '0' : o, e].join('@'); }).join(' ');
+      r.dataset.open = r.dataset.secs.split(' ').some(x => x.split('@')[2] === '1') ? '1' : '0'; }
+    const pl = $('.price .pill', r);
+    if (pl && r.dataset.ends && r.dataset.ends < today) { pl.className = 'pill tba'; pl.textContent = T('Dates to come'); for (const x of $$('.price .rep', r)) x.remove(); }
+    else if (stale) for (const x of $$('.price .rep', r)) x.textContent = T('Check current availability in ASAP');
+  }
   const q = new URLSearchParams(location.search);
   const okAge = v => /^\d{1,3}$/.test(v) && +v <= 120;
   // values from a shared link are checked against the real choices; one that can't be used is left out, and the page says so
@@ -135,26 +170,35 @@ if (facets && res) {
   const apply = push => {
     const f = Object.fromEntries(new FormData(facets));
     const yel = facets.elements.years, asel = facets.elements.age;
-    let years = okAge(f.years || '') ? f.years : '';
+    const vy = facets.elements.years && facets.elements.years.validity;
+    const malformed = !!vy && (vy.badInput || vy.rangeOverflow || vy.rangeUnderflow || vy.stepMismatch);
+    let years = !malformed && okAge(f.years || '') ? f.years : '';
     if (yel) { let ye = $('#years-err'); if (!ye) { ye = document.createElement('p'); ye.id = 'years-err'; ye.className = 'err'; ye.hidden = true; yel.after(ye); yel.setAttribute('aria-describedby', (yel.getAttribute('aria-describedby') || '') + ' years-err'); }
       // F22: say what the field takes; while the entry can't be used, the last working age stays applied
-      if (f.years && !years) { yel.setAttribute('aria-invalid', 'true'); ye.textContent = T('Enter a whole number of years from 0 to 120, like 7. For a baby under 1, enter 0.'); ye.hidden = false; years = lastYears || ''; }
+      if ((f.years || malformed) && !years) { yel.setAttribute('aria-invalid', 'true'); ye.textContent = T('Enter a whole number of years from 0 to 120, like 7. For a baby under 1, enter 0.'); ye.hidden = false; years = lastYears || ''; }
       else { yel.removeAttribute('aria-invalid'); ye.hidden = true; }
       if (years) f.years = years; else delete f.years; }
     // F6: an exact age replaces the age group, which is set aside until the age is cleared
-    if (asel) { asel.disabled = !!years; if (years) delete f.age; else if (asel.value) f.age = asel.value; }
+    if (asel) { asel.disabled = !!years; if (years) delete f.age; else if (asel.value) f.age = asel.value;
+      const o0 = asel.options[0]; if (o0) { if (!o0.dataset.base) o0.dataset.base = o0.textContent; o0.textContent = years ? TF('Using exact age {n}', { n: years }) : o0.dataset.base; }
+      if (years && asel.value) { asel.dataset.keep = asel.value; asel.value = ''; } else if (!years && asel.dataset.keep) { asel.value = asel.dataset.keep; delete asel.dataset.keep; if (asel.value) f.age = asel.value; } }
     const al = $('#age-live');
     if (al && lastYears !== null && (years || '') !== (lastYears || '')) al.textContent = years ? TF('Age filter on: {n}. The age group is set aside.', { n: years }) : T('Age filter removed.');
     lastYears = years || '';
     let n = 0;
+    // F08: "Strings: all" and the other family choices match any instrument in the family
+    const io = f.instrument && facets.elements.instrument && [...facets.elements.instrument.options].find(o => o.value === f.instrument);
+    const ikeys = io && io.dataset.keys ? io.dataset.keys.split('|') : f.instrument ? [f.instrument] : [];
+    // F04: with no age range on record, an exact age is neither a match nor a miss: those go under "Ask about eligibility"
+    const ageUnknown = r => years && r.dataset.amin === '';
     for (const r of rows) {
-      const ok = (!f.age || r.dataset.age.split(' ').includes(f.age)) && (!f.instrument || r.dataset.inst.split('|').includes(f.instrument)) &&
+      const ok = (!f.age || r.dataset.age.split(' ').includes(f.age)) && (!f.instrument || r.dataset.inst.split('|').some(i => ikeys.includes(i))) &&
         (!f.format || r.dataset.format === f.format) && (!f.day || r.dataset.day.split(' ').includes(f.day) || r.dataset.flex === '1') && (!f.open || r.dataset.open === '1') &&
         (!f.location || (r.dataset.loc || '').split(' ').includes(f.location)) &&
         (!f.day || !f.location || r.dataset.flex === '1' || !(r.dataset.slots || '') || r.dataset.slots.split(' ').includes(f.day + '@' + f.location)) &&
         // day, campus and "with spots" must all hold for the same section
         (!(f.open && (f.day || f.location)) || r.dataset.flex === '1' || !(r.dataset.secs || '') || r.dataset.secs.split(' ').some(x => { const [d, l, o] = x.split('@'); return o === '1' && (!f.day || d === f.day) && (!f.location || l === f.location); })) &&
-        (!years || (+r.dataset.amin <= +years && +years <= +r.dataset.amax));
+        (!years || ageUnknown(r) || (+r.dataset.amin <= +years && +years <= +r.dataset.amax));
       r.classList.toggle('dim', !ok); if (ok) n++;
       // F16/F20: a filtered card says which of its times and places match, and when it only touches an age group at the edge
       const bits = [];
@@ -170,11 +214,17 @@ if (facets && res) {
       if (fm) { fm.textContent = bits.join(' · '); fm.hidden = !bits.length; }
     }
     // a chosen day: classes that meet that day first, then lessons and therapy set with the teacher on any day
-    const isFlex = r => f.day && r.dataset.flex === '1' && !r.classList.contains('dim');
-    const exact = rows.filter(r => !r.classList.contains('dim') && !isFlex(r)), flex = rows.filter(isFlex);
-    if (flexhead) { for (const r of [...exact, flexhead, ...flex, ...rows.filter(r => r.classList.contains('dim'))]) res.append(r); flexhead.hidden = !flex.length; }
+    const isAsk = r => ageUnknown(r) && !r.classList.contains('dim');
+    const isFlex = r => f.day && r.dataset.flex === '1' && !r.classList.contains('dim') && !isAsk(r);
+    const exact = rows.filter(r => !r.classList.contains('dim') && !isFlex(r) && !isAsk(r)), flex = rows.filter(isFlex), ask = rows.filter(isAsk);
+    if (flexhead) {
+      for (const r of [...exact, flexhead, ...flex, ...(askhead ? [askhead] : []), ...ask, ...rows.filter(r => r.classList.contains('dim'))]) res.append(r);
+      flexhead.hidden = !flex.length; if (askhead) askhead.hidden = !ask.length;
+      // F09: the second group names the chosen day and says it is not yet confirmed
+      const fh = $('h3', flexhead); if (fh) { if (!fh.dataset.base) fh.dataset.base = fh.textContent; fh.textContent = f.day ? TF('Ask about a time on {day}', { day: optText(facets.elements.day, f.day) }) : fh.dataset.base; }
+    }
     count.textContent = n === 1 ? T('1 program') : TF('{n} programs', { n });
-    const fv = $('#fview'); if (fv) fv.textContent = n === 1 ? T('View 1 result') : TF('View {n} results', { n });
+    const fv = $('#fview'); if (fv) fv.textContent = n === 1 ? T('Show 1 program') : TF('Show {n} programs', { n });
     // a chosen day or campus travels to the class page, which then shows the matching times first
     const carry = new URLSearchParams(); if (f.day) carry.set('day', f.day); if (f.location) carry.set('location', f.location); if (f.open && (f.day || f.location)) carry.set('open', '1');
     for (const r of rows) { const a = $('h3 a', r); if (!a) continue; if (!a.dataset.base) a.dataset.base = a.getAttribute('href'); a.setAttribute('href', a.dataset.base + (carry.toString() && r.dataset.flex !== '1' ? '?' + carry : '')); }
@@ -195,7 +245,18 @@ if (facets && res) {
     const act = [...facets.elements].filter(el => el.name && (el.type === 'checkbox' ? el.checked : el.type === 'number' ? years : el.value)).map(el => el.type === 'checkbox' ? (el.dataset.short || el.parentElement.textContent.trim()) : el.type === 'number' ? TF('Age {n}', { n: el.value }) : el.selectedOptions[0].textContent);
     const sum = act.length ? '(' + act.length + '): ' + act.join(', ') : '';
     const fs = $('#fsum'); if (fs) fs.textContent = sum;
-    const fj = $('#fjsum'); if (fj) fj.textContent = sum;
+    // F10: the floating button stays short; the active filters show as removable chips by the count
+    const fj = $('#fjsum'); if (fj) fj.textContent = act.length ? '(' + act.length + ')' : '';
+    const ac = $('#achips');
+    if (ac) { ac.textContent = '';
+      for (const el of [...facets.elements].filter(el => el.name && (el.type === 'checkbox' ? el.checked : el.type === 'number' ? years : el.value))) {
+        const label = el.type === 'checkbox' ? (el.dataset.short || el.parentElement.textContent.trim()) : el.type === 'number' ? TF('Age {n}', { n: years }) : el.selectedOptions[0].textContent;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'achip';
+        b.setAttribute('aria-label', TF('Remove filter: {f}', { f: label })); b.textContent = label;
+        b.addEventListener('click', () => { if (el.type === 'checkbox') el.checked = false; else el.value = ''; if (el.name === 'age') delete el.dataset.keep; apply(true); count.focus(); });
+        ac.append(b);
+      }
+      ac.hidden = !ac.children.length; }
     const qs = new URLSearchParams(); for (const [k, v] of Object.entries(f)) if (v) qs.set(k, v);
     if (push) history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : ''));
     try { sessionStorage.setItem('cmcb-results-' + document.documentElement.lang, location.pathname + (qs.toString() ? '?' + qs : '')); } catch (e) {}
@@ -214,9 +275,12 @@ if (facets && res) {
   // F14: remember which result was opened, so "Back to your results" returns to it
   res.addEventListener('click', e => { const a = e.target.closest('.row h3 a'); if (a) try { sessionStorage.setItem('cmcb-last-' + document.documentElement.lang, a.closest('.row').id); } catch (x) {} });
   facets.addEventListener('change', () => apply(true));
-  facets.addEventListener('reset', () => setTimeout(() => apply(true)));
+  // B4: an exact age filters as it is typed, after a short pause
+  { const ye = facets.elements.years; let tm; if (ye) ye.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => apply(true), 300); }); }
+  facets.addEventListener('reset', () => { if (facets.elements.age) delete facets.elements.age.dataset.keep; setTimeout(() => apply(true)); });
   facets.addEventListener('submit', e => e.preventDefault());
-  apply(false);
+  // F07: a link with a value that could not be used is tidied to the filters actually applied
+  apply(bad.length > 0);
   // back from a class page: bring the card the visitor opened back into view and focus its link
   if (/^#r-[\w-]+$/.test(location.hash)) { const r = document.getElementById(location.hash.slice(1)); const a = r && $('h3 a', r); if (a) { if (disc && mq.matches) disc.open = false; const go = () => { r.scrollIntoView({ block: 'center' }); a.focus({ preventScroll: true }); }; go(); addEventListener('load', () => setTimeout(() => { if (document.activeElement === a) r.scrollIntoView({ block: 'center' }); }, 0), { once: true }); } }
   // phones: once the filters scroll away, a small button brings them back, open
