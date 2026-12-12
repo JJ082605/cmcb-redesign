@@ -962,3 +962,4 @@ html:not(.copyjs) .copysec{display:none}
 .crumbs a{min-width:44px;justify-content:center}
 .hub-list a{min-width:44px}
 a[data-back-index]{display:inline-flex;align-items:center;min-height:44px}
+#stypes .chips button{flex-shrink:0}

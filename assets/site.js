@@ -485,7 +485,7 @@ if (sf && window.CMCB_INDEX) {
     const all = ty ? found.filter(i => i.y === ty) : found, hits = all.slice(0, 60);
     sc.textContent = all.length > hits.length ? TF('Showing {shown} of {n} results. Add a word to narrow them.', { shown: hits.length, n: all.length }) : all.length === 1 ? T('1 result') : all.length ? TF('{n} results', { n: all.length }) : TF('No results for “{q}”.', { q: inp.value.trim() });
     if (sn) sn.hidden = all.length > 0;
-    const row = (h, to) => { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; a.textContent = h.t; if (h.l) a.lang = h.l; h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); to.append(li); };
+    const row = (h, to) => { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; if (h.l) { a.lang = h.l; a.textContent = h.t; } else { const mm = /^(.*?[（(])([A-Za-z][^（）()]*)([）)].*)$/.exec(h.t); if (mm && document.documentElement.lang !== 'en') { const s = document.createElement('span'); s.lang = 'en'; s.textContent = mm[2]; a.append(mm[1], s, mm[3]); } else a.textContent = h.t; } h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); to.append(li); };
     for (const h of hits) row(h, out);
     // nothing found: the pages that match some of the words, or a shorter form of a single word ("wheelchairs" -> "wheelchair")
     const near = $('#snear'), nl = $('#snear-l');

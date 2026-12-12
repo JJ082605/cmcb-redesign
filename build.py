@@ -428,6 +428,9 @@ CJK_FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link re
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&amp;display=swap">')
 
 JS_STRINGS = [
+    'People',
+    'News',
+    'Events',
     'Couldn’t copy. Select your answers above and copy them instead.',
     'Show {n} programs',
     'This event has already happened.',
@@ -1261,7 +1264,9 @@ FORM_LIVE = {
 
 def form_route(path):
     links = [f'<a href="{E(u)}"' + (' rel="noopener"' if u.startswith("http") else "") + f'>{E(t(x))}</a>' for x, u in FORM_LIVE.get(path, [])]
-    return t("To reach CMCB:") + " " + ", ".join(links) + "." if links else ""
+    if not links: return ""
+    zh = LANG == "zh"
+    return t("To reach CMCB:") + ("" if zh else " ") + ("、" if zh else ", ").join(links) + ("。" if zh else ".")
 
 def form_real(path):
     """F49 (round 5): the real route is the main action, above the preview; the preview ends with a copyable summary of the answers."""
@@ -1514,7 +1519,7 @@ def hub_children(path, cur):
     h = f'<h2 class="sr">{t("In this section")}</h2>' if path != "/about/" else f'<h2>{t("Find your way around")}</h2>'
     h += '<div class="houses hub-houses" style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));border:0;margin-bottom:28px">'
     for p, v in kids:
-        h += f'<article class="house"><div class="in"><h3 style="font-size:1.15rem">{E(v.get("title",""))}</h3><p>{E((v.get("lede") or "")[:150]).replace("&lt;span data-unknown&gt;&lt;/span&gt;", "")}</p><a class="door" href="{rel(p, cur)}">{E(tf("See {x}", x=lfirst(v.get("title",""))))}</a></div><div class="step"></div></article>'
+        h += f'<article class="house"><div class="in"><h3 style="font-size:1.15rem">{E(v.get("title",""))}</h3><p>{E((v.get("lede") or "")[:150]).replace("&lt;span data-unknown&gt;&lt;/span&gt;", "")}</p><a class="door" href="{rel(p, cur)}">{E(v.get("title","") if (EN["pages"].get(p, {}).get("title", "").split() or [""])[0] in ("Bring", "Join", "Apply", "Find", "Give") else tf("See {x}", x=lfirst(v.get("title",""))))}</a></div><div class="step"></div></article>'
     h += "</div>"
     if rest:
         h += f'<h3 class="side-h">{t("More about CMCB")}</h3><ul class="dir">' + "".join(f'<li><a href="{rel(p, cur)}">{E(v.get("title",""))}</a></li>' for p, v in rest) + "</ul>"
