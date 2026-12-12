@@ -49,7 +49,8 @@ p{max-width:32em} /* about 70 characters of Atkinson per line (Atkinson is narro
 li{margin-bottom:.35em}
 .num,time.num{font-family:var(--num);font-variant-numeric:lining-nums proportional-nums}
 table .num,td.num{font-variant-numeric:lining-nums tabular-nums}
-.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+/* the 1240px is the content; the gutter sits outside it, so wide screens never get a narrower column than laptops */
+.wrap{max-width:calc(var(--max) + 2 * var(--gut));margin-inline:auto;padding-inline:var(--gut)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--yellow);padding:12px 16px;font-weight:700;z-index:50}
 .skip:focus{left:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
