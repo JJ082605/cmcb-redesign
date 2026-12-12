@@ -273,6 +273,22 @@ if (facets && res) {
   if (fview && disc) {
     const sv = () => { fview.hidden = !mq.matches; }; sv(); mq.addEventListener('change', sv);
     fview.addEventListener('click', () => { disc.open = false; count.scrollIntoView({ block: 'start' }); count.focus(); });
+    // a focused field and its hint are lifted clear of the sticky "Show N programs" bar (and the phone keyboard)
+    let ft; facets.addEventListener('focusin', e => {
+      const el = e.target; if (!mq.matches || !disc.open || !el.matches('input,select')) return;
+      clearTimeout(ft); ft = setTimeout(() => {
+        if (document.activeElement !== el) return;
+        const fs = el.closest('fieldset'), hint = el.getAttribute('aria-describedby') && document.getElementById(el.getAttribute('aria-describedby').trim().split(/\s+/)[0]);
+        const vv = window.visualViewport, mh = $('.masthead'), top = Math.max(vv ? vv.offsetTop : 0, mh && getComputedStyle(mh).position === 'sticky' ? mh.getBoundingClientRect().bottom : 0) + 12, bar = fview.closest('.fview-bar');
+        const bottom = Math.min(vv ? vv.offsetTop + vv.height : innerHeight, bar && !fview.hidden ? bar.getBoundingClientRect().top : Infinity) - 12;
+        const f = el.getBoundingClientRect(), h = hint && fs && fs.contains(hint) ? hint.getBoundingClientRect() : f;
+        // the whole fieldset when it fits, else the field with its hint, else the field alone
+        let r = fs ? fs.getBoundingClientRect() : f; if (r.bottom - r.top > bottom - top) r = { top: Math.min(f.top, h.top), bottom: Math.max(f.bottom, h.bottom) };
+        if (r.bottom - r.top > bottom - top) r = f;
+        const dy = r.bottom > bottom ? Math.min(r.bottom - bottom, r.top - top) : r.top < top ? r.top - top : 0;
+        if (dy) scrollBy({ top: dy, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }, 350);
+    });
   }
   // F14: remember which result was opened, so "Back to your results" returns to it
   res.addEventListener('click', e => { const a = e.target.closest('.row h3 a'); if (a) try { sessionStorage.setItem('cmcb-last-' + document.documentElement.lang, a.closest('.row').id); } catch (x) {} });

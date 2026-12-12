@@ -926,8 +926,22 @@ html:not(.copyjs) .copysec{display:none}
 /* the row details sit under the title, not floated to the middle of a tall price column */
 .row .meta{align-self:start}
 .row h3 + .meta{margin-top:4px}
+/* title, details and the "Matches your search" line stack at the top and use the whole text column; the price spans every row */
+.row .meta{max-width:none}
+@media(min-width:861px){
+ .results .row{grid-template-rows:auto auto 1fr;row-gap:0}
+ .results .row .price{grid-row:1/-1}
+ .results .row h3 + .meta{margin-top:8px}
+ .results .row .fmatch{grid-row:3;margin-top:8px}
+}
 /* the sticky "Show N programs" bar never hides the last hint of the open panel */
 @media(max-width:860px){.facets input,.facets select{scroll-margin-bottom:150px}.facets .fview-bar{margin-top:16px}}
 /* program-guide tags and the ASAP date check are full-size targets in every language */
 .guides a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .snote.chk a{display:inline-flex;align-items:center;min-height:44px}
+/* touch screens: a tapped card does not keep the hover tint after the tap */
+@media(hover:none){.row:hover{background:#fff}.row.ghost:hover{background:transparent}}
+/* "Clear filters" sits apart from the last hint, as the panel's own action */
+.facets #f-reset{margin-top:18px}
+/* the no-results box has even space above and below */
+.empty > :last-child{margin-bottom:0}
