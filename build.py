@@ -428,6 +428,19 @@ CJK_FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link re
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&amp;display=swap">')
 
 JS_STRINGS = [
+    'Check current availability in ASAP',
+    'Copied: {x}',
+    'Could not copy. The session is: {x}',
+    'Using exact age {n}',
+    'Ask about a time on {day}',
+    'Show 1 program',
+    'Remove filter: {f}',
+    'Show only',
+    'All results',
+    'Classes',
+    'Pages',
+    'Copied. Paste your answers into the real form or an email.',
+    "Couldn't copy. Select your answers above and copy them instead.",
     'Enter a whole number of years from 0 to 120, like 7. For a baby under 1, enter 0.',
     'Age filter on: {n}. The age group is set aside.',
     'Age filter removed.',
