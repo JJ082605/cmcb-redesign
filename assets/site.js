@@ -521,7 +521,21 @@ for (const f of $$('form[data-demo]')) {
     summarize(n);
     if (bad) { bad.focus(); return; }
     // re-insert the confirmation so screen readers announce it again; keep the original text once, so a double submit can't blank it
-    if (ok) { if (ok.dataset.html == null) ok.dataset.html = ok.innerHTML; const h = ok.dataset.html; ok.innerHTML = ''; ok.hidden = false; setTimeout(() => { ok.innerHTML = h; }, 50); }
+    // F49 (round 5): a plain-text summary of the answers, shown and copyable, so nothing has to be typed twice in the real form or an email
+    const lab = el => { const l = f.querySelector('label[for="' + el.id + '"]'); if (!l) return ''; const c = l.cloneNode(true); for (const o of $$('.opt', c)) o.remove(); return c.textContent.trim(); };
+    const answers = fields().map(el => lab(el) + ': ' + (el.value || '').trim()).join('\n');
+    if (ok) { if (ok.dataset.html == null) ok.dataset.html = ok.innerHTML; const h = ok.dataset.html; ok.innerHTML = ''; ok.hidden = false;
+      setTimeout(() => {
+        ok.innerHTML = h;
+        const pre = $('[data-form-sum]', ok), cb = $('[data-copy-answers]', ok), msg = $('[data-copy-msg]', ok);
+        if (pre) pre.textContent = answers;
+        if (cb && navigator.clipboard) {
+          cb.hidden = false;
+          cb.addEventListener('click', () => navigator.clipboard.writeText(answers).then(
+            () => { msg.textContent = T('Copied. Paste your answers into the real form or an email.'); },
+            () => { msg.textContent = T('Couldn’t copy. Select your answers above and copy them instead.'); }));
+        }
+      }, 50); }
   });
 }
 // register: the "Have ready for ASAP" list can be copied (same field names as ASAP) or printed on its own
