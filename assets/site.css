@@ -963,3 +963,12 @@ html:not(.copyjs) .copysec{display:none}
 .hub-list a{min-width:44px}
 a[data-back-index]{display:inline-flex;align-items:center;min-height:44px}
 #stypes .chips button{flex-shrink:0}
+
+/* laptops 1061–1240px: the five section links stay on one row next to Give and Register (Spanish labels are the longest) */
+@media(min-width:1061px) and (max-width:1240px){
+ .masthead .wrap{column-gap:14px}
+ .nav{gap:2px 0}
+ .nav a{padding-inline:8px;font-size:15.5px}
+ .masthead .acts{gap:8px}
+}
+@media(min-width:1061px) and (max-width:1120px){.nav a{padding-inline:6px}.masthead .wrap{column-gap:10px}}
