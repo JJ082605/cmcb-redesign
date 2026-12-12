@@ -367,8 +367,11 @@ def alternates(cur):
 
 def layout(cur, title, body, desc="", section=None, lang=None):
     r = lambda t: rel(t, cur)
+    if cur == "/register/": section = None  # F55: on Register itself the Register door is the current item, not Learn
     nav = "".join(f'<li><a href="{r(u)}"' + (' aria-current="page"' if cur == u else ' class="here"' if section == u else "") + f">{t(n)}</a></li>" for n, u in NAV)
-    nav += f'<li class="nav-give"><a href="{r("/give/")}">{t("Give")}</a></li>'
+    give_cur = ' aria-current="page"' if cur == "/give/" else ""
+    reg_cur = ' aria-current="page"' if cur == "/register/" else ""
+    nav += f'<li class="nav-give"><a href="{r("/give/")}"{give_cur}>{t("Give")}</a></li>'
 
     soc = "".join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n, u in SITE["social"])
     year = TODAY.year
@@ -396,7 +399,7 @@ def layout(cur, title, body, desc="", section=None, lang=None):
 <a class="brand" href="{r('/')}"><img src="{r('assets/img/cmcb-logo-black.svg')}" alt="Community Music Center of Boston home" width="353" height="71"></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav aria-label="Main" style="display:contents"><ul class="nav" id="nav">{nav}</ul></nav>
-<div class="acts"><a class="btn" href="{r('/give/')}">Give</a><a class="door" href="{r('/register/')}">Register</a></div>
+<div class="acts"><a class="btn" href="{r('/give/')}"{give_cur}>Give</a><a class="door" href="{r('/register/')}"{reg_cur}>Register</a></div>
 </div></header>
 <main id="main">
 {body}
@@ -687,15 +690,14 @@ def page_home():
     for i, (ht, d, rows, u, cta) in enumerate(houses):
         no = '<span class="no" aria-hidden="true">34</span>' if i == 0 else ""
         doc_ph = (f'<figure class="house-photo"><img src="{r("assets/img/program-beginning-violin.jpg")}" alt="{E(t("A young child draws a bow across a violin that a teacher holds out"))}" width="1400" height="1400" loading="lazy"><figcaption>{t("A first violin lesson, from CMCB’s Beginning Violin class")}</figcaption></figure>') if i == 0 else ""
-        hh += (f'<article class="house h{i}" id="way-{u.strip("/")}"><div class="cap"></div><div class="dentil"></div><div class="in"><h3>{ht}</h3><p>{d}</p>'
+        hh += (f'<article class="house h{i}" id="way-{u.strip("/")}"><div class="cap"></div><div class="dentil"></div><div class="in"><h3>{ht}</h3><a class="door" href="{r(u)}">{cta}</a><p>{d}</p>'  # F16: the door follows the heading in reading order (phones show it there; desktop moves it below the facts)
                f'<dl class="plaque">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows) + "</dl>"
-               f'{doc_ph}{no}<a class="door" href="{r(u)}">{cta}</a></div><div class="step"></div></article>')
-    hh += (f'<article class="house h4 building" id="way-roxbury"><div class="unbuilt" aria-hidden="true">{SCAFFOLD}</div><div class="in"><h3>{t("Roxbury campus")}</h3>'
+               f'{doc_ph}{no}</div><div class="step"></div></article>')
+    hh += (f'<article class="house h4 building" id="way-roxbury"><div class="unbuilt" aria-hidden="true">{SCAFFOLD}</div><div class="in"><h3>{t("Roxbury campus")}</h3><a class="door" href="{r("/about/roxbury/")}">{t("See the Roxbury plans")}</a>'
            f'<p>{t("A second CMCB home is being built in Nubian Square, Roxbury.")}</p>'
            f'<dl class="plaque"><div><dt>{t("Raised")}</dt><dd>$17 million+{UNK}</dd></div><div><dt>{t("Goal")}</dt><dd>$20 million{UNK}</dd></div>'
            f'<div class="meter-row"><dt class="sr">{t("Progress")}</dt><dd><span class="meter" role="img" aria-label="{t("Roughly 85% of the goal, per cmcb.org, December 2026")}"><i style="width:85%"></i></span><small class="approx">{t("About 85%, per cmcb.org Dec 2026")}</small></dd></div>'
-           f'<div><dt>{t("Opens")}</dt><dd>{t("2027, planned")}{UNK}</dd></div></dl>'
-           f'<a class="door" href="{r("/about/roxbury/")}">{t("See the Roxbury plans")}</a></div><div class="step"></div></article>')
+           f'<div><dt>{t("Opens")}</dt><dd>{t("2027, planned")}{UNK}</dd></div></dl></div><div class="step"></div></article>')
     # phones: the five houses stack into a long scroll, so list them first as short jump links
     jump = (f'<nav class="house-jump" aria-label="{E(t("Ways into CMCB"))}"><ul>'
             + "".join(f'<li><a href="#way-{u.strip("/")}">{ht}</a></li>' for ht, d, rows, u, cta in houses)
@@ -716,6 +718,7 @@ def page_home():
 <button class="door" type="submit">Show classes</button>
 <p class="hint">Not sure where to start? Call Student Services at {SITE['phone']} ext 54, or <a href="{r('/register/financial-aid/')}">read about financial aid</a>.</p>
 </form></div>
+<p class="sky-quick"><span>{t("Current families")}</span> <a class="btn" href="{r('/families/calendar/')}">{t("School calendar and closings")}</a></p>
 </div></section>
 <section class="block" aria-labelledby="ways-h"><div class="wrap"><h2 class="sr" id="ways-h">Ways into CMCB</h2>{jump}<div class="houses">{hh}</div></div><div class="sidewalk" aria-hidden="true"></div></section>
 <section class="band iron"><div class="wrap">
@@ -1295,6 +1298,13 @@ def page_long(path, pg):
     if path == "/register/":
         kids = [(p, v) for p, v in PAGES.items() if p.startswith(path) and p.count("/") == 3]
         content += f'<h2>{t("Prices, aid and policies")}</h2><ul class="hub-list">' + "".join(f'<li><a href="{rel(p, cur)}">{E(v.get("title",""))}</a> <span>{E(v.get("lede") or "").replace("&lt;span data-unknown&gt;&lt;/span&gt;", "")}</span></li>' for p, v in kids) + "</ul>"
+    elif hub and path == "/about/" and '<h2 id="s1">' in content and '<h2 id="s2">' in content:
+        # F51: People is the one lead route after the mission; everything else is a short directory after Programs
+        lead = (f'<p class="acts-row about-lead"><a class="door" href="{rel("/about/people/", cur)}">{E(tf("See {x}", x=lfirst(t("Our people"))))}</a>'
+                f'<span>{t("Teachers, therapists, staff and the board who keep CMCB running.")}</span></p>')
+        kids = [("/news/", t("News"))] + [(p, v.get("title", "")) for p, v in PAGES.items() if p != path and p.startswith(path) and p.count("/") == 3]
+        dirh = f'<h2>{t("Find your way around")}</h2><ul class="dir">' + "".join(f'<li><a href="{rel(p, cur)}">{E(n)}</a></li>' for p, n in kids) + "</ul>"
+        content = content.replace('<h2 id="s1">', lead + '<h2 id="s1">', 1).replace('<h2 id="s2">', dirh + '<h2 id="s2">', 1)
     elif hub and path == "/about/" and secs and secs[0].get("h"):
         first = (f'<h2 id="s0">{E(secs[0]["h"])}</h2>') + clean(secs[0].get("body_html", ""), cur)
         content = first + hub + content[len(first):] if content.startswith(first) else hub + content

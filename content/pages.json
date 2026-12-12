@@ -622,7 +622,7 @@
    },
    {
     "h": "Music therapy partners",
-    "body_html": "<p>Music therapy partners on our last published list (2024-25):</p><ul><li>Bay Cove Human Services</li><li>May Institute</li><li>Morgan Memorial Goodwill</li><li>Price Center</li><li>Rogerson Communities</li></ul><p>See all partners on the <a href=\"/community/map/\">partner map</a>.</p>"
+    "body_html": "<p>Music therapy partners on our last published list (2024-25):</p><ul><li>Bay Cove Human Services</li><li>May Institute</li><li>Morgan Memorial Goodwill</li><li>Price Center</li><li>Rogerson Communities</li></ul><p>See all partners in the <a href=\"/community/map/\">list of school and community partners</a>.</p>"
    },
    {
     "h": "Become a partner",
@@ -768,7 +768,7 @@
    },
    {
     "h": "Join us",
-    "body_html": "<p>See <a href=\"/community/bring-cmcb/\">Bring CMCB to your site</a> or the <a href=\"/community/map/\">partner map</a>.</p>"
+    "body_html": "<p>See <a href=\"/community/bring-cmcb/\">Bring CMCB to your site</a> or the <a href=\"/community/map/\">list of school and community partners</a>.</p>"
    }
   ],
   "updated": "2026-12-11",
@@ -782,7 +782,7 @@
   ]
  },
  "/community/map/": {
-  "title": "Partner map",
+  "title": "School and community partners",
   "lede": "Schools and community sites where CMCB teaches.",
   "sections": [
    {
