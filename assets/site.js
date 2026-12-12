@@ -110,7 +110,7 @@ return moved;
 paint();
 
 // F03: class sessions end on Boston time, checked when the page is viewed, not when it was built
-const bostonDay = () => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } };
+const bostonDay = () => { try { const p = bosParts(new Date()); return `${p.year}-${p.month}-${p.day}`; } catch (e) { return new Date().toISOString().slice(0, 10); } };
 const today = bostonDay();
 // availability copied from cmcb.org more than three weeks ago is too old to lean on
 const staleSnap = d => d && /^\d{4}-\d{2}-\d{2}$/.test(d) && (Date.parse(today) - Date.parse(d)) / 864e5 > 21;
@@ -120,12 +120,13 @@ for (const c of $$('li.section[data-end]')) {
   const pl = $('.facts .pill', c), sm = pl && pl.parentElement.querySelector('small.unsure');
   if (pl) { pl.className = 'pill past'; pl.textContent = T('Ended'); }
   if (sm) sm.textContent = '';
-  for (const x of $$('.door, .copysec, .copied, .snote, .acts-row', c)) x.remove();
+  for (const x of $$('.door, .btn, .copysec, .copied, .snote, .acts-row', c)) x.remove();
   const n = document.createElement('p'); n.className = 'note snote'; n.textContent = T('This session has ended. Ask Student Services when the next one starts.'); c.append(n);
 }
 { const ra = $('.regarea'), d = ra && ra.dataset.asof;
   if (staleSnap(d)) for (const sm of $$('li.section:not(.ended) small.unsure')) sm.textContent = T('Check current availability in ASAP'); }
 // F12: several sessions share one ASAP course link: copy this session's details to paste or read back there
+document.documentElement.classList.add('copyjs');
 for (const b of $$('button.copysec')) b.addEventListener('click', async () => {
   const txt = b.dataset.copy, live = b.closest('li') && $('.copied', b.closest('li'));
   let ok = false;

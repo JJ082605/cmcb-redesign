@@ -428,6 +428,9 @@ CJK_FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link re
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&amp;display=swap">')
 
 JS_STRINGS = [
+    'Ended',
+    'Dates to come',
+    'This session has ended. Ask Student Services when the next one starts.',
     'Check current availability in ASAP',
     'Copied: {x}',
     'Could not copy. The session is: {x}',
@@ -666,7 +669,8 @@ def program_row(p, cur):
     data = f'data-age="{" ".join(age_keys(p))}" data-inst="{E("|".join(i.lower() for i in p.get("instruments") or []))}" data-format="{E(p.get("format",""))}" data-day="{E(" ".join(x.lower() for x in days(p)))}" data-flex="{flex}" data-loc="{E(" ".join(loc_key(x) for x in locs(p)))}" data-slots="{E(" ".join(slots(p)))}" data-open="{1 if any(sec_live_open(x) for x in p.get("sections") or []) else 0}" data-secs="{E(" ".join(sec_tokens(p)))}"'
     ag = p.get("ages") or {}
     # F04: no numeric minimum on record means eligibility is unknown (empty), not "every age"; an open top ("18+") is 120
-    data += f' data-amin="{ag["min"] if isinstance(ag.get("min"), int) else ""}" data-amax="{ag["max"] if isinstance(ag.get("max"), int) else 120}"'
+    all_ages = re.fullmatch(r"all ages", (EN_PROG.get(p["slug"], p).get("ages") or {}).get("label", "").strip(), re.I)
+    data += f' data-amin="{ag["min"] if isinstance(ag.get("min"), int) else 0 if all_ages else ""}" data-amax="{ag["max"] if isinstance(ag.get("max"), int) else 120}"'
     ends = [str(x.get("end") or "")[:10] for x in p.get("sections") or []]
     if ends and all(ends): data += f' data-ends="{max(ends)}"'
     return (f'<li class="row{ghost}" id="r-{E(p["slug"])}" {data}><h3><a href="{rel("/learn/" + p["slug"] + "/", cur)}">{en_bits(E(p["title"]))}</a></h3>'
@@ -817,7 +821,8 @@ def event_window(e, cur):
     return (f'<li class="win {cls}" data-start="{E(s)}" data-end="{E(en)}"{' data-allday="1"' if e.get("all_day") else ""}><div class="when"><span>{mon}</span><b>{day}</b><span>{wk}</span></div>'
             f'<div><h3><a href="{rel("/events/" + e["slug"] + "/", cur)}">{E(e["title"])}{when}</a></h3><p>{E(tm)}{" · " + E(t(v)) if v else ""}{" · " + E(e.get("cost","")) if e.get("cost") else ("" if e.get("category") in ("closing", "make-up-week") else " · " + t("Cost not listed"))}</p><p class="state">{label}</p></div></li>')
 
-EN_TITLE = {p["slug"]: p["title"] for p in EN["programs"]}  # one order for every language
+EN_TITLE = {p["slug"]: p["title"] for p in EN["programs"]}
+EN_PROG = {p["slug"]: p for p in EN["programs"]}  # one order for every language
 
 def page_learn():
     cur = "/learn/"
@@ -1443,7 +1448,7 @@ def page_actions(path, cur):
         # F46 (round 5): who, first step and cost come before the three destinations; F47: schools and agencies get their own named route
         summ = (f'<ul class="mt-sum"><li><strong>{t("Who:")}</strong> {t("children, adults and seniors.")}</li>'
                 f'<li><strong>{t("First step:")}</strong> {t("a free assessment.")}</li>'
-                f'<li><strong>{t("Cost:")}</strong> {tf("the same as private lessons, from {price} for 30 minutes.", price="$61")} <a href="{rel("/register/financial-aid/", cur)}">{t("Financial aid can help.")}</a></li></ul>') if path == "/music-therapy/" else ""
+                f'<li><strong>{t("Cost:")}</strong> {tf("the same as private lessons, from {price} for 30 minutes.", price=(EN_PROG.get("private-lessons", {}).get("price") or {}).get("amount") or "$61")} <a href="{rel("/register/financial-aid/", cur)}">{t("Financial aid can help.")}</a></li></ul>') if path == "/music-therapy/" else ""
         # the referral email goes to CMCB staff, so its template stays in English on every language's page
         rsubj = "Music therapy referral"
         rbody = "\r\n".join(["Organization:", "Your name and role:", "Phone or email:", "Participant’s age:", "What support are you looking for?", ""])
@@ -1518,7 +1523,7 @@ def give_block(cur):
             f'<a href="mailto:development@cmcb.org">development@cmcb.org</a>, <a href="tel:+16174827494" class="nw">617-482-7494</a>.</p>') if LANG != "en" else ""
     return f"""<section class="band yellow"><div class="wrap split">
 <div><h2 style="margin-top:0">{t("Give online")}</h2>
-<p class="give-why"><strong>{t("CMCB works with over 2,000 students every week throughout Boston. Your gift helps keep that music going.")}</strong></p>
+<p class="give-why"><strong>{t("Your gift helps keep CMCB’s lessons, classes and music therapy within reach for Boston families.")}</strong></p>
 <p>{t("Give once on CMCB’s donation page on cmcb.org, or every month on CMCB’s monthly donation form (a separate Blackbaud page). Gifts are tax-deductible; CMCB is a 501(c)(3) nonprofit.")}</p>
 {lang}<p class="acts-row"><a class="door dark" href="{SITE['donate_live']}" rel="noopener">{t("Give once")}</a><a class="door dark" href="{E(SITE['monthly_live'])}" rel="noopener">{t("Give monthly")}</a></p>
 <p><a href="{rel('/give/monthly/', cur)}">{t("How monthly giving works")}</a></p>

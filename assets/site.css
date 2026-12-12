@@ -919,3 +919,7 @@ html:lang(zh) .utility .langs{padding-inline:10px;column-gap:10px}
 /* F51: About: People leads on from the mission; the rest is a short directory after Programs */
 .about-lead{margin:18px 0 8px}
 
+
+/* == round 5 code review == */
+/* the copy button needs site.js; without it the session details and the ASAP link still show */
+html:not(.copyjs) .copysec{display:none}

@@ -720,7 +720,6 @@
   "Ask about eligibility": "Pregunte por los requisitos",
   "Ask the aid team what you can send instead: {email}.": "Pregunte al equipo de ayuda financiera qué puede enviar en su lugar: {email}.",
   "Biography in English": "Biografía en inglés",
-  "CMCB works with over 2,000 students every week throughout Boston. Your gift helps keep that music going.": "CMCB trabaja con más de 2,000 estudiantes cada semana en todo Boston. Su donación ayuda a que esa música siga sonando.",
   "CMCB’s donation forms are in English.": "Los formularios de donación de CMCB están en inglés.",
   "Call {x}": "Llame al {x}",
   "Check current availability in ASAP": "Consulte la disponibilidad actual en ASAP",
@@ -787,7 +786,8 @@
   "the same as private lessons, from {price} for 30 minutes.": "lo mismo que las clases particulares, desde {price} por 30 minutos.",
   "{phone} ext 26": "{phone} ext. 26",
   "{phone} ext 54": "{phone} ext. 54",
-  "{x}: all": "{x}: cualquiera"
+  "{x}: all": "{x}: cualquiera",
+  "Your gift helps keep CMCB’s lessons, classes and music therapy within reach for Boston families.": "Su donación ayuda a que las clases individuales y grupales y la musicoterapia de CMCB sigan al alcance de las familias de Boston."
  },
  "pages": {
   "/learn/": {

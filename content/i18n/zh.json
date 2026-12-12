@@ -720,7 +720,6 @@
   "Ask about eligibility": "询问申请资格",
   "Ask the aid team what you can send instead: {email}.": "请向助学金团队询问可以改交哪些材料：{email}。",
   "Biography in English": "英文简介",
-  "CMCB works with over 2,000 students every week throughout Boston. Your gift helps keep that music going.": "CMCB 每周在波士顿各地为 2,000 多名学生提供服务。您的捐款能让音乐继续下去。",
   "CMCB’s donation forms are in English.": "CMCB 的捐款表只有英文版。",
   "Call {x}": "致电 {x}",
   "Check current availability in ASAP": "在 ASAP 中查看最新名额",
@@ -787,7 +786,8 @@
   "the same as private lessons, from {price} for 30 minutes.": "与一对一课程相同，30 分钟 {price} 起。",
   "{phone} ext 26": "{phone} 转 26",
   "{phone} ext 54": "{phone} 转 54",
-  "{x}: all": "{x}：全部"
+  "{x}: all": "{x}：全部",
+  "Your gift helps keep CMCB’s lessons, classes and music therapy within reach for Boston families.": "您的捐款让波士顿的家庭能够继续负担得起 CMCB 的一对一课程、小组课和音乐治疗。"
  },
  "pages": {
   "/learn/": {
