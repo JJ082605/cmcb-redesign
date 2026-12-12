@@ -62,7 +62,7 @@ now = new Date(); day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate
 np = bosParts(now);
 // closings alert: a closing that covers today or tomorrow on Boston's calendar, whatever the visitor's timezone
 const cl = (window.CMCB_CLOSINGS || []).find(c => { if (!parse(c.s)) return false; const e = (c.e || c.s).slice(0, 10); return dayDiff(c.s.slice(0, 10)) <= 1 && dayDiff(e) >= 0; });
-const ca = $('#closing'); if (ca) { ca.hidden = !cl; if (cl) $('#closing-text').textContent = cl.t; }
+const ca = $('#closing'); if (ca) { ca.hidden = !cl; if (cl) $('#closing-text').textContent = ((document.documentElement.lang || '').startsWith('zh') ? '' : ' ') + cl.t; }
 
 // windows lit tonight: lit = on now or today, warm = within 7 days, past = over.
 // Event times are Boston wall-clock times, so compare them in Boston time whatever the visitor's timezone.
@@ -485,7 +485,7 @@ if (sf && window.CMCB_INDEX) {
     const all = ty ? found.filter(i => i.y === ty) : found, hits = all.slice(0, 60);
     sc.textContent = all.length > hits.length ? TF('Showing {shown} of {n} results. Add a word to narrow them.', { shown: hits.length, n: all.length }) : all.length === 1 ? T('1 result') : all.length ? TF('{n} results', { n: all.length }) : TF('No results for “{q}”.', { q: inp.value.trim() });
     if (sn) sn.hidden = all.length > 0;
-    const row = (h, to) => { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; a.textContent = h.t; h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); to.append(li); };
+    const row = (h, to) => { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; a.textContent = h.t; if (h.l) a.lang = h.l; h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); to.append(li); };
     for (const h of hits) row(h, out);
     // nothing found: the pages that match some of the words, or a shorter form of a single word ("wheelchairs" -> "wheelchair")
     const near = $('#snear'), nl = $('#snear-l');
@@ -541,7 +541,10 @@ for (const f of $$('form[data-demo]')) {
     // re-insert the confirmation so screen readers announce it again; keep the original text once, so a double submit can't blank it
     // F49 (round 5): a plain-text summary of the answers, shown and copyable, so nothing has to be typed twice in the real form or an email
     const lab = el => { const l = f.querySelector('label[for="' + el.id + '"]'); if (!l) return ''; const c = l.cloneNode(true); for (const o of $$('.opt', c)) o.remove(); return c.textContent.trim(); };
-    const answers = fields().map(el => lab(el) + ': ' + (el.value || '').trim()).join('\n');
+    // join label and answer with the page's colon; a label that already ends in ? or : gets just a space (zh: no space)
+    const zhf = (document.documentElement.lang || '').startsWith('zh');
+    const join = l => /[?？:：]$/.test(l) ? l + (zhf ? '' : ' ') : l + (zhf ? '：' : ': ');
+    const answers = fields().map(el => join(lab(el)) + (el.value || '').trim()).join('\n');
     if (ok) { if (ok.dataset.html == null) ok.dataset.html = ok.innerHTML; const h = ok.dataset.html; ok.innerHTML = ''; ok.hidden = false;
       setTimeout(() => {
         ok.innerHTML = h;

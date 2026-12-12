@@ -394,7 +394,7 @@ def layout(cur, title, body, desc="", section=None, lang=None):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="concept"><span class="c-long">{E(tf("Unofficial redesign concept. Not affiliated with or published by CMCB. Facts are from cmcb.org as of {date}.", date=ldate(CONTENT_DATE)))}</span><span class="c-short">{E(t("Unofficial concept. Not affiliated with CMCB."))}</span> <a href="{r('cmcb-redesign-design-decisions.pdf')}">{t("Why it looks like this (PDF)")}</a></div>
-<div class="alert" id="closing" role="status" hidden><div class="wrap"><strong>Closed:</strong> <span id="closing-text"></span> <a href="{r('/families/calendar/')}" style="color:#fff">School calendar</a></div></div>
+<div class="alert" id="closing" role="status" hidden><div class="wrap"><strong>Closed:</strong><span id="closing-text"></span> <a href="{r('/families/calendar/')}" style="color:#fff">School calendar</a></div></div>
 <div class="utility"><nav class="wrap" aria-label="Utility">
 <a href="{r('/families/')}">Current families</a><span class="langs" aria-label="{E(t('Language'))}">{lang_links(cur)}</span><a href="{r('/about/contact/')}">Contact</a><a href="{r('/search/')}">Search</a><a class="tel" href="tel:+16174827494">{SITE['phone']}</a>
 </nav></div>
@@ -1224,7 +1224,7 @@ def page_news():
         img = f'<img src="{rel(n["image"], c2)}" alt="{E(n.get("image_alt",""))}" style="margin-bottom:24px">' if n.get("image") else ""
         ext = f'<p><a class="door" href="{E(n["external_url"])}" rel="noopener">{E(tf("Read it at {x}", x=n.get("outlet") or t("the source")))}</a></p>' if n.get("external_url") else ""
         meta = f'<p class="lede">{kind} · <time datetime="{E(n.get("date",""))}">{fdate(n.get("date",""), "%B %-d, %Y")}</time>{(" · " + E(n["outlet"])) if n.get("outlet") else ""}</p>'
-        body2 = facade(c2, n["title"], "", [("Home", "/"), ("News", "/news/")], extra=meta).replace("<h1>", f"<h1{'' if n.get('_loc_title') else EN_ATTR()}>", 1)
+        body2 = facade(c2, n["title"], "", [("Home", "/"), ("News", "/news/")], extra=meta).replace("<h1>", f"<h1{'' if n.get('_loc_title') else EN_ATTR()}>", 1).replace('<span aria-current="page">', f'<span aria-current="page"{"" if n.get("_loc_title") else EN_ATTR()}>', 1)
         # with no article body the excerpt is the text shown: when it is translated, drop the English note and lang marker
         loc_body = not n.get("body_html") and n.get("_loc_excerpt")
         body2 += f'<div class="wrap read"><aside class="toc"><p><a href="{rel("/news/", c2)}" data-back-index>{t("All news")}</a></p></aside><div class="prose">{"" if loc_body else EN_NOTE()}<div{"" if loc_body else EN_ATTR()}>{img}{(keep_en(clean(n["body_html"], c2)) if n.get("body_html") else "<p>" + E(n.get("excerpt","")) + "</p>")}</div>{ext}</div></div>'
@@ -1496,8 +1496,8 @@ def page_actions(path, cur):
     return ""
 
 def lfirst(x):
-    """'Monthly giving' -> 'monthly giving' after 'See' (English only; keeps names like 'CMCB' or 'Performathon' as they are)."""
-    if LANG != "en" or not x or x[1:2].isupper() or x.split()[0] in ("Performathon", "Roxbury", "Boston", "CMCB"): return x
+    """'Monthly giving' -> 'monthly giving' after 'See' / 'Ver' (English and Spanish; keeps names like 'CMCB' or 'Performathon' as they are)."""
+    if LANG not in ("en", "es") or not x or x[1:2].isupper() or x.split()[0] in ("Performathon", "Roxbury", "Boston", "CMCB"): return x
     return x[0].lower() + x[1:]
 
 def hub_children(path, cur):
@@ -1512,7 +1512,7 @@ def hub_children(path, cur):
     rest = kids[3:] if path == "/about/" else []
     kids = kids[:3] if path == "/about/" else kids
     h = f'<h2 class="sr">{t("In this section")}</h2>' if path != "/about/" else f'<h2>{t("Find your way around")}</h2>'
-    h += '<div class="houses" style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));border:0;margin-bottom:28px">'
+    h += '<div class="houses hub-houses" style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));border:0;margin-bottom:28px">'
     for p, v in kids:
         h += f'<article class="house"><div class="in"><h3 style="font-size:1.15rem">{E(v.get("title",""))}</h3><p>{E((v.get("lede") or "")[:150]).replace("&lt;span data-unknown&gt;&lt;/span&gt;", "")}</p><a class="door" href="{rel(p, cur)}">{E(tf("See {x}", x=lfirst(v.get("title",""))))}</a></div><div class="step"></div></article>'
     h += "</div>"
@@ -1564,7 +1564,7 @@ def page_search():
     idx += [{"t": v, "u": k, "k": t("Page"), "y": "page", "s": ""} for k, v in shown.items() if k not in PAGES]
     idx += [{"t": x["name"], "u": "/about/people/" + x["slug"] + "/", "k": t("Person") + (" · " + x["title"] if x.get("title") else ""), "y": "person", "e": " ".join(x.get("instruments") or []), "s": kw(insts(x) + [x.get("title", "")])} for x in PEOPLE]
     idx += [{"t": e["title"], "u": "/events/" + e["slug"] + "/", "k": t("Event") + (" · " + fdate(e.get("start", "")) if e.get("start") else ""), "y": "event", "s": kw([e.get("summary", "")])} for e in EVENTS.get("events", [])]
-    idx += [{"t": n["title"], "u": "/news/" + n["slug"] + "/", "k": t("News") + (" · " + fdate(n.get("date", "")) if n.get("date") else ""), "y": "news", "s": ""} for n in NEWS]
+    idx += [{"t": n["title"], "u": "/news/" + n["slug"] + "/", "k": t("News") + (" · " + fdate(n.get("date", "")) if n.get("date") else ""), "y": "news", "s": "", **({"l": "en"} if LANG != "en" and not n.get("_loc_title") else {})} for n in NEWS]
     # one record per address: a program that is also a page keeps its first title and kind, with both keyword sets
     merged = {}
     for it in idx:
