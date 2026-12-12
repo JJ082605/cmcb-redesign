@@ -10,7 +10,7 @@
     },
     {
      "h": "Find a class",
-     "body_html": "<p>Use the <a href=\"/learn/find/\">class finder</a> to search by age, instrument, format, day, location and term. Not sure where to start? Fill out the New Student Inquiry Form and our Student Services Team will help you choose.</p>"
+     "body_html": "<p>Use the <a href=\"/learn/find/\">class finder</a> to search by age, instrument, format, day and location. Summer programs have their own <a href=\"/learn/summer/\">summer guide</a>. Not sure where to start? Fill out the New Student Inquiry Form and our Student Services Team will help you choose.</p>"
     },
     {
      "h": "Student Pathways",
@@ -233,7 +233,7 @@
     },
     {
      "h": "Checking out in ASAP",
-     "body_html": "<p>Every path ends the same way once your class or lesson is in your cart:</p><ol><li>Choose view cart. Check that you picked the right class, then choose the yellow Checkout button.</li><li>Choose the gray Please Bill Me Later button. You do not need to enter payment information here.</li><li>Choose Agree, then agree to the CMCB policies.</li><li>Say whether CMCB may use the student's image in advertising and marketing materials.</li><li>Choose Place Order, then Submit. A window confirms your registration.</li><li>Stay on the site until a window thanks you for registering. Choose OK to finish.</li></ol>"
+     "body_html": "<p>Every path ends the same way once your class or lesson is in your cart:</p><ol><li><strong>Check your cart.</strong> Choose view cart. Check that you picked the right class, then choose the yellow Checkout button.</li><li><strong>Choose how to pay and agree.</strong> Choose the gray Please Bill Me Later button: you do not need to enter payment information here. Choose Agree, then agree to the CMCB policies, and say whether CMCB may use the student's image in advertising and marketing materials.</li><li><strong>Submit and wait for the thank-you window.</strong> Choose Place Order, then Submit, and stay on the site. You are registered when a window thanks you for registering: choose OK to finish.</li></ol>"
     },
     {
      "h": "Paying",
@@ -248,7 +248,7 @@
   },
   "/register/tuition/": {
    "title": "Tuition and fees",
-   "lede": "One table of prices for 2026-27. Aid is available for most costs.",
+   "lede": "One table of prices for 2026-27. Aid can reduce tuition. Registration and instrument rental are separate.",
    "sections": [
     {
      "h": "Fees at a glance",
@@ -408,8 +408,8 @@
      "body_html": "<p>For more than 50 years we have made music alongside children, adults and seniors at our South End campus and at partner programs around Boston. We use a client-centered approach that helps participants use music to meet life goals.</p><blockquote>Since Laura has autism and does not speak, this love of music allows her to interact with others in a positive, joyful way. A CMCB parent</blockquote>"
     },
     {
-     "h": "What we offer",
-     "body_html": "<ul><li><a href=\"/music-therapy/individual-sessions/\">Individual sessions</a> with a board-certified music therapist in the South End.</li><li><a href=\"/music-therapy/groups-and-partners/\">Group sessions</a> with social service agencies across Boston.</li><li><a href=\"/music-therapy/training/\">Paid internships</a> for music therapists working toward board certification.</li></ul>"
+     "h": "Who it’s for and what it costs",
+     "body_html": "<ul><li><strong>Who</strong>: children, adults and seniors. Adults can fill out the inquiry form for themselves; parents, guardians and caregivers fill it out for the participant. Schools and social service agencies can refer participants: see Get started, below.</li><li><strong>First step</strong>: a free assessment, to see if music therapy is right for you.</li><li><strong>Cost</strong>: individual sessions cost the same as private lessons: $61 for 30 minutes, $88.50 for 45 minutes and $116.75 for 60 minutes. Please ask about reduced tuition. <a href=\"/register/financial-aid/\">Financial aid</a> can reduce tuition.</li></ul>"
     },
     {
      "h": "Get started",

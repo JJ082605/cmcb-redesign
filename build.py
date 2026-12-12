@@ -101,17 +101,32 @@ for _n in NEWS:
     _n["excerpt"] = _x
     if _n.get("type") == "press":
         _n["image"] = ""
+    # cmcb.org's generic "Featured image for the story …" alt only repeats the headline beside it: the picture is decoration
+    if (_n.get("image_alt") or "").startswith("Featured image for the story"): _n["image_alt"] = ""
     if _n.get("slug") == "a-j-gaudreau-featured-on-mix-104-1-good-vibe-tribe":
         _n["image"], _n["image_alt"] = "assets/img/a-j-gaudreau-mt-bc.jpg", "A.J. Gaudreau, CMCB clinical lead and music therapist, smiling in a checked shirt"
 PAGES = {k: v for k, v in load("pages.json", {}).items() if not k.startswith("/es/")}
-EN = {"programs": PROGRAMS, "events": EVENTS, "pages": PAGES}
+EN = {"programs": PROGRAMS, "events": EVENTS, "pages": PAGES, "news": NEWS}
+
+def news_overlay(tr):
+    """News stays in English (cmcb.org publishes it in English); an i18n "news" record may give a translated title and excerpt.
+    A translated field is marked so the page drops lang="en" from it; the article body stays English."""
+    out = []
+    for n in EN["news"]:
+        loc = (tr.get("news") or {}).get(n["slug"]) or {}
+        m = dict(n)
+        for k in ("title", "excerpt"):
+            v = loc.get(k)
+            if isinstance(v, str) and v.strip(): m[k] = v.strip(); m["_loc_" + k] = True
+        out.append(m)
+    return out
 
 def set_lang(code):
     """Switch every content table and UI string to one language for the next round of pages."""
-    global LANG, PFX, T, PROGRAMS, EVENTS, PAGES
+    global LANG, PFX, T, PROGRAMS, EVENTS, PAGES, NEWS
     LANG, PFX = code, LANGS[code][2]
     if code == "en":
-        T, PROGRAMS, EVENTS, PAGES = {}, EN["programs"], EN["events"], EN["pages"]
+        T, PROGRAMS, EVENTS, PAGES, NEWS = {}, EN["programs"], EN["events"], EN["pages"], EN["news"]
         return
     tr = I18N.get(code) or {}
     T = tr.get("ui", {})
@@ -121,6 +136,7 @@ def set_lang(code):
     ev["series"] = [overlay(x, (tr.get("series") or {}).get(x["slug"], {})) for x in RAW_EVENTS.get("series", [])]
     EVENTS = unwrap(ev)
     PAGES = {k: overlay(v, (tr.get("pages") or {}).get(k, {})) for k, v in EN["pages"].items()}
+    NEWS = news_overlay(tr)
 VIDEOS = load("videos.json", [])
 # The unfinished top storey of the Roxbury house: a dashed outline where brick will go, with scaffolding.
 SCAFFOLD = ('<svg class="scaf" viewBox="0 0 240 96" preserveAspectRatio="none" aria-hidden="true">'
@@ -133,7 +149,7 @@ SITE = {
     "mail": "P.O. Box 171737, Boston, MA 02117",
     "registration": "registration@cmcb.org", "aid": "financialaid@cmcb.org",
     "asap": "https://cmcb.asapconnected.com/?org=5521",
-    "donate_live": "https://cmcb.org/donate/",
+    "donate_live": "https://cmcb.org/donate/#donor-form",  # the one-time gift form is embedded on this page (checked 2026-12-11); #donor-form is CMCB's own "Donate Online" anchor
     # the form embedded on cmcb.org/support-cmcb/donate-monthly/ and CMCB's hiring site (verified 2026-12-11)
     "monthly_live": "https://host.nxt.blackbaud.com/donor-form?formId=7c227d56-7d17-4f57-b790-b5ef6c606de1&envid=p-6DSS7il6T0W_blQpT_5oHg",
     "jobs": "https://cmcb.isolvedhire.com/jobs/",
@@ -185,7 +201,7 @@ ALLOWED = {"p", "h2", "h3", "ul", "ol", "li", "a", "strong", "em", "blockquote",
 
 class Clean(HTMLParser):
     def __init__(self, cur):
-        super().__init__(convert_charrefs=True); self.out = []; self.cur = cur; self.skip = 0
+        super().__init__(convert_charrefs=True); self.out = []; self.cur = cur; self.skip = 0; self.inh = False; self.lasth = ""
     def handle_starttag(self, t, a):
         if t in ("script", "style", "iframe"): self.skip += 1; return
         if t not in ALLOWED: return
@@ -211,15 +227,22 @@ class Clean(HTMLParser):
         elif t == "span":
             pass
         elif t == "table":
-            self.out.append('<div class="tw"><table>')
+            # site.js makes the box a named, focusable scroll region when the table is wider than the page
+            lab = tf("Table: {h}", h=self.lasth.strip()) if self.lasth.strip() else tf("Table")
+            self.out.append(f'<div class="tw" data-label="{E(lab)}"><table>')
+        elif t in ("h2", "h3"):
+            self.inh = True; self.lasth = ""; self.out.append(f"<{t}>")
         else:
             self.out.append(f"<{t}>")
     def handle_endtag(self, t):
         if t in ("script", "style", "iframe"): self.skip = max(0, self.skip - 1); return
         if t not in ALLOWED or t in ("br", "span"): return
+        if t in ("h2", "h3"): self.inh = False
         self.out.append("</table></div>" if t == "table" else f"</{t}>")
     def handle_data(self, d):
-        if not self.skip: self.out.append(E(d, quote=False))
+        if not self.skip:
+            self.out.append(E(d, quote=False))
+            if self.inh: self.lasth += d
 
 REDIRS = {}
 KNOWN = set()
@@ -297,10 +320,21 @@ def plaque(rows, cls="facts"):
     return f'<dl class="{cls}">{items}</dl>'
 
 STATUS = {"open": "Open", "few": "Few spots", "waitlist": "Waitlist", "closed": "Closed", "opens": "Opens soon",
-          "inquire": "Ask for a time", "tba": "Dates to come", "assess": "Free assessment first"}
+          "inquire": "Ask for a time", "tba": "Dates to come", "assess": "Free assessment first",
+          "confirm": "Dates to confirm", "past": "Ended"}
+
+def sec_past(sec):
+    """F23: a section whose end date is before the build day (Boston) has finished; it no longer counts as open."""
+    try: return datetime.date.fromisoformat(str(sec.get("end") or "")[:10]) < TODAY
+    except Exception: return False
+
+def sec_live_open(sec):
+    return sec.get("status", "open") in ("open", "few") and not sec_past(sec)
 
 def pstatus(p):
     secs = p.get("sections") or []
+    if secs and all(sec_past(x) for x in secs): return "tba"
+    secs = [x for x in secs if not sec_past(x)]
     if not secs: return "assess" if p.get("format") == "therapy" else "inquire" if p.get("format") in ("private", "semi-private") else "tba"
     st = [s.get("status", "open") for s in secs]
     for k in ("open", "few", "waitlist", "opens", "closed"):
@@ -353,7 +387,7 @@ def layout(cur, title, body, desc="", section=None, lang=None):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="concept">{E(tf("Unofficial redesign concept. Not affiliated with or published by CMCB. Facts are from cmcb.org as of {date}.", date=ldate(CONTENT_DATE)))} <a href="{r('cmcb-redesign-design-decisions.pdf')}">{t("Why it looks like this (PDF)")}</a></div>
+<div class="concept"><span class="c-long">{E(tf("Unofficial redesign concept. Not affiliated with or published by CMCB. Facts are from cmcb.org as of {date}.", date=ldate(CONTENT_DATE)))}</span><span class="c-short">{E(t("Unofficial concept. Not affiliated with CMCB."))}</span> <a href="{r('cmcb-redesign-design-decisions.pdf')}">{t("Why it looks like this (PDF)")}</a></div>
 <div class="alert" id="closing" role="status" hidden><div class="wrap"><strong>Closed:</strong> <span id="closing-text"></span> <a href="{r('/families/calendar/')}" style="color:#fff">School calendar</a></div></div>
 <div class="utility"><nav class="wrap" aria-label="Utility">
 <a href="{r('/families/')}">Current families</a><span class="langs" aria-label="{E(t('Language'))}">{lang_links(cur)}</span><a href="{r('/about/contact/')}">Contact</a><a href="{r('/search/')}">Search</a><a class="tel" href="tel:+16174827494">{SITE['phone']}</a>
@@ -388,6 +422,14 @@ CJK_FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link re
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&amp;display=swap">')
 
 JS_STRINGS = [
+    'Enter a whole number of years from 0 to 120, like 7. For a baby under 1, enter 0.',
+    'Age filter on: {n}. The age group is set aside.',
+    'Age filter removed.',
+    'Matches your search: {x}',
+    'Only age {n} in this group',
+    'Copied. Paste it into a note or message and fill it in.',
+    'Couldn’t copy. Select the list and copy it instead.',
+    'Back to filtered results',
     'Showing {shown} of {n} results. Add a word to narrow them.',
     'No results for “{q}”.',
     '{n} people in {group}',
@@ -425,12 +467,12 @@ def translate_html(doc):
         lead, trail = s[:len(s) - len(s.lstrip())], s[len(s.rstrip()):]
         return ">" + E(lead + T[core] + trail, quote=False) + "<"
     # scripts and the English half of names like 音乐治疗（<span lang="en">Music Therapy</span>） stay as they are
-    parts = re.split(r'(<script\b.*?</script>|<span lang="en">[^<]*</span>)', doc, flags=re.S)
+    parts = re.split(r'(<script\b.*?</script>|<span lang="en">[^<]*</span>|<!--keep-->.*?<!--/keep-->)', doc, flags=re.S)
     for i in range(0, len(parts), 2):
         parts[i] = re.sub(r">([^<]+)<", node, ">" + parts[i] + "<")[1:-1] if parts[i] else parts[i]
         parts[i] = re.sub(r'\b(aria-label|placeholder|alt|title)="([^"]+)"',
                           lambda m: f'{m.group(1)}="{E(T.get(html.unescape(m.group(2)), html.unescape(m.group(2))))}"', parts[i])
-    return "".join(parts)
+    return re.sub(r"<!--/?keep-->", "", "".join(parts))
 
 PHONE_RE = re.compile(r"617-482-7494(?:,? (?:ext\.?|ext|extensión|分机|转)\s?(\d+))?|[\w.+-]+@cmcb\.org")
 def linkify(doc):
@@ -574,7 +616,7 @@ def slots(p):
 def sec_tokens(p):
     """'day@campus@open' for each section, so day, campus and 'with spots' are all tested against the same section."""
     fb = plain(p.get("location"))
-    return sorted({day_key(sec) + "@" + loc_key(plain(sec.get("location")) or fb) + "@" + ("1" if sec.get("status", "open") in ("open", "few") else "0")
+    return sorted({day_key(sec) + "@" + loc_key(plain(sec.get("location")) or fb) + "@" + ("1" if sec_live_open(sec) else "0")
                    for sec in p.get("sections") or []})
 
 def loc_key(l):
@@ -607,7 +649,17 @@ def program_row(p, cur):
     return (f'<li class="row{ghost}" id="r-{E(p["slug"])}" {data}><h3><a href="{rel("/learn/" + p["slug"] + "/", cur)}">{en_bits(E(p["title"]))}</a></h3>'
             + (f'<p class="meta elig">{E(a)}</p>' if p.get("eligibility") else "")
             + f'<p class="meta">' + ("" if p.get("eligibility") else f'{E(a)} · ') + f'{E(t(FORMATS.get(p.get("format",""), "")))} · {E(d)} · {E(where_text(p))}</p>'
-            + f'<div class="price"><b>{E(pr.get("amount",""))}</b><span class="note">{E(unit)}</span>{pill(st)}<span class="aid">{t("Financial aid available")}</span></div></li>')
+            + f'<div class="price"><b>{E(pr.get("amount",""))}</b><span class="note">{E(unit)}</span>{row_status(p, st)}<span class="aid">{t("Financial aid available")}</span></div></li>')
+
+def row_status(p, st):
+    """F7/F55: the pill carries its own 'reported' date; open classes whose dates aren't confirmed get their own state."""
+    live = [x for x in p.get("sections") or [] if not sec_past(x)]
+    if st in ("open", "few") and live and not any(sec_dates(x)[1] for x in live if x.get("status", "open") in ("open", "few")):
+        return pill("confirm") + f'<small class="rep">{E(tf("Listed as “{x}” on cmcb.org, {date}", x=t(STATUS[st]), date=ldate(CONTENT_DATE, "md")))}</small>'
+    if st not in ("open", "few", "waitlist", "closed", "opens"): return pill(st)
+    out = pill(st) + f'<small class="rep">{E(tf("Reported {date}", date=ldate(CONTENT_DATE, "md")))}</small>'
+    if st == "closed": out += f'<small class="rep next">{t("Ask about the next intake")}</small>'
+    return out
 
 # ---------- pages ----------
 def page_home():
@@ -623,7 +675,7 @@ def page_home():
          "/learn/", "Find a class"),
         ("Music therapy", "Board-certified music therapists working toward goals like communication, movement and well-being.",
          [("Ages", "All ages"), ("First visit", "Free assessment"), ("Cost", "Reduced rates on request")],
-         "/music-therapy/", "Start here"),
+         "/music-therapy/", t("Explore music therapy")),
         ("In schools &amp; neighborhoods", "Music in Boston Public Schools, charter and parochial schools, and community centers.",
          [("Schools and sites", "30+" + UNK), ("When", "In school, after school, summer"), ("Where", "Across Boston")],
          "/community/", "Partner with us"),
@@ -635,15 +687,19 @@ def page_home():
     for i, (ht, d, rows, u, cta) in enumerate(houses):
         no = '<span class="no" aria-hidden="true">34</span>' if i == 0 else ""
         doc_ph = (f'<figure class="house-photo"><img src="{r("assets/img/program-beginning-violin.jpg")}" alt="{E(t("A young child draws a bow across a violin that a teacher holds out"))}" width="1400" height="1400" loading="lazy"><figcaption>{t("A first violin lesson, from CMCB’s Beginning Violin class")}</figcaption></figure>') if i == 0 else ""
-        hh += (f'<article class="house h{i}"><div class="cap"></div><div class="dentil"></div>{doc_ph}<div class="in"><h3>{ht}</h3><p>{d}</p>'
+        hh += (f'<article class="house h{i}" id="way-{u.strip("/")}"><div class="cap"></div><div class="dentil"></div><div class="in"><h3>{ht}</h3><p>{d}</p>'
                f'<dl class="plaque">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows) + "</dl>"
-               f'{no}<a class="door" href="{r(u)}">{cta}</a></div><div class="step"></div></article>')
-    hh += (f'<article class="house h4 building"><div class="unbuilt" aria-hidden="true">{SCAFFOLD}</div><div class="in"><h3>{t("Roxbury campus")}</h3>'
+               f'{doc_ph}{no}<a class="door" href="{r(u)}">{cta}</a></div><div class="step"></div></article>')
+    hh += (f'<article class="house h4 building" id="way-roxbury"><div class="unbuilt" aria-hidden="true">{SCAFFOLD}</div><div class="in"><h3>{t("Roxbury campus")}</h3>'
            f'<p>{t("A second CMCB home is being built in Nubian Square, Roxbury.")}</p>'
            f'<dl class="plaque"><div><dt>{t("Raised")}</dt><dd>$17 million+{UNK}</dd></div><div><dt>{t("Goal")}</dt><dd>$20 million{UNK}</dd></div>'
            f'<div class="meter-row"><dt class="sr">{t("Progress")}</dt><dd><span class="meter" role="img" aria-label="{t("Roughly 85% of the goal, per cmcb.org, December 2026")}"><i style="width:85%"></i></span><small class="approx">{t("About 85%, per cmcb.org Dec 2026")}</small></dd></div>'
            f'<div><dt>{t("Opens")}</dt><dd>{t("2027, planned")}{UNK}</dd></div></dl>'
            f'<a class="door" href="{r("/about/roxbury/")}">{t("See the Roxbury plans")}</a></div><div class="step"></div></article>')
+    # phones: the five houses stack into a long scroll, so list them first as short jump links
+    jump = (f'<nav class="house-jump" aria-label="{E(t("Ways into CMCB"))}"><ul>'
+            + "".join(f'<li><a href="#way-{u.strip("/")}">{ht}</a></li>' for ht, d, rows, u, cta in houses)
+            + f'<li><a href="#way-roxbury">{t("Roxbury campus")}</a></li></ul></nav>')
     upcoming = sorted([e for e in EVENTS.get("events", []) if not ev_over(e)], key=lambda e: e.get("start", ""))  # the browser hides ones that have finished and shows the next 6
     wins = "".join(event_window(e, cur).replace('<li class="win', '<li hidden class="win', 1) if i >= 6 else event_window(e, cur) for i, e in enumerate(upcoming)) + '<li class="empty"' + (" hidden" if upcoming else "") + '>' + t("No events are listed yet.") + ' <a href="' + r("/events/") + '">' + t("All events") + '</a></li>'
     stories = news_lead_first(NEWS)[:5]
@@ -661,9 +717,9 @@ def page_home():
 <p class="hint">Not sure where to start? Call Student Services at {SITE['phone']} ext 54, or <a href="{r('/register/financial-aid/')}">read about financial aid</a>.</p>
 </form></div>
 </div></section>
-<section class="block" aria-labelledby="ways-h"><div class="wrap"><h2 class="sr" id="ways-h">Ways into CMCB</h2><div class="houses">{hh}</div></div><div class="sidewalk" aria-hidden="true"></div></section>
+<section class="block" aria-labelledby="ways-h"><div class="wrap"><h2 class="sr" id="ways-h">Ways into CMCB</h2>{jump}<div class="houses">{hh}</div></div><div class="sidewalk" aria-hidden="true"></div></section>
 <section class="band iron"><div class="wrap">
-<div class="split" style="align-items:end"><div><h2 style="margin-top:0;color:#fff">Coming up at CMCB</h2><p>Lit windows are happening today. Recitals and concerts are free unless noted.</p><noscript><p class="note on-dark">{E(tf("Labels as of {date}.", date=ldate(TODAY)))}</p></noscript></div>
+<div class="split ev-head" style="align-items:end"><div><h2 style="margin-top:0;color:#fff">Coming up at CMCB</h2><p>{t("Lit windows are happening today. Each event shows its cost, or says when CMCB hasn’t listed one.")}</p><noscript><p class="note on-dark">{E(tf("Labels as of {date}.", date=ldate(TODAY)))}</p></noscript></div>
 <p class="acts-row" style="justify-content:flex-end"><a class="door" href="{r('/events/')}">All events</a><a class="btn on-dark" href="{r('/families/calendar/')}">School calendar and closings</a><a class="btn on-dark" href="{r('/news/')}">News</a></p></div>
 <ul class="windows" data-max="6">{wins}</ul>
 </div></section>
@@ -679,6 +735,13 @@ def page_home():
 <div class="stories">{st}</div></div></section>
 """
     write(cur, layout(cur, "Music lessons, classes and therapy in Boston", body))
+
+CJK_RUN = re.compile(r"[\u3400-\u9fff\uf900-\ufaff][\u3000-\u303f\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]*")
+def keep_en(h):
+    """An English-only block (article body, biography): Chinese lines CMCB wrote inside it are tagged as Chinese, and on a
+    translated page the block is fenced so translate_html leaves its words alone (a "Questions?" stays English mid-article)."""
+    h = re.sub(r">([^<]+)<", lambda m: ">" + CJK_RUN.sub(lambda c: f'<span lang="zh-Hans">{c.group(0)}</span>', m.group(1)) + "<", ">" + h + "<")[1:-1]
+    return h if LANG == "en" else "<!--keep-->" + h + "<!--/keep-->"
 
 def EN_ATTR():
     """Mark text that stays in English on a translated page, so screen readers pronounce it right."""
@@ -699,8 +762,9 @@ def story_card(n, cur, lead=False):
     if n.get("date"): bits.append(f'<time datetime="{E(n["date"])}">{fdate(n["date"])}</time>')
     if n.get("outlet"): bits.append(f'<span{EN_ATTR()}>{E(n["outlet"])}</span>')
     if LANG != "en": bits.append(t("In English"))
+    la = lambda k: "" if n.get("_loc_" + k) else EN_ATTR()
     return (f'<article class="story{" lead" if lead else ""}{"" if img else " noimg"}">{img}'
-            f'<h3{EN_ATTR()}><a href="{rel("/news/" + n["slug"] + "/", cur)}">{E(n["title"])}</a></h3><p class="meta">{"".join(f"<span>{x}</span>" for x in bits)}</p><p{EN_ATTR()}>{E(n.get("excerpt",""))}</p></article>')
+            f'<h3{la("title")}><a href="{rel("/news/" + n["slug"] + "/", cur)}">{E(n["title"])}</a></h3><p class="meta">{"".join(f"<span>{x}</span>" for x in bits)}</p><p{la("excerpt")}>{E(n.get("excerpt",""))}</p></article>')
 
 def event_window(e, cur):
     s = e.get("start", ""); en = e.get("end", "") or s
@@ -726,8 +790,8 @@ def event_window(e, cur):
     label = {"past": t("Already happened"), "lit": t("Today"), "warm": t("Next 7 days")}.get(st, "")
     cls = " ".join(x for x in (cls, st) if x)
     when = f'<span class="sr">, {E(ldate(d.date(), "full"))}</span>' if d else ""  # the date is part of the link's name, so two same-titled events stay distinct
-    return (f'<li class="win {cls}" data-start="{E(s)}" data-end="{E(en)}"><div class="when"><span>{mon}</span><b>{day}</b><span>{wk}</span></div>'
-            f'<div><h3><a href="{rel("/events/" + e["slug"] + "/", cur)}">{E(e["title"])}{when}</a></h3><p>{E(tm)}{" · " + E(t(v)) if v else ""}{" · " + E(e.get("cost","")) if e.get("cost") else ""}</p><p class="state">{label}</p></div></li>')
+    return (f'<li class="win {cls}" data-start="{E(s)}" data-end="{E(en)}"{' data-allday="1"' if e.get("all_day") else ""}><div class="when"><span>{mon}</span><b>{day}</b><span>{wk}</span></div>'
+            f'<div><h3><a href="{rel("/events/" + e["slug"] + "/", cur)}">{E(e["title"])}{when}</a></h3><p>{E(tm)}{" · " + E(t(v)) if v else ""}{" · " + E(e.get("cost","")) if e.get("cost") else ("" if e.get("category") in ("closing", "make-up-week") else " · " + t("Cost not listed"))}</p><p class="state">{label}</p></div></li>')
 
 EN_TITLE = {p["slug"]: p["title"] for p in EN["programs"]}  # one order for every language
 
@@ -759,7 +823,7 @@ def page_learn():
 <form class="facets" id="facets" aria-label="Filter classes">
 <fieldset><legend><label for="f-age">Age</label></legend><select id="f-age" name="age" aria-describedby="age-hint"><option value="">Any age</option>{ao}</select>
 <label class="years" for="f-years">{t("Or exact age")}</label><input id="f-years" name="years" type="number" inputmode="numeric" min="0" max="120" step="1" aria-describedby="age-hint">
-<p class="hint" id="age-hint">{t("Age groups overlap at the edges. An exact age shows only classes that accept it.")}</p></fieldset>
+<p class="hint" id="age-hint">{t("An exact age, in whole years, replaces the age group and shows only classes that accept it. For a baby under 1, enter 0.")}</p><p class="sr" id="age-live" role="status"></p></fieldset>
 <fieldset><legend><label for="f-inst">Instrument or subject</label></legend><select id="f-inst" name="instrument"><option value="">Any instrument or subject</option>{io}</select></fieldset>
 <fieldset><legend><label for="f-format">Format</label></legend><select id="f-format" name="format"><option value="">Any format</option>{fo}</select></fieldset>
 <fieldset><legend><label for="f-day">Day</label></legend><select id="f-day" name="day"><option value="">Any day</option>{do}</select></fieldset>
@@ -788,10 +852,13 @@ def inq_note():
     """On translated pages: the inquiry form is in English, and who helps."""
     return (f'<p class="note">{t("The New Student Inquiry Form is in English.")} {tf("For help filling it in, call Student Services at {phone} ext 54.", phone=SITE["phone"])}</p>') if LANG != "en" else ""
 
+def handoff_lang():
+    """F8: on translated pages the English-screens notice and the help line come BEFORE the Register buttons."""
+    return (f'<p class="note handoff lang-first">{t("ASAP’s screens are in English.")} {tf("Need help? Student Services: {phone} ext 54.", phone=SITE["phone"])}</p>') if LANG != "en" else ""
+
 def handoff_note():
     return (f'<p class="note handoff">{t("Register opens ASAP Connected, the system CMCB uses for sign-up and payment. Sign in or create a family account and check the class in your cart. At checkout, choose Please Bill Me Later: you pay afterwards in ASAP, under My Billing Info. A window confirms your registration.")}'
-            + (f' {t("ASAP’s screens are in English.")}' if LANG != "en" else "")
-            + f' {tf("Need help? Student Services: {phone} ext 54.", phone=SITE["phone"])}</p>')
+            + (f' {tf("Need help? Student Services: {phone} ext 54.", phone=SITE["phone"])}' if LANG == "en" else "") + '</p>')
 
 def sec_dates(sec):
     """(text, confirmed). A start date the source marks uncertain, or whose weekday contradicts the class day, is shown as to be confirmed."""
@@ -830,12 +897,18 @@ def ROX_ADDR(cur):
     """The Roxbury campus address and opening, as CMCB's 2026-27 Student & Family Handbook gives them."""
     return f'<br><small>2164 Washington St · {t("opens January 2027")} · <a href="{rel("/about/roxbury/", cur)}">{t("About the campus")}</a></small>'
 
+def SE_ACCESS(cur):
+    """F45: the South End's accessible entrance is not the front door; link the directions beside the campus."""
+    return f'<br><small><a href="{rel("/about/accessibility/", cur)}#s0">{t("Accessible entrance: 537 Tremont St")}</a></small>'
+
+STAFF_TEL = "tel:+16174827494,54"  # F9: one extension-aware Student Services number everywhere
+
 def section_card(p, sec, cur, shared=False):
     st = sec.get("status", "open")
     unsure = "status" in sec.get("_unk", ())
     dates, dok = sec_dates(sec)
     url = sec.get("register_url") or SITE["asap"]
-    course = sec.get("course") or p["title"]
+    course = t(sec["course"]) if sec.get("course") else p["title"]
     loc = sec.get("location") or p.get("location") or ""
     when = " ".join(x for x in [lday(sec.get("day", "")), lclock(sec.get("time", ""))] if x)
     label = " · ".join(x for x in [course, lterm(sec.get("term", "")), when, t(plain(loc))] if x)
@@ -845,7 +918,12 @@ def section_card(p, sec, cur, shared=False):
         # F1: until the dates are confirmed, asking comes first and the warning sits right above the actions
         pre.append(t("Confirm dates before registering.") + " " + (tf("Dates aren’t posted yet. Ask Student Services: {phone} ext 54.", phone=SITE["phone"]) if nodates
                    else tf("The start date on cmcb.org doesn’t match the class day. Ask Student Services: {phone} ext 54.", phone=SITE["phone"])))
-    if st == "closed":
+    past = sec_past(sec)
+    if past:
+        # F23: a finished session can't be joined; say so instead of offering Register
+        btn = ""
+        notes.append(t("This session has ended. Ask Student Services when the next one starts."))
+    elif st == "closed":
         btn = f'<a class="btn" href="{SITE["inquiry"]}" rel="noopener">{t("Ask about joining")}<span class="sr"> · {E(label)}</span></a>'
         notes.append(t("Ask Student Services whether there is room, or when the next group starts."))
     else:
@@ -853,17 +931,33 @@ def section_card(p, sec, cur, shared=False):
         if shared:
             # the link opens the course, not this time: name the time and campus to pick right before the button
             pre.append(tf("In ASAP, choose {when}, {where}.", when=when, where=t(plain(loc))) if plain(loc) else tf("In ASAP, choose {when}.", when=when))
-        btn = f'<a class="{"btn" if not dok else "door"}" href="{E(url)}" rel="noopener">{act}<span class="sr"> · {E(label)}</span></a>'
+        btn = f'<a class="door" href="{E(url)}" rel="noopener">{act}<span class="sr"> · {E(label)}</span></a>'
         if not dok:
-            btn = f'<p class="acts-row"><a class="door" href="mailto:{SITE["registration"]}">{t("Ask Student Services about dates")}<span class="sr"> · {E(label)}</span></a>' + btn.replace('class="door"', 'class="btn"', 1) + "</p>"
-    status = pill(st) + (f' <small class="unsure">{E(tf("Listed as “{x}” on cmcb.org, not confirmed", x=t(STATUS.get(st, st))))}</small>' if unsure else f' <small class="unsure">{E(t("As reported on cmcb.org"))}</small>')
+            # F2: no Register button until the dates are confirmed; ASAP is offered only as a place to check them
+            btn = (f'<p class="acts-row"><a class="door" href="mailto:{SITE["registration"]}">{t("Ask Student Services about dates")}<span class="sr"> · {E(label)}</span></a></p>'
+                   f'<p class="snote chk"><a href="{E(url)}" rel="noopener">{t("Check current dates in ASAP")}<span class="sr"> · {E(label)}</span></a></p>')
+    status = (pill("past") + f' <small class="unsure">{E(tf("Ended {date}", date=fdate(sec.get("end", ""), "%b %-d")))}</small>') if past else pill(st) + (f' <small class="unsure">{E(tf("Listed as “{x}” on cmcb.org, not confirmed", x=t(STATUS.get(st, st))))}</small>' if unsure else f' <small class="unsure">{E(t("As reported on cmcb.org"))}</small>')
     where = E(t(plain(loc))) + (MARK if MARK in str(loc) else "")
     if plain(loc) == "Roxbury": where += ROX_ADDR(cur)
+    if plain(loc) == "South End": where += SE_ACCESS(cur)
     rows = plaque([("Term", E(lterm(sec.get("term", "")))), ("When", E(when)), ("Where", where),
                    ("Dates", E(dates)), ("Teacher", teacher_link(sec.get("instructor", ""), cur) if sec.get("instructor") else ""), ("Status", status)], cls="facts sec")
     dkey = day_key(sec)
-    return (f'<li class="section" data-day="{E(dkey)}" data-loc="{E(loc_key(plain(loc)))}" data-course="{E(sec.get("course") or "")}" data-open="{1 if st in ("open", "few") else 0}"{(' data-req="' + E((p.get("course_notes") or {}).get(sec.get("course") or "", "")) + '"') if (p.get("course_notes") or {}).get(sec.get("course") or "") else ""}>{rows}'
+    return (f'<li class="section" data-day="{E(dkey)}" data-loc="{E(loc_key(plain(loc)))}" data-course="{E(sec.get("course") or "")}" data-open="{1 if sec_live_open(sec) else 0}"{(' data-req="' + E((p.get("course_notes") or {}).get(sec.get("course") or "", "")) + '"') if (p.get("course_notes") or {}).get(sec.get("course") or "") else ""}>{rows}'
             + "".join(f'<p class="note snote pre">{E(x)}</p>' for x in pre) + btn + "".join(f'<p class="note snote">{E(x)}</p>' for x in notes) + '</li>')
+
+def jpeg_size(path):
+    """(width, height) from a JPEG's frame header, or None."""
+    try: b = Path(path).read_bytes()
+    except OSError: return None
+    i = 2
+    while i + 9 < len(b) and b[0:2] == b"\xff\xd8":
+        if b[i] != 0xFF: return None
+        m, ln = b[i + 1], int.from_bytes(b[i + 2:i + 4], "big")
+        if 0xC0 <= m <= 0xCF and m not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big")
+        i += 2 + ln
+    return None
 
 def page_program(p):
     cur = f"/learn/{p['slug']}/"
@@ -872,7 +966,7 @@ def page_program(p):
     secs = p.get("sections") or []
     where = E(where_text(p))
     if locs(p) == ["South End"]:
-        where = f'<a href="{rel("/about/contact/", cur)}#s1">{where}</a><br><small>34 Warren Ave</small>'
+        where = f'<a href="{rel("/about/contact/", cur)}#s1">{where}</a><br><small>34 Warren Ave</small>' + SE_ACCESS(cur)
     elif locs(p) == ["Roxbury"]:
         where += ROX_ADDR(cur)
     unit = pr.get("unit") or ""
@@ -896,39 +990,43 @@ def page_program(p):
             if c not in courses: courses.append(c)
         cn = p.get("course_notes") or {}
         if len(courses) > 1:
-            lists = "".join(f'<h3 class="sec-h">{E(c)}</h3>' + (f'<p class="note sec-pre">{E(cn[c])}</p>' if cn.get(c) else "")
+            lists = "".join(f'<h3 class="sec-h">{en_bits(E(t(c)))}</h3>' + (f'<p class="note sec-pre">{E(cn[c])}</p>' if cn.get(c) else "")
                             + '<ul class="sections">' + "".join(card(x) for x in secs if (x.get("course") or "") == c) + "</ul>" for c in courses)
         else:
             lists = '<ul class="sections">' + "".join(card(x) for x in secs) + "</ul>"
-        cta = (f'<h2 class="sr">{t("Choose a section")}</h2><p class="note sec-asof">{E(tf("Spots and status as listed on cmcb.org on {date}. ASAP Connected shows what is open now.", date=ldate(CONTENT_DATE)))}</p>'
-               + lists + (handoff_note() if any(x.get("status", "open") != "closed" for x in secs) else ""))
+        # F30: on wide screens the sessions sit on one side and the sign-up, fee and materials help on the other
+        help_ = (handoff_note() if any(x.get("status", "open") != "closed" and not sec_past(x) for x in secs) else "")
+        if p.get("materials"):
+            help_ += (f'<p class="note bring"><strong>{t("What to bring:")}</strong> {E(p["materials"])}'
+                      + (rental_bit(cur) if p.get("rental") else "") + "</p>")
+        cta = (f'<h2 class="sr">{t("Choose a section")}</h2><div class="regarea"><div class="reg-main"><p class="note sec-asof">{E(tf("Spots and status as listed on cmcb.org on {date}. ASAP Connected shows what is open now.", date=ldate(CONTENT_DATE)))}</p>'
+               + (handoff_lang() if any(x.get("status", "open") != "closed" and not sec_past(x) for x in secs) else "")
+               + lists + '</div>' + (f'<div class="reg-help">{help_}</div>' if help_ else "") + '</div>')
     elif p.get("format") == "therapy":
-        cta = (f'<p class="acts-row"><a class="door" href="{SITE["inquiry"]}" rel="noopener">{t("Request a free assessment")}</a>'
+        cta = (inq_note() + f'<p class="acts-row"><a class="door" href="{SITE["inquiry"]}" rel="noopener">{t("Request a free assessment")}</a>'
                f'<a class="btn" href="{rel("/music-therapy/", cur)}">{t("About music therapy")}</a></p>'
-               f'<p class="note handoff">{t("Use the New Student Inquiry Form; a music therapist will contact you about a free assessment.")} {tf("No reply? Call Student Services at {phone} ext 54.", phone=SITE["phone"])}</p>' + inq_note())
+               f'<p class="note handoff">{t("Use the New Student Inquiry Form; a music therapist will contact you about a free assessment.")} {tf("No reply? Call Student Services at {phone} ext 54.", phone=SITE["phone"])}</p>')
     elif st == "inquire":
-        cta = (f'<p class="acts-row"><a class="door" href="{SITE["inquiry"]}" rel="noopener">{t("Ask for a lesson time")}</a>'
+        cta = (inq_note() + f'<p class="acts-row"><a class="door" href="{SITE["inquiry"]}" rel="noopener">{t("Ask for a lesson time")}</a>'
                f'<a class="btn" href="{rel("/register/financial-aid/", cur)}">{t("Financial aid")}</a></p>'
-               f'<p class="note handoff">{t("The New Student Inquiry Form goes to Student Services, who match you with a teacher and a time, then send you the ASAP sign-up link.")}</p>' + inq_note())
+               f'<p class="note handoff">{t("The New Student Inquiry Form goes to Student Services, who match you with a teacher and a time, then send you the ASAP sign-up link.")}</p>')
     elif (p.get("prerequisite") or {}).get("type") == "audition":
-        cta = (f'<p class="acts-row"><a class="door" href="{SITE["inquiry"]}" rel="noopener">{t("Ask about placement")}</a>'
+        cta = (inq_note() + f'<p class="acts-row"><a class="door" href="{SITE["inquiry"]}" rel="noopener">{t("Ask about placement")}</a>'
                f'<a class="btn" href="mailto:{SITE["registration"]}">{t("Already in a group? Email us")}</a></p>'
-               f'<p class="note handoff">{t("New students send the New Student Inquiry Form. Student Services places you in a group after a short audition with a teacher.")}</p>' + inq_note())
+               f'<p class="note handoff">{t("New students send the New Student Inquiry Form. Student Services places you in a group after a short audition with a teacher.")}</p>')
     else:
         reg = p.get("register_url") or ""
-        cta = ((f'<p class="acts-row"><a class="door" href="{E(reg)}" rel="noopener">{t("Register")}</a></p>' + handoff_note()) if reg else
+        cta = ((handoff_lang() + f'<p class="acts-row"><a class="door" href="{E(reg)}" rel="noopener">{t("Register")}</a></p>' + handoff_note()) if reg else
                f'<p class="acts-row"><a class="door" href="{SITE["inquiry"]}" rel="noopener">{t("Ask about the next dates")}</a></p>')
-    if p.get("materials") and secs:
-        cta += (f'<p class="note bring"><strong>{t("What to bring:")}</strong> {E(p["materials"])}'
-                + (rental_bit(cur) if p.get("rental") else "") + "</p>")
-    cta += (f'<p class="quickhelp">{back} · {t("Questions?")} <a href="tel:+16174827494">{SITE["phone"]} ext 54</a> · '
+    cta += (f'<p class="quickhelp">{back} · {t("Questions?")} <a href="{STAFF_TEL}">{SITE["phone"]} ext 54</a> · '
             f'<a href="mailto:{SITE["registration"]}">{SITE["registration"]}</a></p>')
     parts = []
     parts.append(clean(p.get("description_html", ""), cur))
     if p.get("expect"):
         parts.append(f"<h2>{t('What to expect')}</h2><ul>" + "".join(f"<li>{E(x)}</li>" for x in p["expect"]) + "</ul>")
     if p.get("image"):
-        parts.append(f'<img src="{rel(p["image"], cur)}" alt="{E(p.get("image_alt",""))}" style="margin:8px 0 24px">')
+        wh = jpeg_size(ROOT / p["image"])  # F49: reserve the space and load it only when it nears the screen
+        parts.append(f'<img src="{rel(p["image"], cur)}" alt="{E(p.get("image_alt",""))}"' + (f' width="{wh[0]}" height="{wh[1]}"' if wh else "") + ' loading="lazy" decoding="async" style="margin:8px 0 24px">')
     pq = p.get("prerequisite") or {}
     if pq.get("text") or p.get("audition"):
         parts.append(f"<h2>{t('Before you join')}</h2>" + (f"<p>{E(pq.get('text',''))}</p>" if pq.get("text") else "") + (f"<p><strong>{t('Audition:')}</strong> {E(p['audition'])}</p>" if p.get("audition") else ""))
@@ -942,10 +1040,11 @@ def page_program(p):
         parts.append(f"<h2>{t('Questions')}</h2>" + "".join(f"<details><summary><strong>{E(f.get('q',''))}</strong></summary><p>{E(f.get('a',''))}</p></details>" for f in p["faq"]))
     nxt = next((q for q in PROGRAMS if q["slug"] == p.get("next")), None)
     side = (f'<p class="back">{back}</p>'
-            f'<h2 class="side-h">{t("Questions?")}</h2><p>{t("Student Services")}<br><a href="tel:+16174827494">{SITE["phone"]} ext 54</a><br><a href="mailto:{SITE["registration"]}">{SITE["registration"]}</a></p>')
+            f'<h2 class="side-h">{t("Questions?")}</h2><p>{t("Student Services")}<br><a href="{STAFF_TEL}">{SITE["phone"]} ext 54</a><br><a href="mailto:{SITE["registration"]}">{SITE["registration"]}</a></p>')
     if nxt:
         side += f'<h2 class="side-h">{t("Next step")}</h2><p><a href="{rel("/learn/" + nxt["slug"] + "/", cur)}">{E(nxt["title"])}</a></p>'
-    body = facade(cur, p["title"], E(p.get("summary", "")), [("Home", "/"), ("Learn", "/learn/")], extra=facts + cta)
+    # F24: the English half of a bilingual title keeps lang="en" in the heading and breadcrumb, as in the finder
+    body = facade(cur, p["title"], E(p.get("summary", "")), [("Home", "/"), ("Learn", "/learn/")], extra=facts + cta).replace(f'>{E(p["title"])}</', f'>{en_bits(E(p["title"]))}</', 2)
     body += f'<div class="wrap read side-r"><div class="prose">{"".join(parts)}</div><aside class="toc" aria-label="{t("Help")}">{side}</aside></div>'
     write(cur, layout(cur, p["title"], body, p.get("summary", ""), section="/learn/"))
 
@@ -975,7 +1074,8 @@ def person_card(x, cur):
 def page_people():
     cur = "/about/people/"
     groups = [("leadership", "Leadership"), ("staff", "Staff"), ("faculty", "Faculty"), ("board", "Board"), ("corporation", "Corporation")]
-    chips_help = f'<p class="note">{t("Corporation members are a wider group of CMCB supporters, such as parents, alumni and volunteers, alongside the Board.")}</p>'
+    # F33: the two governance groups are explained beside the filter that combines them, not only further down the list
+    chips_help = f'<p class="note pchips-help">{t("Board & Corporation lists the Board first, then the Corporation.")} {t("Corporation members are a wider group of CMCB supporters, such as parents, alumni and volunteers, alongside the Board.")}</p>'
     search = f'<p class="psearch"><label for="pq">{t("Find a person by name or instrument")}</label><input id="pq" type="search" autocomplete="off"><span id="pcount" class="note" aria-live="polite"></span></p>'
     # Board and Corporation share one plainly named chip (the board chip key keeps old ?group=board links working)
     cg = [(k, n) for k, n in groups if k in ("leadership", "staff", "faculty")] + [("board", "Board & Corporation")]
@@ -986,12 +1086,12 @@ def page_people():
     for k, n in groups:
         mine = [x for x in PEOPLE if x.get("group") == k]
         if mine:
-            secs += f'<section class="pgroup" id="g-{k}" data-group="{k}{" board" if k == "corporation" else ""}"><h2>{n}</h2>' + (chips_help if k == "corporation" else "") + '<ul class="people">' + "".join(person_card(x, cur) for x in sorted(mine, key=lambda x: x["name"].split()[-1])) + "</ul></section>"
+            secs += f'<section class="pgroup" id="g-{k}" data-group="{k}{" board" if k == "corporation" else ""}"><h2>{n}</h2>' + '<ul class="people">' + "".join(person_card(x, cur) for x in sorted(mine, key=lambda x: x["name"].split()[-1])) + "</ul></section>"
     nomatch = (f'<div class="empty" id="pnone" role="status" hidden><p id="pnone-msg" style="margin-top:0">{t("Nobody matches that.")}</p>'
                f'<p>{t("Try part of a first or last name, or an instrument.")}</p><p class="acts-row"><button type="button" class="btn" id="pnone-all">{t("Search everyone")}</button><button type="button" class="btn" id="pnone-clear">{t("Clear search")}</button></p></div>')
     jump = ('<noscript><style>#pchips,.psearch{display:none}</style><nav class="pjump" aria-label="' + E(t("Directory sections")) + '"><ul class="chips">'
             + "".join(f'<li><a href="#g-{k}">{n}</a></li>' for k, n in groups if any(p.get("group") == k for p in PEOPLE)) + "</ul></nav></noscript>")
-    body += f'<div class="wrap band">{search}{chips}{jump}<div id="plist">{secs}</div>{nomatch}</div>'
+    body += f'<div class="wrap band">{search}{chips}{chips_help}{jump}<div id="plist">{secs}</div>{nomatch}</div>'
     write(cur, layout(cur, "Our people", body, section="/about/"))
     for x in PEOPLE:
         c2 = f"/about/people/{x['slug']}/"
@@ -1003,7 +1103,7 @@ def page_people():
         pl = ("<h2>Classes</h2><ul>" + "".join(f'<li><a href="{rel("/learn/" + p["slug"] + "/", c2)}">{E(p["title"])}</a></li>' for p in progs) + "</ul>") if progs else ""
         side = ph + (f'<p style="margin-top:14px"><a href="mailto:{E(x["email"])}">{E(x["email"])}</a></p>' if x.get("email") else "")
         body2 = facade(c2, x["name"], E(x.get("title", "")), [("Home", "/"), ("About", "/about/"), ("People", "/about/people/")], extra=rows)
-        body2 += f'<div class="wrap read"><aside class="toc" style="border:0">{side}</aside><div class="prose">{EN_NOTE("Biography available in English.")}<div{EN_ATTR()}>{bio}{edu}</div>{pl}</div></div>'
+        body2 += f'<div class="wrap read"><aside class="toc" style="border:0">{side}</aside><div class="prose">{EN_NOTE("Biography available in English.")}<div{EN_ATTR()}>{keep_en(bio + edu)}</div>{pl}</div></div>'
         write(c2, layout(c2, x["name"], body2, x.get("bio", ""), section="/about/"))
 
 def page_events():
@@ -1012,14 +1112,14 @@ def page_events():
     up = [e for e in evs if not ev_over(e)]
     past = [e for e in evs if e not in up][-12:][::-1]  # newest first
     series = EVENTS.get("series", [])
-    chips = '<ul class="chips" id="echips"><li><button type="button" aria-pressed="true" data-c="">All</button></li>' + "".join(f'<li><button type="button" aria-pressed="false" data-c="{c}">{n}</button></li>' for c, n in [("concert", "Concerts"), ("recital", "Recitals"), ("community-conversation", "Talks"), ("special", "Special events"), ("closing", "Closings")] if any(e.get("category") == c for e in up)) + "</ul>"
+    chips = f'<ul class="chips" id="echips" aria-labelledby="up-h"><li><button type="button" aria-pressed="true" data-c="">{t("All upcoming")}</button></li>' + "".join(f'<li><button type="button" aria-pressed="false" data-c="{c}">{n}</button></li>' for c, n in [("concert", "Concerts"), ("recital", "Recitals"), ("community-conversation", "Talks"), ("special", "Special events"), ("closing", "Closings")] if any(e.get("category") == c for e in up)) + "</ul>"
     def wl(lst, here=cur): return "".join(event_window(e, here).replace('<li class="win', f'<li data-cat="{E(e.get("category",""))}" class="win', 1) for e in lst)
     sl = "".join(f'<li><a href="{rel("/events/series/" + s["slug"] + "/", cur)}">{E(s["title"])}</a></li>' for s in series)
     body = facade(cur, "Events", "Recitals, concerts, talks and school closings. Lit windows are today; warm ones are in the next 7 days.", [("Home", "/")])
-    body += (f'<section class="band iron"><div class="wrap"><h2 class="sr">Upcoming events</h2>{chips}<ul class="windows" id="ewins">{wl(up) or "<li>No upcoming events are listed.</li>"}</ul><div class="empty on-dark" id="enone" hidden><div id="enone-cat"><p>{t("No upcoming events in this category.")}</p><p><button class="btn on-dark" type="button" id="eall">{t("Show all upcoming events")}</button></p></div>'
+    body += (f'<section class="band iron"><div class="wrap"><div class="ev-head"><h2 id="up-h">{t("Upcoming events")}</h2><p class="acts-row"><a class="btn on-dark" href="{rel("/families/calendar/", cur)}">{t("School calendar and closings")}</a><a class="btn on-dark" href="#recent-h">{t("Past events")}</a></p></div>{chips}<ul class="windows" id="ewins">{wl(up) or "<li>No upcoming events are listed.</li>"}</ul><div class="empty on-dark" id="enone" hidden><div id="enone-cat"><p>{t("No upcoming events in this category.")}</p><p><button class="btn on-dark" type="button" id="eall">{t("Show all upcoming events")}</button></p></div>'
              f'<div id="enone-all" hidden><p>{t("No upcoming events are listed right now.")}</p><p class="acts-row"><a class="btn on-dark" href="{rel("/families/calendar/", cur)}">{t("School calendar and closings")}</a><a class="btn on-dark" href="#series-h">{t("Series")}</a></p></div></div>'
              f'<noscript><p class="note on-dark">{E(tf("Labels as of {date}.", date=ldate(TODAY)))}</p></noscript></div></section>')
-    body += f'<div class="wrap band split"><div><h2 style="margin-top:0" id="series-h">Series</h2><ul>{sl}</ul></div><div><h2 style="margin-top:0">Recently</h2><ul class="windows" id="epast">{wl(past)}</ul></div></div>'
+    body += f'<div class="wrap band split"><div><h2 style="margin-top:0" id="series-h">Series</h2><ul>{sl}</ul></div><div><h2 style="margin-top:0" id="recent-h">Recently</h2><ul class="windows" id="epast">{wl(past)}</ul></div></div>'
     write(cur, layout(cur, "Events", body, section="/events/"))
     for e in evs:
         c2 = f"/events/{e['slug']}/"
@@ -1035,13 +1135,17 @@ def page_events():
         rows = plaque([("When", E(when)), ("Where", E(t(v.get("name", ""))) + (f"<br><small>{E(v.get('address',''))}</small>" if v.get("address") else "")), ("Cost", E(e.get("cost", "") or tf("Not listed. Call {phone} to ask.", phone=SITE["phone"])))])
         ser = next((s for s in series if s["slug"] == e.get("series")), None)
         x = f'<p>{E(e.get("summary",""))}</p>'
-        if e.get("register_url"): x += f'<p><a class="door" href="{E(e["register_url"])}" rel="noopener">Register or get tickets</a></p>'
+        over = ev_over(e)
+        dd = (d.date() - TODAY).days if d else None
+        st = "past" if over else "lit" if d and dd <= 0 <= ((d2 or d).date() - TODAY).days else "warm" if d and 0 < dd <= 7 else ""
+        stat = f'<p class="evstat {st}" data-start="{E(e.get("start",""))}" data-end="{E(e.get("end","") or e.get("start",""))}"{' data-allday="1"' if e.get("all_day") else ""}{" hidden" if not st else ""}>{ {"past": t("This event has already happened."), "lit": t("Today"), "warm": t("Next 7 days")}.get(st, "") }</p>'
+        if e.get("register_url"): x += f'<p class="ev-tix"{" hidden" if over else ""}><a class="door" href="{E(e["register_url"])}" rel="noopener">Register or get tickets</a></p>'
         if ser: x += f'<p>Part of <a href="{rel("/events/series/" + ser["slug"] + "/", c2)}">{E(ser["title"])}</a>.</p>'
         if v.get("address") and not v.get("online"):
             x += f'<h2>{t("Getting here")}</h2><p>{E(v.get("address"))}. ' + (E(t("Back Bay station (Orange Line, commuter rail) is a 5-minute walk.")) if "Warren" in v.get("address", "") else "") + f' <a href="{rel("/about/accessibility/", c2)}">{t("Access and accessibility")}</a></p>'
         img = f'<img src="{rel(e["image"], c2)}" alt="{E(e.get("image_alt",""))}">' if e.get("image") else ""
-        body2 = facade(c2, e["title"], "", [("Home", "/"), ("Events", "/events/")], extra=rows)
-        body2 += f'<div class="wrap read"><aside class="toc">{img}<p><a href="{rel("/events/", c2)}">{t("All events")}</a></p></aside><div class="prose">{x}</div></div>'
+        body2 = facade(c2, e["title"], "", [("Home", "/"), ("Events", "/events/")], extra=stat + rows)
+        body2 += f'<div class="wrap read"><aside class="toc">{img}<p><a href="{rel("/events/", c2)}" data-back-index>{t("All events")}</a></p></aside><div class="prose">{x}</div></div>'
         write(c2, layout(c2, e["title"], body2, e.get("summary", ""), section="/events/"))
     for s in series:
         c3 = f"/events/series/{s['slug']}/"
@@ -1053,9 +1157,19 @@ def page_events():
 def page_news():
     cur = "/news/"
     chips = '<ul class="chips" id="nchips"><li><button type="button" aria-pressed="true" data-t="">All</button></li><li><button type="button" aria-pressed="false" data-t="story">Stories</button></li><li><button type="button" aria-pressed="false" data-t="announcement">Announcements</button></li><li><button type="button" aria-pressed="false" data-t="press">In the press</button></li></ul>'
-    cards = "".join(story_card(n, cur, lead=(i == 0)).replace('<article class="story', f'<article data-t="{E(n.get("type","story"))}" class="story', 1) for i, n in enumerate(news_lead_first(NEWS)))
+    card = lambda n, lead=False: story_card(n, cur, lead=lead).replace('<article class="story', f'<article data-t="{E(n.get("type","story"))}" data-y="{E(n.get("date","")[:4])}" class="story', 1)
+    items = news_lead_first(NEWS)
+    # the lead first, then the archive grouped by year (newest first), each year an address (#y-2024) the jump list links to
+    cards = card(items[0], True) if items else ""
+    years = []
+    for n in sorted(items[1:], key=lambda n: n.get("date", ""), reverse=True):
+        y = n.get("date", "")[:4] or "—"
+        if y not in years:
+            years.append(y); cards += f'<h3 class="yr" id="y-{E(y)}">{E(y)}</h3>'
+        cards += card(n).replace("<h3", "<h4", 1).replace("</h3>", "</h4>", 1)
+    jump = f'<nav class="yrs" aria-labelledby="yrs-h"><h2 id="yrs-h">{t("News by year")}</h2><ul>' + "".join(f'<li><a href="#y-{E(y)}">{E(y)}</a></li>' for y in years) + '</ul></nav>' if len(years) > 1 else ""
     body = facade(cur, "News", "Stories from our students and teachers, announcements, and CMCB in the press.", [("Home", "/")])
-    body += f'<div class="wrap band"><h2 class="sr">{t("All stories")}</h2>{chips}<div class="stories" id="nlist">{cards}</div></div>'
+    body += f'<div class="wrap band"><h2 class="sr">{t("All stories")}</h2>{chips}{jump}<div class="stories" id="nlist">{cards}</div></div>'
     write(cur, layout(cur, "News", body))
     for n in NEWS:
         c2 = f"/news/{n['slug']}/"
@@ -1063,8 +1177,10 @@ def page_news():
         img = f'<img src="{rel(n["image"], c2)}" alt="{E(n.get("image_alt",""))}" style="margin-bottom:24px">' if n.get("image") else ""
         ext = f'<p><a class="door" href="{E(n["external_url"])}" rel="noopener">{E(tf("Read it at {x}", x=n.get("outlet") or t("the source")))}</a></p>' if n.get("external_url") else ""
         meta = f'<p class="lede">{kind} · <time datetime="{E(n.get("date",""))}">{fdate(n.get("date",""), "%B %-d, %Y")}</time>{(" · " + E(n["outlet"])) if n.get("outlet") else ""}</p>'
-        body2 = facade(c2, n["title"], "", [("Home", "/"), ("News", "/news/")], extra=meta).replace("<h1>", f"<h1{EN_ATTR()}>", 1)
-        body2 += f'<div class="wrap read"><aside class="toc"><p><a href="{rel("/news/", c2)}">All news</a></p></aside><div class="prose">{EN_NOTE()}<div{EN_ATTR()}>{img}{clean(n.get("body_html",""), c2) or "<p>" + E(n.get("excerpt","")) + "</p>"}</div>{ext}</div></div>'
+        body2 = facade(c2, n["title"], "", [("Home", "/"), ("News", "/news/")], extra=meta).replace("<h1>", f"<h1{'' if n.get('_loc_title') else EN_ATTR()}>", 1)
+        # with no article body the excerpt is the text shown: when it is translated, drop the English note and lang marker
+        loc_body = not n.get("body_html") and n.get("_loc_excerpt")
+        body2 += f'<div class="wrap read"><aside class="toc"><p><a href="{rel("/news/", c2)}" data-back-index>{t("All news")}</a></p></aside><div class="prose">{"" if loc_body else EN_NOTE()}<div{"" if loc_body else EN_ATTR()}>{img}{(keep_en(clean(n["body_html"], c2)) if n.get("body_html") else "<p>" + E(n.get("excerpt","")) + "</p>")}</div>{ext}</div></div>'
         write(c2, layout(c2, n["title"], body2, n.get("excerpt", "")))
 
 SECTION_OF = {"learn": "/learn/", "register": "/learn/", "families": None, "music-therapy": "/music-therapy/", "community": "/community/",
@@ -1108,17 +1224,19 @@ def form_html(path, cur):
         aria = f' aria-describedby="e-{k}"'
         if typ.startswith("select:"):
             opts = "".join(f"<option>{E(o)}</option>" for o in typ[7:].split("|"))
-            ctl = f'<select id="f-{k}" name="{k}"{rq}{aria}><option value="">Choose one</option>{opts}</select>'
+            ctl = f'<select id="f-{k}"{rq}{aria}><option value="">Choose one</option>{opts}</select>'
         elif typ == "textarea":
-            ctl = f'<textarea id="f-{k}" name="{k}"{rq}{aria}></textarea>'
+            ctl = f'<textarea id="f-{k}"{rq}{aria}></textarea>'
         else:
-            ctl = f'<input id="f-{k}" name="{k}" type="{typ}"{rq}{aria} autocomplete="{ {"email":"email","name":"name","tel":"tel"}.get(typ if typ!="text" else k, "off") }">'
+            ctl = f'<input id="f-{k}" type="{typ}"{rq}{aria} autocomplete="{ {"email":"email","name":"name","tel":"tel"}.get(typ if typ!="text" else k, "off") }">'
         fs += f'<div class="field"><label for="f-{k}">{E(lab)}{star}</label>{ctl}<p class="err" id="e-{k}" hidden></p></div>'
     route = form_route(path)
     opt = f'<p class="note">{t("Every field is required unless it says optional.")}</p>' if any(not r for *_, r in FORM_PAGES[path]) else ""
+    # F3: the preview can't send anything even without JavaScript: its fields have no names, and the check button stays off until site.js runs
     return (f'<p class="note demo-note"><strong>{t("This form is a preview: it checks your answers but sends nothing.")}</strong> {route}</p>'
-            f'<form class="form" data-demo="form" novalidate>{opt}<div class="form-errs" role="alert" hidden></div>{fs}'
-            f'<p><button class="door" type="submit">{t("Check my answers (demo)")}</button></p>'
+            f'<form class="form" data-demo="form" action="#" novalidate>{opt}<div class="form-errs" role="alert" hidden></div>{fs}'
+            f'<noscript><p class="note">{t("The check button needs JavaScript. To reach CMCB, use the links above this form.")}</p></noscript>'
+            f'<p><button class="door" type="submit" disabled data-demo-btn>{t("Check my answers (demo)")}</button></p>'
             f'<div class="success" role="status" hidden><strong>{t("This is a demo; nothing was sent.")}</strong> {route}</div></form>')
 
 def page_long(path, pg):
@@ -1137,6 +1255,7 @@ def page_long(path, pg):
             continue
         bh = re.sub(rf'(?<=[.。]\s)[^.。<]*<a href="{me}">[^<]*</a>[.。]\s*', "", s.get("body_html", "")) if PFX else s.get("body_html", "")
         ch = clean(bh, cur)
+        if s.get("h"): ch = ch.replace(f'<div class="tw" data-label="{E(tf("Table"))}">', f'<div class="tw" data-label="{E(tf("Table: {h}", h=s["h"]))}">')
         if path == "/register/tuition/":  # class pages link straight to the rental row
             rp = rental_price()
             if rp: ch = re.sub(r"<tr>(?=(?:(?!</tr>).)*" + re.escape(rp[1]) + ")", '<tr id="fee-rental">', ch, count=1, flags=re.S)
@@ -1158,11 +1277,12 @@ def page_long(path, pg):
         content += f'<h2 id="s-closed">{t("Closings and make-up weeks")}</h2>'
         if cl:
             content += f'<ul class="windows cal-wins">{"".join(event_window(e, cur) for e in cl)}</ul>'
-        content += (f'<p>{t("This site does not list every closed day. To check a day:")}</p><ul>'
-                    f'<li><a href="{ACAD_CAL_URL}">{t("26-27 Academic Calendar")}</a> ({t("PDF, closed days are marked")})</li>'
-                    f'<li><a href="https://cmcb.org/calendar/" rel="noopener">{t("CMCB’s digital calendar on cmcb.org")}</a> ({t("up-to-date holiday closings")})</li>'
-                    f'<li>{tf("Student Services: {phone} ext 54", phone=SITE["phone"])}</li></ul>'
-                    f'<p>{t("Make-up week for lessons, ensembles and full-year classes: June 11-17, 2027.")}</p>')
+        # F51: the coverage limit and where to check a date come first, before any list that could look complete
+        content = (f'<div class="cal-check"><p><strong>{t("This site does not list every closed day. To check a day:")}</strong></p><ul>'
+                   f'<li><a href="{ACAD_CAL_URL}">{t("26-27 Academic Calendar")}</a> ({t("PDF, closed days are marked")})</li>'
+                   f'<li><a href="https://cmcb.org/calendar/" rel="noopener">{t("CMCB’s digital calendar on cmcb.org")}</a> ({t("up-to-date holiday closings")})</li>'
+                   f'<li>{tf("Student Services: {phone} ext 54", phone=SITE["phone"])}</li></ul></div>') + content
+        content += f'<p>{t("Make-up week for lessons, ensembles and full-year classes: June 11-17, 2027.")}</p>' 
     if path == "/about/videos/" and VIDEOS:
         content += '<div class="cols3" style="margin-top:20px">' + "".join(f'<figure style="margin:0"><a class="video" href="https://www.youtube.com/watch?v={E(v["youtube_id"])}" rel="noopener" aria-label="{E(tf("Watch on YouTube: {x}", x=v.get("title","")))}"><img src="https://i.ytimg.com/vi/{E(v["youtube_id"])}/hqdefault.jpg" alt="" loading="lazy"><span>Watch on YouTube</span></a><figcaption><strong>{E(v.get("title",""))}</strong>{(" · " + E(v["date"])) if v.get("date") else ""}<br>{E(v.get("caption",""))}</figcaption></figure>' for v in VIDEOS if v.get("youtube_id")) + "</div>"
     if path == "/about/reports/":
@@ -1208,12 +1328,22 @@ def page_actions(path, cur):
         steps = (PAGES.get(path) or {}).get("paths") or {}
         eng = (f'<p class="note handoff">{t("ASAP Connected and the New Student Inquiry Form are in English.")} '
                f'{tf("For help, call Student Services at {phone} ext 54 or email", phone=f'<span class="nw">{SITE["phone"]}</span>')} <a href="mailto:{SITE["registration"]}">{SITE["registration"]}</a>.</p>') if LANG != "en" else ""
-        ready = (f'<div class="asap-ready"><h3>{t("Have ready for ASAP")}</h3><ul>'
+        # F15: on translated pages each exact ASAP label carries its meaning; F19: the list can be copied or printed with the same field names
+        gloss = {"Instrument/Subject": t("the instrument or subject"), "Requested Teacher": t("the teacher Student Services matched you with"), "Requested Time": t("the lesson day and time you were given")}
+        fields = ["30 / 45 / 60 Min Private Lessons", "Instrument/Subject", "Requested Teacher", "Requested Time"]
+        copy_txt = t("Have ready for ASAP") + "\n" + "\n".join(f + ": " for f in fields) + "\n" + SITE["asap"]
+        ready = (f'<div class="asap-ready" id="asap-ready"><h3>{t("Have ready for ASAP")}</h3><ul>'
                  f'<li>{t("Lesson length")}: <span lang="en">30 / 45 / 60 Min Private Lessons</span></li>'
-                 + "".join(f'<li><span lang="en">{x}</span></li>' for x in ("Instrument/Subject", "Requested Teacher", "Requested Time"))
-                 + f'</ul><p class="note">{t("Student Services gives you these when they match you with a teacher. Enter them exactly as they wrote them.")}</p></div>')
+                 + "".join(f'<li><span lang="en">{x}</span>' + (f' <span class="gloss">({gloss[x]})</span>' if LANG != "en" else "") + '</li>' for x in fields[1:])
+                 + f'</ul><p class="note">{t("Student Services gives you these when they match you with a teacher. Enter them exactly as they wrote them.")}</p>'
+                 f'<p class="ready-acts" hidden><button type="button" class="btn" data-copy="{E(copy_txt)}">{t("Copy this list")}</button>'
+                 f'<button type="button" class="btn" data-print-ready>{t("Print this list")}</button><span class="note" role="status"></span></p></div>')
         def card(i, key, h, intro, act):
-            return (f'<div class="path" id="path-{key}"><h2>{h}</h2><p>{intro}</p>{clean(steps.get(key, ""), cur)}{ready if key == "private" else ""}<p>{act}</p></div>')
+            if key == "private":  # F14: the inquiry form comes first; matching and ASAP steps follow under "After you submit"
+                after = re.sub(r"<li>.*?</li>", "", clean(steps.get(key, ""), cur), count=1, flags=re.S)
+                return (f'<div class="path" id="path-{key}"><h2>{h}</h2><p>{intro}</p><p>{act}</p>'
+                        f'<h3 class="after-h">{t("After you submit")}</h3>{after}{ready}</div>')
+            return (f'<div class="path" id="path-{key}"><h2>{h}</h2><p>{intro}</p>{clean(steps.get(key, ""), cur)}<p>{act}</p></div>')
         jump = (f'<nav class="path-jump" aria-label="{t("Choose your path")}"><p class="pj-l">{t("Jump to the steps for:")}</p><a href="#path-class">{t("A class or ensemble")}</a>'
                 f'<a href="#path-private">{t("Private lessons")}</a><a href="#path-returning">{t("Returning family")}</a></nav>')
         return (f'<section class="band stone actions reg-paths"><div class="wrap">{jump}{eng}<div class="cols3">'
@@ -1223,9 +1353,9 @@ def page_actions(path, cur):
                 + '</div></div></section>')
     inq_lang = inq_note()
     if path in ("/learn/private-lessons/",):
-        return f'<section class="band stone actions"><div class="wrap"><p class="acts-row">{inq.format(t("Request private lessons"))}<span>{t("Student Services matches you with a teacher and a time.")}</span></p>{inq_lang}</div></section>'
+        return f'<section class="band stone actions"><div class="wrap">{inq_lang}<p class="acts-row">{inq.format(t("Request private lessons"))}<span>{t("Student Services matches you with a teacher and a time.")}</span></p></div></section>'
     if path in ("/music-therapy/", "/music-therapy/individual-sessions/"):
-        return f'<section class="band stone actions"><div class="wrap"><p class="acts-row">{inq.format(t("Request a free assessment"))}<span>{t("Use the New Student Inquiry Form; a music therapist will contact you about a free assessment.")} {tf("No reply? Call Student Services at {phone} ext 54.", phone=SITE["phone"])}</span></p>{inq_lang}</div></section>'
+        return f'<section class="band stone actions"><div class="wrap">{inq_lang}<p class="acts-row">{inq.format(t("Request a free assessment"))}<span>{t("Use the New Student Inquiry Form; a music therapist will contact you about a free assessment.")} {tf("No reply? Call Student Services at {phone} ext 54.", phone=SITE["phone"])}</span></p></div></section>'
     if path == "/register/financial-aid/":
         order = [LANG] + [k for k in ("en", "es", "zh") if k != LANG]
         names = {"en": "Apply in English", "es": "Solicitar en español", "zh": "中文申请表"}
@@ -1237,10 +1367,12 @@ def page_actions(path, cur):
         aid_mail = f'<a href="mailto:{SITE["aid"]}">{SITE["aid"]}</a>'
         aid_tel = f'<a href="tel:+16174827494,54">{SITE["phone"]}</a>'
         how = (f'<div><p>{t("The application is a Google Form: you must sign in to a Google account to open it. Its last question lets you upload your documents.")}</p>'
+               # F1: cmcb.org and the handbook give different deadline rules, so the confirm step sits right above the buttons
+               f'<p class="aid-deadline"><strong>{t("Confirm your deadline before you register.")}</strong> '
+               f'{tf("CMCB states the deadline in more than one way ({see}). Email {email} or call {phone} ext 54 and ask: “Can I still apply for aid this school year?”", see=f'<a href="#s1">{t("see the school-year rules")}</a>', email=aid_mail, phone=aid_tel)}</p>'
                f'<p class="acts-row">{btns}</p>'
                f'<p>{tf("No Google account? Call {phone} ext 54 or email {email} and ask how to apply another way.", phone=aid_tel, email=aid_mail)} '
                f'{t("You can also send documents by mail, email or in person:")} <a href="#s3">{t("see How to apply")}</a>.</p>'
-               f'<p><strong>{t("Deadline:")}</strong> {t("cmcb.org says within four weeks of your first day of programming. Starting after the fall? Before you register, ask")} {aid_mail}: {t("“Can I still apply for aid this school year?”")}</p>'
                f'<p>{tf("After you apply, watch for a confirmation email from {email}. The decision comes from the same address; allow at least 2 weeks.", email=aid_mail)}</p></div>')
         return f'<section class="band stone actions aid-apply"><div class="wrap"><h2 style="margin-top:0">{t("Apply for financial aid")}</h2><div class="split">{prep}{how}</div></div></section>'
     if path == "/give/monthly/":
@@ -1279,19 +1411,38 @@ def hub_children(path, cur):
 def give_block(cur):
     return f"""<section class="band yellow"><div class="wrap split">
 <div><h2 style="margin-top:0">{t("Give online")}</h2>
-<p>{t("Giving opens CMCB’s secure giving page, where you choose the amount and whether to give once or every month. Gifts are tax-deductible; CMCB is a 501(c)(3) nonprofit.")}</p>
-<p class="acts-row"><a class="door dark" href="{SITE['donate_live']}" rel="noopener">{t("Give now")}</a><a class="btn" href="{rel('/give/monthly/', cur)}">{t("About monthly giving")}</a></p>
+<p>{t("The button opens CMCB’s donation page on cmcb.org at its online gift form. For a gift every month, use the monthly giving form instead. Gifts are tax-deductible; CMCB is a 501(c)(3) nonprofit.")}</p>
+<p class="acts-row"><a class="door dark" href="{SITE['donate_live']}" rel="noopener">{t("Continue to CMCB’s donation page")}</a><a class="btn" href="{rel('/give/monthly/', cur)}">{t("About monthly giving")}</a></p>
 <p class="note">{t("Questions about a gift? Development Office:")} <a href="mailto:development@cmcb.org">development@cmcb.org</a>, <a href="tel:+16174827494" class="nw">617-482-7494</a>.</p></div>
 <div><h2 style="margin-top:0">{t("Where a gift goes")}</h2><ul><li>{t("Financial aid for students who couldn’t pay full tuition")}</li><li>{t("Music in Boston Public Schools and community centers")}</li><li>{t("Paid jobs for teens in the Youth Employment Program")}</li><li>{t("The new Roxbury campus")}</li></ul></div>
 </div></section>"""
+
+# Search words people use that a page does not contain, per language (search keywords only, not page text)
+SEARCH_ALIASES = {
+    "/about/accessibility/": {"en": "wheelchair accessible elevator ramp disability disabled", "es": "silla de ruedas accesible accesibilidad ascensor elevador rampa discapacidad", "zh": "轮椅 无障碍 电梯 坡道 残障 残疾"},
+    "/register/financial-aid/": {"en": "financial assistance scholarship scholarships tuition help discount", "es": "beca becas asistencia financiera ayuda descuento", "zh": "奖学金 助学金 经济援助 学费资助 资助 补助"},
+    "/families/calendar/": {"en": "make-up makeup week closings snow holiday vacation", "es": "recuperación semana cierres nieve feriado vacaciones", "zh": "补课 补课周 停课 下雪 假期 放假"},
+    "/register/tuition/": {"en": "price prices cost fees", "es": "precio precios costo cuotas", "zh": "价格 费用 收费"},
+    "/about/contact/": {"en": "phone email address directions", "es": "teléfono correo dirección", "zh": "电话 邮箱 地址"},
+}
+
+def plain_words(h, minlen=3):
+    """The distinct words of some HTML, for the search index: tags dropped, short words and numbers left out."""
+    txt = html.unescape(re.sub(r"<[^>]+>", " ", h or "")).lower()
+    return {w for w in re.findall(r"[\w’'-]+", txt) if (len(w) >= minlen and not w.isdigit()) or re.search(r"[\u3400-\u9fff]", w)}
 
 def page_search():
     cur = "/search/"
     kw = lambda xs: " ".join(set(" ".join(xs).lower().split()))
     insts = lambda o: [i for i in o.get("instruments") or []] + [lcap(i) for i in o.get("instruments") or []]
-    idx = [{"t": p["title"], "u": "/learn/" + p["slug"] + "/", "k": t("Class"), "s": kw(insts(p) + [p.get("summary", ""), t(FORMATS.get(p.get("format", ""), ""))])} for p in PROGRAMS]
+    pwords = lambda p: " ".join(sorted(plain_words(p.get("description_html", "") or "") | set(" ".join([sec.get("instructor", "") or "" for sec in p.get("sections") or []] + [sec.get("course", "") or "" for sec in p.get("sections") or []]).lower().split())))
+    idx = [{"t": p["title"], "u": "/learn/" + p["slug"] + "/", "k": t("Class"), "s": kw(insts(p) + [p.get("summary", ""), t(FORMATS.get(p.get("format", ""), ""))]), "b": pwords(p)} for p in PROGRAMS]
     shown = {"/learn/": t("Find a class"), "/about/people/": t("Our people"), "/events/": t("Events"), "/news/": t("News")}
-    idx += [{"t": shown.get(k, v.get("title", "")), "u": k, "k": t("Page"), "s": kw([v.get("title", ""), v.get("lede", "")])} for k, v in PAGES.items()]
+    # pages: title and lede, plus section headings ("h", ranked above body text) and the distinct words of the body ("b")
+    secs = lambda v: v.get("sections") if isinstance(v.get("sections"), list) else []
+    idx += [{"t": shown.get(k, v.get("title", "")), "u": k, "k": t("Page"), "s": kw([v.get("title", ""), v.get("lede", ""), (SEARCH_ALIASES.get(k) or {}).get(LANG, "")]),
+             "h": " · ".join(x.get("h", "") for x in secs(v) if x.get("h")),
+             "b": " ".join(sorted(set().union(*[plain_words(x.get("body_html", "")) for x in secs(v)]) - set(kw([v.get("title", ""), v.get("lede", "")]).split())))} for k, v in PAGES.items()]
     idx += [{"t": v, "u": k, "k": t("Page"), "s": ""} for k, v in shown.items() if k not in PAGES]
     idx += [{"t": x["name"], "u": "/about/people/" + x["slug"] + "/", "k": t("Person") + (" · " + x["title"] if x.get("title") else ""), "s": kw(insts(x) + [x.get("title", "")])} for x in PEOPLE]
     idx += [{"t": e["title"], "u": "/events/" + e["slug"] + "/", "k": t("Event") + (" · " + fdate(e.get("start", "")) if e.get("start") else ""), "s": kw([e.get("summary", "")])} for e in EVENTS.get("events", [])]
@@ -1302,18 +1453,21 @@ def page_search():
         if it["u"] in merged: merged[it["u"]]["s"] = kw([merged[it["u"]]["s"], it["s"], it["t"]])
         else: merged[it["u"]] = it
     idx = list(merged.values())
-    for it in idx: it["u"] = rel(it["u"], cur)
+    for it in idx:
+        it["u"] = rel(it["u"], cur)
+        for f in ("h", "b"):
+            if f in it and not it[f]: del it[f]
     (DIST / "search").mkdir(parents=True, exist_ok=True)
     body = facade(cur, "Search", "Classes, people, events, news and pages.", [("Home", "/")])
     body += (f'<div class="wrap band"><form class="form" role="search" id="sform"><div class="field"><label for="q">Search the site</label><input id="q" name="q" type="search" autocomplete="off"></div></form><p class="count" id="scount" aria-live="polite"></p>'
-             f'<div class="empty" id="snone" hidden><p style="margin-top:0">{t("Try a shorter word, or go straight to:")}</p><ul class="acts-row snone-links"><li><a class="btn" href="{rel("/learn/", cur)}">{t("Find a class")}</a></li><li><a class="btn" href="{rel("/events/", cur)}">{t("Events")}</a></li><li><a class="btn" href="{rel("/families/calendar/", cur)}">{t("School calendar and closings")}</a></li><li><a class="btn" href="{rel("/about/contact/", cur)}">{t("Contact")}</a></li><li><a class="btn" href="tel:+16174827494">{E(tf("Call {phone}", phone=SITE["phone"]))}</a></li></ul></div>'
+             f'<div class="empty" id="snone" hidden><div id="snear" hidden><h2 style="margin-top:0">{t("Closest matches")}</h2><ul class="results" id="snear-l"></ul></div><p style="margin-top:0">{t("Try a shorter word, or go straight to:")}</p><ul class="acts-row snone-links"><li><a class="btn" href="{rel("/learn/", cur)}">{t("Find a class")}</a></li><li><a class="btn" href="{rel("/events/", cur)}">{t("Events")}</a></li><li><a class="btn" href="{rel("/families/calendar/", cur)}">{t("School calendar and closings")}</a></li><li><a class="btn" href="{rel("/about/contact/", cur)}">{t("Contact")}</a></li><li><a class="btn" href="tel:+16174827494">{E(tf("Call {phone}", phone=SITE["phone"]))}</a></li></ul></div>'
              f'<section aria-labelledby="sres-h"><h2 class="sr" id="sres-h">{t("Search results")}</h2><ul class="results" id="sres"></ul></section>'
              f'<noscript><p>{t("Search needs JavaScript. Browse instead:")}</p><ul>' + "".join(f'<li><a href="{rel(u, cur)}">{t(n)}</a></li>' for n, u in [("Find a class", "/learn/"), ("Our people", "/about/people/"), ("Events", "/events/"), ("News", "/news/"), ("Current families", "/families/"), ("About CMCB", "/about/"), ("Contact", "/about/contact/")]) + f'</ul></noscript></div><script>window.CMCB_INDEX={js(idx)};</script>')
     write(cur, layout(cur, "Search", body))
 
 def page_404():
     cur = "/404/"
-    body = facade(cur, "That page has moved", "CMCB's website was reorganized. Most old addresses forward automatically; this one didn't.", [("Home", "/")])
+    body = facade(cur, t("We couldn’t find that page"), t("This address isn’t on this concept site. It may have a typo, or the page may not exist here."), [("Home", "/")])
     body += f'<div class="wrap band split"><div><h2 style="margin-top:0">Try one of these</h2><ul><li><a href="{rel("/learn/", cur)}">Find a class</a></li><li><a href="{rel("/register/", cur)}">{t("How to register")}</a></li><li><a href="{rel("/events/", cur)}">Events</a></li><li><a href="{rel("/give/", cur)}">Give</a></li><li><a href="{rel("/about/contact/", cur)}">Contact</a></li></ul></div><div><h2 style="margin-top:0">Or search</h2><p><a class="door" href="{rel("/search/", cur)}">Search the site</a></p></div></div>'
     doc = layout(cur, t("Page not found"), body)
     write(cur, doc)

@@ -663,7 +663,55 @@
   "By stage of life": "按人生阶段",
   "By season": "按季节",
   "Board & Corporation": "董事会与法人成员",
-  "Private lessons in 20+ instruments, group classes and ensembles at our South End home.": "在我们 South End 的校址提供 20 多种乐器的一对一课程、集体课和合奏团。"
+  "Private lessons in 20+ instruments, group classes and ensembles at our South End home.": "在我们 South End 的校址提供 20 多种乐器的一对一课程、集体课和合奏团。",
+  "Accessible entrance: 537 Tremont St": "无障碍入口：537 Tremont St",
+  "After you submit": "提交之后",
+  "Age filter on: {n}. The age group is set aside.": "已按年龄筛选：{n} 岁。年龄段筛选暂不使用。",
+  "Age filter removed.": "已取消年龄筛选。",
+  "All upcoming": "全部近期活动",
+  "An exact age, in whole years, replaces the age group and shows only classes that accept it. For a baby under 1, enter 0.": "输入具体年龄（整岁）后，将代替年龄段筛选，只显示接受该年龄的课程。不满 1 岁的婴儿请输入 0。",
+  "Ask about the next intake": "请询问下一期何时招生",
+  "Back to filtered results": "返回筛选结果",
+  "Board & Corporation lists the Board first, then the Corporation.": "“董事会与法人成员”先列出董事会，再列出法人成员。",
+  "CMCB states the deadline in more than one way ({see}). Email {email} or call {phone} ext 54 and ask: “Can I still apply for aid this school year?”": "CMCB 对截止日期的说法不止一种（{see}）。请发邮件至 {email} 或致电 {phone} 转 54，询问：“这个学年我还能申请助学金吗？”",
+  "Check current dates in ASAP": "在 ASAP 中查看最新日期",
+  "Closest matches": "最接近的结果",
+  "Confirm your deadline before you register.": "报名前请先确认您的截止日期。",
+  "Continue to CMCB’s donation page": "前往 CMCB 的捐款页面",
+  "Copied. Paste it into a note or message and fill it in.": "已复制。请粘贴到笔记或消息中，再填写内容。",
+  "Copy this list": "复制此清单",
+  "Cost not listed": "未列出费用",
+  "Couldn’t copy. Select the list and copy it instead.": "无法复制。请选中清单后手动复制。",
+  "Dates to confirm": "日期待确认",
+  "Ended": "已结束",
+  "Ended {date}": "已于 {date} 结束",
+  "Enter a whole number of years from 0 to 120, like 7. For a baby under 1, enter 0.": "请输入 0 到 120 之间的整数岁数，例如 7。不满 1 岁的婴儿请输入 0。",
+  "Explore music therapy": "了解音乐治疗",
+  "Listed as “{x}” on cmcb.org, {date}": "{date} cmcb.org 上标为“{x}”",
+  "Lit windows are happening today. Each event shows its cost, or says when CMCB hasn’t listed one.": "亮着的窗口表示今天的活动。每项活动都会注明费用；如果 CMCB 尚未公布费用，也会注明。",
+  "Matches your search: {x}": "符合您的搜索：{x}",
+  "News by year": "按年份浏览新闻",
+  "Only age {n} in this group": "此年龄段中仅限 {n} 岁",
+  "Past events": "往期活动",
+  "Print this list": "打印此清单",
+  "Reported {date}": "{date} 公布",
+  "Table": "表格",
+  "Table: {h}": "表格：{h}",
+  "The button opens CMCB’s donation page on cmcb.org at its online gift form. For a gift every month, use the monthly giving form instead. Gifts are tax-deductible; CMCB is a 501(c)(3) nonprofit.": "此按钮会打开 cmcb.org 上 CMCB 捐款页面中的在线捐款表。如需每月捐款，请改用每月捐款表。捐款可抵税；CMCB 是 501(c)(3) 非营利机构。",
+  "The check button needs JavaScript. To reach CMCB, use the links above this form.": "“检查”按钮需要 JavaScript。如需联系 CMCB，请使用此表单上方的链接。",
+  "This address isn’t on this concept site. It may have a typo, or the page may not exist here.": "本概念网站上没有这个网址。网址可能有误，或者本站没有这个页面。",
+  "This event has already happened.": "此活动已经结束。",
+  "This session has ended. Ask Student Services when the next one starts.": "本期已结束。请向学生服务处询问下一期何时开始。",
+  "Unofficial concept. Not affiliated with CMCB.": "非官方概念稿。与 CMCB 无关。",
+  "We couldn’t find that page": "找不到该页面",
+  "see the school-year rules": "查看学年规定",
+  "the instrument or subject": "乐器或科目",
+  "the lesson day and time you were given": "工作人员告诉您的上课日和时间",
+  "the teacher Student Services matched you with": "学生服务处为您安排的老师",
+  "Beginning Piano I": "钢琴入门 I（Beginning Piano I）",
+  "Beginning Piano II": "钢琴入门 II（Beginning Piano II）",
+  "Adult Beginner Band": "成人初级乐队（Adult Beginner Band）",
+  "Adult Intermediate Band": "成人中级乐队（Adult Intermediate Band）"
  },
  "pages": {
   "/learn/": {
@@ -676,7 +724,7 @@
     },
     {
      "h": "查找课程",
-     "body_html": "<p>使用<a href=\"/learn/find/\">课程查找工具</a>，可按年龄、乐器、上课形式、星期、地点和学期搜索。不知道从哪里开始？请填写新学员咨询表（New Student Inquiry Form），我们的学生服务处（Student Services）团队会帮您选择。</p>"
+     "body_html": "<p>使用<a href=\"/learn/find/\">课程查找工具</a>，可按年龄、乐器、上课形式、星期和地点搜索。夏季项目另有<a href=\"/learn/summer/\">夏季指南</a>。不知道从哪里开始？请填写新学员咨询表（New Student Inquiry Form），我们的学生服务处（Student Services）团队会帮您选择。</p>"
     },
     {
      "h": "学生发展路径",
@@ -899,7 +947,7 @@
     },
     {
      "h": "在 ASAP 中结账",
-     "body_html": "<p>无论走哪种流程，课程加入购物车后的步骤都一样：</p><ol><li>点击 view cart（查看购物车）。确认课程选对了，然后点击黄色的 Checkout（结账）按钮。</li><li>点击灰色的 Please Bill Me Later（稍后开账单）按钮。这里不需要输入付款信息。</li><li>点击 Agree（同意），然后同意 CMCB 的各项规定。</li><li>选择 CMCB 是否可以在广告和宣传材料中使用学生的照片或影像。</li><li>点击 Place Order（下单），然后点击 Submit（提交）。会弹出窗口确认您的报名。</li><li>请留在页面上，直到弹出窗口感谢您报名。点击 OK 完成。</li></ol>"
+     "body_html": "<p>无论走哪种流程，课程加入购物车后的步骤都一样：</p><ol><li><strong>检查购物车。</strong>点击 view cart（查看购物车）。确认课程选对了，然后点击黄色的 Checkout（结账）按钮。</li><li><strong>选择付款方式并同意条款。</strong>点击灰色的 Please Bill Me Later（稍后开账单）按钮：这里不需要输入付款信息。点击 Agree（同意），然后同意 CMCB 的各项规定，并选择 CMCB 是否可以在广告和宣传材料中使用学生的照片或影像。</li><li><strong>提交并等待感谢窗口。</strong>点击 Place Order（下单），然后点击 Submit（提交），并留在页面上。弹出窗口感谢您报名，即表示报名成功：点击 OK 完成。</li></ol>"
     },
     {
      "h": "付款",
@@ -914,7 +962,7 @@
   },
   "/register/tuition/": {
    "title": "学费及其他费用",
-   "lede": "2026-27 年度价格一览表。大部分费用都可以申请资助。",
+   "lede": "2026-27 年度价格一览表。助学金可以减免学费。报名费和乐器租借费另行计算。",
    "sections": [
     {
      "h": "费用一览",
@@ -1074,8 +1122,8 @@
      "body_html": "<p>50 多年来，我们在 South End 校区和波士顿各地的合作项目中，与儿童、成人和老年人一起做音乐。我们采用以服务对象为中心的方法，帮助参与者借助音乐实现人生目标。</p><blockquote>Laura 患有自闭症，不会说话，而她对音乐的热爱让她能够以积极、快乐的方式与他人互动。一位 CMCB 家长</blockquote>"
     },
     {
-     "h": "服务内容",
-     "body_html": "<ul><li>在 South End 由持有认证的音乐治疗师提供的<a href=\"/music-therapy/individual-sessions/\">个人治疗（Individual sessions）</a>。</li><li>与波士顿各地社会服务机构合作开展的<a href=\"/music-therapy/groups-and-partners/\">团体治疗（Group sessions）</a>。</li><li>为正在考取认证的音乐治疗师提供的<a href=\"/music-therapy/training/\">带薪实习</a>。</li></ul>"
+     "h": "适合对象与费用",
+     "body_html": "<ul><li><strong>适合对象</strong>：儿童、成人和老年人。成人可以为自己填写咨询表；父母、监护人和看护人可以为参与者填写。学校和社会服务机构可以转介参与者：见下方“开始”。</li><li><strong>第一步</strong>：免费评估，看看音乐治疗是否适合您。</li><li><strong>费用</strong>：个人治疗的费用与一对一课程相同：30 分钟 $61，45 分钟 $88.50，60 分钟 $116.75。请咨询学费减免。<a href=\"/register/financial-aid/\">助学金</a>可以减免学费。</li></ul>"
     },
     {
      "h": "开始",
@@ -2333,6 +2381,28 @@
   "ech-elem-culminating-events": {
    "title": "幼儿与小学部结业活动",
    "summary": "幼儿和小学集体课的学期末演出。"
+  }
+ },
+ "news": {
+  "a-j-gaudreau-featured-on-mix-104-1-good-vibe-tribe": {
+   "title": "A.J. Gaudreau 做客 Mix 104.1 的 Good Vibe Tribe 节目",
+   "excerpt": "Mix 104.1 Good Vibe Tribe 节目的 Karson 和 Kennedy 最近采访了 CMCB 自己的 A.J. Gaudreau（CMCB 临床负责人兼音乐治疗师）。"
+  },
+  "saunders-profiled-in-bay-state-banner": {
+   "title": "Bay State Banner 刊发 Saunders 人物报道",
+   "excerpt": "“任命 Ian Saunders 博士为 Community Music Center of Boston（CMCB）首席执行官，是这家新英格兰一流社区艺术机构的一个变革性里程碑，”刊登于……"
+  },
+  "ceo-dr-saunders-featured-in-the-globe": {
+   "title": "首席执行官 Saunders 博士登上 The Boston Globe",
+   "excerpt": "Malcom Gay 在上周五（11 月 6 日）The Boston Globe 的 The Rundown 栏目中介绍了 CMCB 的新任首席执行官，写道：“Community Music Center of Boston 已选定 Ian Saunders 担任新任首席执行官，他将……"
+  },
+  "community-music-center-of-boston-announces-new-chief-executive-officer-dr-ian-saunders": {
+   "title": "Community Music Center of Boston 宣布 Ian Saunders 博士出任新任首席执行官",
+   "excerpt": "波士顿讯——Community Music Center of Boston 在其 116 年的历史中开启新篇章，任命 Ian Saunders 博士为首席执行官。Saunders 博士……"
+  },
+  "cmcb-seeks-new-ceo": {
+   "title": "CMCB 招聘新任首席执行官",
+   "excerpt": "经过十年富有远见的领导，Lecolion Washington 于 2026 年 6 月卸任 CMCB 首席执行官。如今，我们展望无比光明的未来，正在寻找他的继任者。"
   }
  }
 }

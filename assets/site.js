@@ -34,6 +34,8 @@ if (matchMedia('(max-width: 860px)').matches) for (const d of $$('details.tocd')
 const mb = $('.menu-btn'), nav = $('#nav');
 if (mb && nav) {
   mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  // the menu folds away only now that the button works; without this script the links stay visible
+  document.documentElement.classList.add('navjs');
   // Escape closes the open menu from the button or any link in it, and puts focus back on Menu
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !nav.classList.contains('open') || !(e.target === mb || nav.contains(e.target))) return;
@@ -64,6 +66,8 @@ const ca = $('#closing'); if (ca) { ca.hidden = !cl; if (cl) $('#closing-text').
 
 // windows lit tonight: lit = on now or today, warm = within 7 days, past = over.
 // Event times are Boston wall-clock times, so compare them in Boston time whatever the visitor's timezone.
+// an all-day or date-only event lasts until midnight after its last Boston date
+const endOf = (de, allday) => { if (de.length > 10 && !allday) return bosInstant(de); const x = bosInstant(de.slice(0, 10) + 'T23:59'); return x && new Date(+x + 60000); };
 const bosInstant = s => { // "2026-12-11T18:00" in Boston -> real Date
   const guess = new Date(s + 'Z'); if (isNaN(guess)) return null;
   const p = bosParts(guess), asBos = Date.UTC(+p.year, p.month - 1, +p.day, p.hour % 24, +p.minute);
@@ -71,7 +75,7 @@ const bosInstant = s => { // "2026-12-11T18:00" in Boston -> real Date
 };
 for (const w of $$('.win[data-start]')) {
   const ds = w.dataset.start, de = w.dataset.end || ds;
-  const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = bosInstant(de.length <= 10 ? de + 'T23:59' : de);
+  const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = endOf(de, w.dataset.allday);
   if (!s || !e) continue;
   w.classList.remove('past', 'lit', 'warm');
   const st = $('.state', w); let label = ''; const dd = dayDiff(ds.slice(0, 10));
@@ -79,6 +83,16 @@ for (const w of $$('.win[data-start]')) {
   else if (dd === 0 || (s <= now && e >= now)) { label = s <= now ? T('On now') : T('Today'); w.classList.add('lit'); }
   else if (dd <= 7) { w.classList.add('warm'); label = T('Next 7 days'); }
   if (st) st.textContent = label;
+}
+for (const p of $$('.evstat[data-start]')) {
+  const ds = p.dataset.start, de = p.dataset.end || ds;
+  const s = bosInstant(ds.length <= 10 ? ds + 'T00:00' : ds), e = endOf(de, p.dataset.allday);
+  if (!s || !e) continue;
+  const dd = dayDiff(ds.slice(0, 10)), over = e < now;
+  const st = over ? 'past' : (dd <= 0 && s <= now) || dd === 0 ? 'lit' : dd <= 7 ? 'warm' : '';
+  p.className = 'evstat ' + st; p.hidden = !st;
+  p.textContent = st === 'past' ? T('This event has already happened.') : st === 'lit' ? (s <= now ? T('On now') : T('Today')) : st === 'warm' ? T('Next 7 days') : '';
+  for (const x of $$('.ev-tix')) x.hidden = over;
 }
 // short lists (homepage) show only the next events still to come, so the page stays right between rebuilds
 for (const ul of $$('ul.windows[data-max]')) {
@@ -114,11 +128,24 @@ if (facets && res) {
   }
   const badq = $('#badq');
   if (badq && bad.length) { badq.textContent = TF('A filter in this link could not be used (“{v}”), so it was left out.', { v: bad.join('”, “') }); badq.hidden = false; }
+  // F20: the years each age group covers, so a class that only touches a group at its edge can say so
+  const band = k => { const m = /^(\d+)-(\d+)$/.exec(k || ''); return m ? [+m[1], +m[2]] : k === 'adult' ? [18, 120] : null; };
+  const optText = (sel, v) => { const o = sel && [...sel.options].find(o => o.value === v); return o ? o.textContent.trim() : v; };
+  let lastYears = null;
   const apply = push => {
     const f = Object.fromEntries(new FormData(facets));
-    const years = okAge(f.years || '') ? f.years : '';
-    const yel = facets.elements.years; if (yel) { let ye = $('#years-err'); if (!ye) { ye = document.createElement('p'); ye.id = 'years-err'; ye.className = 'err'; ye.hidden = true; yel.after(ye); yel.setAttribute('aria-describedby', (yel.getAttribute('aria-describedby') || '') + ' years-err'); }
-      if (f.years && !years) { yel.setAttribute('aria-invalid', 'true'); ye.textContent = T('Enter an age from 0 to 120.'); ye.hidden = false; delete f.years; } else { yel.removeAttribute('aria-invalid'); ye.hidden = true; } }
+    const yel = facets.elements.years, asel = facets.elements.age;
+    let years = okAge(f.years || '') ? f.years : '';
+    if (yel) { let ye = $('#years-err'); if (!ye) { ye = document.createElement('p'); ye.id = 'years-err'; ye.className = 'err'; ye.hidden = true; yel.after(ye); yel.setAttribute('aria-describedby', (yel.getAttribute('aria-describedby') || '') + ' years-err'); }
+      // F22: say what the field takes; while the entry can't be used, the last working age stays applied
+      if (f.years && !years) { yel.setAttribute('aria-invalid', 'true'); ye.textContent = T('Enter a whole number of years from 0 to 120, like 7. For a baby under 1, enter 0.'); ye.hidden = false; years = lastYears || ''; }
+      else { yel.removeAttribute('aria-invalid'); ye.hidden = true; }
+      if (years) f.years = years; else delete f.years; }
+    // F6: an exact age replaces the age group, which is set aside until the age is cleared
+    if (asel) { asel.disabled = !!years; if (years) delete f.age; else if (asel.value) f.age = asel.value; }
+    const al = $('#age-live');
+    if (al && lastYears !== null && (years || '') !== (lastYears || '')) al.textContent = years ? TF('Age filter on: {n}. The age group is set aside.', { n: years }) : T('Age filter removed.');
+    lastYears = years || '';
     let n = 0;
     for (const r of rows) {
       const ok = (!f.age || r.dataset.age.split(' ').includes(f.age)) && (!f.instrument || r.dataset.inst.split('|').includes(f.instrument)) &&
@@ -129,6 +156,18 @@ if (facets && res) {
         (!(f.open && (f.day || f.location)) || r.dataset.flex === '1' || !(r.dataset.secs || '') || r.dataset.secs.split(' ').some(x => { const [d, l, o] = x.split('@'); return o === '1' && (!f.day || d === f.day) && (!f.location || l === f.location); })) &&
         (!years || (+r.dataset.amin <= +years && +years <= +r.dataset.amax));
       r.classList.toggle('dim', !ok); if (ok) n++;
+      // F16/F20: a filtered card says which of its times and places match, and when it only touches an age group at the edge
+      const bits = [];
+      if (ok && (f.day || f.location) && r.dataset.flex !== '1' && r.dataset.secs) {
+        const m = [...new Set(r.dataset.secs.split(' ').filter(x => { const [d, l, o] = x.split('@'); return (!f.day || d === f.day) && (!f.location || l === f.location) && (!f.open || o === '1'); })
+          .map(x => { const [d, l] = x.split('@'); return [d && optText(facets.elements.day, d), l && optText(facets.elements.location, l)].filter(Boolean).join(', '); }))].filter(Boolean);
+        if (m.length) bits.push(TF('Matches your search: {x}', { x: m.join('; ') }));
+      }
+      const bd = ok && f.age && band(f.age);
+      if (bd) { const lo = Math.max(bd[0], +r.dataset.amin), hi = Math.min(bd[1], +r.dataset.amax); if (lo === hi && bd[1] > bd[0]) bits.push(TF('Only age {n} in this group', { n: lo })); }
+      let fm = $('.fmatch', r);
+      if (bits.length && !fm) { fm = document.createElement('p'); fm.className = 'meta fmatch'; $('.price', r).before(fm); }
+      if (fm) { fm.textContent = bits.join(' · '); fm.hidden = !bits.length; }
     }
     // a chosen day: classes that meet that day first, then lessons and therapy set with the teacher on any day
     const isFlex = r => f.day && r.dataset.flex === '1' && !r.classList.contains('dim');
@@ -215,16 +254,18 @@ chipFilter('#nchips', '#nlist', 't', '.story', true);
 // events: a category whose events have all moved to Recently loses its chip; an empty view says so and offers a way back
 if (ewins) {
   const chips = $('#echips'), enone = $('#enone');
-  window.pruneChips = () => { if (chips) for (const b of $$('button[data-c]', chips)) if (b.dataset.c && !$$('.win', ewins).some(w => w.dataset.cat === b.dataset.c && !w.classList.contains('past'))) { if (b.getAttribute('aria-pressed') === 'true') { const a = $('button[data-c=""]', chips); if (a) a.click(); } b.parentElement.remove(); } };
-  pruneChips();
+  window.pruneChips = () => { if (chips) for (const b of $$('button[data-c]', chips)) if (b.dataset.c && b.getAttribute('aria-pressed') !== 'true' && !$$('.win', ewins).some(w => w.dataset.cat === b.dataset.c && !w.classList.contains('past'))) {
+    if (document.activeElement === b) { const on = $('button[aria-pressed="true"]', chips); if (on) on.focus(); }
+    b.parentElement.remove(); } };
   // nothing left at all: say so and point to the school calendar and series; the reset button is only for an emptied category
   const showNone = (n, cat) => { if (!enone) return; enone.hidden = n > 0; const c = $('#enone-cat'), a = $('#enone-all'); if (c) c.hidden = !cat; if (a) a.hidden = !!cat; };
   window.eNone = showNone;
-  ewins.addEventListener('filtered', e => { const b = chips && $('button[aria-pressed="true"]', chips); showNone(e.detail, b && b.dataset.c); });
+  ewins.addEventListener('filtered', e => { const b = chips && $('button[aria-pressed="true"]', chips); showNone(e.detail, b && b.dataset.c); setTimeout(pruneChips); });
   showNone($$('.win', ewins).filter(w => !w.classList.contains('past')).length, '');
   const all = $('#eall'); if (all && chips) all.addEventListener('click', () => { const b = $('button[data-c=""]', chips); if (b) { b.click(); b.focus(); } });
 }
 chipFilter('#echips', '#ewins', 'c', '.win', true);
+if (window.pruneChips) pruneChips();
 // a tab left open: relabel windows, and re-apply the chosen chip if events just finished
 const repaint = () => { if (!paint() || !ewins) return; if (window.pruneChips) pruneChips(); const b = $('#echips button[aria-pressed="true"]'); if (b) b.click(); else if (window.eNone) eNone($$('.win', ewins).filter(w => !w.classList.contains('past')).length, ''); };
 setInterval(repaint, 60000);
@@ -254,12 +295,34 @@ if (pq && plist) {
   pq.value = new URLSearchParams(location.search).get('q') || ''; run();
 }
 
+// event and news pages opened from a filtered list: the back link returns to that filtered list
+for (const a of $$('a[data-back-index]')) {
+  try {
+    const ref = document.referrer ? new URL(document.referrer) : null, to = new URL(a.href, location.href);
+    if (ref && ref.origin === location.origin && ref.search && ref.pathname.replace(/index\.html$/, '') === to.pathname.replace(/index\.html$/, '')) { a.href = ref.pathname + ref.search; a.textContent = T('Back to filtered results'); }
+  } catch (e) {}
+}
+
+// tables wider than the page scroll sideways: then (only then) the scroll box is a named, focusable region
+const twFit = () => { for (const w of $$('.tw[data-label]')) { const o = w.scrollWidth > w.clientWidth + 1;
+  if (o) { w.setAttribute('role', 'region'); w.setAttribute('aria-label', w.dataset.label); w.tabIndex = 0; } else { w.removeAttribute('role'); w.removeAttribute('aria-label'); w.removeAttribute('tabindex'); }
+  w.classList.toggle('over', o); } };
+twFit(); addEventListener('resize', twFit);
+// web fonts and late layout change table widths: check again once they settle
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(twFit);
+if (window.ResizeObserver) { const ro = new ResizeObserver(() => twFit()); for (const w of $$('.tw[data-label]')) { ro.observe(w); if (w.firstElementChild) ro.observe(w.firstElementChild); } }
+
+// news: a year heading hides when the chosen type has nothing that year, and so does its jump link
+const nl2 = $('#nlist');
+if (nl2) { const yrs = () => { for (const h of $$('h3.yr', nl2)) { const y = h.id.slice(2), any = $$('.story[data-y="' + y + '"]:not(.lead)', nl2).some(x => !x.hidden); h.hidden = !any; const l = $('.yrs a[href="#' + h.id + '"]'); if (l) l.parentElement.hidden = !any; } }; nl2.addEventListener('filtered', yrs); yrs(); }
+
 // class pages: "Back to all classes" returns to the filtered list the visitor came from
 // only when this visit came straight from the finder in this tab; other entry points keep "Back to all classes"
 for (const a of $$('a[data-back-results]')) {
   try {
     const u = sessionStorage.getItem('cmcb-results-' + document.documentElement.lang), ref = document.referrer ? new URL(document.referrer) : null;
-    if (u && u.includes('?') && ref && ref.origin === location.origin && ref.pathname === u.split('?')[0] && ref.search) { let last = ''; try { last = sessionStorage.getItem('cmcb-last-' + document.documentElement.lang) || ''; } catch (x) {} a.href = ref.pathname + ref.search + (/^r-[\w-]+$/.test(last) ? '#' + last : ''); a.textContent = T('Back to your results'); }
+    // F18: unfiltered visits get their row back too; only a filtered list changes the link's words
+    if (u && ref && ref.origin === location.origin && ref.pathname === u.split('?')[0]) { let last = ''; try { last = sessionStorage.getItem('cmcb-last-' + document.documentElement.lang) || ''; } catch (x) {} a.href = ref.pathname + ref.search + (/^r-[\w-]+$/.test(last) ? '#' + last : ''); if (ref.search) a.textContent = T('Back to your results'); }
   } catch (e) {}
 }
 
@@ -296,11 +359,28 @@ if (sf && window.CMCB_INDEX) {
     const sn = $('#snone'); if (sn) sn.hidden = true;
     if (!t) { sc.textContent = ''; return; }
     const words = t.split(/\s+/);
-    const score = i => { const tt = fold(i.t), all = tt + ' ' + fold(i.s); if (!words.every(w => all.includes(w))) return 0; return tt.includes(t) ? 3 : words.every(w => tt.includes(w)) ? 2 : 1; };
+    // every word must be somewhere; title matches rank first, then section headings, then keywords (lede, aliases), then body text
+    const F = i => i._f || (i._f = { t: fold(i.t), h: fold(i.h), s: fold(i.s), b: fold(i.b) });
+    const score = i => { const f = F(i), all = f.t + ' ' + f.h + ' ' + f.s + ' ' + f.b; if (!words.every(w => all.includes(w))) return 0;
+      const has = x => words.every(w => x.includes(w));
+      return f.t.includes(t) ? 6 : has(f.t) ? 5 : (f.h.includes(t) || has(f.h)) ? 4 : has(f.t + ' ' + f.h + ' ' + f.s) ? 3 : 1; };
     const all = window.CMCB_INDEX.map(i => [score(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]), hits = all.slice(0, 60);
     sc.textContent = all.length > hits.length ? TF('Showing {shown} of {n} results. Add a word to narrow them.', { shown: hits.length, n: all.length }) : all.length === 1 ? T('1 result') : all.length ? TF('{n} results', { n: all.length }) : TF('No results for “{q}”.', { q: inp.value.trim() });
     if (sn) sn.hidden = all.length > 0;
-    for (const h of hits) { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; a.textContent = h.t; h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); out.append(li); }
+    const row = (h, to) => { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; a.textContent = h.t; h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); to.append(li); };
+    for (const h of hits) row(h, out);
+    // nothing found: the pages that match some of the words, or a shorter form of a single word ("wheelchairs" -> "wheelchair")
+    const near = $('#snear'), nl = $('#snear-l');
+    if (near && nl) {
+      nl.textContent = ''; let sug = [];
+      if (!all.length) {
+        const part = i => { const f = F(i), x = f.t + ' ' + f.h + ' ' + f.s; return words.reduce((n, w) => n + (w.length < 3 ? 0 : x.includes(w) ? 2 : f.b.includes(w) ? 1 : 0), 0); };
+        if (words.length > 1) sug = window.CMCB_INDEX.map(i => [part(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+        else for (let n = t.length - 1; n >= 4 && !sug.length; n--) { const w = t.slice(0, n); const key = i => { const f = F(i); return (f.t + ' ' + f.h + ' ' + f.s).includes(w) ? 2 : f.b.includes(w) ? 1 : 0; }; sug = window.CMCB_INDEX.map(i => [key(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]); }
+      }
+      for (const h of sug.slice(0, 5)) row(h, nl);
+      near.hidden = !nl.children.length;
+    }
   };
   inp.value = new URLSearchParams(location.search).get('q') || ''; run();
   inp.addEventListener('input', () => { run(); history.replaceState(null, '', location.pathname + (inp.value ? '?q=' + encodeURIComponent(inp.value) : '')); });
@@ -310,13 +390,15 @@ if (sf && window.CMCB_INDEX) {
 // demo forms: validate in words, confirm inline, send nothing
 for (const f of $$('form[data-demo]')) {
   const ok = $('.success', f), sum = $('.form-errs', f);
+  // the check button ships disabled so a page without JavaScript can't submit the preview; turn it on now the handler is here
+  for (const b of $$('[data-demo-btn]', f)) b.disabled = false;
   const reset = () => { if (ok) ok.hidden = true; };
   // one field: show or clear its message; returns true when it needs fixing
   const check = el => {
     const err = el.parentElement.querySelector('.err'); if (!err) return false;
     let msg = '';
     if (el.required && !el.value.trim()) msg = T('Please fill this in.');
-    else if (el.type === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value)) msg = T('That email doesn’t look complete. Check for an @ and a dot.');
+    else if (el.type === 'email' && el.value && (el.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()))) msg = T('That email doesn’t look complete. Check for an @ and a dot.');
     err.textContent = msg; err.hidden = !msg;
     if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
     return !!msg;
@@ -339,6 +421,22 @@ for (const f of $$('form[data-demo]')) {
     if (bad) { bad.focus(); return; }
     // re-insert the confirmation so screen readers announce it again; keep the original text once, so a double submit can't blank it
     if (ok) { if (ok.dataset.html == null) ok.dataset.html = ok.innerHTML; const h = ok.dataset.html; ok.innerHTML = ''; ok.hidden = false; setTimeout(() => { ok.innerHTML = h; }, 50); }
+  });
+}
+// register: the "Have ready for ASAP" list can be copied (same field names as ASAP) or printed on its own
+for (const box of $$('.asap-ready')) {
+  const acts = $('.ready-acts', box); if (!acts) continue;
+  const msg = $('[role=status]', acts), cp = $('[data-copy]', acts), pr = $('[data-print-ready]', acts);
+  acts.hidden = false;
+  const say = m => { msg.textContent = ''; setTimeout(() => { msg.textContent = m; }, 50); };
+  if (cp) {
+    if (!navigator.clipboard) cp.hidden = true;
+    else cp.addEventListener('click', () => navigator.clipboard.writeText(cp.dataset.copy).then(() => say(T('Copied. Paste it into a note or message and fill it in.')), () => say(T('Couldn’t copy. Select the list and copy it instead.'))));
+  }
+  if (pr) pr.addEventListener('click', () => {
+    document.documentElement.classList.add('print-ready');
+    addEventListener('afterprint', () => document.documentElement.classList.remove('print-ready'), { once: true });
+    print();
   });
 }
 }

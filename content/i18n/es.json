@@ -663,7 +663,55 @@
   "By stage of life": "Por etapa de la vida",
   "By season": "Por temporada",
   "Board & Corporation": "Junta Directiva y Corporación",
-  "Private lessons in 20+ instruments, group classes and ensembles at our South End home.": "Clases particulares de más de 20 instrumentos, clases grupales y conjuntos en nuestra sede del South End."
+  "Private lessons in 20+ instruments, group classes and ensembles at our South End home.": "Clases particulares de más de 20 instrumentos, clases grupales y conjuntos en nuestra sede del South End.",
+  "Accessible entrance: 537 Tremont St": "Entrada accesible: 537 Tremont St",
+  "After you submit": "Después de enviar",
+  "Age filter on: {n}. The age group is set aside.": "Filtro de edad activado: {n}. Se deja de lado el grupo de edad.",
+  "Age filter removed.": "Se quitó el filtro de edad.",
+  "All upcoming": "Todos los próximos",
+  "An exact age, in whole years, replaces the age group and shows only classes that accept it. For a baby under 1, enter 0.": "Una edad exacta, en años cumplidos, reemplaza el grupo de edad y muestra solo las clases que la aceptan. Para un bebé de menos de 1 año, escriba 0.",
+  "Ask about the next intake": "Pregunte por la próxima inscripción",
+  "Back to filtered results": "Volver a los resultados filtrados",
+  "Board & Corporation lists the Board first, then the Corporation.": "Junta Directiva y Corporación muestra primero la Junta Directiva y luego la Corporación.",
+  "CMCB states the deadline in more than one way ({see}). Email {email} or call {phone} ext 54 and ask: “Can I still apply for aid this school year?”": "CMCB indica la fecha límite de más de una forma ({see}). Escriba a {email} o llame al {phone} ext. 54 y pregunte: “¿Todavía puedo solicitar ayuda financiera este año escolar?”",
+  "Check current dates in ASAP": "Consulte las fechas actuales en ASAP",
+  "Closest matches": "Resultados más cercanos",
+  "Confirm your deadline before you register.": "Confirme su fecha límite antes de inscribirse.",
+  "Continue to CMCB’s donation page": "Continuar a la página de donaciones de CMCB",
+  "Copied. Paste it into a note or message and fill it in.": "Copiado. Péguelo en una nota o un mensaje y complételo.",
+  "Copy this list": "Copiar esta lista",
+  "Cost not listed": "Costo no publicado",
+  "Couldn’t copy. Select the list and copy it instead.": "No se pudo copiar. Seleccione la lista y cópiela usted.",
+  "Dates to confirm": "Fechas por confirmar",
+  "Ended": "Terminó",
+  "Ended {date}": "Terminó el {date}",
+  "Enter a whole number of years from 0 to 120, like 7. For a baby under 1, enter 0.": "Escriba un número entero de años del 0 al 120, por ejemplo 7. Para un bebé de menos de 1 año, escriba 0.",
+  "Explore music therapy": "Conozca la musicoterapia",
+  "Listed as “{x}” on cmcb.org, {date}": "Aparece como “{x}” en cmcb.org, {date}",
+  "Lit windows are happening today. Each event shows its cost, or says when CMCB hasn’t listed one.": "Las ventanas iluminadas son eventos de hoy. Cada evento muestra su costo o indica si CMCB no lo ha publicado.",
+  "Matches your search: {x}": "Coincide con su búsqueda: {x}",
+  "News by year": "Noticias por año",
+  "Only age {n} in this group": "Solo la edad {n} en este grupo",
+  "Past events": "Eventos pasados",
+  "Print this list": "Imprimir esta lista",
+  "Reported {date}": "Información al {date}",
+  "Table": "Tabla",
+  "Table: {h}": "Tabla: {h}",
+  "The button opens CMCB’s donation page on cmcb.org at its online gift form. For a gift every month, use the monthly giving form instead. Gifts are tax-deductible; CMCB is a 501(c)(3) nonprofit.": "El botón abre la página de donaciones de CMCB en cmcb.org, en su formulario de donación en línea. Para donar cada mes, use el formulario de donaciones mensuales. Las donaciones son deducibles de impuestos; CMCB es una organización sin fines de lucro 501(c)(3).",
+  "The check button needs JavaScript. To reach CMCB, use the links above this form.": "El botón de revisión necesita JavaScript. Para comunicarse con CMCB, use los enlaces que están encima de este formulario.",
+  "This address isn’t on this concept site. It may have a typo, or the page may not exist here.": "Esta dirección no existe en este sitio de concepto. Puede tener un error de escritura, o la página puede no existir aquí.",
+  "This event has already happened.": "Este evento ya pasó.",
+  "This session has ended. Ask Student Services when the next one starts.": "Esta sesión ya terminó. Pregunte a Servicios Estudiantiles cuándo empieza la próxima.",
+  "Unofficial concept. Not affiliated with CMCB.": "Concepto no oficial. No está afiliado a CMCB.",
+  "We couldn’t find that page": "No encontramos esa página",
+  "see the school-year rules": "vea las reglas del año escolar",
+  "the instrument or subject": "el instrumento o la materia",
+  "the lesson day and time you were given": "el día y la hora de clase que le indicaron",
+  "the teacher Student Services matched you with": "el docente que le asignó Servicios Estudiantiles",
+  "Beginning Piano I": "Piano para principiantes I (Beginning Piano I)",
+  "Beginning Piano II": "Piano para principiantes II (Beginning Piano II)",
+  "Adult Beginner Band": "Banda para adultos principiantes (Adult Beginner Band)",
+  "Adult Intermediate Band": "Banda para adultos de nivel intermedio (Adult Intermediate Band)"
  },
  "pages": {
   "/learn/": {
@@ -676,7 +724,7 @@
     },
     {
      "h": "Encuentre una clase",
-     "body_html": "<p>Use el <a href=\"/learn/find/\">buscador de clases</a> para buscar por edad, instrumento, formato, día, sede y período. ¿No sabe por dónde empezar? Llene el formulario para nuevos estudiantes (New Student Inquiry Form) y nuestro equipo de Servicios Estudiantiles le ayudará a elegir.</p>"
+     "body_html": "<p>Use el <a href=\"/learn/find/\">buscador de clases</a> para buscar por edad, instrumento, formato, día y sede. Los programas de verano tienen su propia <a href=\"/learn/summer/\">guía de verano</a>. ¿No sabe por dónde empezar? Llene el formulario para nuevos estudiantes (New Student Inquiry Form) y nuestro equipo de Servicios Estudiantiles le ayudará a elegir.</p>"
     },
     {
      "h": "Trayectorias estudiantiles (Student Pathways)",
@@ -899,7 +947,7 @@
     },
     {
      "h": "Finalizar la compra en ASAP",
-     "body_html": "<p>Todos los caminos terminan igual una vez que su clase está en el carrito:</p><ol><li>Elija view cart (ver carrito). Revise que eligió la clase correcta y luego elija el botón amarillo Checkout (finalizar compra).</li><li>Elija el botón gris Please Bill Me Later (facturarme después). No necesita ingresar datos de pago aquí.</li><li>Elija Agree (acepto) y luego acepte las políticas de CMCB.</li><li>Indique si CMCB puede usar la imagen del estudiante en materiales de publicidad y mercadeo.</li><li>Elija Place Order (hacer pedido) y luego Submit (enviar). Una ventana confirma su inscripción.</li><li>Quédese en el sitio hasta que una ventana le agradezca por inscribirse. Elija OK para terminar.</li></ol>"
+     "body_html": "<p>Todos los caminos terminan igual una vez que su clase o clase particular está en el carrito:</p><ol><li><strong>Revise su carrito.</strong> Elija view cart (ver carrito). Revise que eligió la clase correcta y luego elija el botón amarillo Checkout (finalizar compra).</li><li><strong>Elija cómo pagar y acepte.</strong> Elija el botón gris Please Bill Me Later (facturarme después): no necesita ingresar datos de pago aquí. Elija Agree (acepto), luego acepte las políticas de CMCB e indique si CMCB puede usar la imagen del estudiante en materiales de publicidad y mercadeo.</li><li><strong>Envíe y espere la ventana de agradecimiento.</strong> Elija Place Order (hacer pedido), luego Submit (enviar), y quédese en el sitio. Su inscripción está lista cuando una ventana le agradece por inscribirse: elija OK para terminar.</li></ol>"
     },
     {
      "h": "Pagos",
@@ -914,7 +962,7 @@
   },
   "/register/tuition/": {
    "title": "Matrícula y cuotas",
-   "lede": "Una sola tabla de precios para 2026-27. Hay ayuda financiera para la mayoría de los costos.",
+   "lede": "Una sola tabla de precios para 2026-27. La ayuda financiera puede reducir la matrícula. La cuota de inscripción y el alquiler de instrumentos se pagan aparte.",
    "sections": [
     {
      "h": "Cuotas de un vistazo",
@@ -1071,11 +1119,11 @@
    "sections": [
     {
      "h": "Acerca de",
-     "body_html": "<p>Desde hace más de 50 años hacemos música junto a niños, adultos y personas mayores en nuestro campus del South End y en programas asociados por todo Boston. Usamos un enfoque centrado en la persona, que ayuda a los participantes a usar la música para alcanzar sus metas de vida.</p><blockquote>Como Laura tiene autismo y no habla, este amor por la música le permite relacionarse con los demás de una manera positiva y alegre. Una madre de CMCB</blockquote>"
+     "body_html": "<p>Desde hace más de 50 años hacemos música junto a niños, adultos y personas mayores en nuestro campus del South End y en programas asociados por todo Boston. Usamos un enfoque centrado en la persona, que ayuda a los participantes a usar la música para alcanzar sus metas de vida.</p><blockquote>Como Laura tiene autismo y no habla, este amor por la música le permite relacionarse con los demás de una manera positiva y alegre. Madre o padre de CMCB</blockquote>"
     },
     {
-     "h": "Lo que ofrecemos",
-     "body_html": "<ul><li><a href=\"/music-therapy/individual-sessions/\">Sesiones individuales (Individual sessions)</a> con un musicoterapeuta certificado en el South End.</li><li><a href=\"/music-therapy/groups-and-partners/\">Sesiones grupales (Group sessions)</a> con agencias de servicios sociales en todo Boston.</li><li><a href=\"/music-therapy/training/\">Prácticas remuneradas</a> para musicoterapeutas que se preparan para obtener la certificación.</li></ul>"
+     "h": "A quién está dirigida y cuánto cuesta",
+     "body_html": "<ul><li><strong>A quién</strong>: niños, adultos y personas mayores. Las personas adultas pueden llenar el formulario de consulta por sí mismas; los padres, tutores y cuidadores lo llenan en nombre del participante. Las escuelas y las agencias de servicios sociales pueden referir participantes: vea Cómo empezar, más abajo.</li><li><strong>Primer paso</strong>: una evaluación gratuita, para ver si la musicoterapia es adecuada para usted.</li><li><strong>Costo</strong>: las sesiones individuales cuestan lo mismo que las clases particulares: $61 por 30 minutos, $88.50 por 45 minutos y $116.75 por 60 minutos. Pregunte por la matrícula reducida. La <a href=\"/register/financial-aid/\">ayuda financiera</a> puede reducir la matrícula.</li></ul>"
     },
     {
      "h": "Cómo empezar",
@@ -2333,6 +2381,28 @@
   "ech-elem-culminating-events": {
    "title": "Eventos de cierre de Primera Infancia y Primaria",
    "summary": "Presentaciones de fin de semestre de las clases grupales de primera infancia y de primaria."
+  }
+ },
+ "news": {
+  "a-j-gaudreau-featured-on-mix-104-1-good-vibe-tribe": {
+   "title": "A.J. Gaudreau, en Good Vibe Tribe de Mix 104.1",
+   "excerpt": "Karson y Kennedy, de Good Vibe Tribe de Mix 104.1, entrevistaron hace poco a A.J. Gaudreau, de nuestro propio equipo (director clínico y musicoterapeuta aquí en CMCB)."
+  },
+  "saunders-profiled-in-bay-state-banner": {
+   "title": "Bay State Banner publica un perfil de Saunders",
+   "excerpt": "“El nombramiento del Dr. Ian Saunders como director ejecutivo del Community Music Center of Boston (CMCB) marca un hito transformador para una de las principales instituciones de artes comunitarias de Nueva Inglaterra”, publicó…"
+  },
+  "ceo-dr-saunders-featured-in-the-globe": {
+   "title": "El director ejecutivo, Dr. Saunders, en el Globe",
+   "excerpt": "Malcom Gay presentó al nuevo director ejecutivo de CMCB en la sección The Rundown de The Boston Globe el viernes 6 de noviembre, y escribió: “Community Music Center of Boston ha elegido a Ian Saunders como su nuevo director ejecutivo, donde él…"
+  },
+  "community-music-center-of-boston-announces-new-chief-executive-officer-dr-ian-saunders": {
+   "title": "Community Music Center of Boston anuncia a su nuevo director ejecutivo, el Dr. Ian Saunders",
+   "excerpt": "BOSTON – Community Music Center of Boston comienza un nuevo capítulo en sus 116 años de historia con el nombramiento del Dr. Ian Saunders como director ejecutivo. El Dr."
+  },
+  "cmcb-seeks-new-ceo": {
+   "title": "CMCB busca nueva dirección ejecutiva",
+   "excerpt": "Después de una década de liderazgo visionario, en junio de 2026 Lecolion Washington dejó el cargo de director ejecutivo de CMCB. Ahora miramos hacia un futuro muy prometedor y buscamos a la persona que lo suceda."
   }
  }
 }
