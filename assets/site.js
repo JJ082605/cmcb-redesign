@@ -298,7 +298,7 @@ if (facets && res) {
 const chipFilter = (chipSel, listSel, attr, itemSel, announce) => {
   const chips = $(chipSel), list = $(listSel); if (!chips || !list) return;
   let live = null;
-  if (announce) { live = document.createElement('p'); live.className = 'sr'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite'); chips.after(live); }
+  if (announce) { live = document.createElement('p'); live.className = 'chipcount'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite'); chips.after(live); }
   chips.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     $$('button', chips).forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -330,6 +330,8 @@ if (ewins) {
 }
 chipFilter('#echips', '#ewins', 'c', '.win', true);
 if (window.pruneChips) pruneChips();
+// F37: the category buttons appear only now that they work; without this script the full lists stay as they are
+document.documentElement.classList.add('chipjs');
 // a tab left open: relabel windows, and re-apply the chosen chip if events just finished
 const repaint = () => { if (!paint() || !ewins) return; if (window.pruneChips) pruneChips(); const b = $('#echips button[aria-pressed="true"]'); if (b) b.click(); else if (window.eNone) eNone($$('.win', ewins).filter(w => !w.classList.contains('past')).length, ''); };
 setInterval(repaint, 60000);
@@ -378,7 +380,7 @@ if (window.ResizeObserver) { const ro = new ResizeObserver(() => twFit()); for (
 
 // news: a year heading hides when the chosen type has nothing that year, and so does its jump link
 const nl2 = $('#nlist');
-if (nl2) { const yrs = () => { for (const h of $$('h3.yr', nl2)) { const y = h.id.slice(2), any = $$('.story[data-y="' + y + '"]:not(.lead)', nl2).some(x => !x.hidden); h.hidden = !any; const l = $('.yrs a[href="#' + h.id + '"]'); if (l) l.parentElement.hidden = !any; } }; nl2.addEventListener('filtered', yrs); yrs(); }
+if (nl2) { const yrs = () => { for (const h of $$('h3.yr', nl2)) { const y = h.id.slice(2), any = $$('.story[data-y="' + y + '"]:not(.lead)', nl2).some(x => !x.hidden); h.hidden = !any; for (const l of $$('.yrs a[href="#' + h.id + '"]')) l.parentElement.hidden = !any; } }; nl2.addEventListener('filtered', yrs); yrs(); }
 
 // class pages: "Back to all classes" returns to the filtered list the visitor came from
 // only when this visit came straight from the finder in this tab; other entry points keep "Back to all classes"
@@ -417,18 +419,52 @@ for (const a of $$('a[data-back-results]')) {
 // search
 const sf = $('#sform');
 if (sf && window.CMCB_INDEX) {
-  const inp = $('#q'), out = $('#sres'), sc = $('#scount');
+  const inp = $('#q'), out = $('#sres'), sc = $('#scount'), st = $('#stypes');
+  const F = i => i._f || (i._f = { t: fold(i.t), h: fold(i.h), s: fold(i.s), b: fold(i.b) });
+  // optimal string alignment distance (Damerau-Levenshtein with adjacent swaps): "gitar" is 1 from "guitar", "violn" 1 from "violin"
+  const dist = (a, b) => { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9; const d = []; for (let i = 0; i <= m; i++) { d[i] = [i]; for (let j = 1; j <= n; j++) d[i][j] = i ? 0 : j; }
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) { const c = a[i - 1] === b[j - 1] ? 0 : 1; d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }
+    return d[m][n]; };
+  const CJK = /[\u3400-\u9fff]/;
+  const CJK_STOP = '的和与及班课程年月日人中心音乐会';  // single characters too common in titles to suggest anything
+  // closest matches: each query word against the words of titles (boosted) and of English names and instruments; weak ones dropped
+  const fuzzy = (words, raw) => {
+    const sc2 = i => { const f = i._f, tw = f.t.split(/[^\p{L}\p{N}]+/u).filter(Boolean), ew = fold(i.e || '').split(/[^\p{L}\p{N}]+/u).filter(Boolean); let n = 0;
+      if (CJK.test(raw)) { // Chinese: the query's 1- and 2-character pieces found in the title
+        const q = raw.replace(/\s+/g, ''); const seen = new Set(); for (let k = 0; k < q.length; k++) for (const len of [2, 1]) { const piece = q.substr(k, len); if (piece.length === len && CJK.test(piece) && !(len === 1 && CJK_STOP.includes(piece)) && !seen.has(piece) && f.t.includes(piece)) { seen.add(piece); n += len; } }
+        return n; }
+      for (const w of words) { if (w.length < 4) continue; const lim = w.length >= 5 ? 2 : 1; let best = 0;
+        for (const x of tw) { const d = x.includes(w) ? 0 : dist(w, x); if (d <= lim) best = Math.max(best, 3 - d); }
+        for (const x of ew) { const d = x.includes(w) ? 0 : dist(w, x); if (d <= lim) best = Math.max(best, 2.5 - d); }
+        n += best; }
+      return n; };
+    const all = window.CMCB_INDEX.map((i, k) => (F(i), [sc2(i), i, k])).filter(x => x[0] >= 1);
+    const top = Math.max(0, ...all.map(x => x[0]));
+    // ties go to the shorter, more specific title ("Beginning Guitar" before a longer class that also names guitar)
+    return all.filter(x => x[0] >= top / 2).sort((a, b) => b[0] - a[0] || a[1].t.length - b[1].t.length || a[2] - b[2]).map(x => x[1]); };
+  // F53: type shortcuts with counts, only when the results mix more than one type
+  const TYPES = [['class', 'Classes'], ['person', 'People'], ['page', 'Pages'], ['news', 'News'], ['event', 'Events']];
+  let ty = '';
+  const showTypes = (all) => { if (!st) return; st.textContent = ''; const c = {}; for (const i of all) c[i.y] = (c[i.y] || 0) + 1;
+    const have = TYPES.filter(([k]) => c[k]); st.hidden = have.length < 2; if (st.hidden) { ty = ''; return; }
+    if (ty && !c[ty]) ty = '';
+    const ul = document.createElement('ul'); ul.className = 'chips'; ul.setAttribute('aria-label', T('Show only'));
+    for (const [k, n] of [['', 'All results']].concat(have)) { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.y = k; b.setAttribute('aria-pressed', ty === k);
+      b.textContent = (k ? T(n) : T('All results')) + ' (' + (k ? c[k] : all.length) + ')'; li.append(b); ul.append(li); }
+    st.append(ul); };
+  if (st) st.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ty = b.dataset.y; run(); const nb = $('button[data-y="' + ty + '"]', st); if (nb) nb.focus(); });
   const run = () => {
     const t = fold(inp.value.trim()); out.textContent = '';
     const sn = $('#snone'); if (sn) sn.hidden = true;
-    if (!t) { sc.textContent = ''; return; }
+    if (!t) { sc.textContent = ''; if (st) { st.hidden = true; st.textContent = ''; } return; }
     const words = t.split(/\s+/);
     // every word must be somewhere; title matches rank first, then section headings, then keywords (lede, aliases), then body text
-    const F = i => i._f || (i._f = { t: fold(i.t), h: fold(i.h), s: fold(i.s), b: fold(i.b) });
     const score = i => { const f = F(i), all = f.t + ' ' + f.h + ' ' + f.s + ' ' + f.b; if (!words.every(w => all.includes(w))) return 0;
       const has = x => words.every(w => x.includes(w));
       return f.t.includes(t) ? 6 : has(f.t) ? 5 : (f.h.includes(t) || has(f.h)) ? 4 : has(f.t + ' ' + f.h + ' ' + f.s) ? 3 : 1; };
-    const all = window.CMCB_INDEX.map(i => [score(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]), hits = all.slice(0, 60);
+    const found = window.CMCB_INDEX.map(i => [score(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    showTypes(found);
+    const all = ty ? found.filter(i => i.y === ty) : found, hits = all.slice(0, 60);
     sc.textContent = all.length > hits.length ? TF('Showing {shown} of {n} results. Add a word to narrow them.', { shown: hits.length, n: all.length }) : all.length === 1 ? T('1 result') : all.length ? TF('{n} results', { n: all.length }) : TF('No results for “{q}”.', { q: inp.value.trim() });
     if (sn) sn.hidden = all.length > 0;
     const row = (h, to) => { const li = document.createElement('li'); li.className = 'row'; const h3 = document.createElement('h3'); const a = document.createElement('a'); a.href = h.u; a.textContent = h.t; h3.append(a); const m = document.createElement('p'); m.className = 'meta'; m.textContent = h.k; li.append(h3, m); to.append(li); };
@@ -437,7 +473,8 @@ if (sf && window.CMCB_INDEX) {
     const near = $('#snear'), nl = $('#snear-l');
     if (near && nl) {
       nl.textContent = ''; let sug = [];
-      if (!all.length) {
+      if (!all.length) sug = fuzzy(words, t);
+      if (!all.length && !sug.length) {
         const part = i => { const f = F(i), x = f.t + ' ' + f.h + ' ' + f.s; return words.reduce((n, w) => n + (w.length < 3 ? 0 : x.includes(w) ? 2 : f.b.includes(w) ? 1 : 0), 0); };
         if (words.length > 1) sug = window.CMCB_INDEX.map(i => [part(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
         else for (let n = t.length - 1; n >= 4 && !sug.length; n--) { const w = t.slice(0, n); const key = i => { const f = F(i); return (f.t + ' ' + f.h + ' ' + f.s).includes(w) ? 2 : f.b.includes(w) ? 1 : 0; }; sug = window.CMCB_INDEX.map(i => [key(i), i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).map(x => x[1]); }
@@ -447,7 +484,7 @@ if (sf && window.CMCB_INDEX) {
     }
   };
   inp.value = new URLSearchParams(location.search).get('q') || ''; run();
-  inp.addEventListener('input', () => { run(); history.replaceState(null, '', location.pathname + (inp.value ? '?q=' + encodeURIComponent(inp.value) : '')); });
+  inp.addEventListener('input', () => { ty = ''; run(); history.replaceState(null, '', location.pathname + (inp.value ? '?q=' + encodeURIComponent(inp.value) : '')); });
   sf.addEventListener('submit', e => e.preventDefault());
 }
 

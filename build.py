@@ -351,6 +351,7 @@ def js(o):
 
 NEWSLETTER_URL = "https://cmcb.org/sign-up-for-updates/"  # CMCB's real Constant Contact sign-up page
 ACAD_CAL_URL = "https://cmcb.org/wp-content/uploads/2026/08/26-27-Academic-Calendar.pdf"
+CLOSINGS_URL = "https://cmcb.org/calendar/category/holidays-closings/"  # CMCB's live Holidays/Closings calendar (verified 2026-12-11)
 
 def closings_json():
     out = []
@@ -724,7 +725,7 @@ def page_home():
 </div></section>
 <section class="block" aria-labelledby="ways-h"><div class="wrap"><h2 class="sr" id="ways-h">Ways into CMCB</h2>{jump}<div class="houses">{hh}</div></div><div class="sidewalk" aria-hidden="true"></div></section>
 <section class="band iron"><div class="wrap">
-<div class="split ev-head" style="align-items:end"><div><h2 style="margin-top:0;color:#fff">Coming up at CMCB</h2><p>{t("Lit windows are happening today. Each event shows its cost, or says when CMCB hasn’t listed one.")}</p><noscript><p class="note on-dark">{E(tf("Labels as of {date}.", date=ldate(TODAY)))}</p></noscript></div>
+<div class="split ev-head" style="align-items:end"><div><h2 style="margin-top:0;color:#fff">Coming up at CMCB</h2><p>{t("Events happening today are marked “Today”, and their windows are lit. Each event shows its cost, or says when CMCB hasn’t listed one.")}</p><noscript><p class="note on-dark">{E(tf("Labels as of {date}.", date=ldate(TODAY)))}</p></noscript></div>
 <p class="acts-row" style="justify-content:flex-end"><a class="door" href="{r('/events/')}">All events</a><a class="btn on-dark" href="{r('/families/calendar/')}">School calendar and closings</a><a class="btn on-dark" href="{r('/news/')}">News</a></p></div>
 <ul class="windows" data-max="6">{wins}</ul>
 </div></section>
@@ -760,13 +761,14 @@ def news_lead_first(items):
     lead = next((n for n in items if n.get("lead")), items[0] if items else None)
     return ([lead] + [n for n in items if n is not lead]) if lead else []
 
-def story_card(n, cur, lead=False):
+def story_card(n, cur, lead=False, feat=False):
     img = f'<img src="{rel(n["image"], cur)}" alt="{E(n.get("image_alt",""))}" loading="lazy">' if n.get("image") else ""
     kind = t({"story": "Story", "announcement": "Announcement", "press": "In the press"}.get(n.get("type"), "Story"))
+    if feat: kind = t({"announcement": "Featured announcement"}.get(n.get("type"), "Featured story"))
     bits = [f'<span class="type">{kind}</span>']
     if n.get("date"): bits.append(f'<time datetime="{E(n["date"])}">{fdate(n["date"])}</time>')
     if n.get("outlet"): bits.append(f'<span{EN_ATTR()}>{E(n["outlet"])}</span>')
-    if LANG != "en": bits.append(t("In English"))
+    if LANG != "en" and (n.get("body_html") or not n.get("_loc_excerpt")): bits.append(t("In English"))
     la = lambda k: "" if n.get("_loc_" + k) else EN_ATTR()
     return (f'<article class="story{" lead" if lead else ""}{"" if img else " noimg"}">{img}'
             f'<h3{la("title")}><a href="{rel("/news/" + n["slug"] + "/", cur)}">{E(n["title"])}</a></h3><p class="meta">{"".join(f"<span>{x}</span>" for x in bits)}</p><p{la("excerpt")}>{E(n.get("excerpt",""))}</p></article>')
@@ -782,7 +784,7 @@ def event_window(e, cur):
     wk = (WK_ES[d.weekday()] if LANG == "es" else "周" + WK_ZH[d.weekday()] if LANG == "zh" else d.strftime("%a")) if d else ""
     if d and d.year != TODAY.year: wk = f"{wk} {d.year}" if LANG != "zh" else f"{d.year} {wk}"
     multi = d and d2 and d2.date() > d.date()
-    tm = (tf("Until {date}", date=ldate(d2.date(), "md")) if multi else t("All day")) if e.get("all_day") or not d else ltime(d)
+    tm = ((ldate(d.date(), "md") + " – " + ldate(d2.date(), "short")) if multi else t("All day")) if e.get("all_day") or not d else ltime(d)
     v = (e.get("venue") or {}).get("name", "")
     cls = "closing" if e.get("category") == "closing" else ""
     # baseline state as of the build day (Boston); site.js recomputes it live
@@ -1079,7 +1081,7 @@ def person_card(x, cur):
     fp = f' style="object-position:{E(x["photo_focus"])}"' if x.get("photo_focus") else ""
     ph = f'<img src="{rel(x["photo"], cur)}" alt="{E(palt(x))}" loading="lazy"{fp}>' if x.get("photo") else f'<span aria-hidden="true">{E(initials(x["name"]))}</span>'
     sub = x.get("title") or ", ".join(lcap(i) for i in x.get("instruments") or [])
-    return f'<li class="person" data-group="{E(x.get("group",""))}" data-q="{E((x["name"] + " " + sub + " " + t(sub) + " " + " ".join(x.get("instruments") or []) + " " + " ".join(lcap(i) for i in x.get("instruments") or [])).lower())}"><div class="ph">{ph}</div><h3><a href="{rel("/about/people/" + x["slug"] + "/", cur)}">{E(x["name"])}</a></h3><p>{E(sub)}</p></li>'
+    return f'<li class="person" data-group="{E(x.get("group",""))}" data-q="{E((x["name"] + " " + sub + " " + t(sub) + " " + " ".join(x.get("instruments") or []) + " " + " ".join(lcap(i) for i in x.get("instruments") or [])).lower())}"><div class="ph">{ph}</div><h3><a href="{rel("/about/people/" + x["slug"] + "/", cur)}">{E(x["name"])}</a></h3><p>{E(sub)}</p>{f'<p class="note bio-lang">{t("Biography in English")}</p>' if LANG != "en" else ""}</li>'
 
 def page_people():
     cur = "/about/people/"
@@ -1096,12 +1098,12 @@ def page_people():
     for k, n in groups:
         mine = [x for x in PEOPLE if x.get("group") == k]
         if mine:
-            secs += f'<section class="pgroup" id="g-{k}" data-group="{k}{" board" if k == "corporation" else ""}"><h2>{n}</h2>' + '<ul class="people">' + "".join(person_card(x, cur) for x in sorted(mine, key=lambda x: x["name"].split()[-1])) + "</ul></section>"
+            secs += f'<section class="pgroup" id="g-{k}" data-group="{k}{" board" if k == "corporation" else ""}"><h2>{n}</h2>' + (chips_help if k == "board" else "") + '<ul class="people">' + "".join(person_card(x, cur) for x in sorted(mine, key=lambda x: x["name"].split()[-1])) + "</ul></section>"
     nomatch = (f'<div class="empty" id="pnone" role="status" hidden><p id="pnone-msg" style="margin-top:0">{t("Nobody matches that.")}</p>'
                f'<p>{t("Try part of a first or last name, or an instrument.")}</p><p class="acts-row"><button type="button" class="btn" id="pnone-all">{t("Search everyone")}</button><button type="button" class="btn" id="pnone-clear">{t("Clear search")}</button></p></div>')
     jump = ('<noscript><style>#pchips,.psearch{display:none}</style><nav class="pjump" aria-label="' + E(t("Directory sections")) + '"><ul class="chips">'
             + "".join(f'<li><a href="#g-{k}">{n}</a></li>' for k, n in groups if any(p.get("group") == k for p in PEOPLE)) + "</ul></nav></noscript>")
-    body += f'<div class="wrap band">{search}{chips}{chips_help}{jump}<div id="plist">{secs}</div>{nomatch}</div>'
+    body += f'<div class="wrap band">{search}{chips}{jump}<div id="plist">{secs}</div>{nomatch}</div>'
     write(cur, layout(cur, "Our people", body, section="/about/"))
     for x in PEOPLE:
         c2 = f"/about/people/{x['slug']}/"
@@ -1113,7 +1115,7 @@ def page_people():
         pl = ("<h2>Classes</h2><ul>" + "".join(f'<li><a href="{rel("/learn/" + p["slug"] + "/", c2)}">{E(p["title"])}</a></li>' for p in progs) + "</ul>") if progs else ""
         side = ph + (f'<p style="margin-top:14px"><a href="mailto:{E(x["email"])}">{E(x["email"])}</a></p>' if x.get("email") else "")
         body2 = facade(c2, x["name"], E(x.get("title", "")), [("Home", "/"), ("About", "/about/"), ("People", "/about/people/")], extra=rows)
-        body2 += f'<div class="wrap read"><aside class="toc" style="border:0">{side}</aside><div class="prose">{EN_NOTE("Biography available in English.")}<div{EN_ATTR()}>{keep_en(bio + edu)}</div>{pl}</div></div>'
+        body2 += f'<div class="wrap read"><aside class="toc" style="border:0">{side}<p><a href="{rel("/about/people/", c2)}" data-back-index>{t("All people")}</a></p></aside><div class="prose">{EN_NOTE("Biography available in English.")}<div{EN_ATTR()}>{keep_en(bio + edu)}</div>{pl}</div></div>'
         write(c2, layout(c2, x["name"], body2, x.get("bio", ""), section="/about/"))
 
 def page_events():
@@ -1125,11 +1127,11 @@ def page_events():
     chips = f'<ul class="chips" id="echips" aria-labelledby="up-h"><li><button type="button" aria-pressed="true" data-c="">{t("All upcoming")}</button></li>' + "".join(f'<li><button type="button" aria-pressed="false" data-c="{c}">{n}</button></li>' for c, n in [("concert", "Concerts"), ("recital", "Recitals"), ("community-conversation", "Talks"), ("special", "Special events"), ("closing", "Closings")] if any(e.get("category") == c for e in up)) + "</ul>"
     def wl(lst, here=cur): return "".join(event_window(e, here).replace('<li class="win', f'<li data-cat="{E(e.get("category",""))}" class="win', 1) for e in lst)
     sl = "".join(f'<li><a href="{rel("/events/series/" + s["slug"] + "/", cur)}">{E(s["title"])}</a></li>' for s in series)
-    body = facade(cur, "Events", "Recitals, concerts, talks and school closings. Lit windows are today; warm ones are in the next 7 days.", [("Home", "/")])
-    body += (f'<section class="band iron"><div class="wrap"><div class="ev-head"><h2 id="up-h">{t("Upcoming events")}</h2><p class="acts-row"><a class="btn on-dark" href="{rel("/families/calendar/", cur)}">{t("School calendar and closings")}</a><a class="btn on-dark" href="#recent-h">{t("Past events")}</a></p></div>{chips}<ul class="windows" id="ewins">{wl(up) or "<li>No upcoming events are listed.</li>"}</ul><div class="empty on-dark" id="enone" hidden><div id="enone-cat"><p>{t("No upcoming events in this category.")}</p><p><button class="btn on-dark" type="button" id="eall">{t("Show all upcoming events")}</button></p></div>'
+    body = facade(cur, "Events", "Recitals, concerts, talks and school closings. Events happening today are marked “Today”, and events coming soon are marked “Next 7 days”; their windows are lit.", [("Home", "/")])
+    body += (f'<section class="band iron"><div class="wrap"><div class="ev-head"><h2 id="up-h">{t("Upcoming events")}</h2><p class="acts-row"><a class="btn on-dark" href="{rel("/families/calendar/", cur)}">{t("School calendar and closings")}</a><a class="btn on-dark" href="#recent-h">{t("Recent past events")}</a></p></div>{chips}<ul class="windows" id="ewins">{wl(up) or "<li>No upcoming events are listed.</li>"}</ul><div class="empty on-dark" id="enone" hidden><div id="enone-cat"><p>{t("No upcoming events in this category.")}</p><p><button class="btn on-dark" type="button" id="eall">{t("Show all upcoming events")}</button></p></div>'
              f'<div id="enone-all" hidden><p>{t("No upcoming events are listed right now.")}</p><p class="acts-row"><a class="btn on-dark" href="{rel("/families/calendar/", cur)}">{t("School calendar and closings")}</a><a class="btn on-dark" href="#series-h">{t("Series")}</a></p></div></div>'
              f'<noscript><p class="note on-dark">{E(tf("Labels as of {date}.", date=ldate(TODAY)))}</p></noscript></div></section>')
-    body += f'<div class="wrap band split"><div><h2 style="margin-top:0" id="series-h">Series</h2><ul>{sl}</ul></div><div><h2 style="margin-top:0" id="recent-h">Recently</h2><ul class="windows" id="epast">{wl(past)}</ul></div></div>'
+    body += f'<div class="wrap band split"><div><h2 style="margin-top:0" id="series-h">Series</h2><ul>{sl}</ul></div><div><h2 style="margin-top:0" id="recent-h">{t("Recent past events")}</h2><ul class="windows" id="epast">{wl(past)}</ul></div></div>'
     write(cur, layout(cur, "Events", body, section="/events/"))
     for e in evs:
         c2 = f"/events/{e['slug']}/"
@@ -1167,17 +1169,20 @@ def page_events():
 def page_news():
     cur = "/news/"
     chips = '<ul class="chips" id="nchips"><li><button type="button" aria-pressed="true" data-t="">All</button></li><li><button type="button" aria-pressed="false" data-t="story">Stories</button></li><li><button type="button" aria-pressed="false" data-t="announcement">Announcements</button></li><li><button type="button" aria-pressed="false" data-t="press">In the press</button></li></ul>'
-    card = lambda n, lead=False: story_card(n, cur, lead=lead).replace('<article class="story', f'<article data-t="{E(n.get("type","story"))}" data-y="{E(n.get("date","")[:4])}" class="story', 1)
+    card = lambda n, lead=False: story_card(n, cur, lead=lead, feat=lead).replace('<article class="story', f'<article data-t="{E(n.get("type","story"))}" data-y="{E(n.get("date","")[:4])}" class="story', 1)
     items = news_lead_first(NEWS)
     # the lead first, then the archive grouped by year (newest first), each year an address (#y-2024) the jump list links to
     cards = card(items[0], True) if items else ""
     years = []
-    for n in sorted(items[1:], key=lambda n: n.get("date", ""), reverse=True):
+    for n in sorted(items, key=lambda n: n.get("date", ""), reverse=True):  # the featured story also keeps its place in its year
         y = n.get("date", "")[:4] or "—"
         if y not in years:
             years.append(y); cards += f'<h3 class="yr" id="y-{E(y)}">{E(y)}</h3>'
         cards += card(n).replace("<h3", "<h4", 1).replace("</h3>", "</h4>", 1)
-    jump = f'<nav class="yrs" aria-labelledby="yrs-h"><h2 id="yrs-h">{t("News by year")}</h2><ul>' + "".join(f'<li><a href="#y-{E(y)}">{E(y)}</a></li>' for y in years) + '</ul></nav>' if len(years) > 1 else ""
+    yl = lambda ys: "".join(f'<li><a href="#y-{E(y)}">{E(y)}</a></li>' for y in ys)
+    # wide screens: every year in one row; phones: the newest year plus one "Earlier years" disclosure
+    jump = (f'<nav class="yrs" aria-labelledby="yrs-h"><h2 id="yrs-h">{t("News by year")}</h2><ul class="yrs-all">{yl(years)}</ul>'
+            f'<ul class="yrs-now">{yl(years[:1])}</ul><details class="yrs-more"><summary>{t("Earlier years")}</summary><ul>{yl(years[1:])}</ul></details></nav>') if len(years) > 1 else ""
     body = facade(cur, "News", "Stories from our students and teachers, announcements, and CMCB in the press.", [("Home", "/")])
     body += f'<div class="wrap band"><h2 class="sr">{t("All stories")}</h2>{chips}{jump}<div class="stories" id="nlist">{cards}</div></div>'
     write(cur, layout(cur, "News", body))
@@ -1288,7 +1293,10 @@ def page_long(path, pg):
         if cl:
             content += f'<ul class="windows cal-wins">{"".join(event_window(e, cur) for e in cl)}</ul>'
         # F51: the coverage limit and where to check a date come first, before any list that could look complete
-        content = (f'<div class="cal-check"><p><strong>{t("This site does not list every closed day. To check a day:")}</strong></p><ul>'
+        # F33: this concept has no verified closure dates, so CMCB's live closings calendar is the first answer
+        content = (f'<div class="cal-check"><p><strong>{t("Is CMCB closed on a given day? Check CMCB’s live closings calendar.")}</strong></p>'
+                   f'<p><a class="door" href="{CLOSINGS_URL}" rel="noopener">{t("Holidays and closings on cmcb.org")}</a></p>'
+                   f'<p>{t("This concept site does not have CMCB’s closure dates, so it can’t tell you whether a day is closed. Other ways to check:")}</p><ul>'
                    f'<li><a href="{ACAD_CAL_URL}">{t("26-27 Academic Calendar")}</a> ({t("PDF, closed days are marked")})</li>'
                    f'<li><a href="https://cmcb.org/calendar/" rel="noopener">{t("CMCB’s digital calendar on cmcb.org")}</a> ({t("up-to-date holiday closings")})</li>'
                    f'<li>{tf("Student Services: {phone} ext 54", phone=SITE["phone"])}</li></ul></div>') + content
@@ -1446,17 +1454,18 @@ def page_search():
     kw = lambda xs: " ".join(set(" ".join(xs).lower().split()))
     insts = lambda o: [i for i in o.get("instruments") or []] + [lcap(i) for i in o.get("instruments") or []]
     pwords = lambda p: " ".join(sorted(plain_words(p.get("description_html", "") or "") | set(" ".join([sec.get("instructor", "") or "" for sec in p.get("sections") or []] + [sec.get("course", "") or "" for sec in p.get("sections") or []]).lower().split())))
-    idx = [{"t": p["title"], "u": "/learn/" + p["slug"] + "/", "k": t("Class"), "s": kw(insts(p) + [p.get("summary", ""), t(FORMATS.get(p.get("format", ""), ""))]), "b": pwords(p)} for p in PROGRAMS]
+    # "y": result type for the type shortcuts; "e": English title and instrument words, so a misspelling finds its closest match in every language
+    idx = [{"t": p["title"], "u": "/learn/" + p["slug"] + "/", "k": t("Class"), "y": "class", "e": " ".join([EN_TITLE.get(p["slug"], p["title"])] + list(p.get("instruments") or [])), "s": kw(insts(p) + [p.get("summary", ""), t(FORMATS.get(p.get("format", ""), ""))]), "b": pwords(p)} for p in PROGRAMS]
     shown = {"/learn/": t("Find a class"), "/about/people/": t("Our people"), "/events/": t("Events"), "/news/": t("News")}
     # pages: title and lede, plus section headings ("h", ranked above body text) and the distinct words of the body ("b")
     secs = lambda v: v.get("sections") if isinstance(v.get("sections"), list) else []
-    idx += [{"t": shown.get(k, v.get("title", "")), "u": k, "k": t("Page"), "s": kw([v.get("title", ""), v.get("lede", ""), (SEARCH_ALIASES.get(k) or {}).get(LANG, "")]),
+    idx += [{"t": shown.get(k, v.get("title", "")), "u": k, "k": t("Page"), "y": "page", "e": EN["pages"].get(k, {}).get("title", ""), "s": kw([v.get("title", ""), v.get("lede", ""), (SEARCH_ALIASES.get(k) or {}).get(LANG, "")]),
              "h": " · ".join(x.get("h", "") for x in secs(v) if x.get("h")),
              "b": " ".join(sorted(set().union(*[plain_words(x.get("body_html", "")) for x in secs(v)]) - set(kw([v.get("title", ""), v.get("lede", "")]).split())))} for k, v in PAGES.items()]
-    idx += [{"t": v, "u": k, "k": t("Page"), "s": ""} for k, v in shown.items() if k not in PAGES]
-    idx += [{"t": x["name"], "u": "/about/people/" + x["slug"] + "/", "k": t("Person") + (" · " + x["title"] if x.get("title") else ""), "s": kw(insts(x) + [x.get("title", "")])} for x in PEOPLE]
-    idx += [{"t": e["title"], "u": "/events/" + e["slug"] + "/", "k": t("Event") + (" · " + fdate(e.get("start", "")) if e.get("start") else ""), "s": kw([e.get("summary", "")])} for e in EVENTS.get("events", [])]
-    idx += [{"t": n["title"], "u": "/news/" + n["slug"] + "/", "k": t("News") + (" · " + fdate(n.get("date", "")) if n.get("date") else ""), "s": ""} for n in NEWS]
+    idx += [{"t": v, "u": k, "k": t("Page"), "y": "page", "s": ""} for k, v in shown.items() if k not in PAGES]
+    idx += [{"t": x["name"], "u": "/about/people/" + x["slug"] + "/", "k": t("Person") + (" · " + x["title"] if x.get("title") else ""), "y": "person", "e": " ".join(x.get("instruments") or []), "s": kw(insts(x) + [x.get("title", "")])} for x in PEOPLE]
+    idx += [{"t": e["title"], "u": "/events/" + e["slug"] + "/", "k": t("Event") + (" · " + fdate(e.get("start", "")) if e.get("start") else ""), "y": "event", "s": kw([e.get("summary", "")])} for e in EVENTS.get("events", [])]
+    idx += [{"t": n["title"], "u": "/news/" + n["slug"] + "/", "k": t("News") + (" · " + fdate(n.get("date", "")) if n.get("date") else ""), "y": "news", "s": ""} for n in NEWS]
     # one record per address: a program that is also a page keeps its first title and kind, with both keyword sets
     merged = {}
     for it in idx:
@@ -1465,12 +1474,13 @@ def page_search():
     idx = list(merged.values())
     for it in idx:
         it["u"] = rel(it["u"], cur)
+        if it.get("e") == it["t"] or it.get("e") == "": del it["e"]
         for f in ("h", "b"):
             if f in it and not it[f]: del it[f]
     (DIST / "search").mkdir(parents=True, exist_ok=True)
     body = facade(cur, "Search", "Classes, people, events, news and pages.", [("Home", "/")])
-    body += (f'<div class="wrap band"><form class="form" role="search" id="sform"><div class="field"><label for="q">Search the site</label><input id="q" name="q" type="search" autocomplete="off"></div></form><p class="count" id="scount" aria-live="polite"></p>'
-             f'<div class="empty" id="snone" hidden><div id="snear" hidden><h2 style="margin-top:0">{t("Closest matches")}</h2><ul class="results" id="snear-l"></ul></div><p style="margin-top:0">{t("Try a shorter word, or go straight to:")}</p><ul class="acts-row snone-links"><li><a class="btn" href="{rel("/learn/", cur)}">{t("Find a class")}</a></li><li><a class="btn" href="{rel("/events/", cur)}">{t("Events")}</a></li><li><a class="btn" href="{rel("/families/calendar/", cur)}">{t("School calendar and closings")}</a></li><li><a class="btn" href="{rel("/about/contact/", cur)}">{t("Contact")}</a></li><li><a class="btn" href="tel:+16174827494">{E(tf("Call {phone}", phone=SITE["phone"]))}</a></li></ul></div>'
+    body += (f'<div class="wrap band"><form class="form" role="search" id="sform"><div class="field"><label for="q">Search the site</label><input id="q" name="q" type="search" autocomplete="off"></div></form><p class="count" id="scount" aria-live="polite"></p><div id="stypes" hidden></div>'
+             f'<div class="empty" id="snone" hidden><div id="snear" hidden><h2 class="snear-h">{t("Closest matches")}</h2><ul class="results" id="snear-l"></ul></div><p style="margin-top:0">{t("Try a shorter word, or go straight to:")}</p><ul class="acts-row snone-links"><li><a class="btn" href="{rel("/learn/", cur)}">{t("Find a class")}</a></li><li><a class="btn" href="{rel("/events/", cur)}">{t("Events")}</a></li><li><a class="btn" href="{rel("/families/calendar/", cur)}">{t("School calendar and closings")}</a></li><li><a class="btn" href="{rel("/about/contact/", cur)}">{t("Contact")}</a></li><li><a class="btn" href="tel:+16174827494">{E(tf("Call {phone}", phone=SITE["phone"]))}</a></li></ul></div>'
              f'<section aria-labelledby="sres-h"><h2 class="sr" id="sres-h">{t("Search results")}</h2><ul class="results" id="sres"></ul></section>'
              f'<noscript><p>{t("Search needs JavaScript. Browse instead:")}</p><ul>' + "".join(f'<li><a href="{rel(u, cur)}">{t(n)}</a></li>' for n, u in [("Find a class", "/learn/"), ("Our people", "/about/people/"), ("Events", "/events/"), ("News", "/news/"), ("Current families", "/families/"), ("About CMCB", "/about/"), ("Contact", "/about/contact/")]) + f'</ul></noscript></div><script>window.CMCB_INDEX={js(idx)};</script>')
     write(cur, layout(cur, "Search", body))
