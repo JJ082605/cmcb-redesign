@@ -784,5 +784,35 @@ html:not(.navjs) .menu-btn{display:none!important}
 /* == batch B (round 5) == */
 
 /* == batch C (round 5) == */
+/* F37: event and news category buttons appear once site.js has wired them */
+html:not(.chipjs) #echips,html:not(.chipjs) #nchips{display:none}
+/* F38: the visible match count after a chip is chosen (also the live region) */
+.chipcount{font-weight:700;margin:-10px 0 18px}
+.chipcount:empty{display:none}
+.band.iron .chipcount{color:var(--chalk)}
+/* F44: phones get the newest year plus one "Earlier years" disclosure */
+.yrs .yrs-now,.yrs .yrs-more{display:none}
+.yrs-more summary{min-height:44px;display:inline-flex;align-items:center;font-weight:700;cursor:pointer;padding:0 6px}
+.yrs-more ul{display:flex;flex-wrap:wrap}
+.yrs-more summary::-webkit-details-marker{display:none}
+.yrs-more summary::after{content:"+";margin-left:6px}
+.yrs-more[open] summary::after{content:"\2212"}
+@media (max-width:700px){.yrs .yrs-all{display:none}.yrs .yrs-now{display:flex}.yrs .yrs-more{display:block}}
+/* F40 */
+.person .bio-lang{margin:2px 0 0;font-size:14px}
+@media(max-width:560px){.person:has(.bio-lang) .ph{grid-row:1/4}.person .bio-lang{grid-column:2}}
+/* F33 */
+.cal-check .door{margin:4px 0 8px}
+/* F53: type shortcuts above search results */
+#stypes .chips{margin:0 0 16px}
+@media(max-width:700px){#stypes .chips{flex-wrap:nowrap;overflow-x:auto;padding:3px;margin-inline:-3px;scrollbar-width:thin}#stypes .chips button{white-space:nowrap}}
+/* B3: no-results recovery reads at body scale */
+#scount{margin-top:20px}
+.snear-h{font-size:clamp(1.2rem,1.6vw,1.4rem);font-stretch:112%;margin:0 0 10px}
+#snear .results{gap:6px}
+#snear .row{padding:8px 14px;gap:0 20px}
+#snear .row h3{font:700 1.05rem/1.3 var(--text);letter-spacing:0}
+#snear .row .meta{font-size:15px;margin:2px 0 0}
+#snone>p{margin-top:16px}
 
 /* == batch D (round 5) == */
