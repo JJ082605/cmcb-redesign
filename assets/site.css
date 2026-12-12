@@ -782,6 +782,37 @@ html:not(.navjs) .menu-btn{display:none!important}
 /* == batch A (round 5) == */
 
 /* == batch B (round 5) == */
+/* F23: the English-form notice on the brick facade uses the light handoff ink, links included */
+.facade .inq-lang,.facade .inq-lang a{color:var(--brick-ink)}
+.facade .inq-lang a{text-decoration:underline;text-underline-offset:3px}
+/* F21/F27: aid check sits before the three paths */
+.reg-aid{border-left:6px solid var(--yellow);background:#fff;padding:12px 16px;margin:0 0 18px;max-width:60rem}
+.reg-aid p{margin:0}
+.reg-aid p + p{margin-top:6px}
+/* F24: language note under each path's button */
+.path-act .path-lang{margin:8px 0 0;font-size:15px}
+.path-act .path-lang a{display:inline-flex;align-items:center;min-height:44px}
+/* F28/F29: aid steps */
+.aid-steps{padding-left:1.4em;margin:0 0 14px}
+.aid-steps > li{margin-bottom:14px}
+.aid-steps > li > p{margin:10px 0 0}
+.no1040{margin:6px 0 0}
+/* F32: first reason to give, above the buttons */
+.give-why{font-size:1.1rem;max-width:36rem}
+/* F46/F47: therapy summary and referral route */
+.mt-sum{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px 28px}
+.mt-sum li{margin:0}
+.mt-ref{margin-top:22px;padding-top:18px;border-top:2px solid var(--stone-2)}
+.mt-ref h2{font-size:1.25rem;margin:0 0 10px}
+.mt-ref .acts-row > span{max-width:65ch}
+/* F49: the real route first; the preview ends with a copyable summary */
+.form-real{background:var(--stone);border:2px solid var(--limestone-edge);border-radius:4px;padding:16px 18px;margin:8px 0 28px}
+.form-real .fr-h{margin:0 0 12px;font-size:1.35rem}
+.form-real .note{margin:12px 0 0;max-width:60ch}
+.form-copy{margin-top:12px}
+.form-copy .note{margin:0 0 4px}
+.form-sum{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:15px;background:#fff;border:1px solid var(--stone-2);border-radius:3px;padding:10px 12px;margin:0 0 10px;max-height:16rem;overflow:auto}
+.form-sum:empty{display:none}
 
 /* == batch C (round 5) == */
 
