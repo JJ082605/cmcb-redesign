@@ -123,7 +123,7 @@ button[disabled],.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transfo
 .house{background:var(--brick);color:var(--brick-ink);display:flex;flex-direction:column;position:relative}
 .house .cap{height:12px;background:var(--cornice);margin-inline:-6px;box-shadow:0 3px 0 var(--ledge-shade)}
 .house .dentil{height:12px;background:repeating-linear-gradient(90deg,var(--mortar) 0 8px,transparent 8px 14px);opacity:.8}
-.house.h0{padding-top:28px;border-radius:70px 70px 0 0;background:var(--brick)}
+.house.h0{padding-top:28px;border-radius:var(--radius-house-arch,70px) var(--radius-house-arch,70px) 0 0;background:var(--brick)}
 .house.h0 .cap{border-radius:6px}
 .house.h2{padding-top:0}
 .house.h2::before{content:"";position:absolute;left:-4px;right:-4px;top:-46px;height:46px;background:var(--roof-slate);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
@@ -154,7 +154,7 @@ button[disabled],.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transfo
 .meter{display:block;height:10px;background:var(--meter-bed);border:1px solid var(--meter-edge);border-radius:999px;overflow:hidden;margin:2px 0 4px}
 .meter i{display:block;height:100%;background:var(--ivy)}
 .sidewalk{height:30px;background:linear-gradient(var(--iron) 0 8px,var(--pavement) 8px 24px,var(--iron) 24px)}
-@media(max-width:1000px){.houses{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px;padding-bottom:14px}.house.h0{border-radius:40px 40px 0 0}.house.h2::before{display:none}}
+@media(max-width:1000px){.houses{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px;padding-bottom:14px}.house.h0{border-radius:var(--radius-house-arch-sm,40px) var(--radius-house-arch-sm,40px) 0 0}.house.h2::before{display:none}}
 @media(max-width:560px){.houses{grid-template-columns:1fr}}
 
 /* sections */
@@ -191,7 +191,7 @@ button[disabled],.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transfo
 .read .toc a{display:block;padding:6px 0;text-decoration:none}
 .read .toc a:hover{text-decoration:underline}
 .read .toc p{font-size:14px;color:var(--slate);margin-top:14px}
-.prose h2{font-size:clamp(1.4rem,2.4vw,1.9rem);margin-top:1.8em}
+.prose h2{font-size:clamp(1.75rem,2.4vw,1.9rem);margin-top:1.8em}
 .prose h2:first-child{margin-top:0}
 .prose ul,.prose ol{padding-left:1.2em;max-width:68ch}
 .prose blockquote{margin:1.4em 0;padding:18px 0 14px 3.2rem;border-block:2px solid var(--iron);font-size:1.2rem;font-weight:600;position:relative}
@@ -236,7 +236,7 @@ button[disabled],.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transfo
 .row h3 a::after{content:"";position:absolute;inset:0}
 .row .meta{grid-column:1;font-size:15.5px;color:var(--slate);margin:0}
 .row .price{grid-row:1/3;grid-column:2;text-align:right;align-self:center}
-.row .price b{display:block;font-family:var(--num);font-weight:400;font-size:1.35rem}
+.row .price b{display:block;font-family:var(--num);font-weight:400;font-size:1.3rem}
 .row.ghost{border-style:dashed;background:transparent;color:var(--slate)}
 .row.dim{display:none}
 .empty{border:2px dashed var(--iron);padding:22px;border-radius:4px}
@@ -482,8 +482,7 @@ p,li,dd{text-wrap:pretty}
 .row .price{max-width:15rem}
 .row .price .note{display:block;font-size:14px;line-height:1.3}
 .row .price .pill{margin-top:6px}
-.row .aid{display:block;font-size:13.5px;color:var(--slate);font-weight:400;margin-top:6px}
-.count:focus{outline:none}
+.count:focus{outline:3px solid var(--iron);outline-offset:4px;box-shadow:0 0 0 7px var(--yellow);border-radius:2px}
 @media(max-width:860px){
  .fdisc{position:static}
  .fdisc > summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border:2px solid var(--iron);border-radius:4px;font-weight:800;cursor:pointer;background:var(--stone);list-style:none}
@@ -497,7 +496,6 @@ p,li,dd{text-wrap:pretty}
  .row .price b{display:inline;font-size:1.2rem}
  .row .price .note{display:inline}
  .row .price .pill{margin-top:0}
- .row .aid{margin-top:0}
 }
 
 /* long pages: contents folds on phones */
@@ -532,7 +530,7 @@ h1,h2,h3,h4{hyphens:manual}
 /* long reads: a comfortable measure everywhere in .prose */
 .prose p,.prose li,.prose ul,.prose ol{max-width:32em}
 /* home: the house titles are card titles under the section's own heading */
-.house h3{font-size:clamp(1.12rem,1.45vw,1.35rem)}
+.house h3{font-size:clamp(1.15rem,1.45vw,1.3rem)}
 /* Roxbury plaque: the bar is a rough picture, the words say so */
 .meter{height:14px;background:repeating-linear-gradient(90deg,var(--meter-bed) 0 calc(10% - 2px),var(--plaque-rule) calc(10% - 2px) 10%)}
 .meter i{background:repeating-linear-gradient(90deg,var(--ivy) 0 calc(11.76% - 2px),transparent calc(11.76% - 2px) 11.76%)}
@@ -727,7 +725,7 @@ html:not(.navjs) .menu-btn{display:none!important}
  .win .when{grid-template-rows:1.05rem auto auto auto;width:3.9rem;border-width:4px;padding-bottom:4px}
  .win .when::before{border-bottom-width:3px}
  .win .when b{font-size:1.5rem;margin-top:0}
- .win .when span{font-size:12px;margin-top:2px}
+ .win .when span{font-size:13px;margin-top:2px}
  .win .when::after{bottom:-11px;height:6px;left:-8px;right:-8px}
 }
 /* F31: the news lead is a full-width band; a text-only lead keeps a reading measure */
@@ -778,3 +776,190 @@ html:not(.navjs) .menu-btn{display:none!important}
 /* home events header: the three links keep one row on desktop; the intro takes what is left */
 @media(min-width:861px){.split.ev-head{grid-template-columns:minmax(0,1fr) auto}.split.ev-head .acts-row{flex-wrap:nowrap}}
 @media(min-width:861px) and (max-width:1100px){.split.ev-head .acts-row{flex-wrap:wrap}}
+
+/* == batch A (round 5) == */
+/* B5/F14: the finder's hero is a tool header, short enough that the first result shows at 1440x900 */
+.facade.tool .wrap{padding-block:14px 16px}
+.facade.tool h1{font-size:clamp(2rem,3.2vw,2.75rem);margin-bottom:6px}
+.facade.tool .lede{font-size:1rem;max-width:70ch}
+.facade.tool .guides{margin-top:6px}
+.facade.tool .crumbs{margin-bottom:4px}
+/* F13: breadcrumb links get a 44px touch area */
+.crumbs{gap:0 4px}
+.crumbs li{display:inline-flex;align-items:center}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin:0 -6px}
+.crumbs li+li::before{margin:0 8px 0 4px}
+/* F15: result titles look like the links they are; the whole row stays one target */
+.row h3 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--brick)}
+.row:hover h3 a{text-decoration-color:currentColor}
+/* F14: one cost-and-aid line above the list; the rest folds below it */
+.finder .aidline{font-size:15.5px;margin:4px 0 12px;max-width:72ch}
+.finder .aidline a{display:inline;padding:0;font-weight:700;color:var(--ivy)}
+.fnotes{margin:20px 0 0;border-top:2px solid var(--stone-2);padding-top:4px}
+.fnotes > summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800;cursor:pointer;list-style:none}
+.fnotes > summary::-webkit-details-marker{display:none}
+.fnotes > summary::after{content:"+";font-size:1.25rem}
+.fnotes[open] > summary::after{content:"–"}
+.fnotes .note{margin:6px 0 10px;max-width:65ch}
+.fnotes a{font-weight:700;color:var(--ivy)}
+/* F10: active filters as removable chips beside the count */
+.achips{display:flex;flex-wrap:wrap;gap:6px 8px}
+.achips[hidden]{display:none}
+.achip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:2px solid var(--iron);border-radius:999px;background:var(--white);color:var(--iron);font:700 15px/1.2 var(--text);cursor:pointer}
+.achip::after{content:"×";font-size:1.2rem;line-height:1}
+.achip:hover{background:var(--stone)}
+.countbar{align-items:center;gap:8px 16px;margin-bottom:8px}
+/* B4: on phones the results button stays in view at the bottom of the open filters */
+@media(max-width:860px){
+ .fview-bar{position:sticky;bottom:0;z-index:5;background:var(--white);padding:10px 0 max(10px,env(safe-area-inset-bottom));margin-top:8px;border-top:2px solid var(--stone-2)}
+ .facets .fview-bar .fview{margin-top:0}
+}
+/* F12: copy the session's details next to the shared ASAP link */
+.copyrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 0}
+.copyrow .btn{min-height:46px;padding:8px 16px;font-size:15.5px}
+.copied:empty{display:none}
+.copied{margin:8px 0 0;font-weight:700}
+
+/* == batch B (round 5) == */
+/* F23: the English-form notice on the brick facade uses the light handoff ink, links included */
+.facade .inq-lang,.facade .inq-lang a{color:var(--brick-ink)}
+.facade .inq-lang a{text-decoration:underline;text-underline-offset:3px}
+/* F21/F27: aid check sits before the three paths */
+.reg-aid{border-left:6px solid var(--yellow);background:#fff;padding:12px 16px;margin:0 0 18px;max-width:60rem}
+.reg-aid p{margin:0}
+.reg-aid p + p{margin-top:6px}
+/* F24: language note under each path's button */
+.path-act .path-lang{margin:8px 0 0;font-size:15px}
+.path-act .path-lang a{display:inline-flex;align-items:center;min-height:44px}
+/* F28/F29: aid steps */
+.aid-steps{padding-left:1.4em;margin:0 0 14px}
+.aid-steps > li{margin-bottom:14px}
+.aid-steps > li > p{margin:10px 0 0}
+.no1040{margin:6px 0 0}
+/* F32: first reason to give, above the buttons */
+.give-why{font-size:1.1rem;max-width:36rem}
+/* F46/F47: therapy summary and referral route */
+.mt-sum{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px 28px}
+.mt-sum li{margin:0}
+.mt-ref{margin-top:22px;padding-top:18px;border-top:2px solid var(--stone-2)}
+.mt-ref h2{font-size:1.25rem;margin:0 0 10px}
+.mt-ref .acts-row > span{max-width:65ch}
+/* F49: the real route first; the preview ends with a copyable summary */
+.form-real{background:var(--stone);border:2px solid var(--limestone-edge);border-radius:4px;padding:16px 18px;margin:8px 0 28px}
+.form-real .fr-h{margin:0 0 12px;font-size:1.35rem}
+.form-real .note{margin:12px 0 0;max-width:60ch}
+.form-copy{margin-top:12px}
+.form-copy .note{margin:0 0 4px}
+.form-sum{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:15px;background:#fff;border:1px solid var(--stone-2);border-radius:3px;padding:10px 12px;margin:0 0 10px;max-height:16rem;overflow:auto}
+.form-sum:empty{display:none}
+
+/* == batch C (round 5) == */
+/* F37: event and news category buttons appear once site.js has wired them */
+html:not(.chipjs) #echips,html:not(.chipjs) #nchips{display:none}
+/* F38: the visible match count after a chip is chosen (also the live region) */
+.chipcount{font-weight:700;margin:-10px 0 18px}
+.chipcount:empty{display:none}
+.band.iron .chipcount{color:var(--chalk)}
+/* F44: phones get the newest year plus one "Earlier years" disclosure */
+.yrs .yrs-now,.yrs .yrs-more{display:none}
+.yrs-more summary{min-height:44px;display:inline-flex;align-items:center;font-weight:700;cursor:pointer;padding:0 6px}
+.yrs-more ul{display:flex;flex-wrap:wrap}
+.yrs-more summary::-webkit-details-marker{display:none}
+.yrs-more summary::after{content:"+";margin-left:6px}
+.yrs-more[open] summary::after{content:"\2212"}
+@media (max-width:700px){.yrs .yrs-all{display:none}.yrs .yrs-now{display:flex}.yrs .yrs-more{display:block}}
+/* F40 */
+.person .bio-lang{margin:2px 0 0;font-size:14px}
+@media(max-width:560px){.person:has(.bio-lang) .ph{grid-row:1/4}.person .bio-lang{grid-column:2}}
+/* F33 */
+.cal-check .door{margin:4px 0 8px}
+/* F53: type shortcuts above search results */
+#stypes .chips{margin:0 0 16px}
+@media(max-width:700px){#stypes .chips{flex-wrap:nowrap;overflow-x:auto;padding:3px;margin-inline:-3px;scrollbar-width:thin}#stypes .chips button{white-space:nowrap}}
+/* B3: no-results recovery reads at body scale */
+#scount{margin-top:20px}
+.snear-h{font-size:clamp(1.2rem,1.6vw,1.4rem);font-stretch:112%;margin:0 0 10px}
+#snear .results{gap:6px}
+#snear .row{padding:8px 14px;gap:0 20px}
+#snear .row h3{font:700 1.05rem/1.3 var(--text);letter-spacing:0}
+#snear .row .meta{font-size:15px;margin:2px 0 0}
+#snone>p{margin-top:16px}
+
+/* == batch D (round 5) == */
+:root{--radius-house-arch:70px;--radius-house-arch-sm:40px}
+/* F17: the school calendar is one tap from the top, right under the class finder */
+.sky-quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0 0;font-weight:700;font-size:16px}
+.sky-quick .btn{min-height:44px;padding:8px 18px;border-width:2px;font-size:16px}
+@media(max-width:560px){.sky-quick{padding-bottom:8px}.sky-quick .btn{flex:1 1 auto}}
+/* F16/F18: each door sits right after its own content; the brick carries on down to the shared sidewalk */
+.house .in > .door{order:5;margin:6px 0 0;border-radius:999px 999px 4px 4px;border-bottom:3px solid var(--iron);min-height:56px}
+.house .in > .no{order:4;margin-top:4px}
+.house .in{padding-bottom:22px}
+/* phones: the door comes straight after the house heading, before the photo and facts */
+@media(max-width:560px){
+ .house .in > .door{order:0;align-self:stretch;min-width:0;margin:2px 0 4px}
+ .house .in > .no{display:none}
+}
+/* F19: phones get one swipeable row of jump links, with a fade at the edge that says there is more */
+@media(max-width:560px){
+ .house-jump{margin:0 calc(-1 * var(--gut)) 14px}
+ .house-jump ul{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:10px 48px 10px var(--gut);scroll-padding-inline:var(--gut);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+ .house-jump ul::-webkit-scrollbar{display:none}
+ .house-jump li{flex:none}
+}
+/* F55: Register and Give show when you are on their own page */
+.masthead .acts a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.masthead .acts .btn[aria-current]{background:var(--iron);color:var(--yellow)}
+.masthead .door[aria-current]{box-shadow:inset 0 0 0 3px var(--yellow)}
+@media(max-width:520px){.masthead .acts .btn[aria-current]{padding:0 8px;border-radius:4px}}
+/* B7: Chinese pages: the language pair gets the same breathing room as the other utility links */
+html:lang(zh) .utility .langs{padding-inline:10px;column-gap:10px}
+/* F51: About: People leads on from the mission; the rest is a short directory after Programs */
+.about-lead{margin:18px 0 8px}
+
+
+/* == round 5 code review == */
+/* the copy button needs site.js; without it the session details and the ASAP link still show */
+html:not(.copyjs) .copysec{display:none}
+
+/* == polish: /learn/ == */
+/* the row details sit under the title, not floated to the middle of a tall price column */
+.row .meta{align-self:start}
+.row h3 + .meta{margin-top:4px}
+/* title, details and the "Matches your search" line stack at the top and use the whole text column; the price spans every row */
+.row .meta{max-width:none}
+@media(min-width:861px){
+ .results .row{grid-template-rows:auto auto 1fr;row-gap:0}
+ .results .row .price{grid-row:1/-1}
+ .results .row h3 + .meta{margin-top:8px}
+ .results .row .fmatch{grid-row:3;margin-top:8px}
+}
+/* the sticky "Show N programs" bar never hides the last hint of the open panel */
+@media(max-width:860px){.facets input,.facets select{scroll-margin-bottom:150px}.facets .fview-bar{margin-top:16px}}
+/* program-guide tags and the ASAP date check are full-size targets in every language */
+.guides a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.snote.chk a{display:inline-flex;align-items:center;min-height:44px}
+/* touch screens: a tapped card does not keep the hover tint after the tap */
+@media(hover:none){.row:hover{background:#fff}.row.ghost:hover{background:transparent}}
+/* "Clear filters" sits apart from the last hint, as the panel's own action */
+.facets #f-reset{margin-top:18px}
+/* the no-results box has even space above and below */
+.empty > :last-child{margin-bottom:0}
+
+/* == polish: visual pass round 5 == */
+/* hub cards (music therapy, community, families): each card is a column with its door standing on the stoop at the bottom,
+   so doors line up across the row whatever their label length; two-line height for every door keeps the arches level */
+.hub-houses{align-items:stretch}
+.hub-houses .house .in{padding-bottom:0}
+.hub-houses .house .in > .door{margin-top:auto;align-self:stretch;min-width:0;padding:20px 12px 10px;min-height:calc(2.4em + 29px);border-bottom:0;border-radius:999px 999px 0 0;text-wrap:balance}
+.hub-houses .house .in > p{margin-bottom:6px}
+.hub-houses .house .step{margin-inline:12%}
+/* home block on desktop: doors take the house width so long labels wrap to two balanced lines, all at one height */
+@media(min-width:1001px){
+ .houses:not(.hub-houses) .house .in > .door{align-self:stretch;min-width:0;padding-inline:12px;min-height:calc(2.4em + 29px);text-wrap:balance}
+}
+/* 44px targets: short breadcrumb and directory links (zh "首页", "规定") and the "All people" back link on profiles */
+.crumbs a{min-width:44px;justify-content:center}
+.hub-list a{min-width:44px}
+a[data-back-index]{display:inline-flex;align-items:center;min-height:44px}
+#stypes .chips button{flex-shrink:0}

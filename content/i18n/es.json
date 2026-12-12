@@ -711,7 +711,83 @@
   "Beginning Piano I": "Piano para principiantes I (Beginning Piano I)",
   "Beginning Piano II": "Piano para principiantes II (Beginning Piano II)",
   "Adult Beginner Band": "Banda para adultos principiantes (Adult Beginner Band)",
-  "Adult Intermediate Band": "Banda para adultos de nivel intermedio (Adult Intermediate Band)"
+  "Adult Intermediate Band": "Banda para adultos de nivel intermedio (Adult Intermediate Band)",
+  "ASAP Connected is in English.": "ASAP Connected está en inglés.",
+  "About prices, spots and private lessons": "Sobre precios, cupos y clases particulares",
+  "All people": "Todas las personas",
+  "All results": "Todos los resultados",
+  "Ask about a time on {day}": "Pregunte por un horario el {day}",
+  "Ask about eligibility": "Pregunte por los requisitos",
+  "Ask the aid team what you can send instead: {email}.": "Pregunte al equipo de ayuda financiera qué puede enviar en su lugar: {email}.",
+  "Biography in English": "Biografía en inglés",
+  "CMCB’s donation forms are in English.": "Los formularios de donación de CMCB están en inglés.",
+  "Call {x}": "Llame al {x}",
+  "Check current availability in ASAP": "Consulte la disponibilidad actual en ASAP",
+  "Copied. Paste your answers into the real form or an email.": "Copiado. Pegue sus respuestas en el formulario real o en un correo electrónico.",
+  "Copied: {x}": "Copiado: {x}",
+  "Copy my answers": "Copiar mis respuestas",
+  "Copy session details": "Copiar los datos de la sesión",
+  "Cost:": "Costo:",
+  "Could not copy. The session is: {x}": "No se pudo copiar. La sesión es: {x}",
+  "Couldn't copy. Select your answers above and copy them instead.": "No se pudo copiar. Seleccione sus respuestas de arriba y cópielas usted.",
+  "Couldn’t copy. Select your answers above and copy them instead.": "No se pudo copiar. Seleccione sus respuestas de arriba y cópielas usted.",
+  "Counts sessions whose dates are confirmed and that cmcb.org listed as open or with few spots on {date}. ASAP Connected shows what is open now.": "Cuenta las sesiones con fechas confirmadas que cmcb.org indicaba como abiertas o con pocos cupos el {date}. ASAP Connected muestra lo que está abierto ahora.",
+  "Dates set, with spots": "Con fechas y cupos",
+  "Don’t have a 1040?": "¿No tiene un formulario 1040?",
+  "Earlier years": "Años anteriores",
+  "Email Rachel Chao, Director of Programming, Community Engagement:": "Escriba a Rachel Chao, Dirección de Programas, Participación Comunitaria:",
+  "Email {x}": "Escriba a {x}",
+  "Events happening today are marked “Today”, and their windows are lit. Each event shows its cost, or says when CMCB hasn’t listed one.": "Los eventos de hoy están marcados con “Hoy” y sus ventanas están iluminadas. Cada evento muestra su costo o indica si CMCB no lo ha publicado.",
+  "Featured announcement": "Anuncio destacado",
+  "Financial aid can help.": "La ayuda financiera puede ayudarle.",
+  "First step:": "Primer paso:",
+  "For help in your language, contact the Development Office:": "Para recibir ayuda en su idioma, comuníquese con la Oficina de Desarrollo:",
+  "For help, call Student Services at {phone} or email": "Si necesita ayuda, llame a Servicios Estudiantiles al {phone} o escriba a",
+  "Give once": "Donar una vez",
+  "Give once on CMCB’s donation page on cmcb.org, or every month on CMCB’s monthly donation form (a separate Blackbaud page). Gifts are tax-deductible; CMCB is a 501(c)(3) nonprofit.": "Done una vez en la página de donaciones de CMCB en cmcb.org, o cada mes en el formulario de donación mensual de CMCB (una página aparte de Blackbaud). Las donaciones son deducibles de impuestos; CMCB es una organización sin fines de lucro 501(c)(3).",
+  "Help: {phone} ext 54": "Ayuda: {phone} ext. 54",
+  "Holidays and closings on cmcb.org": "Días festivos y cierres en cmcb.org",
+  "How financial aid works": "Cómo funciona la ayuda financiera",
+  "How monthly giving works": "Cómo funcionan las donaciones mensuales",
+  "If you upload them in the form’s last question, this step is done when you submit.": "Si los sube en la última pregunta del formulario, este paso queda listo al enviarlo.",
+  "Include your organization, how to reach you, the participant’s age and what support you are looking for.": "Incluya su organización, cómo comunicarse con usted, la edad del participante y qué tipo de apoyo busca.",
+  "Is CMCB closed on a given day? Check CMCB’s live closings calendar.": "¿CMCB está cerrado algún día en particular? Consulte el calendario de cierres actualizado de CMCB.",
+  "It is a Google Form: you must sign in to a Google account to open it.": "Es un formulario de Google (Google Form): debe iniciar sesión en una cuenta de Google para abrirlo.",
+  "Need help paying? Check financial aid before enrolling.": "¿Necesita ayuda para pagar? Infórmese sobre la ayuda financiera antes de inscribirse.",
+  "Only show classes with set dates and spots": "Mostrar solo clases con fechas fijas y cupos",
+  "Open {x}": "Abrir {x}",
+  "Or send them by mail, email or in person:": "O envíelos por correo postal, por correo electrónico o en persona:",
+  "Pages": "Páginas",
+  "Prices are tuition, plus a {a} yearly registration fee.": "Los precios son de matrícula, más una cuota de inscripción anual de {a}.",
+  "Private lessons and music therapy are arranged individually, so this day is not confirmed. Student Services will tell you which days a teacher has open.": "Las clases particulares y la musicoterapia se coordinan de forma individual, así que este día no está confirmado. Servicios Estudiantiles le dirá qué días tiene disponibles un docente.",
+  "Recent past events": "Eventos pasados recientes",
+  "Recitals, concerts, talks and school closings. Events happening today are marked “Today”, and events coming soon are marked “Next 7 days”; their windows are lit.": "Recitales, conciertos, charlas y cierres de la escuela. Los eventos de hoy están marcados con “Hoy” y los que vienen pronto, con “Próximos 7 días”; sus ventanas están iluminadas.",
+  "Refer a participant": "Remitir a un participante",
+  "Referring someone from a school or agency?": "¿Remite a alguien desde una escuela o agencia?",
+  "Remove filter: {f}": "Quitar filtro: {f}",
+  "Reported “{x}” {date}": "Indicado como “{x}” el {date}",
+  "Send your documents one way.": "Envíe sus documentos de una sola forma.",
+  "Send your message to CMCB": "Envíe su mensaje a CMCB",
+  "Show 1 program": "Mostrar 1 programa",
+  "Show only": "Mostrar solo",
+  "Show {n} programs": "Mostrar {n} programas",
+  "Starting after the fall? Check spring eligibility with Student Services before registering:": "¿Empieza después del otoño? Antes de inscribirse, consulte con Servicios Estudiantiles si cumple los requisitos para la primavera:",
+  "Submit the application.": "Envíe la solicitud.",
+  "The form below is only a preview of a future form: it checks your answers but sends nothing. If you fill it in, copy your answers at the end and paste them into the real form or an email.": "El formulario de abajo es solo una vista previa de un formulario futuro: revisa sus respuestas pero no envía nada. Si lo llena, copie sus respuestas al final y péguelas en el formulario real o en un correo electrónico.",
+  "The form is in English.": "El formulario está en inglés.",
+  "These programs don’t list an exact age range. Student Services can tell you whether this age can join.": "Estos programas no indican un rango de edad exacto. Servicios Estudiantiles le puede decir si alguien de esta edad puede participar.",
+  "This concept site does not have CMCB’s closure dates, so it can’t tell you whether a day is closed. Other ways to check:": "Este sitio de concepto no tiene las fechas de cierre de CMCB, así que no puede decirle si un día está cerrado. Otras formas de averiguarlo:",
+  "To check that your request arrived, call Student Services at {phone} ext 54.": "Para confirmar que su solicitud llegó, llame a Servicios Estudiantiles al {phone} ext. 54.",
+  "Using exact age {n}": "Usando la edad exacta: {n}",
+  "Who:": "Quién:",
+  "Your answers:": "Sus respuestas:",
+  "a free assessment.": "una evaluación gratuita.",
+  "children, adults and seniors.": "niños, adultos y personas mayores.",
+  "the same as private lessons, from {price} for 30 minutes.": "lo mismo que las clases particulares, desde {price} por 30 minutos.",
+  "{phone} ext 26": "{phone} ext. 26",
+  "{phone} ext 54": "{phone} ext. 54",
+  "{x}: all": "{x}: cualquiera",
+  "Your gift helps keep CMCB’s lessons, classes and music therapy within reach for Boston families.": "Su donación ayuda a que las clases individuales y grupales y la musicoterapia de CMCB sigan al alcance de las familias de Boston."
  },
  "pages": {
   "/learn/": {
@@ -936,7 +1012,7 @@
    "title": "Cómo inscribirse",
    "lede": "Inscríbase en clases particulares y clases grupales en línea a través de ASAP, o pida ayuda a Servicios Estudiantiles.",
    "paths": {
-    "class": "<ol><li>Busque la clase en el <a href=\"/learn/\">buscador de clases</a> y ábrala.</li><li>Elija Inscribirse. Se abre ASAP Connected.</li><li>Inicie sesión o cree una cuenta familiar, y agregue la clase a su carrito.</li><li>Finalice la compra: vea <a href=\"#s1\">Finalizar la compra en ASAP</a> más abajo.</li></ol>",
+    "class": "<ol><li>Busque la clase en el <a href=\"/learn/\">buscador de clases</a> y ábrala.</li><li>Si las fechas están confirmadas, elija Inscribirse y se abrirá ASAP Connected. Si en cambio la clase muestra \"Pregunte las fechas a Servicios Estudiantiles\", sus fechas todavía no están confirmadas: use ese botón para escribir a Servicios Estudiantiles e inscríbase cuando le confirmen las fechas.</li><li>Inicie sesión o cree una cuenta familiar, y agregue la clase a su carrito.</li><li>Finalice la compra: vea <a href=\"#s1\">Finalizar la compra en ASAP</a> más abajo.</li></ol>",
     "private": "<ol><li>Llene el formulario para nuevos estudiantes (New Student Inquiry Form).</li><li>Servicios Estudiantiles le asigna un docente y un horario.</li><li>En ASAP, vaya a Register / Class Search (inscripción / búsqueda de clases), elija la clase (por ejemplo, \"30 Min Private Lessons\", clases particulares de 30 minutos) y agréguela a su carrito.</li><li>Escriba el instrumento o materia (Instrument/Subject), el docente solicitado (Requested Teacher) y el horario solicitado (Requested Time) que le indicaron, y luego finalice la compra.</li></ol>",
     "returning": "<ol><li>Abra ASAP Connected e inicie sesión.</li><li>Vaya a Register / Class Search (inscripción / búsqueda de clases) y agregue su clase a su carrito. Para clases particulares, escriba su instrumento, su docente y su horario.</li><li>Finalice la compra: vea <a href=\"#s1\">Finalizar la compra en ASAP</a> más abajo.</li></ol>"
    },
@@ -947,7 +1023,7 @@
     },
     {
      "h": "Finalizar la compra en ASAP",
-     "body_html": "<p>Todos los caminos terminan igual una vez que su clase o clase particular está en el carrito:</p><ol><li><strong>Revise su carrito.</strong> Elija view cart (ver carrito). Revise que eligió la clase correcta y luego elija el botón amarillo Checkout (finalizar compra).</li><li><strong>Elija cómo pagar y acepte.</strong> Elija el botón gris Please Bill Me Later (facturarme después): no necesita ingresar datos de pago aquí. Elija Agree (acepto), luego acepte las políticas de CMCB e indique si CMCB puede usar la imagen del estudiante en materiales de publicidad y mercadeo.</li><li><strong>Envíe y espere la ventana de agradecimiento.</strong> Elija Place Order (hacer pedido), luego Submit (enviar), y quédese en el sitio. Su inscripción está lista cuando una ventana le agradece por inscribirse: elija OK para terminar.</li></ol>"
+     "body_html": "<p>Todos los caminos terminan igual una vez que su clase o clase particular está en el carrito:</p><ol><li><strong>Revise su carrito.</strong> Elija view cart (ver carrito). Revise que eligió la clase correcta y luego elija el botón amarillo Checkout (finalizar compra).</li><li><strong>Elija cómo pagar y acepte.</strong> Elija el botón gris Please Bill Me Later (facturarme después): no necesita ingresar datos de pago aquí. Elija Agree (acepto), luego acepte las políticas de CMCB e indique si CMCB puede usar la imagen del estudiante en materiales de publicidad y mercadeo.</li><li><strong>Envíe y espere la ventana de agradecimiento.</strong> Elija Place Order (hacer pedido), luego Submit (enviar), y quédese en el sitio. Su inscripción está lista cuando una ventana le agradece por inscribirse: elija OK para terminar.</li></ol><p><strong>Si no aparece la ventana de agradecimiento,</strong> no vuelva a hacer el pedido. Llame a Servicios Estudiantiles al 617-482-7494 ext. 54 y pídales que revisen si usted quedó inscrito.</p>"
     },
     {
      "h": "Pagos",
@@ -981,7 +1057,7 @@
   },
   "/register/financial-aid/": {
    "title": "Ayuda financiera",
-   "lede": "Hay ayuda financiera para estudiantes de cualquier edad y nivel. Presente su solicitud en línea y luego envíe sus documentos subiéndolos al formulario, por correo postal, por correo electrónico o en persona.",
+   "lede": "Hay ayuda financiera para estudiantes de cualquier edad y nivel. Presente su solicitud en línea y envíe sus documentos de una sola forma: súbalos al formulario, o envíelos por correo postal, por correo electrónico o en persona.",
    "sections": [
     {
      "h": "Sobre la ayuda financiera",
@@ -1163,7 +1239,7 @@
     },
     {
      "h": "Organizaciones asociadas de musicoterapia",
-     "body_html": "<p>Organizaciones asociadas de musicoterapia en nuestra última lista publicada (2024-25):</p><ul><li>Bay Cove Human Services</li><li>May Institute</li><li>Morgan Memorial Goodwill</li><li>Price Center</li><li>Rogerson Communities</li></ul><p>Vea todas las organizaciones asociadas en el <a href=\"/community/map/\">mapa de socios</a>.</p>"
+     "body_html": "<p>Organizaciones asociadas de musicoterapia en nuestra última lista publicada (2024-25):</p><ul><li>Bay Cove Human Services</li><li>May Institute</li><li>Morgan Memorial Goodwill</li><li>Price Center</li><li>Rogerson Communities</li></ul><p>Vea todas las organizaciones asociadas en la <a href=\"/community/map/\">lista de escuelas y organizaciones comunitarias asociadas</a>.</p>"
     },
     {
      "h": "Asóciese con nosotros",
@@ -1265,12 +1341,12 @@
     },
     {
      "h": "Únase a nosotros",
-     "body_html": "<p>Vea <a href=\"/community/bring-cmcb/\">Lleve CMCB a su sede</a> o el <a href=\"/community/map/\">mapa de socios</a>.</p>"
+     "body_html": "<p>Vea <a href=\"/community/bring-cmcb/\">Lleve CMCB a su sede</a> o la <a href=\"/community/map/\">lista de escuelas y organizaciones comunitarias asociadas</a>.</p>"
     }
    ]
   },
   "/community/map/": {
-   "title": "Mapa de socios",
+   "title": "Escuelas y organizaciones comunitarias asociadas",
    "lede": "Escuelas y sedes comunitarias donde enseña CMCB.",
    "sections": [
     {
@@ -2174,10 +2250,10 @@
   },
   "private-lessons": {
    "title": "Clases particulares (Private Lessons)",
-   "summary": "Clases individuales de más de 20 instrumentos para mayores de 5 años, de todos los niveles. Servicios Estudiantiles le asigna el docente adecuado.",
-   "description_html": "<h3>Hay clases particulares para estudiantes mayores de 5 años y de todos los niveles. </h3>\n<p>En CMCB, puede tomar clases que apoyen su camino musical, ¡sean cuales sean sus metas musicales! Tenemos profesores que pueden ayudarle a seguir una formación de piano rigurosa, con calidad de conservatorio; que pueden guiarle en la exploración de hasta 20 instrumentos diferentes; que pueden ayudarle a prepararse para formar su propia banda de rock o escribir su propia canción de protesta, ¡y mucho más! Nuestro amable equipo de Servicios Estudiantiles se encarga de encontrar el docente adecuado para sus metas y necesidades particulares.</p>\n<p>¿Es nuevo en CMCB? Llene el formulario para nuevos estudiantes (New Student Inquiry Form) con el botón “Pida un horario de clase” al principio de esta página. Es la forma más rápida de hacer llegar su información a nuestro equipo de Servicios Estudiantiles, que podrá asignarle un docente particular. Vea la <a href=\"/register/tuition/\">matrícula de las clases particulares</a> y <a href=\"/register/financial-aid/\">cómo solicitar ayuda financiera</a>.</p>\n<p>Al inscribirse en clases particulares, ¡se une al ecosistema de oportunidades y beneficios de CMCB! Estos incluyen:</p>\n<ul><li>Acceso a talleres y eventos especiales los sábados</li><li>Recitales de departamento y de estudio cada semestre</li><li>Muchas oportunidades de presentarse durante el año, incluidos Performathon y nuestro concurso anual Lapin Competition</li><li>Invitaciones para tocar en eventos externos por todo Boston (¡y que le paguen por hacer música!)</li><li>Acceso gratuito a salas de ensayo cuando estén disponibles</li><li>Entrada gratuita a Community Conversations, los conciertos Kleshinski, el Young Composers Festival ¡y más!</li><li>¡Descuento para familiares cuando inscribe a otros niños o adultos en nuestros programas!</li></ul>\n<p>Los estudiantes actuales pueden solicitar clases particulares de verano: vea <a href=\"/learn/summer/\">Verano</a>, o escriba a <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> o llame al 617-482-7494 ext. 54. Los estudiantes nuevos deben usar “Pida un horario de clase” al principio de esta página.</p>\n<p>Para conocer más sobre nuestros profesores y su formación musical, visite nuestra <a href=\"/about/people/\">página de profesores.</a></p>",
+   "summary": "Clases individuales de más de 20 instrumentos a partir de los 5 años, de todos los niveles. Servicios Estudiantiles le asigna el docente adecuado.",
+   "description_html": "<h3>Hay clases particulares para estudiantes a partir de los 5 años y de todos los niveles. </h3>\n<p>En CMCB, puede tomar clases que apoyen su camino musical, ¡sean cuales sean sus metas musicales! Tenemos profesores que pueden ayudarle a seguir una formación de piano rigurosa, con calidad de conservatorio; que pueden guiarle en la exploración de hasta 20 instrumentos diferentes; que pueden ayudarle a prepararse para formar su propia banda de rock o escribir su propia canción de protesta, ¡y mucho más! Nuestro amable equipo de Servicios Estudiantiles se encarga de encontrar el docente adecuado para sus metas y necesidades particulares.</p>\n<p>¿Es nuevo en CMCB? Llene el formulario para nuevos estudiantes (New Student Inquiry Form) con el botón “Pida un horario de clase” al principio de esta página. Es la forma más rápida de hacer llegar su información a nuestro equipo de Servicios Estudiantiles, que podrá asignarle un docente particular. Vea la <a href=\"/register/tuition/\">matrícula de las clases particulares</a> y <a href=\"/register/financial-aid/\">cómo solicitar ayuda financiera</a>.</p>\n<p>Al inscribirse en clases particulares, ¡se une al ecosistema de oportunidades y beneficios de CMCB! Estos incluyen:</p>\n<ul><li>Acceso a talleres y eventos especiales los sábados</li><li>Recitales de departamento y de estudio cada semestre</li><li>Muchas oportunidades de presentarse durante el año, incluidos Performathon y nuestro concurso anual Lapin Competition</li><li>Invitaciones para tocar en eventos externos por todo Boston (¡y que le paguen por hacer música!)</li><li>Acceso gratuito a salas de ensayo cuando estén disponibles</li><li>Entrada gratuita a Community Conversations, los conciertos Kleshinski, el Young Composers Festival ¡y más!</li><li>¡Descuento para familiares cuando inscribe a otros niños o adultos en nuestros programas!</li></ul>\n<p>Los estudiantes actuales pueden solicitar clases particulares de verano: vea <a href=\"/learn/summer/\">Verano</a>, o escriba a <a href=\"mailto:registration@cmcb.org\">registration@cmcb.org</a> o llame al 617-482-7494 ext. 54. Los estudiantes nuevos deben usar “Pida un horario de clase” al principio de esta página.</p>\n<p>Para conocer más sobre nuestros profesores y su formación musical, visite nuestra <a href=\"/about/people/\">página de profesores.</a></p>",
    "ages": {
-    "label": "Mayores de 5 años"
+    "label": "A partir de los 5 años"
    },
    "performance": "Recitales de departamento y de estudio cada semestre, Performathon, el concurso anual Lapin Competition e invitaciones para tocar en eventos externos.",
    "price": {

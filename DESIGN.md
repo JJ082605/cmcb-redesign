@@ -96,7 +96,7 @@ typography:
     lineHeight: 1.04
   prose-headline:
     fontFamily: "Archivo, Arial Narrow, sans-serif"
-    fontSize: "clamp(1.4rem, 2.4vw, 1.9rem)"
+    fontSize: "clamp(1.75rem, 2.4vw, 1.9rem)"
     fontWeight: 900
     lineHeight: 1.04
   section-title:
@@ -179,6 +179,26 @@ typography:
     fontWeight: 400
     lineHeight: 1.25
     fontFeature: "'lnum' 1, 'pnum' 1"
+  numeral-date:
+    fontFamily: "Young Serif, Georgia, serif"
+    fontSize: "1.8rem"
+    fontWeight: 400
+    lineHeight: 1
+  numeral-stat:
+    fontFamily: "Young Serif, Georgia, serif"
+    fontSize: "clamp(2.2rem, 4vw, 3.2rem)"
+    fontWeight: 400
+    lineHeight: 1
+  lede-home:
+    fontFamily: "Atkinson Hyperlegible Next, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(1.1rem, 1.6vw, 1.35rem)"
+    fontWeight: 400
+    lineHeight: 1.6
+  house-title:
+    fontFamily: "Archivo, Arial Narrow, sans-serif"
+    fontSize: "clamp(1.15rem, 1.45vw, 1.3rem)"
+    fontWeight: 800
+    lineHeight: 1.04
 rounded:
   focus: "2px"
   plaque: "3px"
@@ -323,7 +343,8 @@ A three-material palette (painted yellow, brick, iron) on a white ground, with l
 
 ### Hierarchy
 - **Display** (900, 125% wide, clamp(2.1rem, 5.2vw, 4.1rem), 1.04): page H1. The home sky headline runs slightly larger (up to 4.4rem) at 17ch.
-- **Headline** (900, 125% wide, clamp(1.85rem, 3vw, 2.45rem), 1.04): section H2. Long-read prose H2 drops to clamp(1.4rem, 2.4vw, 1.9rem).
+- **Headline** (900, 125% wide, clamp(1.85rem, 3vw, 2.45rem), 1.04): section H2. Long-read prose H2 drops to clamp(1.75rem, 2.4vw, 1.9rem), always well clear of the 18px body and the 1.45rem H3.
+- **Floor:** no readable text is set below 13px (`source-note`); the window-badge month label is 13px on phones too.
 - **Title** (800, 112% wide, clamp(1.3rem, 1.9vw, 1.6rem), a clear step above body): H3; house titles on the home block are H3 under a visually hidden H2 (clamp(1.12rem, 1.45vw, 1.35rem)); footer headings 1.45rem. Card and row titles run 1.2 to 1.3rem at 100-105% width.
 - **Body** (400, 18px, 1.6): all running text, paragraphs capped at 32em (about 70 characters of Atkinson per line; Atkinson is narrow, so 34em ran 76 to 80), footer small print at 36em. Ledes run clamp(1.05rem, 1.5vw, 1.35rem).
 - **Label** (700-800, 13.5-16.5px): nav (700, 16.5px), buttons (800, 16.5px), pills and chips (700, 14-15px), plaque and facts terms (700, 13.5-14px). Sentence case, no tracking.
@@ -361,7 +382,7 @@ Flat. Depth is made by material change (a yellow field ending in a 4px iron rule
 
 ## Shapes
 
-Mostly square with gentle 4px corners on interactive surfaces (buttons, inputs, rows, tables, the facts band); 3px on plaques; 6px on the stoop panel top and the menu button; the first house on the home block has an arched roof (`house-arch`, 70px top corners, 40px below 1000px); 8px (`--radius-thumb`) only on the scrollbar thumb. The signature shape is the door arch (999px top corners, 4px bottom corners), used on every primary action and on the video play label; house doors on the block are full arches that sit on a step. Pills and chips are full capsules. Portraits are square with a 6px brick base; testimonial photos are circles with a 4px yellow ring. Borders are iron at 2px (controls, rows, chips), 3px (buttons) and 4px (section and sidebar rules); dashed borders mean "not yet" (waitlist rows, ghost rows, empty states).
+Mostly square with gentle 4px corners on interactive surfaces (buttons, inputs, rows, tables, the facts band); 3px on plaques; 6px on the stoop panel top and the menu button; the first house on the home block has an arched roof (`house-arch`, 70px top corners, `house-arch-sm` 40px below 1000px; CSS `--radius-house-arch` / `--radius-house-arch-sm`); 8px (`--radius-thumb`) only on the scrollbar thumb. The signature shape is the door arch (999px top corners, 4px bottom corners), used on every primary action and on the video play label; house doors on the block sit right after their own content (on phones, right under the house heading), and the brick carries on below them to a step on the shared sidewalk. Pills and chips are full capsules. Portraits are square with a 6px brick base; testimonial photos are circles with a 4px yellow ring. Borders are iron at 2px (controls, rows, chips), 3px (buttons) and 4px (section and sidebar rules); dashed borders mean "not yet" (waitlist rows, ghost rows, empty states).
 
 ## Components
 

@@ -711,7 +711,83 @@
   "Beginning Piano I": "钢琴入门 I（Beginning Piano I）",
   "Beginning Piano II": "钢琴入门 II（Beginning Piano II）",
   "Adult Beginner Band": "成人初级乐队（Adult Beginner Band）",
-  "Adult Intermediate Band": "成人中级乐队（Adult Intermediate Band）"
+  "Adult Intermediate Band": "成人中级乐队（Adult Intermediate Band）",
+  "ASAP Connected is in English.": "ASAP Connected 只有英文版。",
+  "About prices, spots and private lessons": "关于价格、名额和一对一课程",
+  "All people": "全部人员",
+  "All results": "全部结果",
+  "Ask about a time on {day}": "询问{day}的上课时间",
+  "Ask about eligibility": "询问申请资格",
+  "Ask the aid team what you can send instead: {email}.": "请向助学金团队询问可以改交哪些材料：{email}。",
+  "Biography in English": "英文简介",
+  "CMCB’s donation forms are in English.": "CMCB 的捐款表只有英文版。",
+  "Call {x}": "致电 {x}",
+  "Check current availability in ASAP": "在 ASAP 中查看最新名额",
+  "Copied. Paste your answers into the real form or an email.": "已复制。请把您的回答粘贴到正式表格或电子邮件中。",
+  "Copied: {x}": "已复制：{x}",
+  "Copy my answers": "复制我的回答",
+  "Copy session details": "复制课程信息",
+  "Cost:": "费用：",
+  "Could not copy. The session is: {x}": "无法复制。课程信息：{x}",
+  "Couldn't copy. Select your answers above and copy them instead.": "无法复制。请选中上方的回答后手动复制。",
+  "Couldn’t copy. Select your answers above and copy them instead.": "无法复制。请选中上方的回答后手动复制。",
+  "Counts sessions whose dates are confirmed and that cmcb.org listed as open or with few spots on {date}. ASAP Connected shows what is open now.": "统计日期已确认、且 {date} cmcb.org 上显示为“开放”或“名额不多”的课程。ASAP Connected 显示当前可报名的课程。",
+  "Dates set, with spots": "日期已定且有名额",
+  "Don’t have a 1040?": "没有 1040 报税表？",
+  "Earlier years": "往年",
+  "Email Rachel Chao, Director of Programming, Community Engagement:": "请发电子邮件给项目与社区参与总监 Rachel Chao：",
+  "Email {x}": "发送电子邮件至 {x}",
+  "Events happening today are marked “Today”, and their windows are lit. Each event shows its cost, or says when CMCB hasn’t listed one.": "今天的活动标有“今天”，窗口会亮起。每项活动都会显示费用；如果 CMCB 没有公布费用，也会注明。",
+  "Featured announcement": "重要公告",
+  "Financial aid can help.": "助学金可以帮忙。",
+  "First step:": "第一步：",
+  "For help in your language, contact the Development Office:": "如需用您的语言获得帮助，请联系发展办公室：",
+  "For help, call Student Services at {phone} or email": "如需帮助，请致电学生服务处 {phone}，或发送电子邮件至",
+  "Give once": "一次性捐款",
+  "Give once on CMCB’s donation page on cmcb.org, or every month on CMCB’s monthly donation form (a separate Blackbaud page). Gifts are tax-deductible; CMCB is a 501(c)(3) nonprofit.": "您可以在 cmcb.org 上 CMCB 的捐款页面一次性捐款，或通过 CMCB 的每月捐款表（单独的 Blackbaud 页面）每月捐款。捐款可抵税；CMCB 是 501(c)(3) 非营利机构。",
+  "Help: {phone} ext 54": "帮助：{phone} 转 54",
+  "Holidays and closings on cmcb.org": "cmcb.org 上的节假日与停课信息",
+  "How financial aid works": "助学金说明",
+  "How monthly giving works": "每月捐款说明",
+  "If you upload them in the form’s last question, this step is done when you submit.": "如果您已在表单最后一题上传文件，提交表单后这一步就完成了。",
+  "Include your organization, how to reach you, the participant’s age and what support you are looking for.": "请写明您的机构、联系方式、参与者的年龄，以及您希望获得什么支持。",
+  "Is CMCB closed on a given day? Check CMCB’s live closings calendar.": "想知道 CMCB 某一天是否停课？请查看 CMCB 实时更新的停课日历。",
+  "It is a Google Form: you must sign in to a Google account to open it.": "这是 Google 表单（Google Form）：您必须登录 Google 账户才能打开。",
+  "Need help paying? Check financial aid before enrolling.": "需要费用上的帮助？报名前请先了解助学金。",
+  "Only show classes with set dates and spots": "只显示日期已定且有名额的课程",
+  "Open {x}": "打开 {x}",
+  "Or send them by mail, email or in person:": "或通过邮寄、电子邮件或亲自递交：",
+  "Pages": "页面",
+  "Prices are tuition, plus a {a} yearly registration fee.": "所示价格为学费，另加每年 {a} 的报名费。",
+  "Private lessons and music therapy are arranged individually, so this day is not confirmed. Student Services will tell you which days a teacher has open.": "一对一课程和音乐治疗是单独安排的，所以这一天尚未确定。学生服务处会告诉您老师哪几天有空。",
+  "Recent past events": "近期往期活动",
+  "Recitals, concerts, talks and school closings. Events happening today are marked “Today”, and events coming soon are marked “Next 7 days”; their windows are lit.": "独奏会、音乐会、讲座和停课通知。今天的活动标有“今天”，即将举行的活动标有“未来 7 天”，它们的窗口会亮起。",
+  "Refer a participant": "转介参与者",
+  "Referring someone from a school or agency?": "您是代表学校或机构转介他人吗？",
+  "Remove filter: {f}": "取消筛选：{f}",
+  "Reported “{x}” {date}": "{date} 公布为“{x}”",
+  "Send your documents one way.": "请选择一种方式提交文件。",
+  "Send your message to CMCB": "把您的留言发送给 CMCB",
+  "Show 1 program": "显示 1 个项目",
+  "Show only": "只显示",
+  "Show {n} programs": "显示 {n} 个项目",
+  "Starting after the fall? Check spring eligibility with Student Services before registering:": "秋季之后才开始上课？报名前请先向学生服务处确认春季能否申请助学金：",
+  "Submit the application.": "提交申请表。",
+  "The form below is only a preview of a future form: it checks your answers but sends nothing. If you fill it in, copy your answers at the end and paste them into the real form or an email.": "下面的表格只是未来表格的预览：它会检查您的回答，但不会发送任何内容。如果您填写了，请在最后复制您的回答，再粘贴到正式表格或电子邮件中。",
+  "The form is in English.": "表格只有英文版。",
+  "These programs don’t list an exact age range. Student Services can tell you whether this age can join.": "这些项目没有列出具体的年龄范围。学生服务处可以告诉您这个年龄能否参加。",
+  "This concept site does not have CMCB’s closure dates, so it can’t tell you whether a day is closed. Other ways to check:": "本概念网站没有 CMCB 的停课日期，因此无法告诉您某一天是否停课。您可以通过以下方式查询：",
+  "To check that your request arrived, call Student Services at {phone} ext 54.": "如需确认您的申请是否已收到，请致电学生服务处：{phone} 转 54。",
+  "Using exact age {n}": "具体年龄：{n} 岁",
+  "Who:": "对象：",
+  "Your answers:": "您的回答：",
+  "a free assessment.": "免费评估。",
+  "children, adults and seniors.": "儿童、成人和老年人。",
+  "the same as private lessons, from {price} for 30 minutes.": "与一对一课程相同，30 分钟 {price} 起。",
+  "{phone} ext 26": "{phone} 转 26",
+  "{phone} ext 54": "{phone} 转 54",
+  "{x}: all": "{x}：全部",
+  "Your gift helps keep CMCB’s lessons, classes and music therapy within reach for Boston families.": "您的捐款让波士顿的家庭能够继续负担得起 CMCB 的一对一课程、小组课和音乐治疗。"
  },
  "pages": {
   "/learn/": {
@@ -936,7 +1012,7 @@
    "title": "如何报名",
    "lede": "在 ASAP 上在线报名一对一课程和集体课，或请学生服务处帮忙。",
    "paths": {
-    "class": "<ol><li>在<a href=\"/learn/\">课程查找</a>中找到课程并打开。</li><li>点击“报名”（Register），ASAP Connected 会打开。</li><li>登录或创建家庭账户，把课程加入购物车。</li><li>结账：见下方<a href=\"#s1\">在 ASAP 中结账</a>。</li></ol>",
+    "class": "<ol><li>在<a href=\"/learn/\">课程查找</a>中找到课程并打开。</li><li>如果日期已确认，点击“报名”（Register），ASAP Connected 会打开。如果课程显示的是“向学生服务处询问日期”，说明日期还没有确认：请用这个按钮发电子邮件给学生服务处，等他们确认后再报名。</li><li>登录或创建家庭账户，把课程加入购物车。</li><li>结账：见下方<a href=\"#s1\">在 ASAP 中结账</a>。</li></ol>",
     "private": "<ol><li>填写新学员咨询表（New Student Inquiry Form）。</li><li>学生服务处为您安排老师和上课时间。</li><li>在 ASAP 中进入 Register / Class Search，选择课程（例如“30 Min Private Lessons”），加入购物车。</li><li>填写工作人员告诉您的 Instrument/Subject（乐器/科目）、Requested Teacher（指定老师）和 Requested Time（指定时间），然后结账。</li></ol>",
     "returning": "<ol><li>打开 ASAP Connected 并登录。</li><li>进入 Register / Class Search，把您的集体课或一对一课程加入购物车。一对一课程请填写乐器、老师和时间。</li><li>结账：见下方<a href=\"#s1\">在 ASAP 中结账</a>。</li></ol>"
    },
@@ -947,7 +1023,7 @@
     },
     {
      "h": "在 ASAP 中结账",
-     "body_html": "<p>无论走哪种流程，课程加入购物车后的步骤都一样：</p><ol><li><strong>检查购物车。</strong>点击 view cart（查看购物车）。确认课程选对了，然后点击黄色的 Checkout（结账）按钮。</li><li><strong>选择付款方式并同意条款。</strong>点击灰色的 Please Bill Me Later（稍后开账单）按钮：这里不需要输入付款信息。点击 Agree（同意），然后同意 CMCB 的各项规定，并选择 CMCB 是否可以在广告和宣传材料中使用学生的照片或影像。</li><li><strong>提交并等待感谢窗口。</strong>点击 Place Order（下单），然后点击 Submit（提交），并留在页面上。弹出窗口感谢您报名，即表示报名成功：点击 OK 完成。</li></ol>"
+     "body_html": "<p>无论走哪种流程，课程加入购物车后的步骤都一样：</p><ol><li><strong>检查购物车。</strong>点击 view cart（查看购物车）。确认课程选对了，然后点击黄色的 Checkout（结账）按钮。</li><li><strong>选择付款方式并同意条款。</strong>点击灰色的 Please Bill Me Later（稍后开账单）按钮：这里不需要输入付款信息。点击 Agree（同意），然后同意 CMCB 的各项规定，并选择 CMCB 是否可以在广告和宣传材料中使用学生的照片或影像。</li><li><strong>提交并等待感谢窗口。</strong>点击 Place Order（下单），然后点击 Submit（提交），并留在页面上。弹出窗口感谢您报名，即表示报名成功：点击 OK 完成。</li></ol><p><strong>如果没有出现感谢窗口，</strong>请不要再次下单。请致电学生服务处 617-482-7494 转 54，请他们帮您查一下是否已报名成功。</p>"
     },
     {
      "h": "付款",
@@ -981,7 +1057,7 @@
   },
   "/register/financial-aid/": {
    "title": "助学金",
-   "lede": "任何年龄、任何水平的学生都可以申请助学金。先在线申请，再通过上传、邮寄、电子邮件或亲自递交的方式提交文件。",
+   "lede": "任何年龄、任何水平的学生都可以申请助学金。请在线申请，并选择一种方式提交文件：在表单中上传，或通过邮寄、电子邮件或亲自递交。",
    "sections": [
     {
      "h": "关于助学金",
@@ -1163,7 +1239,7 @@
     },
     {
      "h": "音乐治疗合作伙伴",
-     "body_html": "<p>我们最近一次公布的名单（2024-25）中的音乐治疗合作伙伴：</p><ul><li>Bay Cove Human Services</li><li>May Institute</li><li>Morgan Memorial Goodwill</li><li>Price Center</li><li>Rogerson Communities</li></ul><p>所有合作伙伴请见<a href=\"/community/map/\">合作伙伴地图</a>。</p>"
+     "body_html": "<p>我们最近一次公布的名单（2024-25）中的音乐治疗合作伙伴：</p><ul><li>Bay Cove Human Services</li><li>May Institute</li><li>Morgan Memorial Goodwill</li><li>Price Center</li><li>Rogerson Communities</li></ul><p>所有合作伙伴请见<a href=\"/community/map/\">学校和社区合作伙伴名单</a>。</p>"
     },
     {
      "h": "成为合作伙伴",
@@ -1265,12 +1341,12 @@
     },
     {
      "h": "加入我们",
-     "body_html": "<p>请见<a href=\"/community/bring-cmcb/\">邀请 CMCB 到您的场所</a>或<a href=\"/community/map/\">合作伙伴地图</a>。</p>"
+     "body_html": "<p>请见<a href=\"/community/bring-cmcb/\">邀请 CMCB 到您的场所</a>或<a href=\"/community/map/\">学校和社区合作伙伴名单</a>。</p>"
     }
    ]
   },
   "/community/map/": {
-   "title": "合作伙伴地图",
+   "title": "学校和社区合作伙伴",
    "lede": "CMCB 授课的学校和社区场所。",
    "sections": [
     {
@@ -1279,7 +1355,7 @@
     },
     {
      "h": "有多少合作伙伴？",
-     "body_html": "<p>CMCB 表示与\"30 多个合作伙伴\"合作<span data-unknown></span>（有些页面写的是 20 多个）。</p>"
+     "body_html": "<p>CMCB 表示与“30 多个合作伙伴”合作<span data-unknown></span>（有些页面写的是 20 多个）。</p>"
     },
     {
      "h": "添加您的场所",

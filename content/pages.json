@@ -302,7 +302,7 @@
   "title": "How to register",
   "lede": "Register for lessons and classes online in ASAP, or ask Student Services to help.",
   "paths": {
-   "class": "<ol><li>Find the class in the <a href=\"/learn/\">class finder</a> and open it.</li><li>Choose Register. ASAP Connected opens.</li><li>Log in, or create a family account, and add the class to your cart.</li><li>Check out: see <a href=\"#s1\">Checking out in ASAP</a> below.</li></ol>",
+   "class": "<ol><li>Find the class in the <a href=\"/learn/\">class finder</a> and open it.</li><li>If the dates are confirmed, choose Register and ASAP Connected opens. If the class shows \"Ask Student Services about dates\" instead, its dates are not confirmed yet: use that button to email Student Services, and register once they confirm.</li><li>Log in, or create a family account, and add the class to your cart.</li><li>Check out: see <a href=\"#s1\">Checking out in ASAP</a> below.</li></ol>",
    "private": "<ol><li>Fill out the New Student Inquiry Form.</li><li>Student Services matches you with a teacher and a time.</li><li>In ASAP, go to Register / Class Search, pick the lesson (for example \"30 Min Private Lessons\") and add it to your cart.</li><li>Fill in the Instrument/Subject, Requested Teacher and Requested Time you were given, then check out.</li></ol>",
    "returning": "<ol><li>Open ASAP Connected and log in.</li><li>Go to Register / Class Search and add your class or lesson to your cart. For lessons, fill in your instrument, teacher and time.</li><li>Check out: see <a href=\"#s1\">Checking out in ASAP</a> below.</li></ol>"
   },
@@ -313,7 +313,7 @@
    },
    {
     "h": "Checking out in ASAP",
-    "body_html": "<p>Every path ends the same way once your class or lesson is in your cart:</p><ol><li><strong>Check your cart.</strong> Choose view cart. Check that you picked the right class, then choose the yellow Checkout button.</li><li><strong>Choose how to pay and agree.</strong> Choose the gray Please Bill Me Later button: you do not need to enter payment information here. Choose Agree, then agree to the CMCB policies, and say whether CMCB may use the student's image in advertising and marketing materials.</li><li><strong>Submit and wait for the thank-you window.</strong> Choose Place Order, then Submit, and stay on the site. You are registered when a window thanks you for registering: choose OK to finish.</li></ol>"
+    "body_html": "<p>Every path ends the same way once your class or lesson is in your cart:</p><ol><li><strong>Check your cart.</strong> Choose view cart. Check that you picked the right class, then choose the yellow Checkout button.</li><li><strong>Choose how to pay and agree.</strong> Choose the gray Please Bill Me Later button: you do not need to enter payment information here. Choose Agree, then agree to the CMCB policies, and say whether CMCB may use the student's image in advertising and marketing materials.</li><li><strong>Submit and wait for the thank-you window.</strong> Choose Place Order, then Submit, and stay on the site. You are registered when a window thanks you for registering: choose OK to finish.</li></ol><p><strong>If no thank-you window appears,</strong> don't place the order again. Call Student Services at 617-482-7494 ext. 54 and ask them to check whether you are registered.</p>"
    },
    {
     "h": "Paying",
@@ -369,7 +369,7 @@
  },
  "/register/financial-aid/": {
   "title": "Financial aid",
-  "lede": "Aid is available to students of any age and ability. Apply online, then send your documents by upload, mail, email or in person.",
+  "lede": "Aid is available to students of any age and ability. Apply online and send your documents one way: upload them in the form, or send them by mail, email or in person.",
   "sections": [
    {
     "h": "About aid",
@@ -622,7 +622,7 @@
    },
    {
     "h": "Music therapy partners",
-    "body_html": "<p>Music therapy partners on our last published list (2024-25):</p><ul><li>Bay Cove Human Services</li><li>May Institute</li><li>Morgan Memorial Goodwill</li><li>Price Center</li><li>Rogerson Communities</li></ul><p>See all partners on the <a href=\"/community/map/\">partner map</a>.</p>"
+    "body_html": "<p>Music therapy partners on our last published list (2024-25):</p><ul><li>Bay Cove Human Services</li><li>May Institute</li><li>Morgan Memorial Goodwill</li><li>Price Center</li><li>Rogerson Communities</li></ul><p>See all partners in the <a href=\"/community/map/\">list of school and community partners</a>.</p>"
    },
    {
     "h": "Become a partner",
@@ -768,7 +768,7 @@
    },
    {
     "h": "Join us",
-    "body_html": "<p>See <a href=\"/community/bring-cmcb/\">Bring CMCB to your site</a> or the <a href=\"/community/map/\">partner map</a>.</p>"
+    "body_html": "<p>See <a href=\"/community/bring-cmcb/\">Bring CMCB to your site</a> or the <a href=\"/community/map/\">list of school and community partners</a>.</p>"
    }
   ],
   "updated": "2026-12-11",
@@ -782,7 +782,7 @@
   ]
  },
  "/community/map/": {
-  "title": "Partner map",
+  "title": "School and community partners",
   "lede": "Schools and community sites where CMCB teaches.",
   "sections": [
    {
